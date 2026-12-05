@@ -6,19 +6,19 @@
 // Every layer is yours.
 const layers = [
   {
-    n: "01", title: "Your workspace", name: "Ambulando",
-    body: "Where people and agents work together: threads, documents, tasks and the tools you make. On Mac, iPhone, iPad and the web.",
+    n: "01", title: "Your workspace", name: "Ambulando", plate: "Ambulando",
+    body: "People and their agents work from, and add to, one shared context. Every agent has its own keys and only the permissions you give it.",
   },
   {
-    n: "02", title: "Your agents", name: "Wingman",
+    n: "02", title: "Your agents", name: "Wingman", plate: "Wingman",
     body: "Runs the agents you already use, like Claude Code, Codex and Goose, on your machine or your own server. Each agent has its own identity, so you can always see who did what.",
   },
   {
-    n: "03", title: "Your apps", name: "Built on shared data",
+    n: "03", title: "Your apps", name: "Built on shared data", plate: "Apps",
     body: "Whatever you and your agents make sits on the same data as the work, so a tracker or a report is usable by everyone in the project, not stuck in one chat.",
   },
   {
-    n: "04", title: "Your foundation", name: "NStack",
+    n: "04", title: "Your foundation", name: "NStack", plate: "NStack",
     body: "Identity, permissions, encrypted sync and files, on open source you can run at home, with a community or through a provider. Better tools will arrive. Your work stays yours.",
   },
 ];
@@ -51,6 +51,7 @@ const layers = [
             <div class={`plate p${i + 1}`} style={`--i:${i}`}>
               <div class="pattern"></div>
               <span class="tag">{l.n}</span>
+              <span class="plate-name">{l.plate}</span>
             </div>
           ))}
         </div>
@@ -157,6 +158,7 @@ const layers = [
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 4%, transparent), -10px 10px 0 -1px color-mix(in srgb, var(--ink) 6%, transparent);
   }
   .tag { position: absolute; left: 14px; bottom: 12px; font: 500 11px/1 var(--font-mono); color: var(--ink-4); transition: color .5s; }
+  .plate-name { position: absolute; right: 14px; bottom: 10px; font: 500 15px/1 var(--font-mono); letter-spacing: -.01em; color: var(--ink-3); transition: color .5s; }
   .plate .pattern { opacity: .55; transition: opacity .5s; }
 
   .foundation[data-step="0"] .p1,
@@ -173,7 +175,11 @@ const layers = [
   .foundation[data-step="0"] .p1 .tag,
   .foundation[data-step="1"] .p2 .tag,
   .foundation[data-step="2"] .p3 .tag,
-  .foundation[data-step="3"] .p4 .tag { color: var(--accent-soft-ink); }
+  .foundation[data-step="3"] .p4 .tag,
+  .foundation[data-step="0"] .p1 .plate-name,
+  .foundation[data-step="1"] .p2 .plate-name,
+  .foundation[data-step="2"] .p3 .plate-name,
+  .foundation[data-step="3"] .p4 .plate-name { color: var(--accent-soft-ink); }
 
   /* Each plate carries a hint of what lives on it. */
   .pattern { position: absolute; inset: 16% 16% 22%; }

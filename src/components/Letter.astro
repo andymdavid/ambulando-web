@@ -63,6 +63,7 @@
   .faces { display: flex; }
   .faces img { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--page); object-fit: cover; }
   .faces img + img { margin-left: -6px; }
+  .faces img:first-child, .founders img:first-child { position: relative; z-index: 1; } /* Pete's photo sits over Andy's */
 
   /* The doc column: narrow, generous leading, nothing else on the page. */
   .doc {
@@ -73,7 +74,7 @@
     color: var(--ink-2);
   }
   .doc h2 { margin: 0; font-size: clamp(30px, 3vw, 38px); line-height: 1.15; font-weight: 600; letter-spacing: -0.025em; color: var(--ink); }
-  .meta { margin: 8px 0 36px; color: var(--ink-4); font-size: 16px; }
+  .meta { margin: 8px 0 36px; color: var(--ink-4); font: 400 14px/1.5 var(--font-mono); }
 
   /* A text cursor after the title, so the doc reads as live. */
   .caret {
@@ -107,7 +108,7 @@
   .founders img + img { margin-left: -12px; }
   .role { margin: 0 !important; display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.35; }
   .role strong { color: var(--ink); font-weight: 500; }
-  .role span { color: var(--ink-4); }
+  .role span { color: var(--ink-4); font-family: var(--font-mono); font-size: 13px; }
 
   @media (max-width: 560px) { .edited { display: none; } .doc { font-size: 17px; } }
 </style>
