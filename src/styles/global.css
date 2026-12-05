@@ -83,7 +83,7 @@ img { display: block; max-width: 100%; }
 .two-tone b { font-weight: inherit; color: var(--ink); }
 .two-tone.small { font-size: 15px; line-height: 1.45; letter-spacing: -0.005em; }
 
-/* Pinned scroll scenes: the outer section sets the scroll length, the inner stage sticks below the nav. */
+/* A pinned scroll scene: the outer section sets the scroll length, the inner stage sticks below the nav. */
 .pin-stage {
   position: sticky;
   top: 56px;
