@@ -1,23 +1,22 @@
 ---
 // 04 Malleability: something I can shape. A widening: a wall of different things made in Ambulando,
-// drifting slowly, each tagged with the conversation it came from. The faces are real renders, not
-// drawings: the HTML artefacts come from the ambulando-artefacts kit examples, the board from the
-// app's Excalidraw editor and the guide from its document editor (both in the lab's BoardEditor),
-// captured in light and dark. Documents sit on light paper in both modes, as in the app.
-type Thing = { img: string; dark?: boolean; title: string; from: string };
+// drifting slowly, each tagged with the conversation it came from. The faces are real renders kept
+// deliberately simple: short artefacts written with the ambulando-artefacts kit (assembled by its
+// scripts/assemble.py), and a board drawn in the app's Excalidraw editor (the lab's BoardEditor),
+// each captured in light and dark.
+type Thing = { img: string; title: string; from: string };
 const rowA: Thing[] = [
-  { img: "report", dark: true, title: "Native rollout: week 48", from: "Release notes" },
-  { img: "board", dark: true, title: "What should we stop doing?", from: "Offsite planning" },
-  { img: "cost-model", dark: true, title: "Cloud agents: 12-month cost", from: "Operations" },
-  { img: "presentation", dark: true, title: "Design review deck", from: "Design review" },
+  { img: "report", title: "Harbour & Co: week 12", from: "Harbour & Co" },
+  { img: "board", title: "What should we stop doing?", from: "Offsite planning" },
+  { img: "quote", title: "Quote calculator", from: "Pricing" },
+  { img: "deck", title: "Brand refresh proposal", from: "Harbour & Co" },
 ];
 const rowB: Thing[] = [
-  { img: "dashboard", dark: true, title: "Agent fleet", from: "Design studio" },
-  { img: "doc", title: "Client onboarding guide", from: "New clients" },
-  { img: "decision", dark: true, title: "Pay per run, or a flat fee?", from: "Operations" },
-  { img: "charts", dark: true, title: "Revenue against last year", from: "Finance" },
+  { img: "chart", title: "Enquiries by month", from: "Studio ops" },
+  { img: "tracker", title: "Hiring tracker", from: "Studio ops" },
+  { img: "decision", title: "Which CRM should we use?", from: "Studio ops" },
 ];
-const src = (t: Thing, scheme: "light" | "dark") => `/made/${t.img}${t.dark ? `-${scheme}` : ""}.webp`;
+const src = (t: Thing, scheme: "light" | "dark") => `/made/${t.img}-${scheme}.webp`;
 ---
 <section class="malleable panel" aria-labelledby="malleable-title">
   <div class="intro inset" data-reveal>
@@ -30,10 +29,11 @@ const src = (t: Thing, scheme: "light" | "dark") => `/made/${t.img}${t.dark ? `-
   <div class="wall" aria-hidden="true">
     {[rowA, rowB].map((row, r) => (
       <div class={`track ${r ? "rev" : ""}`}>
-        {[...row, ...row].map((t) => (
+        {/* Four copies: the loop moves by half, and half must outrun the widest screen. */}
+        {[...row, ...row, ...row, ...row].map((t) => (
           <div class="thing win">
             <picture class="face">
-              {t.dark && <source srcset={src(t, "dark")} media="(prefers-color-scheme: dark)" />}
+              <source srcset={src(t, "dark")} media="(prefers-color-scheme: dark)" />
               <img src={src(t, "light")} width="720" height="450" alt="" loading="lazy" decoding="async" />
             </picture>
             <div class="foot">
@@ -57,8 +57,8 @@ const src = (t: Thing, scheme: "light" | "dark") => `/made/${t.img}${t.dark ? `-
     gap: 16px;
     mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   }
-  .track { display: flex; gap: 16px; width: max-content; animation: drift 90s linear infinite; }
-  .track.rev { animation-direction: reverse; animation-duration: 105s; margin-left: -180px; }
+  .track { display: flex; gap: 16px; width: max-content; animation: drift 150s linear infinite; }
+  .track.rev { animation-direction: reverse; animation-duration: 120s; margin-left: -180px; }
   .wall:hover .track { animation-play-state: paused; }
   @keyframes drift { to { translate: -50% 0; } }
   @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
