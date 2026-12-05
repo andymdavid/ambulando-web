@@ -1,0 +1,82 @@
+/* Ambulando tokens, taken from the UX lab app (Ambulando/Theme/AmbulandoTheme.swift, lab branch).
+   Light and dark follow the system; the site never inverts sections. */
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces: chrome (title bar + sidebar) frames the page; content sits in panels on it. */
+  --chrome: #F7F7F8;
+  --page: #FFFFFF;
+  --card: #FFFFFF;
+  --raised: #FFFFFF;
+  --muted: #F0F0F2;
+  --hover: rgba(0, 0, 0, .04);
+  --selected: #E9E9ED;
+
+  /* Four text levels: content, supporting, metadata, hints. */
+  --ink: #1B1C1F;
+  --ink-2: #45474D;
+  --ink-3: #6B6E75;
+  --ink-4: #9A9CA3;
+
+  --border: #EBEBEE;
+  --border-strong: #DCDCE1;
+
+  /* The one accent: interaction, selection, mentions, unread. Never headings. */
+  --accent: #6E56CF;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #F0EDFC;
+  --accent-soft-ink: #5A43B8;
+  --urgent: #BF4D0D;
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* The lab frame: content panels inset from the chrome. The lab uses 8pt / 10pt at window scale;
+     the page scales the corner up a little. */
+  --gutter: 8px;
+  --radius-panel: 14px;
+  --radius-control: 8px;
+
+  /* Motion (Rex's stagger values as a starting point). */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.32, .72, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --chrome: #08090A;
+    --page: #0F1011;
+    --card: #141516;
+    --raised: #1C1C1F;
+    --muted: #191A1B;
+    --hover: rgba(255, 255, 255, .05);
+    --selected: #232326;
+
+    --ink: #F7F8F8;
+    --ink-2: #D0D6E0;
+    --ink-3: #8A8F98;
+    --ink-4: #62666D;
+
+    --border: #23252A;
+    --border-strong: #34343A;
+
+    --accent: #7C6AE6;
+    --accent-soft: #24203A;
+    --accent-soft-ink: #C6BBFF;
+    --urgent: #E0763A;
+  }
+}

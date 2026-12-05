@@ -1,0 +1,90 @@
+---
+// The nav sits on the chrome like the app's title bar; content panels start below it.
+const links = [
+  { label: "Product", href: "#" },
+  { label: "Infrastructure", href: "#" },
+  { label: "Workshops", href: "#" },
+];
+---
+<header class="nav">
+  <a class="brand" href="/" aria-label="Ambulando home">
+    <span class="mark"><img src="/brand/passage-mark.png" alt="" width="20" height="20" /></span>
+    <span class="name">Ambulando</span>
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+  <div class="actions">
+    <a class="signin" href="#">Sign in</a>
+    <a class="cta" href="#">Get started</a>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: 56px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-inline: calc(var(--gutter) + clamp(12px, 4.4vw, 56px));
+    background: color-mix(in srgb, var(--chrome) 82%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    justify-self: start;
+  }
+  /* The passage mark keeps its white backing in both modes. */
+  .mark {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    border-radius: 7px;
+    box-shadow: 0 0 0 .5px var(--border-strong);
+  }
+  .name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+
+  nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  nav a, .signin {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: var(--radius-control);
+    font-size: 14px;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: background-color .15s, color .15s;
+  }
+  nav a:hover, .signin:hover { background: var(--hover); color: var(--ink); }
+
+  .actions { justify-self: end; display: flex; align-items: center; gap: 6px; }
+  .cta {
+    padding: 7px 14px;
+    border-radius: var(--radius-control);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: filter .15s, translate .3s var(--ease-spring);
+  }
+  .cta:hover { filter: brightness(1.08); }
+  .cta:active { translate: 0 1px; }
+
+  @media (max-width: 760px) {
+    .nav { grid-template-columns: 1fr auto; padding-inline: calc(var(--gutter) + 12px); }
+    nav { display: none; }
+    .signin { display: none; }
+  }
+</style>
