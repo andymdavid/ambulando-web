@@ -72,14 +72,22 @@
     const column = letter.querySelector<HTMLElement>(".comments")!;
     const threads = [...letter.querySelectorAll<HTMLElement>(".thread")];
 
+    const body = letter.querySelector<HTMLElement>(".body")!;
+
+    // Layout offsets, not screen rects: the doc's entrance animation (a translate) must not move them.
+    const topIn = (el: HTMLElement) => {
+      let y = 0;
+      for (let n: HTMLElement | null = el; n && n !== body; n = n.offsetParent as HTMLElement | null) y += n.offsetTop;
+      return y;
+    };
+
     const place = () => {
       if (letter.dataset.comments !== "on" || getComputedStyle(column).display === "none") return;
-      const base = column.getBoundingClientRect().top;
       let floor = 0;
       for (const t of threads) {
         const anchor = document.getElementById(t.dataset.for!);
         if (!anchor) continue;
-        const top = Math.max(anchor.getBoundingClientRect().top - base - 10, floor);
+        const top = Math.max(topIn(anchor) - 10, floor);
         t.style.top = `${top}px`;
         floor = top + t.offsetHeight + 12;
       }
@@ -91,9 +99,11 @@
       toggle.setAttribute("aria-pressed", String(on));
       requestAnimationFrame(place);
     });
-    window.addEventListener("resize", place);
     document.fonts?.ready.then(place);
-    new ResizeObserver(place).observe(letter.querySelector(".doc")!);
+    // Re-place whenever the text reflows or a thread changes height (fonts, column width, toggling).
+    const ro = new ResizeObserver(place);
+    ro.observe(letter.querySelector(".doc")!);
+    threads.forEach((t) => ro.observe(t));
     place();
   }
 </script>
@@ -139,7 +149,7 @@
   .count { font: 500 11px/1 var(--font-mono); color: var(--accent-soft-ink); background: var(--accent-soft); border-radius: 4px; padding: 2px 5px; }
 
   /* Body: the doc column, plus the comment column when comments are on. */
-  .body { display: grid; grid-template-columns: 1fr 0; transition: grid-template-columns .5s var(--ease-spring); }
+  .body { position: relative; display: grid; grid-template-columns: 1fr 0; transition: grid-template-columns .5s var(--ease-spring); }
   .letter[data-comments="on"] .body { grid-template-columns: 1fr 320px; }
 
   /* The doc column: narrow, generous leading, nothing else on the page. */
