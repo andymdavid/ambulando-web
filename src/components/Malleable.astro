@@ -1,20 +1,20 @@
 ---
-// 04 Malleability: something I can shape. A widening: a wall of different things made in Ambulando,
-// drifting slowly, each tagged with the conversation it came from. The faces are real renders kept
-// deliberately simple: short artefacts written with the ambulando-artefacts kit (assembled by its
-// scripts/assemble.py), and a board drawn in the app's Excalidraw editor (the lab's BoardEditor),
-// each captured in light and dark.
-type Thing = { img: string; title: string; from: string };
+// 04 Malleability: something I can shape. A widening: a wall of the different things you make in
+// Ambulando, drifting slowly, each tagged with the place it came from. Real renders, kept simple, one
+// per kind of surface: a board in the app's Excalidraw editor and a wiki page in its document editor
+// (both from the lab's BoardEditor, vendored from the web client), the task list and a napplet rebuilt
+// in HTML from the lab's native views and theme, and a report and a dashboard written with the
+// ambulando-artefacts kit. Each is captured in light and dark.
+type Thing = { img: string; kind: string; title: string; from: string };
 const rowA: Thing[] = [
-  { img: "report", title: "Harbour & Co: week 12", from: "Harbour & Co" },
-  { img: "board", title: "What should we stop doing?", from: "Offsite planning" },
-  { img: "quote", title: "Quote calculator", from: "Pricing" },
-  { img: "deck", title: "Brand refresh proposal", from: "Harbour & Co" },
+  { img: "board", kind: "Board", title: "What should we stop doing?", from: "Offsite planning" },
+  { img: "doc", kind: "Wiki", title: "Pricing research", from: "Studio ops" },
+  { img: "tasks", kind: "Tasks", title: "Brand refresh", from: "Harbour & Co" },
 ];
 const rowB: Thing[] = [
-  { img: "chart", title: "Enquiries by month", from: "Studio ops" },
-  { img: "tracker", title: "Hiring tracker", from: "Studio ops" },
-  { img: "decision", title: "Which CRM should we use?", from: "Studio ops" },
+  { img: "napplet", kind: "Napplet", title: "Quote calculator", from: "Pricing" },
+  { img: "report", kind: "Report", title: "Harbour & Co: week 12", from: "Harbour & Co" },
+  { img: "dashboard", kind: "Dashboard", title: "Studio this month", from: "Studio ops" },
 ];
 const src = (t: Thing, scheme: "light" | "dark") => `/made/${t.img}-${scheme}.webp`;
 ---
@@ -37,7 +37,7 @@ const src = (t: Thing, scheme: "light" | "dark") => `/made/${t.img}-${scheme}.we
               <img src={src(t, "light")} width="720" height="450" alt="" loading="lazy" decoding="async" />
             </picture>
             <div class="foot">
-              <span class="t">{t.title}</span>
+              <span class="t">{t.title}<span class="kind">{t.kind}</span></span>
               <span class="from">from {t.from}</span>
             </div>
           </div>
@@ -68,6 +68,7 @@ const src = (t: Thing, scheme: "light" | "dark") => `/made/${t.img}-${scheme}.we
   .face { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--page); }
   .face img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
   .foot { display: flex; flex-direction: column; gap: 1px; padding: 10px 12px; }
-  .foot .t { color: var(--ink); font-weight: 500; font-size: 12.5px; }
+  .foot .t { display: flex; justify-content: space-between; gap: 8px; color: var(--ink); font-weight: 500; font-size: 12.5px; }
+  .foot .kind { font: 500 10.5px/1.6 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-4); }
   .foot .from { color: var(--ink-4); font-size: 11px; }
 </style>
