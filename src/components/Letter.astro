@@ -1,5 +1,5 @@
 ---
-// Transition between 05 and 06: a short note from Andy and Pete, shown as an Ambulando doc. Quiet, one
+// Transition between 05 and 06: a short note from Pete and Andy, shown as an Ambulando doc. Quiet, one
 // narrow column, Lex-like. The sign-off follows the Other Stuff site: Caveat signature, overlapping
 // photos, role. Draft words.
 ---
@@ -8,15 +8,15 @@
     <span class="crumbs">Notes <span class="sep">/</span> <span class="here">Why we're building Ambulando</span></span>
     <span class="edited">
       <span class="faces">
-        <img src="/people/andy-profile-128.webp" width="20" height="20" alt="" />
         <img src="/people/pete-profile-128.webp" width="20" height="20" alt="" />
+        <img src="/people/andy-profile-128.webp" width="20" height="20" alt="" />
       </span>
-      Edited by Andy and Pete
+      Edited by Pete and Andy
     </span>
   </div>
 
   <article class="doc" data-reveal>
-    <h2 id="letter-title">Solvitur ambulando</h2>
+    <h2 id="letter-title">Solvitur ambulando<span class="caret" aria-hidden="true"></span></h2>
     <p class="meta">It is solved by walking.</p>
 
     <p>Most of our best thinking has happened on foot. A problem that wouldn't budge at a desk would come apart halfway round the block, usually mid-sentence, usually out loud.</p>
@@ -24,12 +24,12 @@
     <p>So we started building the place we wanted. Somewhere to talk the work through, hand it off, bring in the people we work with, and keep what we make.</p>
     <p>It isn't finished. We use it every day, and we'd like you to come walking with us.</p>
 
-    <footer class="signoff" aria-label="Signed by Andy David and Pete Winn">
-      <p class="signature">Andy &amp; Pete</p>
+    <footer class="signoff" aria-label="Signed by Pete Winn and Andy David">
+      <p class="signature">Pete &amp; Andy</p>
       <div class="who">
         <span class="founders" aria-hidden="true">
-          <img src="/people/andy-profile-128.webp" width="128" height="128" loading="lazy" decoding="async" alt="" />
           <img src="/people/pete-profile-128.webp" width="128" height="128" loading="lazy" decoding="async" alt="" />
+          <img src="/people/andy-profile-128.webp" width="128" height="128" loading="lazy" decoding="async" alt="" />
         </span>
         <p class="role"><strong>Co-founders</strong><span>Ambulando</span></p>
       </div>
@@ -74,6 +74,19 @@
   }
   .doc h2 { margin: 0; font-size: clamp(30px, 3vw, 38px); line-height: 1.15; font-weight: 600; letter-spacing: -0.025em; color: var(--ink); }
   .meta { margin: 8px 0 36px; color: var(--ink-4); font-size: 16px; }
+
+  /* A text cursor after the title, so the doc reads as live. */
+  .caret {
+    display: inline-block;
+    width: 2px;
+    height: .9em;
+    margin-left: 3px;
+    vertical-align: -0.08em;
+    background: var(--accent);
+    animation: caret 1.1s steps(1) infinite;
+  }
+  @keyframes caret { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
   .doc p { margin: 0 0 1.1em; }
   .doc .meta { margin: 8px 0 36px; }
 

@@ -33,7 +33,7 @@
           </div>
         </div>
       </div>
-      <p class="two-tone cap"><b>Think it through, then hand it off.</b> A conversation becomes a brief, and the brief becomes tasks agents pick up.</p>
+      <p class="two-tone small cap"><b>Think it through, then hand it off.</b> A conversation becomes a brief, and the brief becomes tasks agents pick up.</p>
     </article>
 
     <!-- 2. Work beside it -->
@@ -52,7 +52,7 @@
           </div>
         </div>
       </div>
-      <p class="two-tone cap"><b>Work beside it.</b> The document opens next to the thread, so you can shape it while it's written.</p>
+      <p class="two-tone small cap"><b>Work beside it.</b> The document opens next to the thread, so you can shape it while it's written.</p>
     </article>
 
     <!-- 3. Keep it organised -->
@@ -66,7 +66,7 @@
           <div class="row"><span class="dot" style="--d:#7C3AED"></span>Ideas</div>
         </div>
       </div>
-      <p class="two-tone cap"><b>Keep it organised.</b> Each client, project or idea gets its own place, and remembers what happened there.</p>
+      <p class="two-tone small cap"><b>Keep it organised.</b> Each client, project or idea gets its own place, and remembers what happened there.</p>
     </article>
 
     <!-- 4. See what needs you -->
@@ -89,7 +89,7 @@
           </div>
         </div>
       </div>
-      <p class="two-tone cap"><b>See what needs you.</b> As one agent becomes several, their work sorts itself into what needs you, what's moving and what's done.</p>
+      <p class="two-tone small cap"><b>See what needs you.</b> As one agent becomes several, their work sorts itself into what needs you, what's moving and what's done.</p>
     </article>
   </div>
 </section>
@@ -123,7 +123,8 @@
   }
   /* The stand-in UI is drawn at app scale; enlarge it so it reads at tile size. */
   .media > * { zoom: 1.3; }
-  .cap { padding: 0 clamp(20px, 3vw, 48px) clamp(28px, 3.4vw, 48px); max-width: 640px; }
+  /* Tile captions sit a step below the section's lede (24px), matching the routes in 06. */
+  .cap { padding: 0 clamp(20px, 3vw, 48px) clamp(28px, 3.4vw, 48px); max-width: 560px; font-size: 17px; }
 
   /* 1 */
   .handoff { gap: 14px; align-items: stretch; }

@@ -1,5 +1,6 @@
 ---
-// 03 Multiplayer: useful to the people I work with. A short paragraph, then a wide film stage: one client
+// 03 Multiplayer: useful to the people I work with. Hero-sized: a short paragraph over a full-panel film
+// stage. The film: one client
 // project where a client, a contractor and the contractor's agent arrive in the same thread. The boundary
 // around the shared place is the permission model, shown rather than explained. The live mock plays
 // itself while in view, standing in for the film (private/film-plan.md).
@@ -86,20 +87,27 @@
 </script>
 
 <style>
-  .multi { padding-top: clamp(56px, 8vw, 112px); isolation: isolate; }
-  .copy .two-tone { max-width: 720px; }
-
-  /* The film stage: wide and tall, like the hero's, with the scene centred in it. */
-  .film {
+  /* The same proportions as the hero: one screen, copy at the top, the film filling the panel behind. */
+  .multi {
     position: relative;
-    margin-top: clamp(40px, 5vw, 72px);
-    height: clamp(520px, 52vw, 760px);
-    display: grid;
-    place-items: center;
-    padding: 0 clamp(20px, 4.4vw, 64px) clamp(40px, 5vw, 72px);
-    background: radial-gradient(60% 60% at 50% 55%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%);
+    min-height: calc(100svh - 56px - var(--gutter));
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
   }
-  .scene { width: min(100%, 980px); height: 100%; max-height: 540px; }
+  .copy { position: relative; z-index: 2; padding-top: clamp(40px, 7vh, 88px); }
+  .copy .two-tone { max-width: 680px; }
+
+  .film {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: end center;
+    padding: 0 clamp(20px, 4.4vw, 64px) clamp(32px, 5vh, 64px);
+    background: radial-gradient(60% 55% at 55% 70%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%);
+  }
+  .scene { width: min(100%, 960px); height: min(62%, 540px); }
   .app { display: grid; grid-template-columns: 220px 1fr; height: 100%; font-size: 13.5px; }
 
   .grain {
@@ -134,7 +142,8 @@
   @keyframes land { from { opacity: 0; translate: 0 14px; } }
 
   @media (max-width: 760px) {
-    .film { height: 560px; padding-inline: 12px; }
+    .film { padding-inline: 12px; }
+    .scene { height: 58%; }
     .app { grid-template-columns: 1fr; font-size: 12.5px; }
     .places { display: none; }
   }

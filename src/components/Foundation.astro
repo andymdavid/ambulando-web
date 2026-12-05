@@ -1,165 +1,86 @@
 ---
-// 05 Infrastructure: something I can build on and keep. The Griffin pattern, used only here.
-// It starts as a compact stack with the intro and the whole rail at the bottom. Scrolling splits the
-// stack around the active layer, which holds the centre with its callouts; layers already covered rise
-// away as the next one arrives. The rail follows: covered layers at the top, the active one expanded in
-// the middle, the rest at the bottom. Every layer is yours, and it's the only section naming the family.
+// 05 Infrastructure: something I can build on and keep. The only pinned section, and the only one that
+// names the product family. Left: the intro and a numbered rail, the active layer expanded. Right: an
+// isometric stack that starts compact, then splits around the active layer, which holds the centre;
+// layers already covered rise away as the next arrives (the stack movement borrowed from Griffin).
+// Every layer is yours.
 const layers = [
   {
-    n: "01", label: "Your workspace", title: "Work together", name: "Ambulando",
-    body: "Where people and agents work side by side: threads, documents, tasks and the tools you make. On Mac, iPhone, iPad and the web.",
-    callouts: ["Threads and docs", "People and agents"],
+    n: "01", title: "Your workspace", name: "Ambulando",
+    body: "Where people and agents work together: threads, documents, tasks and the tools you make. On Mac, iPhone, iPad and the web.",
   },
   {
-    n: "02", label: "Your agents", title: "Delegate", name: "Wingman",
-    body: "Runs the agents you already use, like Claude Code, Codex and Goose, on your machine or your server. Each one has its own identity, so you can see who did what.",
-    callouts: ["Claude Code, Codex, Goose", "An identity per agent"],
+    n: "02", title: "Your agents", name: "Wingman",
+    body: "Runs the agents you already use, like Claude Code, Codex and Goose, on your machine or your own server. Each agent has its own identity, so you can always see who did what.",
   },
   {
-    n: "03", label: "Your apps", title: "Make", name: "Built on shared data",
-    body: "Trackers, reports and small tools sit on the same data as the work, so everyone in the project can use them, not just whoever was in the chat.",
-    callouts: ["Trackers, reports, tools", "The same data as the work"],
+    n: "03", title: "Your apps", name: "Built on shared data",
+    body: "Whatever you and your agents make sits on the same data as the work, so a tracker or a report is usable by everyone in the project, not stuck in one chat.",
   },
   {
-    n: "04", label: "Your foundation", title: "Keep", name: "NStack",
+    n: "04", title: "Your foundation", name: "NStack",
     body: "Identity, permissions, encrypted sync and files, on open source you can run at home, with a community or through a provider. Better tools will arrive. Your work stays yours.",
-    callouts: ["Identity and permissions", "Home, community or provider"],
   },
 ];
 ---
 <section id="foundation" class="foundation panel" data-foundation data-step="intro" aria-labelledby="foundation-title">
   <div class="pin-stage">
-    <div class="left">
-      <p class="two-tone intro" id="foundation-title">
-        <b>Built on ground you own.</b> Underneath, everything runs on an open foundation, so your work can
-        grow with you, move with you and outlast any one AI provider.
-      </p>
+    <div class="layout inset">
+      <div class="copy">
+        <p class="two-tone" id="foundation-title">
+          <b>Built on ground you own.</b> Underneath, everything runs on an open foundation, so your work
+          can grow with you, move with you and outlast any one AI provider.
+        </p>
 
-      <div class="rail">
-        <span class="line" aria-hidden="true"><span class="fill"></span></span>
-        {layers.map((l, i) => (
-          <div class="item" data-i={i}>
-            <span class="dot" aria-hidden="true"></span>
-            <span class="label"><span class="n">{l.n}</span>{l.label}</span>
-            <div class="detail">
-              <h3>{l.title}</h3>
-              <p>{l.body}</p>
-              <span class="name">{l.name}</span>
+        <ol class="rail">
+          {layers.map((l) => (
+            <li class="layer">
+              <span class="n">{l.n}</span>
+              <div class="text">
+                <span class="title">{l.title}<span class="name">{l.name}</span></span>
+                <p>{l.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="stack" aria-hidden="true">
+        <div class="iso">
+          {layers.map((l, i) => (
+            <div class={`plate p${i + 1}`} style={`--i:${i}`}>
+              <div class="pattern"></div>
+              <span class="tag">{l.n}</span>
             </div>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <div class="right" aria-hidden="true">
-      <div class="iso">
-        {layers.map((_, i) => (
-          <div class={`plate p${i + 1}`} style={`--i:${i}`}>
-            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke">
-              {i === 0 && (
-                <g>
-                  <rect x="9" y="9" width="22" height="82" rx="2" />
-                  {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((k) => <line x1="11" y1={14 + k * 6} x2="29" y2={11 + k * 6} opacity=".55" />)}
-                  <rect x="35" y="9" width="56" height="12" rx="2" />
-                  <rect x="35" y="25" width="26" height="66" rx="2" />
-                  <rect x="65" y="25" width="26" height="66" rx="2" class="solid" />
-                  {[0, 1, 2, 3, 4].map((k) => <line x1="39" y1={33 + k * 8} x2={56 - (k % 2) * 6} y2={33 + k * 8} />)}
-                </g>
-              )}
-              {i === 1 && (
-                <g>
-                  {[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => (
-                    <rect x={12 + c * 27} y={12 + r * 27} width="22" height="22" rx="5" class={(r + c) % 3 === 0 ? "solid" : ""} />
-                  )))}
-                  {[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => <circle cx={23 + c * 27} cy={23 + r * 27} r="3" />))}
-                </g>
-              )}
-              {i === 2 && (
-                <g>
-                  <rect x="9" y="9" width="50" height="38" rx="2" />
-                  {[0, 1, 2, 3, 4].map((k) => <rect x={14 + k * 9} y={40 - (k * 5 + 8)} width="5" height={k * 5 + 8} class="solid" />)}
-                  <rect x="63" y="9" width="28" height="38" rx="2" class="solid" />
-                  <rect x="9" y="51" width="30" height="40" rx="2" />
-                  {[0, 1, 2, 3].map((k) => <rect x="13" y={56 + k * 8} width="22" height="5" rx="1" />)}
-                  <rect x="43" y="51" width="48" height="40" rx="2" />
-                  {[0, 1, 2].map((k) => <line x1="48" y1={60 + k * 10} x2={86 - k * 9} y2={60 + k * 10} />)}
-                </g>
-              )}
-              {i === 3 && (
-                <g>
-                  <rect x="9" y="9" width="40" height="40" rx="2" />
-                  <text x="13" y="20" font-size="6" fill="currentColor" stroke="none" font-family="Geist Mono, monospace" letter-spacing=".5">NSTACK</text>
-                  {[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => (
-                    <path d={`M${17 + c * 12} ${28 + r * 8}h4M${19 + c * 12} ${26 + r * 8}v4`} />
-                  )))}
-                  <rect x="53" y="9" width="38" height="40" rx="2" class="solid" />
-                  {Array.from({ length: 22 }, (_, k) => (
-                    <rect x={9 + k * 3.7} y={60 + (k % 3) * 2} width={k % 4 === 0 ? 2.4 : 1.2} height={30 - (k % 3) * 2} class="bar" />
-                  ))}
-                </g>
-              )}
-            </svg>
-          </div>
-        ))}
-      </div>
-
-      {layers.map((l, i) => (
-        <div class="callouts" data-i={i}>
-          <span class="callout a"><i></i>{l.callouts[0]}</span>
-          <span class="callout b"><i></i>{l.callouts[1]}</span>
+          ))}
         </div>
-      ))}
+      </div>
     </div>
   </div>
 </section>
 
 <script>
-  // Maps scroll to three values: --e (how far the stack has split open), --a (which layer sits at the
-  // centre, fractional while moving) and data-step (the layer whose text and callouts are showing).
+  // Maps scroll to --e (how far the stack has split open), --a (which layer sits at the centre,
+  // fractional while moving), --p (rail progress) and data-step (the lit layer, or "intro").
   const root = document.querySelector<HTMLElement>("[data-foundation]");
   if (root) {
-    const items = [...root.querySelectorAll<HTMLElement>(".item")];
-    const left = root.querySelector<HTMLElement>(".left")!;
-    const fill = root.querySelector<HTMLElement>(".fill")!;
     const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
     const smooth = (v: number) => { const t = clamp(v); return t * t * (3 - 2 * t); };
-    let last = "";
-
-    const layout = (step: number) => {
-      const H = left.clientHeight;
-      const pad = Math.max(32, H * 0.07);
-      const row = 38;
-      const mid = H * 0.4;
-      items.forEach((el, i) => {
-        let y: number;
-        if (step < 0 || i > step) y = H - pad - (items.length - i) * row;
-        else if (i < step) y = pad + i * row;
-        else y = mid;
-        el.style.translate = `0 ${y}px`;
-        el.classList.toggle("active", i === step);
-      });
-      fill.style.height = step < 0 ? "0px" : `${mid + 10}px`;
-    };
 
     const update = () => {
       const r = root.getBoundingClientRect();
       const run = root.offsetHeight - window.innerHeight;
       const p = clamp(-r.top / Math.max(1, run));
-      const e = smooth((p - 0.06) / 0.12);
-      const q = clamp((p - 0.16) / 0.8) * 4;
+      const e = smooth((p - 0.04) / 0.12);
+      const q = clamp((p - 0.14) / 0.82) * 4;
       const k = Math.min(3, Math.floor(q));
       const f = q - k;
       const steps = k + (k < 3 ? smooth((f - 0.55) / 0.45) : 0);
-      const a = 1.5 + (steps - 1.5) * e;
       root.style.setProperty("--e", e.toFixed(4));
-      root.style.setProperty("--a", a.toFixed(4));
-      const step = e < 0.5 ? -1 : Math.round(steps);
-      const key = String(step);
-      if (key !== last) {
-        last = key;
-        root.dataset.step = step < 0 ? "intro" : key;
-        layout(step);
-      }
+      root.style.setProperty("--a", (1.5 + (steps - 1.5) * e).toFixed(4));
+      root.style.setProperty("--p", clamp(q / 4).toFixed(4));
+      const step = e < 0.5 ? "intro" : String(Math.round(steps));
+      if (root.dataset.step !== step) root.dataset.step = step;
     };
 
     let queued = false;
@@ -169,91 +90,55 @@ const layers = [
       requestAnimationFrame(() => { queued = false; update(); });
     };
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", () => { last = ""; schedule(); });
+    window.addEventListener("resize", schedule);
     update();
   }
 </script>
 
 <style>
-  .foundation { height: 460vh; }
-  .pin-stage { display: grid; grid-template-columns: 1fr 1fr; }
+  .foundation { height: 420vh; }
 
-  /* Left: the intro, then the rail. Items are positioned by the script. */
-  .left { position: relative; overflow: hidden; }
-  .intro {
-    position: absolute;
-    left: clamp(56px, 6vw, 104px);
-    right: clamp(24px, 4vw, 64px);
-    top: 38%;
-    translate: 0 -50%;
-    max-width: 520px;
-    transition: opacity .6s var(--ease-out), translate .6s var(--ease-out);
-  }
-  .foundation:not([data-step="intro"]) .intro { opacity: 0; translate: 0 calc(-50% - 24px); pointer-events: none; }
-
-  .rail { position: absolute; inset: 0; }
-  .line { position: absolute; left: clamp(28px, 3vw, 48px); top: 0; bottom: 0; width: 1px; background: var(--border); }
-  .fill { position: absolute; left: 0; top: 0; width: 1px; height: 0; background: var(--accent); transition: height .7s var(--ease-spring); }
-
-  .item {
-    position: absolute;
-    top: 0;
-    left: clamp(22px, calc(3vw - 6px), 42px);
-    right: clamp(24px, 4vw, 64px);
-    transition: translate .7s var(--ease-spring), opacity .4s;
-  }
-  .item .dot {
-    position: absolute; left: 0; top: 4px;
-    width: 13px; height: 13px; border-radius: 50%;
-    background: var(--page);
-    border: 1px solid var(--border-strong);
-    box-shadow: inset 0 0 0 3px var(--page), inset 0 0 0 7px var(--ink-4);
-    transition: box-shadow .4s, border-color .4s;
-  }
-  .item.active .dot {
-    border-color: color-mix(in srgb, var(--accent) 60%, transparent);
-    box-shadow: inset 0 0 0 3px var(--page), inset 0 0 0 7px var(--accent), 0 0 0 5px color-mix(in srgb, var(--accent) 14%, transparent);
-  }
-  .label {
-    display: flex; gap: 10px;
-    margin-left: clamp(34px, 3.4vw, 46px);
-    font: 500 12.5px/20px var(--font-mono);
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-  }
-  .label .n { color: var(--ink-4); }
-  .item.active .label { color: var(--ink); }
-
-  .detail {
-    margin-left: clamp(34px, 3.4vw, 46px);
-    max-width: 440px;
+  .layout {
+    height: 100%;
     display: grid;
-    gap: 14px;
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    transition: opacity .5s var(--ease-out), max-height .7s var(--ease-spring);
+    grid-template-columns: minmax(300px, 5fr) 6fr;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: center;
   }
-  .item.active .detail { max-height: 360px; opacity: 1; transition-delay: .15s, 0s; }
-  .detail h3 { margin: 10px 0 0; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.05; font-weight: 500; letter-spacing: -0.03em; color: var(--ink); }
-  .detail p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-3); }
-  .name { justify-self: start; font-size: 12px; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-soft-ink); }
+  .copy { display: grid; gap: clamp(28px, 4vh, 48px); max-width: 480px; }
 
-  /* Right: a dotted field, the exploded stack and the callouts for the active layer. */
-  .right {
-    --size: clamp(220px, 23vw, 340px);
-    position: relative;
-    overflow: hidden;
-    border-left: 1px solid var(--border);
-    background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.2px);
-    background-size: 22px 22px;
-    display: grid;
-    place-items: center;
-  }
+  /* The rail: numbered layers, a line that fills, the active layer expanded. */
+  .rail { list-style: none; margin: 0; padding: 0 0 0 18px; display: grid; gap: 2px; position: relative; }
+  .rail::before, .rail::after { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; border-radius: 1px; }
+  .rail::before { background: var(--border); }
+  .rail::after { background: var(--accent); transform-origin: top; scale: 1 var(--p, 0); }
+
+  .layer { display: grid; grid-template-columns: 28px 1fr; gap: 8px; padding: 10px 0; color: var(--ink-3); transition: color .4s var(--ease-out); }
+  .n { font: 500 12px/20px var(--font-mono); }
+  .title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 15px; font-weight: 500; line-height: 20px; }
+  .name { font-size: 12px; font-weight: 400; color: var(--ink-4); transition: color .4s; }
+  .layer p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-3); max-height: 0; opacity: 0; overflow: hidden; transition: max-height .6s var(--ease-out), opacity .5s var(--ease-out), margin .6s var(--ease-out); }
+  .foundation:not([data-step="intro"]) .layer { color: var(--ink-4); }
+  .foundation[data-step="0"] .layer:nth-child(1),
+  .foundation[data-step="1"] .layer:nth-child(2),
+  .foundation[data-step="2"] .layer:nth-child(3),
+  .foundation[data-step="3"] .layer:nth-child(4) { color: var(--ink); }
+  .foundation[data-step="0"] .layer:nth-child(1) p,
+  .foundation[data-step="1"] .layer:nth-child(2) p,
+  .foundation[data-step="2"] .layer:nth-child(3) p,
+  .foundation[data-step="3"] .layer:nth-child(4) p { max-height: 120px; opacity: 1; margin-top: 6px; }
+  .foundation[data-step="0"] .layer:nth-child(1) .name,
+  .foundation[data-step="1"] .layer:nth-child(2) .name,
+  .foundation[data-step="2"] .layer:nth-child(3) .name,
+  .foundation[data-step="3"] .layer:nth-child(4) .name { color: var(--accent-soft-ink); }
+
+  /* The isometric stack. Compact to begin with; then each plate sits at its distance from the active
+     layer, with an extra gap either side of it so the active plate stands apart at the centre. */
+  .stack { position: relative; height: 100%; display: grid; place-items: center; overflow: hidden; }
   .iso {
-    --gap: calc(var(--size) * .2);
-    --spread: calc(var(--size) * .95);
+    --size: clamp(220px, 24vw, 340px);
+    --gap: calc(var(--size) * .26);
+    --spread: calc(var(--size) * .7);
     position: relative;
     width: var(--size);
     height: var(--size);
@@ -264,77 +149,66 @@ const layers = [
     --d: calc(var(--a, 1.5) - var(--i));
     position: absolute;
     inset: 0;
-    border-radius: 6px;
+    border-radius: 18px;
     background: var(--card);
     border: 1px solid var(--border-strong);
-    color: var(--ink-4);
-    transform-style: preserve-3d;
     transform: translateZ(calc(var(--d) * var(--gap) + clamp(-1, var(--d), 1) * var(--e, 0) * var(--spread)));
-    transition: color .5s, border-color .5s;
+    transition: background-color .5s, border-color .5s;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 4%, transparent), -10px 10px 0 -1px color-mix(in srgb, var(--ink) 6%, transparent);
   }
-  /* A second sheet underneath gives each plate some thickness. */
-  .plate::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 6px;
-    border: 1px solid var(--border-strong);
-    background: var(--muted);
-    transform: translateZ(-10px);
-  }
-  .plate svg { position: absolute; inset: 0; width: 100%; height: 100%; padding: 4%; overflow: visible; }
-  .plate .solid { fill: currentColor; fill-opacity: .1; }
-  .plate .bar { fill: currentColor; stroke: none; opacity: .6; }
+  .tag { position: absolute; left: 14px; bottom: 12px; font: 500 11px/1 var(--font-mono); color: var(--ink-4); transition: color .5s; }
+  .plate .pattern { opacity: .55; transition: opacity .5s; }
 
   .foundation[data-step="0"] .p1,
   .foundation[data-step="1"] .p2,
   .foundation[data-step="2"] .p3,
-  .foundation[data-step="3"] .p4 { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
-  .foundation[data-step="0"] .p1 .solid,
-  .foundation[data-step="1"] .p2 .solid,
-  .foundation[data-step="2"] .p3 .solid,
-  .foundation[data-step="3"] .p4 .solid { fill-opacity: .18; }
-
-  /* Callouts sit around the centre, where the active plate always is. Leader lines drop to the plate. */
-  .callouts { position: absolute; inset: 0; pointer-events: none; }
-  .callout {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font: 500 11.5px/1.3 var(--font-mono);
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: var(--ink);
-    white-space: nowrap;
-    opacity: 0;
-    translate: 0 6px;
-    transition: opacity .4s var(--ease-out), translate .4s var(--ease-out);
+  .foundation[data-step="3"] .p4 {
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent) 60%, transparent);
   }
-  .callout i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
-  .callout::after { content: ""; position: absolute; left: 2.5px; top: calc(100% + 4px); width: 1px; height: var(--lead); background: color-mix(in srgb, var(--ink) 30%, transparent); }
-  .callout.a { --lead: calc(var(--size) * .36); left: calc(50% - var(--size) * .5); top: calc(50% - var(--size) * .78); }
-  .callout.b { --lead: calc(var(--size) * .22); left: calc(50% + var(--size) * .3); top: calc(50% - var(--size) * .58); }
-  .foundation[data-step="0"] .callouts[data-i="0"] .callout,
-  .foundation[data-step="1"] .callouts[data-i="1"] .callout,
-  .foundation[data-step="2"] .callouts[data-i="2"] .callout,
-  .foundation[data-step="3"] .callouts[data-i="3"] .callout { opacity: 1; translate: 0 0; transition-delay: .35s; }
+  .foundation[data-step="0"] .p1 .pattern,
+  .foundation[data-step="1"] .p2 .pattern,
+  .foundation[data-step="2"] .p3 .pattern,
+  .foundation[data-step="3"] .p4 .pattern { opacity: 1; }
+  .foundation[data-step="0"] .p1 .tag,
+  .foundation[data-step="1"] .p2 .tag,
+  .foundation[data-step="2"] .p3 .tag,
+  .foundation[data-step="3"] .p4 .tag { color: var(--accent-soft-ink); }
+
+  /* Each plate carries a hint of what lives on it. */
+  .pattern { position: absolute; inset: 16% 16% 22%; }
+  .p1 .pattern { /* workspace: panels on a frame */
+    border-radius: 8px;
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--ink) 10%, transparent) 0 26%, transparent 26% 30%, color-mix(in srgb, var(--ink) 7%, transparent) 30%);
+  }
+  .p2 .pattern { /* agents: a grid of identities */
+    background-image: radial-gradient(circle at center, color-mix(in srgb, var(--ink) 18%, transparent) 0 30%, transparent 32%);
+    background-size: 33.3% 33.3%;
+  }
+  .p3 .pattern { /* apps: tiles of different sizes */
+    background:
+      linear-gradient(color-mix(in srgb, var(--ink) 10%, transparent), color-mix(in srgb, var(--ink) 10%, transparent)) 0 0 / 58% 46% no-repeat,
+      linear-gradient(color-mix(in srgb, var(--ink) 7%, transparent), color-mix(in srgb, var(--ink) 7%, transparent)) 100% 0 / 36% 46% no-repeat,
+      linear-gradient(color-mix(in srgb, var(--ink) 7%, transparent), color-mix(in srgb, var(--ink) 7%, transparent)) 0 100% / 100% 46% no-repeat;
+  }
+  .p4 .pattern { /* foundation: a fine lattice */
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
 
   @media (max-width: 900px) {
-    .foundation { height: 520vh; }
-    .pin-stage { grid-template-columns: 1fr; grid-template-rows: 46% 54%; }
-    .right { order: -1; border-left: 0; border-bottom: 1px solid var(--border); --size: 150px; }
-    .callouts { display: none; }
-    .intro { left: 20px; right: 20px; top: 30%; }
-    .intro.two-tone { font-size: 18px; }
-    .item { left: 14px; right: 20px; }
-    .line { left: 20px; }
-    .label, .detail { margin-left: 28px; }
-    .detail h3 { font-size: 28px; }
-    .detail p { font-size: 15px; }
-    .foundation:not([data-step="intro"]) .item:not(.active) { opacity: 0; }
+    .foundation { height: 460vh; }
+    .layout { grid-template-columns: 1fr; grid-template-rows: 40% 1fr; align-content: stretch; gap: 0; padding-block: 0 24px; }
+    .stack { order: -1; }
+    .iso { --size: 140px; }
+    .copy { gap: 16px; align-self: start; padding-top: 8px; }
+    .copy .two-tone { font-size: 17px; }
+    .layer { padding: 6px 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .item, .fill, .detail, .callout, .intro { transition: none; }
+    .plate, .layer, .layer p { transition: none; }
   }
 </style>
