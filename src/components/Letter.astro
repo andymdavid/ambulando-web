@@ -51,7 +51,7 @@
     </div>
     <div class="thread" data-for="c2">
       <p class="quote">Suggested edit: <s>sat us</s> → put us</p>
-      <div class="c"><span class="av agent">S</span><div><span class="author">Scout <span class="kind">agent</span></span><span class="when">1h</span><p>“Put us” reads a little lighter. Accept?</p></div></div>
+      <div class="c"><img class="agent" src="/people/rick-agent-128.png" alt="" /><div><span class="author">Rick <span class="kind">agent</span></span><span class="when">1h</span><p>“Put us” reads a little lighter. Accept?</p></div></div>
       <div class="actions"><span>Reject</span><span class="accept">Accept</span></div>
     </div>
     <div class="thread" data-for="c3">
@@ -212,6 +212,7 @@
   .quote s { color: var(--ink-4); }
   .c { display: flex; gap: 8px; align-items: flex-start; }
   .c img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; }
+  .c img.agent { border-radius: 5px; image-rendering: pixelated; } /* agents are square, as in the app */
   .c p { margin: 1px 0 0; }
   .c.reply { padding-left: 14px; }
   .author { font-weight: 600; color: var(--ink); margin-right: 6px; }
