@@ -1,0 +1,68 @@
+---
+// 06 Adoption: something I can start today. Light: two routes side by side, then a quiet close.
+---
+<section id="start" class="start" aria-labelledby="start-title">
+  <div class="intro panel inset" data-reveal>
+    <p class="two-tone" id="start-title">
+      <b>Start where you are.</b> On your own this afternoon, or with us, alongside the people you work with.
+    </p>
+  </div>
+
+  <div class="routes">
+    <article class="route panel" data-reveal style="--i:0">
+      <span class="kicker">On your own</span>
+      <p class="two-tone small">
+        <b>Open Ambulando and bring the agents you already use.</b> Start on the web or on your Mac and iPhone.
+        We can host it for you, or you can run it on your own foundation from day one.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#">Get started</a>
+        <a class="btn" href="#">Download for Mac</a>
+      </div>
+    </article>
+
+    <article class="route panel" data-reveal style="--i:1">
+      <span class="kicker">With us</span>
+      <p class="two-tone small">
+        <b>Workshops and clinics for working alongside agents.</b> How to hand work off, check it and share it
+        with your team or your clients. Less about the product, more about the practice.
+      </p>
+      <div class="actions">
+        <a class="btn" href="#">See workshops</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .start { display: grid; gap: var(--gutter); }
+  .intro { padding-block: clamp(40px, 6vw, 72px); }
+  .routes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+  .route {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: clamp(24px, 3vw, 40px);
+    min-height: 260px;
+  }
+  .route .two-tone { max-width: 440px; font-size: 17px; }
+  .kicker { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-4); }
+  .actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .btn {
+    padding: 8px 14px;
+    border-radius: var(--radius-control);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--muted);
+    border: 1px solid var(--border);
+    transition: background-color .15s, filter .15s;
+  }
+  .btn:hover { background: var(--selected); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+  .btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
+
+  @media (max-width: 760px) { .routes { grid-template-columns: 1fr; } }
+</style>

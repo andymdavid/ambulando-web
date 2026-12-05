@@ -1,0 +1,135 @@
+---
+// 03 Multiplayer: useful to the people I work with. A pinned scene: one client project, and over the
+// scroll a client, a contractor and the contractor's agent arrive in the same thread. The boundary
+// around the shared place is the permission model, shown rather than explained.
+---
+<section class="multi panel" data-pin data-steps="4" aria-labelledby="multi-title">
+  <div class="pin-stage">
+    <div class="layout inset">
+      <div class="copy">
+        <p class="two-tone" id="multi-title">
+          <b>Bring people in, not just agents.</b> Clients, collaborators and their agents can join the
+          work itself, and only the part of it you choose.
+        </p>
+        <div class="beats" aria-live="polite">
+          <p class="beat" data-only="0">It starts with you and your agent, working out a proposal.</p>
+          <p class="beat" data-only="1">Your client joins the project. They see the thread and the draft, and nothing else of yours.</p>
+          <p class="beat" data-only="2">A designer joins with their own agent. Everyone has a name, a role and a boundary.</p>
+          <p class="beat" data-only="3">Everyone works from the same context, so nobody spends the morning catching anyone up.</p>
+        </div>
+        <div class="progress" aria-hidden="true"><span></span></div>
+      </div>
+
+      <div class="scene" aria-hidden="true">
+        <div class="win app">
+          <aside class="places">
+            <span class="label">Places</span>
+            <div class="shared" data-at="1">
+              <div class="row sel"><span class="dot" style="--d:#3E7BD6"></span>Harbour &amp; Co</div>
+              <span class="shared-note">Shared with Priya, Tom and Ink</span>
+            </div>
+            <div class="row private"><span class="dot" style="--d:#C2410C"></span>Studio ops</div>
+            <div class="row private"><span class="dot" style="--d:#15803D"></span>Pricing research</div>
+            <div class="row private"><span class="dot" style="--d:#A16207"></span>Personal</div>
+          </aside>
+
+          <div class="main">
+            <div class="win-bar">
+              Harbour &amp; Co · Brand refresh
+              <span class="people">
+                <span class="av" style="--av:#3E7BD6">S</span>
+                <span class="av agent">J</span>
+                <span class="av arrive" style="--av:#B4552D" data-at="1">P</span>
+                <span class="av arrive" style="--av:#2F7D5B" data-at="2">T</span>
+                <span class="av agent arrive" data-at="2">I</span>
+              </span>
+            </div>
+
+            <div class="feed">
+              <div class="msg"><span class="av" style="--av:#3E7BD6">S</span><div><span class="who">Sam</span><span class="when">Mon</span><p>Juno, can you draft scope for the refresh from Friday's call?</p></div></div>
+              <div class="msg"><span class="av agent">J</span><div><span class="who">Juno</span><span class="when">Mon</span><p>Drafted: three phases, priced at the top of last year's range. <span class="chip">Proposal.md</span></p></div></div>
+
+              <div class="sys arrive" data-at="1"><span class="av" style="--av:#B4552D">P</span>Priya from Harbour &amp; Co joined · sees this project only</div>
+              <div class="msg arrive" data-at="1"><span class="av" style="--av:#B4552D">P</span><div><span class="who">Priya</span><span class="when">Tue</span><p>Phase two looks right. Could we see a few options for the logo?</p></div></div>
+
+              <div class="sys arrive" data-at="2"><span class="av" style="--av:#2F7D5B">T</span>Tom joined with his agent, Ink · sees this project only</div>
+              <div class="msg arrive" data-at="2"><span class="av agent">I</span><div><span class="who">Ink</span><span class="when">Wed</span><p>Three directions from Priya's notes, each with the reasoning. <span class="chip">Directions.fig</span></p></div></div>
+
+              <div class="msg arrive" data-at="3"><span class="av agent">J</span><div><span class="who">Juno</span><span class="when">Thu</span><p>Proposal updated with Tom's directions and Priya's feedback. <span class="chip urgent">Needs you, Sam</span></p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .multi { height: 320vh; }
+
+  .layout {
+    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(280px, 5fr) 7fr;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: center;
+  }
+
+  .copy { display: grid; gap: 28px; max-width: 460px; }
+  .beats { display: grid; }
+  .beat {
+    grid-area: 1 / 1;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    opacity: 0;
+    translate: 0 8px;
+    transition: opacity .5s var(--ease-out), translate .5s var(--ease-out);
+  }
+  .beat.on { opacity: 1; translate: 0 0; }
+  .progress { height: 2px; background: var(--border); border-radius: 1px; overflow: hidden; max-width: 200px; }
+  .progress span { display: block; height: 100%; background: var(--ink-3); transform-origin: left; scale: var(--p, 0) 1; }
+
+  .scene { height: min(560px, 78%); }
+  .app { display: grid; grid-template-columns: 200px 1fr; height: 100%; font-size: 13px; }
+
+  .places { background: var(--chrome); border-right: 1px solid var(--border); padding: 14px 8px; display: grid; gap: 2px; align-content: start; }
+  .label { font-size: 11px; font-weight: 600; color: var(--ink-4); padding: 0 10px 6px; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 6px; color: var(--ink-2); transition: opacity .6s var(--ease-out); }
+  .row.sel { background: var(--selected); color: var(--ink); font-weight: 500; }
+
+  /* The boundary: once someone else is in, the shared place gets a dashed edge and the rest recedes. */
+  .shared { border-radius: 9px; padding: 3px; outline: 1.5px dashed transparent; outline-offset: 0; transition: outline-color .6s var(--ease-out), padding .6s var(--ease-out); }
+  .shared-note { display: block; font-size: 10.5px; color: var(--accent-soft-ink); padding: 0 8px; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .6s var(--ease-out), opacity .6s var(--ease-out), padding .6s; }
+  .shared.on { outline-color: color-mix(in srgb, var(--accent) 55%, transparent); padding: 4px 3px 6px; margin-bottom: 6px; }
+  .shared.on .shared-note { max-height: 20px; opacity: 1; padding-top: 6px; }
+  .multi[data-step="1"] .private, .multi[data-step="2"] .private, .multi[data-step="3"] .private { opacity: .38; }
+
+  .main { display: flex; flex-direction: column; min-width: 0; }
+  .people { margin-left: auto; display: flex; gap: 4px; }
+  .feed { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: 16px; overflow: hidden; }
+  .feed .msg p { color: var(--ink-2); }
+  .sys { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-3); padding: 6px 0; border-top: 1px solid var(--border); }
+  .sys .av { width: 16px; height: 16px; font-size: 9px; }
+
+  /* Arrivals collapse to nothing until their step, so the feed grows from the bottom like a live thread. */
+  .arrive { opacity: 0; scale: .96; transition: opacity .5s var(--ease-out), scale .5s var(--ease-spring); }
+  .feed .arrive { display: none; }
+  .arrive.on { opacity: 1; scale: 1; }
+  .feed .arrive.on { display: flex; animation: land .6s var(--ease-out); }
+  @keyframes land { from { opacity: 0; translate: 0 14px; } }
+
+  @media (max-width: 900px) {
+    .multi { height: 360vh; }
+    .layout { grid-template-columns: 1fr; align-content: center; gap: 24px; padding-block: 24px; }
+    .copy { gap: 16px; }
+    .scene { height: 52svh; }
+    .app { grid-template-columns: 1fr; }
+    .places { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .beat, .arrive, .row, .shared, .shared-note { transition: none; }
+    .feed .arrive.on { animation: none; }
+  }
+</style>

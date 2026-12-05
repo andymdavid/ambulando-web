@@ -1,0 +1,32 @@
+---
+// The footer sits on the chrome, like the letter: the panels end, the frame remains.
+---
+<footer class="foot">
+  <p class="motto">Solvitur ambulando.</p>
+  <div class="bottom">
+    <a class="brand" href="/" aria-label="Ambulando home">
+      <span class="mark"><img src="/brand/passage-mark.png" alt="" width="18" height="18" /></span>
+      Ambulando
+    </a>
+    <nav aria-label="Footer">
+      <a href="#working">Product</a>
+      <a href="#foundation">Infrastructure</a>
+      <a href="#start">Workshops</a>
+      <a href="#">GitHub</a>
+      <a href="#">Privacy</a>
+    </nav>
+    <span class="co">© 2026 Other Stuff</span>
+  </div>
+</footer>
+
+<style>
+  .foot { padding: clamp(64px, 9vw, 120px) calc(var(--gutter) + clamp(12px, 4.4vw, 56px)) 28px; }
+  .motto { margin: 0 0 clamp(48px, 7vw, 96px); font-size: clamp(28px, 3.2vw, 44px); letter-spacing: -0.025em; color: var(--ink-4); font-weight: 400; }
+  .bottom { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 13px; color: var(--ink-3); }
+  .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font-weight: 600; }
+  .mark { width: 24px; height: 24px; display: grid; place-items: center; background: #fff; border-radius: 6px; box-shadow: 0 0 0 .5px var(--border-strong); }
+  nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  nav a { text-decoration: none; color: var(--ink-3); }
+  nav a:hover { color: var(--ink); }
+  .co { margin-left: auto; color: var(--ink-4); }
+</style>

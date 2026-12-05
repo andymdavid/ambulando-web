@@ -1,0 +1,135 @@
+---
+// 04 Malleability: something I can shape. A widening: a wall of different things made in Ambulando,
+// drifting slowly, each tagged with the conversation it came from. Stand-ins until we have real
+// examples from Andy's and Pete's workspaces.
+const rowA = [
+  { kind: "board", title: "Workshop wall", from: "Offsite planning" },
+  { kind: "wiki", title: "Heat pump research", from: "Home project" },
+  { kind: "tracker", title: "Hiring tracker", from: "Studio ops" },
+  { kind: "chart", title: "Q3 client report", from: "Harbour & Co" },
+  { kind: "app", title: "Quote calculator", from: "Pricing research" },
+];
+const rowB = [
+  { kind: "stats", title: "Studio dashboard", from: "Studio ops" },
+  { kind: "map", title: "Site visit plan", from: "Field notes" },
+  { kind: "wiki", title: "Onboarding guide", from: "New starters" },
+  { kind: "board", title: "Story map", from: "Product ideas" },
+  { kind: "tracker", title: "Grant applications", from: "Community fund" },
+];
+---
+<section class="malleable panel" aria-labelledby="malleable-title">
+  <div class="intro inset" data-reveal>
+    <p class="two-tone" id="malleable-title">
+      <b>Make the tool the work needs.</b> Ask for a whiteboard, a tracker, a research wiki or a small app.
+      It's made where the conversation happened, and shared with whoever was in it.
+    </p>
+  </div>
+
+  <div class="wall" aria-hidden="true">
+    {[rowA, rowB].map((row, r) => (
+      <div class={`track ${r ? "rev" : ""}`}>
+        {[...row, ...row].map((a) => (
+          <div class={`thing win ${a.kind}`}>
+            <div class="face">
+              {a.kind === "board" && (
+                <div class="notes">
+                  <span style="--n:#F5D76E;--r:-3deg"></span><span style="--n:#A7D3F5;--r:2deg"></span>
+                  <span style="--n:#F7B8C4;--r:1deg"></span><span style="--n:#B9E4C1;--r:-2deg"></span>
+                  <span style="--n:#F5D76E;--r:3deg"></span>
+                </div>
+              )}
+              {a.kind === "wiki" && (
+                <div class="wikiface">
+                  <div class="toc"><span class="ln" style="--w:80%"></span><span class="ln" style="--w:60%"></span><span class="ln" style="--w:70%"></span></div>
+                  <div class="lns"><span class="ln strong" style="--w:55%"></span><span class="ln"></span><span class="ln" style="--w:90%"></span><span class="ln" style="--w:65%"></span></div>
+                </div>
+              )}
+              {a.kind === "tracker" && (
+                <div class="kanban">
+                  {[3, 2, 1].map((n) => <div class="lane">{Array.from({ length: n }, () => <i></i>)}</div>)}
+                </div>
+              )}
+              {a.kind === "chart" && (
+                <div class="bars">{[40, 62, 48, 80, 66, 92].map((h) => <i style={`--h:${h}%`}></i>)}</div>
+              )}
+              {a.kind === "app" && (
+                <div class="appface">
+                  <div class="field"><span class="ln" style="--w:40%"></span></div>
+                  <div class="field"><span class="ln" style="--w:55%"></span></div>
+                  <div class="total">£4,820</div>
+                </div>
+              )}
+              {a.kind === "stats" && (
+                <div class="statface">
+                  <div><b>12</b><span>open</span></div><div><b>86%</b><span>on time</span></div>
+                  <div><b>4</b><span>agents</span></div><div><b>3</b><span>need you</span></div>
+                </div>
+              )}
+              {a.kind === "map" && <div class="mapface"><i style="--x:30%;--y:40%"></i><i style="--x:62%;--y:28%"></i><i style="--x:52%;--y:70%"></i></div>}
+            </div>
+            <div class="foot">
+              <span class="t">{a.title}</span>
+              <span class="from">from {a.from}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .malleable { padding-block: clamp(56px, 8vw, 112px) clamp(40px, 6vw, 80px); }
+  .intro .two-tone { max-width: 680px; }
+
+  .wall {
+    margin-top: clamp(40px, 5vw, 64px);
+    display: grid;
+    gap: 16px;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+  .track { display: flex; gap: 16px; width: max-content; animation: drift 80s linear infinite; }
+  .track.rev { animation-direction: reverse; animation-duration: 95s; margin-left: -120px; }
+  .wall:hover .track { animation-play-state: paused; }
+  @keyframes drift { to { translate: -50% 0; } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+
+  .thing { width: 260px; flex: none; }
+  .thing.board, .thing.chart { width: 320px; }
+  .face { height: 168px; background: var(--muted); position: relative; overflow: hidden; }
+  .foot { display: flex; flex-direction: column; gap: 1px; padding: 10px 12px; border-top: 1px solid var(--border); }
+  .foot .t { color: var(--ink); font-weight: 500; font-size: 12.5px; }
+  .foot .from { color: var(--ink-4); font-size: 11px; }
+
+  .notes { position: absolute; inset: 0; display: flex; flex-wrap: wrap; gap: 12px; padding: 20px; align-content: center; justify-content: center; }
+  .notes span { width: 62px; height: 52px; background: var(--n); rotate: var(--r); border-radius: 2px; box-shadow: 0 2px 4px rgba(0,0,0,.08); opacity: .9; }
+
+  .wikiface { position: absolute; inset: 0; display: grid; grid-template-columns: 30% 1fr; gap: 18px; padding: 20px; }
+  .toc { display: grid; gap: 10px; align-content: start; border-right: 1px solid var(--border); padding-right: 14px; }
+
+  .kanban { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 18px; }
+  .lane { display: grid; gap: 8px; align-content: start; }
+  .lane i { height: 28px; border-radius: 6px; background: var(--card); border: 1px solid var(--border); }
+
+  .bars { position: absolute; inset: 22px 22px 18px; display: flex; gap: 10px; align-items: end; border-bottom: 1px solid var(--border-strong); }
+  .bars i { flex: 1; height: var(--h); border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--accent) 55%, var(--muted)); }
+  .bars i:last-child { background: var(--accent); }
+
+  .appface { position: absolute; inset: 0; display: grid; gap: 10px; padding: 20px; align-content: center; }
+  .field { height: 30px; border-radius: 7px; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; padding: 0 10px; }
+  .total { font-size: 22px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
+
+  .statface { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 16px; }
+  .statface div { background: var(--card); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; display: grid; align-content: center; }
+  .statface b { font-size: 18px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
+  .statface span { font-size: 10.5px; color: var(--ink-4); }
+
+  .mapface {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .mapface i { position: absolute; left: var(--x); top: var(--y); width: 12px; height: 12px; border-radius: 50% 50% 50% 0; rotate: -45deg; background: var(--urgent); }
+</style>

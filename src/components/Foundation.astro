@@ -1,0 +1,175 @@
+---
+// 05 Infrastructure: something I can build on and keep. The Griffin pattern, used only here: a pinned
+// exploded isometric stack, a numbered rail, one layer lit per scroll step. Unlike Griffin's your/our
+// split, every layer is yours. The only section that names the product family.
+const layers = [
+  {
+    n: "01", title: "Your workspace", name: "Ambulando",
+    body: "Where people and agents work together: threads, documents, tasks and the tools you make. On Mac, iPhone, iPad and the web.",
+  },
+  {
+    n: "02", title: "Your agents", name: "Wingman",
+    body: "Runs the agents you already use, like Claude Code, Codex and Goose, on your machine or your own server. Each agent has its own identity, so you can always see who did what.",
+  },
+  {
+    n: "03", title: "Your apps", name: "Built on shared data",
+    body: "Whatever you and your agents make sits on the same data as the work, so a tracker or a report is usable by everyone in the project, not stuck in one chat.",
+  },
+  {
+    n: "04", title: "Your foundation", name: "NStack",
+    body: "Identity, permissions, encrypted sync and files, on open source you can run at home, with a community or through a provider. Better tools will arrive. Your work stays yours.",
+  },
+];
+---
+<section id="foundation" class="foundation panel" data-pin data-steps="4" aria-labelledby="foundation-title">
+  <div class="pin-stage">
+    <div class="layout inset">
+      <div class="copy">
+        <p class="two-tone" id="foundation-title">
+          <b>Built on ground you own.</b> Underneath, everything runs on an open foundation, so your work
+          can grow with you, move with you and outlast any one AI provider.
+        </p>
+
+        <ol class="rail">
+          {layers.map((l, i) => (
+            <li class="layer" data-at={i}>
+              <span class="n">{l.n}</span>
+              <div class="text">
+                <span class="title">{l.title}<span class="name">{l.name}</span></span>
+                <p>{l.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="stack" aria-hidden="true">
+        <div class="iso">
+          {layers.map((l, i) => (
+            <div class={`plate p${i + 1}`} data-at={i} style={`--z:${3 - i}`}>
+              <div class="pattern"></div>
+              <span class="tag">{l.n}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .foundation { height: 360vh; }
+
+  .layout {
+    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(300px, 5fr) 6fr;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: center;
+  }
+  .copy { display: grid; gap: clamp(28px, 4vh, 48px); max-width: 480px; }
+
+  /* The rail: numbered layers, a line that fills, the active layer expanded. */
+  .rail { list-style: none; margin: 0; padding: 0 0 0 18px; display: grid; gap: 2px; position: relative; }
+  .rail::before, .rail::after { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; border-radius: 1px; }
+  .rail::before { background: var(--border); }
+  .rail::after { background: var(--accent); transform-origin: top; scale: 1 var(--p, 0); }
+
+  .layer { display: grid; grid-template-columns: 28px 1fr; gap: 8px; padding: 10px 0; color: var(--ink-4); transition: color .4s var(--ease-out); }
+  .n { font: 500 12px/20px var(--font-mono); }
+  .title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 15px; font-weight: 500; line-height: 20px; }
+  .name { font-size: 12px; font-weight: 400; color: var(--ink-4); }
+  .layer p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-3); max-height: 0; opacity: 0; overflow: hidden; transition: max-height .6s var(--ease-out), opacity .5s var(--ease-out), margin .6s var(--ease-out); }
+  .layer.on { color: var(--ink-3); }
+  .foundation[data-step="0"] .layer:nth-child(1),
+  .foundation[data-step="1"] .layer:nth-child(2),
+  .foundation[data-step="2"] .layer:nth-child(3),
+  .foundation[data-step="3"] .layer:nth-child(4) { color: var(--ink); }
+  .foundation[data-step="0"] .layer:nth-child(1) p,
+  .foundation[data-step="1"] .layer:nth-child(2) p,
+  .foundation[data-step="2"] .layer:nth-child(3) p,
+  .foundation[data-step="3"] .layer:nth-child(4) p { max-height: 120px; opacity: 1; margin-top: 6px; }
+  .foundation[data-step="0"] .layer:nth-child(1) .name,
+  .foundation[data-step="1"] .layer:nth-child(2) .name,
+  .foundation[data-step="2"] .layer:nth-child(3) .name,
+  .foundation[data-step="3"] .layer:nth-child(4) .name { color: var(--accent-soft-ink); }
+
+  /* The exploded isometric stack. Plates are spaced on Z and lift slightly when lit. */
+  .stack { height: 100%; display: grid; place-items: center; }
+  .iso {
+    --size: clamp(220px, 25vw, 340px);
+    --gap: calc(var(--size) * .3);
+    position: relative;
+    width: var(--size);
+    height: var(--size);
+    transform: rotateX(58deg) rotateZ(-45deg);
+    transform-style: preserve-3d;
+    translate: 0 calc(var(--size) * .3);
+  }
+  .plate {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    transform: translateZ(calc(var(--z) * var(--gap)));
+    transition: transform .8s var(--ease-spring), background-color .5s, border-color .5s, opacity .5s;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 4%, transparent), -10px 10px 0 -1px color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  .plate .pattern { opacity: .55; transition: opacity .5s; }
+  .tag { position: absolute; left: 14px; bottom: 12px; font: 500 11px/1 var(--font-mono); color: var(--ink-4); }
+
+  .foundation[data-step="0"] .p1,
+  .foundation[data-step="1"] .p2,
+  .foundation[data-step="2"] .p3,
+  .foundation[data-step="3"] .p4 {
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    transform: translateZ(calc(var(--z) * var(--gap) + 18px));
+  }
+  .foundation[data-step="0"] .p1 .pattern,
+  .foundation[data-step="1"] .p2 .pattern,
+  .foundation[data-step="2"] .p3 .pattern,
+  .foundation[data-step="3"] .p4 .pattern { opacity: 1; }
+  .foundation[data-step="0"] .p1 .tag,
+  .foundation[data-step="1"] .p2 .tag,
+  .foundation[data-step="2"] .p3 .tag,
+  .foundation[data-step="3"] .p4 .tag { color: var(--accent-soft-ink); }
+
+  /* Each plate carries a hint of what lives on it. */
+  .pattern { position: absolute; inset: 16% 16% 22%; }
+  .p1 .pattern { /* workspace: panels on a frame */
+    border-radius: 8px;
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--ink) 10%, transparent) 0 26%, transparent 26% 30%, color-mix(in srgb, var(--ink) 7%, transparent) 30%);
+  }
+  .p2 .pattern { /* agents: a grid of square identities */
+    background-image: radial-gradient(circle at center, color-mix(in srgb, var(--ink) 18%, transparent) 0 30%, transparent 32%);
+    background-size: 33.3% 33.3%;
+  }
+  .p3 .pattern { /* apps: tiles of different sizes */
+    background:
+      linear-gradient(color-mix(in srgb, var(--ink) 10%, transparent), color-mix(in srgb, var(--ink) 10%, transparent)) 0 0 / 58% 46% no-repeat,
+      linear-gradient(color-mix(in srgb, var(--ink) 7%, transparent), color-mix(in srgb, var(--ink) 7%, transparent)) 100% 0 / 36% 46% no-repeat,
+      linear-gradient(color-mix(in srgb, var(--ink) 7%, transparent), color-mix(in srgb, var(--ink) 7%, transparent)) 0 100% / 100% 46% no-repeat;
+  }
+  .p4 .pattern { /* foundation: a fine lattice */
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+
+  @media (max-width: 900px) {
+    .foundation { height: 400vh; }
+    .layout { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: stretch; gap: 0; padding-block: 24px 0; }
+    .stack { order: -1; height: 34svh; align-items: end; }
+    .iso { --size: 140px; translate: 0 calc(var(--size) * -.1); }
+    .copy { gap: 16px; padding-bottom: 24px; }
+    .copy .two-tone { font-size: 17px; }
+    .layer { padding: 6px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .plate, .layer, .layer p { transition: none; }
+  }
+</style>

@@ -1,4 +1,5 @@
 @import "./tokens.css";
+@import "./mock.css";
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -25,7 +26,7 @@ img { display: block; max-width: 100%; }
   position: relative;
   background: var(--page);
   border-radius: var(--radius-panel);
-  overflow: hidden;
+  overflow: clip; /* clip, not hidden, so sticky children still pin to the page */
 }
 
 .frame {
@@ -56,3 +57,38 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .rise { animation: none; opacity: 1; translate: none; filter: none; }
 }
+
+/* Scroll reveal: only hidden once JS is known to be running. */
+.js [data-reveal] {
+  opacity: 0;
+  translate: 0 16px;
+  filter: blur(3px);
+  transition: opacity .8s var(--ease-out), translate .8s var(--ease-out), filter .8s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.js [data-reveal].in { opacity: 1; translate: 0 0; filter: blur(0); }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; translate: none; filter: none; transition: none; }
+}
+
+/* Two-tone paragraph, as in the hero: ink lead, grey continuation. */
+.two-tone {
+  margin: 0;
+  font-size: clamp(20px, 1.55vw, 24px);
+  line-height: 1.32;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+  color: var(--ink-3);
+}
+.two-tone b { font-weight: inherit; color: var(--ink); }
+.two-tone.small { font-size: 15px; line-height: 1.45; letter-spacing: -0.005em; }
+
+/* Pinned scroll scenes: the outer section sets the scroll length, the inner stage sticks below the nav. */
+.pin-stage {
+  position: sticky;
+  top: 56px;
+  height: calc(100svh - 56px - var(--gutter));
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

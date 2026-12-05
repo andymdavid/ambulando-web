@@ -1,0 +1,174 @@
+---
+// 02 Working in Ambulando: useful to me. Compact: four sharp product moments as tiles, each its own
+// panel on the chrome, each with a two-tone caption. The mocks stand in for short loops.
+---
+<section id="working" class="working" aria-labelledby="working-title">
+  <div class="intro panel inset" data-reveal>
+    <p class="two-tone" id="working-title">
+      <b>Mostly, you just talk.</b> Say what you're trying to get done. Ambulando turns the conversation into
+      something agents can act on, and keeps the work in view while they do it.
+    </p>
+  </div>
+
+  <div class="tiles">
+    <!-- 1. Think it through, hand it off -->
+    <article class="tile panel t1" data-reveal style="--i:0">
+      <div class="media handoff">
+        <div class="win thread">
+          <div class="win-bar"><span class="dot" style="--d:#3E7BD6"></span>Harbour &amp; Co<span class="meta">Thread</span></div>
+          <div class="body">
+            <div class="msg"><span class="av" style="--av:#3E7BD6">S</span><div><span class="who">Sam</span><span class="when">9:12</span><p>Can we get the Harbour proposal out by Friday? Same pricing as last time, tighter scope.</p></div></div>
+            <div class="msg"><span class="av agent">J</span><div><span class="who">Juno</span><span class="when">9:13</span><p>Here's a brief. I've split it into three tasks and taken the first.</p></div></div>
+          </div>
+        </div>
+        <div class="win brief">
+          <div class="win-bar">Brief: Harbour proposal</div>
+          <div class="body">
+            <div class="lns"><span class="ln strong" style="--w:62%"></span><span class="ln"></span><span class="ln" style="--w:80%"></span></div>
+            <ul class="tasks">
+              <li><span class="box done"></span>Pull scope from call notes<span class="av agent">J</span></li>
+              <li><span class="box"></span>Draft pricing options<span class="av agent">J</span></li>
+              <li><span class="box"></span>Review and send<span class="av" style="--av:#3E7BD6">S</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="two-tone small cap"><b>Think it through, then hand it off.</b> A conversation becomes a brief, and the brief becomes tasks agents pick up.</p>
+    </article>
+
+    <!-- 2. Work beside it -->
+    <article class="tile panel t2" data-reveal style="--i:1">
+      <div class="media beside">
+        <div class="win split">
+          <div class="side">
+            <span class="ln" style="--w:70%"></span><span class="ln" style="--w:90%"></span><span class="ln" style="--w:55%"></span>
+            <div class="msg"><span class="av agent">J</span><span class="ln" style="--w:60%"></span></div>
+          </div>
+          <div class="doc">
+            <span class="doc-title">Proposal.md</span>
+            <span class="ln strong" style="--w:48%"></span>
+            <div class="lns"><span class="ln"></span><span class="ln" style="--w:92%"></span><span class="ln" style="--w:76%"></span></div>
+            <div class="lns"><span class="ln"></span><span class="ln writing"></span></div>
+          </div>
+        </div>
+      </div>
+      <p class="two-tone small cap"><b>Work beside it.</b> The document opens next to the thread, so you can shape it while it's written.</p>
+    </article>
+
+    <!-- 3. Keep it organised -->
+    <article class="tile panel t3" data-reveal style="--i:0">
+      <div class="media places">
+        <div class="win list">
+          <div class="row sel"><span class="dot" style="--d:#3E7BD6"></span>Harbour &amp; Co<span class="n">4</span></div>
+          <div class="row"><span class="dot" style="--d:#C2410C"></span>Studio ops</div>
+          <div class="row"><span class="dot" style="--d:#15803D"></span>Pricing research<span class="n">1</span></div>
+          <div class="row"><span class="dot" style="--d:#A16207"></span>Reading list</div>
+          <div class="row"><span class="dot" style="--d:#7C3AED"></span>Ideas</div>
+        </div>
+      </div>
+      <p class="two-tone small cap"><b>Keep it organised.</b> Each client, project or idea gets its own place, and remembers what happened there.</p>
+    </article>
+
+    <!-- 4. See what needs you -->
+    <article class="tile panel t4" data-reveal style="--i:1">
+      <div class="media activity">
+        <div class="col">
+          <span class="h">Needs you <span class="chip urgent">2</span></span>
+          <div class="card"><span class="av agent">J</span>Proposal ready for review</div>
+          <div class="card"><span class="av agent">I</span>Pick a logo direction</div>
+        </div>
+        <div class="col">
+          <span class="h">In progress</span>
+          <div class="card"><span class="av agent">R</span>Competitor pricing scan<span class="dot live" style="--d:var(--accent)"></span></div>
+          <div class="card"><span class="av agent">J</span>Invoice for October<span class="dot live" style="--d:var(--accent)"></span></div>
+        </div>
+        <div class="col">
+          <span class="h">Just finished</span>
+          <div class="card done"><span class="av agent">R</span>Summarised call notes</div>
+        </div>
+      </div>
+      <p class="two-tone small cap"><b>See what needs you.</b> As one agent becomes several, their work sorts itself into what needs you, what's moving and what's done.</p>
+    </article>
+  </div>
+</section>
+
+<style>
+  .working { display: grid; gap: var(--gutter); }
+  .intro { padding-block: clamp(40px, 6vw, 72px); }
+  .intro .two-tone { max-width: 680px; }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--gutter);
+  }
+  .t1 { grid-column: span 4; }
+  .t2 { grid-column: span 2; }
+  .t3 { grid-column: span 2; }
+  .t4 { grid-column: span 4; }
+
+  .tile { display: flex; flex-direction: column; }
+  .media {
+    position: relative;
+    height: clamp(240px, 22vw, 320px);
+    background: var(--muted);
+    margin: 10px 10px 0;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .cap { padding: 18px 22px 22px; max-width: 520px; }
+
+  /* 1 */
+  .handoff { gap: 14px; align-items: stretch; }
+  .handoff .win { flex: 1; max-width: 320px; }
+  .handoff .body { padding: 12px; display: grid; gap: 12px; }
+  .tasks { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
+  .tasks li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 7px; }
+  .tasks li .av { margin-left: auto; width: 16px; height: 16px; font-size: 9px; }
+  .box { width: 12px; height: 12px; border-radius: 4px; border: 1.5px solid var(--border-strong); flex: none; }
+  .box.done { background: var(--accent); border-color: var(--accent); }
+  .brief { translate: 0 18px; }
+
+  /* 2 */
+  .split { display: grid; grid-template-columns: 38% 1fr; width: 100%; max-width: 340px; height: 100%; }
+  .split .side { border-right: 1px solid var(--border); padding: 14px 12px; display: grid; gap: 10px; align-content: start; background: var(--chrome); }
+  .split .side .msg { align-items: center; }
+  .split .doc { padding: 14px 16px; display: grid; gap: 14px; align-content: start; }
+  .doc-title { font: 500 11px/1 var(--font-mono); color: var(--ink-4); }
+  .writing { width: 0; animation: write 4s var(--ease-out) infinite; position: relative; }
+  .writing::after { content: ""; position: absolute; right: -4px; top: -3px; width: 1.5px; height: 12px; background: var(--accent); }
+  @keyframes write { 0% { width: 0; } 70%, 100% { width: 84%; } }
+
+  /* 3 */
+  .list { width: 100%; max-width: 260px; padding: 6px; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 6px; color: var(--ink-2); }
+  .row.sel { background: var(--selected); color: var(--ink); font-weight: 500; }
+  .row .n { margin-left: auto; font-size: 11px; color: var(--accent-soft-ink); background: var(--accent-soft); border-radius: 5px; padding: 0 6px; }
+
+  /* 4 */
+  .activity { gap: 10px; align-items: start; justify-content: stretch; }
+  .col { flex: 1; display: grid; gap: 8px; min-width: 0; }
+  .col .h { font-size: 11px; font-weight: 600; color: var(--ink-3); display: flex; gap: 6px; align-items: center; padding-left: 2px; }
+  .card {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 10px; border-radius: 8px;
+    background: var(--card); border: 1px solid var(--border);
+    font-size: 12px; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .card .dot { margin-left: auto; }
+  .card.done { color: var(--ink-3); }
+
+  @media (max-width: 900px) {
+    .t1, .t2, .t3, .t4 { grid-column: span 6; }
+  }
+  @media (max-width: 560px) {
+    .handoff .brief { display: none; }
+    .activity .col:nth-child(3) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .writing { animation: none; width: 84%; } }
+</style>
