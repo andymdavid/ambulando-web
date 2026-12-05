@@ -1,26 +1,32 @@
 ---
 // Transition between 05 and 06: a short note from Pete and Andy, shown as an Ambulando doc. Quiet, one
-// narrow column, Lex-like. The sign-off follows the Other Stuff site: Caveat signature, overlapping
-// photos, role. Draft words.
+// narrow column, Lex-like, with the app's comment column beside it: highlighted anchors, a reply, and
+// a suggested edit from an agent. The toggle in the doc bar hides it all and leaves the clean letter.
+// The sign-off follows the Other Stuff site: Caveat signature, overlapping photos, role. Draft words.
 ---
-<aside class="letter panel" aria-labelledby="letter-title">
-  <div class="doc-bar" aria-hidden="true">
-    <span class="crumbs">Notes <span class="sep">/</span> <span class="here">Why we're building Ambulando</span></span>
-    <span class="edited">
+<aside class="letter panel" data-letter data-comments="on" aria-labelledby="letter-title">
+  <div class="doc-bar">
+    <span class="crumbs" aria-hidden="true">Notes <span class="sep">/</span> <span class="here">Why we're building Ambulando</span><span class="ver">v14</span></span>
+    <span class="edited" aria-hidden="true">
       <span class="faces">
         <img src="/people/pete-profile-128.webp" width="20" height="20" alt="" />
         <img src="/people/andy-profile-128.webp" width="20" height="20" alt="" />
       </span>
       Edited by Pete and Andy
     </span>
+    <button class="toggle" type="button" aria-pressed="true" data-toggle>
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" stroke-linejoin="round"/></svg>
+      <span>Comments</span><span class="count">3</span>
+    </button>
   </div>
 
+  <div class="body">
   <article class="doc" data-reveal>
     <h2 id="letter-title">Solvitur ambulando<span class="caret" aria-hidden="true"></span></h2>
     <p class="meta">It is solved by walking.</p>
 
-    <p>Most of our best thinking has happened on foot. A problem that wouldn't budge at a desk would come apart halfway round the block, usually mid-sentence, usually out loud.</p>
-    <p>Agents gave us some of that back: someone to think out loud with, who could then go and do the work. But the tools around them sat us straight back down. Tabs, terminals, copying and pasting, and nowhere to bring anyone else in.</p>
+    <p>Most of our best thinking has happened on foot. A problem that wouldn't budge at a desk would come apart halfway round the block, usually mid-sentence, <mark id="c1">usually out loud</mark>.</p>
+    <p>Agents gave us some of that back: someone to think out loud with, who could then go and do the work. But the tools around them <span id="c2" class="change"><del>sat us</del><ins>put us</ins></span> straight back down. Tabs, terminals, copying and pasting, and <mark id="c3">nowhere to bring anyone else in</mark>.</p>
     <p>So we started building the place we wanted. Somewhere to talk the work through, hand it off, bring in the people we work with, and keep what we make.</p>
     <p>It isn't finished. We use it every day, and we'd like you to come walking with us.</p>
 
@@ -35,7 +41,72 @@
       </div>
     </footer>
   </article>
+
+  <div class="comments" aria-label="Comments">
+    <div class="thread" data-for="c1">
+      <p class="quote">“usually out loud”</p>
+      <div class="c"><img src="/people/andy-profile-128.webp" alt="" /><div><span class="author">Andy</span><span class="when">2d</span><p>Can confirm. Pete narrates every walk.</p></div></div>
+      <div class="c reply"><img src="/people/pete-profile-128.webp" alt="" /><div><span class="author">Pete</span><span class="when">2d</span><p>It's called thinking.</p></div></div>
+      <div class="actions"><span>Reply</span><span>Resolve</span></div>
+    </div>
+    <div class="thread" data-for="c2">
+      <p class="quote">Suggested edit: <s>sat us</s> → put us</p>
+      <div class="c"><img class="agent" src="/people/rick-agent-128.png" alt="" /><div><span class="author">Rick <span class="kind">agent</span></span><span class="when">1h</span><p>“Put us” reads a little lighter. Accept?</p></div></div>
+      <div class="actions"><span>Reject</span><span class="accept">Accept</span></div>
+    </div>
+    <div class="thread" data-for="c3">
+      <p class="quote">“nowhere to bring anyone else in”</p>
+      <div class="c"><img src="/people/pete-profile-128.webp" alt="" /><div><span class="author">Pete</span><span class="when">3d</span><p>This is the whole reason we started. Keep it.</p></div></div>
+      <div class="actions"><span>Reply</span><span>Resolve</span></div>
+    </div>
+  </div>
+  </div>
 </aside>
+
+<script>
+  // Comments: the toggle shows or hides the column and the markup in the text; each thread is pinned
+  // level with its anchor, nudged down when it would overlap the one above.
+  const letter = document.querySelector<HTMLElement>("[data-letter]");
+  if (letter) {
+    const toggle = letter.querySelector<HTMLButtonElement>("[data-toggle]")!;
+    const column = letter.querySelector<HTMLElement>(".comments")!;
+    const threads = [...letter.querySelectorAll<HTMLElement>(".thread")];
+
+    const body = letter.querySelector<HTMLElement>(".body")!;
+
+    // Layout offsets, not screen rects: the doc's entrance animation (a translate) must not move them.
+    const topIn = (el: HTMLElement) => {
+      let y = 0;
+      for (let n: HTMLElement | null = el; n && n !== body; n = n.offsetParent as HTMLElement | null) y += n.offsetTop;
+      return y;
+    };
+
+    const place = () => {
+      if (letter.dataset.comments !== "on" || getComputedStyle(column).display === "none") return;
+      let floor = 0;
+      for (const t of threads) {
+        const anchor = document.getElementById(t.dataset.for!);
+        if (!anchor) continue;
+        const top = Math.max(topIn(anchor) - 10, floor);
+        t.style.top = `${top}px`;
+        floor = top + t.offsetHeight + 12;
+      }
+    };
+
+    toggle.addEventListener("click", () => {
+      const on = letter.dataset.comments !== "on";
+      letter.dataset.comments = on ? "on" : "off";
+      toggle.setAttribute("aria-pressed", String(on));
+      requestAnimationFrame(place);
+    });
+    document.fonts?.ready.then(place);
+    // Re-place whenever the text reflows or a thread changes height (fonts, column width, toggling).
+    const ro = new ResizeObserver(place);
+    ro.observe(letter.querySelector(".doc")!);
+    threads.forEach((t) => ro.observe(t));
+    place();
+  }
+</script>
 
 <style>
   @font-face {
@@ -45,7 +116,6 @@
     font-display: swap;
   }
 
-  .letter { padding-bottom: clamp(56px, 8vw, 112px); }
 
   .doc-bar {
     display: flex;
@@ -65,10 +135,28 @@
   .faces img + img { margin-left: -6px; }
   .faces img:first-child, .founders img:first-child { position: relative; z-index: 1; } /* Pete's photo sits over Andy's */
 
+  .ver { margin-left: 10px; font: 500 11px/1 var(--font-mono); color: var(--ink-4); padding: 3px 6px; border-radius: 5px; background: var(--muted); }
+  .toggle {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-left: 8px; height: 28px; padding: 0 10px;
+    border: 1px solid var(--border); border-radius: 7px;
+    background: transparent; color: var(--ink-3);
+    font: inherit; font-size: 12.5px; cursor: pointer;
+    transition: background-color .15s, color .15s;
+  }
+  .toggle:hover { background: var(--hover); color: var(--ink); }
+  .toggle[aria-pressed="true"] { background: var(--selected); color: var(--ink); border-color: transparent; }
+  .count { font: 500 11px/1 var(--font-mono); color: var(--accent-soft-ink); background: var(--accent-soft); border-radius: 4px; padding: 2px 5px; }
+
+  /* Body: the doc column, plus the comment column when comments are on. */
+  .body { position: relative; display: grid; grid-template-columns: 1fr 0; transition: grid-template-columns .5s var(--ease-spring); }
+  .letter[data-comments="on"] .body { grid-template-columns: 1fr 320px; }
+
   /* The doc column: narrow, generous leading, nothing else on the page. */
   .doc {
     width: min(100% - 40px, 600px);
     margin: clamp(56px, 8vw, 104px) auto 0;
+    padding-bottom: clamp(56px, 8vw, 112px);
     font-size: 18px;
     line-height: 1.7;
     color: var(--ink-2);
@@ -111,5 +199,44 @@
   .role .title { color: var(--ink-3); }
   .role .co { color: var(--ink-4); font-family: var(--font-mono); font-size: 13px; }
 
-  @media (max-width: 560px) { .edited { display: none; } .doc { font-size: 17px; } }
+  /* Anchors and the suggested edit. With comments off they read as plain text. */
+  mark { background: transparent; color: inherit; border-radius: 3px; transition: background-color .3s, box-shadow .3s; }
+  .letter[data-comments="on"] mark { background: color-mix(in srgb, #F5C542 30%, transparent); box-shadow: 0 2px 0 color-mix(in srgb, #E0A800 70%, transparent); }
+  .change del { display: none; }
+  .change ins { text-decoration: none; }
+  .letter[data-comments="on"] .change del { display: inline; color: var(--urgent); text-decoration-thickness: 1px; margin-right: 3px; }
+  .letter[data-comments="on"] .change ins { color: var(--accent-soft-ink); background: var(--accent-soft); border-radius: 3px; padding: 0 2px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+  .comments { position: relative; overflow: hidden; border-left: 1px solid var(--border); background: var(--chrome); }
+  .letter[data-comments="off"] .comments { border-left-color: transparent; }
+  .thread {
+    position: absolute; left: 12px; right: 12px; top: 0;
+    padding: 10px; border-radius: 8px;
+    background: var(--card); border: 1px solid var(--border);
+    font-size: 12.5px; line-height: 1.45; color: var(--ink-2);
+    display: grid; gap: 8px;
+    transition: top .3s var(--ease-out), opacity .3s;
+  }
+  .letter[data-comments="off"] .thread { opacity: 0; }
+  .quote { margin: 0; color: var(--accent-soft-ink); font-size: 12px; }
+  .quote s { color: var(--ink-4); }
+  .c { display: flex; gap: 8px; align-items: flex-start; }
+  .c img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; }
+  .c img.agent { border-radius: 5px; image-rendering: pixelated; } /* agents are square, as in the app */
+  .c p { margin: 1px 0 0; }
+  .c.reply { padding-left: 14px; }
+  .author { font-weight: 600; color: var(--ink); margin-right: 6px; }
+  .kind { font: 500 10px/1 var(--font-mono); color: var(--ink-4); font-weight: 400; margin-left: 2px; }
+  .when { color: var(--ink-4); font-size: 11px; }
+  .actions { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-3); }
+  .accept { color: var(--accent-soft-ink); font-weight: 500; }
+
+  @media (max-width: 1000px) {
+    .body, .letter[data-comments="on"] .body { grid-template-columns: 1fr 0; }
+    .comments, .toggle, .edited { display: none; }
+    .letter[data-comments="on"] mark { background: transparent; box-shadow: none; }
+    .letter[data-comments="on"] .change del { display: none; }
+    .letter[data-comments="on"] .change ins { color: inherit; background: none; text-decoration: none; padding: 0; }
+  }
+  @media (max-width: 560px) { .doc { font-size: 17px; } .ver { display: none; } }
 </style>
