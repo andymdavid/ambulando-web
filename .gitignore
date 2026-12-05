@@ -1,0 +1,13 @@
+# Private working material: source copy, vision, roadmap and changelog docs
+*.pdf
+private/
+docs/private/
+VISION*.md
+ROADMAP*.md
+CHANGELOG*.md
+
+# System and build
+.DS_Store
+node_modules/
+dist/
+.env*
