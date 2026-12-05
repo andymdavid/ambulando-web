@@ -1,115 +1,140 @@
 ---
-// 04 Why Ambulando: the argument, glanceable. Three principles, each a tile in the 02 style (a small
-// piece of real UI over a two-tone caption), in equal columns so the rhythm differs from 02's 60/40.
-// Ownership and independence share the third tile; 05 makes that case at length.
+// Why Ambulando: the conclusion to the infrastructure section, not a chapter of its own. Multiplayer is
+// the experience of working together, infrastructure the architecture behind it, and this the principles
+// that set it apart. One panel, the heading inside it, four principles in hairline-divided columns.
+// The illustrations follow one piece of work, the Brief: where the work accumulates (shared context), who
+// can take part in it (scoped access), who controls where it lives (ownership and privacy), and that it
+// stays put when the agents change (independence). Each principle will lead to its own page; the links
+// are placeholders until those pages exist.
+const principles = [
+  { id: "shared-context", title: "Shared context", text: "People and their agents work from and contribute to a common body of knowledge." },
+  { id: "scoped-access", title: "Scoped access", text: "People and agents have their own identities, with defined permissions and responsibilities." },
+  { id: "ownership", title: "Ownership and privacy", text: "You control where your data resides, who can access it and how it's managed." },
+  { id: "independence", title: "Independence", text: "You're free to change agents, models and infrastructure without rebuilding your working environment." },
+];
+
+const doc = `<svg width="13" height="15" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2.5 1.5h6l3 3v10h-9z"/><path d="M8.5 1.5v3h3M4.8 8.5h4.4M4.8 11h4.4"/></svg>`;
+const lock = `<svg width="12" height="13" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="6" width="9" height="6.5" rx="1.5"/><path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6"/></svg>`;
+const check = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5 4.8 9 10 3"/></svg>`;
 ---
-<section id="why" class="why" aria-labelledby="why-title">
-  <div class="intro panel inset" data-reveal>
-    <p class="two-tone" id="why-title">
-      <b>Why Ambulando.</b> Built for working with agents, not around them.
-    </p>
-  </div>
+<section id="why" class="why panel" aria-labelledby="why-title">
+  <header class="head inset" data-reveal>
+    <p class="two-tone" id="why-title"><b>Why Ambulando.</b> Built for working with agents, not around them.</p>
+  </header>
 
-  <div class="tiles">
-    <!-- Shared context -->
-    <article class="tile panel" data-reveal style="--i:0">
-      <div class="media">
-        <div class="win thread">
-          <div class="msg"><img class="face" src="/people/andy-profile-128.webp" alt="" /><div><span class="who">Andy</span><p>Add the call notes to the brief.</p></div></div>
-          <div class="msg"><img class="face agent" src="/people/rick-agent-128.png" alt="" /><div><span class="who">Rick</span><p>Done, and flagged two open questions.</p></div></div>
-          <div class="docref">
-            <svg class="doc-icon" width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 1.5h6l3 3v10h-9z"/><path d="M8.5 1.5v3h3M4.8 8.5h4.4M4.8 11h4.4"/></svg>
-            <span class="doc-name">Brief</span>
-            <span class="faces"><img src="/people/andy-profile-128.webp" alt="" /><img class="agent" src="/people/rick-agent-128.png" alt="" /><img src="/people/pete-profile-128.webp" alt="" /></span>
-          </div>
+  <div class="grid">
+    {principles.map((p, i) => (
+      <a class="principle" href="#" data-planned={`/why/${p.id}`} data-reveal style={`--i:${i}`}>
+        <div class="art" aria-hidden="true">
+          {i === 0 && (
+            <div class="win brief">
+              <div class="win-bar"><Fragment set:html={doc} />Brief</div>
+              <div class="line"><img src="/people/andy-profile-128.webp" alt="" /><span class="ln" style="--w:86%"></span></div>
+              <div class="line"><img class="agent" src="/people/rick-agent-128.png" alt="" /><span class="ln added" style="--w:72%"></span></div>
+              <div class="line"><img src="/people/pete-profile-128.webp" alt="" /><span class="ln" style="--w:64%"></span></div>
+              <div class="line"><img class="agent" src="/people/rick-agent-128.png" alt="" /><span class="ln added" style="--w:80%"></span></div>
+            </div>
+          )}
+          {i === 1 && (
+            <div class="win access">
+              <div class="win-bar"><Fragment set:html={doc} />Brief<span class="meta">Access</span></div>
+              <div class="row"><img src="/people/andy-profile-128.webp" alt="" /><span class="name">Andy</span><span class="chip">Owner</span></div>
+              <div class="row"><img class="agent" src="/people/rick-agent-128.png" alt="" /><span class="name">Rick</span><span class="chip accent">Can edit</span></div>
+              <div class="row"><span class="av" style="--av:#B4552D">S</span><span class="name">Sam</span><span class="chip">Can read</span></div>
+            </div>
+          )}
+          {i === 2 && (
+            <div class="win store">
+              <div class="win-bar"><Fragment set:html={doc} />Brief<span class="meta">Stored on</span></div>
+              <div class="opt on"><span class="radio"></span>Your server</div>
+              <div class="opt"><span class="radio"></span>Community</div>
+              <div class="opt"><span class="radio"></span>Provider</div>
+              <div class="note"><Fragment set:html={lock} />Encrypted · 3 people</div>
+            </div>
+          )}
+          {i === 3 && (
+            <div class="win swap">
+              <div class="win-bar"><Fragment set:html={doc} />Brief<span class="meta">Agent</span></div>
+              <div class="pick"><span class="was">Claude Code</span><span class="arrow">→</span><span class="now">Codex</span></div>
+              <div class="note"><Fragment set:html={check} />Brief, tasks and history unchanged</div>
+            </div>
+          )}
         </div>
-      </div>
-      <p class="two-tone small cap"><b>Shared context.</b> People and agents add to one body of work, so nobody starts from scratch.</p>
-    </article>
-
-    <!-- Scoped access -->
-    <article class="tile panel" data-reveal style="--i:1">
-      <div class="media">
-        <div class="win members">
-          <div class="win-bar">Members</div>
-          <div class="row"><img class="face" src="/people/andy-profile-128.webp" alt="" /><span class="name">Andy</span><span class="chip">Owner</span></div>
-          <div class="row"><img class="face" src="/people/pete-profile-128.webp" alt="" /><span class="name">Pete</span><span class="chip">Can edit</span></div>
-          <div class="row"><img class="face agent" src="/people/rick-agent-128.png" alt="" /><span class="name">Rick <span class="kind">agent</span></span><span class="chip accent">Runs tasks</span></div>
-          <div class="row"><span class="av" style="--av:#B4552D">S</span><span class="name">Sam <span class="kind">client</span></span><span class="chip">Can read</span></div>
-        </div>
-      </div>
-      <p class="two-tone small cap"><b>Scoped access.</b> Every person and agent has their own identity, permissions and job.</p>
-    </article>
-
-    <!-- Yours to keep -->
-    <article class="tile panel" data-reveal style="--i:2">
-      <div class="media">
-        <div class="win choose">
-          <div class="group">
-            <span class="label">Runs on</span>
-            <div class="seg"><span class="on">Your server</span><span>Community</span><span>Provider</span></div>
-          </div>
-          <div class="group">
-            <span class="label">Agents</span>
-            <div class="seg"><span>Claude Code</span><span class="on">Codex</span><span>Goose</span></div>
-          </div>
-          <div class="keys"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="5.5" cy="10.5" r="3"/><path d="M7.7 8.3 13.5 2.5M11.5 4.5l1.5 1.5M10 6l1.2 1.2"/></svg>Your keys, your data</div>
-        </div>
-      </div>
-      <p class="two-tone small cap"><b>Yours to keep.</b> Choose where your data lives and who sees it. Change agents, models or hosting whenever you like.</p>
-    </article>
+        <p class="two-tone small cap"><b>{p.title}.</b> {p.text}</p>
+        <span class="more" aria-hidden="true">Learn more <span>→</span></span>
+      </a>
+    ))}
   </div>
 </section>
 
 <style>
-  .why { display: grid; gap: var(--gutter); }
-  .intro { padding-block: clamp(40px, 6vw, 72px); }
+  /* Sized to its content, well inside one screen, so it reads as the stack's conclusion. */
+  .why { display: flex; flex-direction: column; }
+  .head { padding-block: clamp(32px, 5vh, 56px) clamp(20px, 3vh, 32px); }
 
-  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
-  .tile { display: flex; flex-direction: column; }
-  .media {
-    height: clamp(280px, 26vw, 400px);
+  .grid {
     display: grid;
-    place-items: center;
-    padding: clamp(20px, 2.4vw, 36px);
-    background: radial-gradient(70% 60% at 50% 55%, color-mix(in srgb, var(--ink) 3.5%, transparent), transparent 70%);
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
   }
-  .media > .win { zoom: 1.2; width: 100%; max-width: 300px; }
-  .cap { padding: 0 clamp(20px, 2.6vw, 40px) clamp(28px, 3vw, 40px); max-width: 520px; font-size: 17px; }
+  .principle {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    padding: 0 clamp(20px, 2vw, 32px) clamp(24px, 3.4vh, 40px);
+    transition: background-color .2s;
+  }
+  .principle + .principle { border-left: 1px solid var(--border); }
+  .principle:hover { background: color-mix(in srgb, var(--ink) 2%, transparent); }
 
-  .face { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; }
-  .face.agent, .faces img.agent { border-radius: 5px; image-rendering: pixelated; }
-  .who { font-weight: 600; color: var(--ink); }
-  .kind { font: 500 10px/1 var(--font-mono); color: var(--ink-4); font-weight: 400; margin-left: 3px; }
+  /* A fixed art height keeps the four captions on one line across the columns. */
+  .art { height: clamp(220px, 30vh, 290px); display: grid; place-items: center; }
+  .art .win { width: 100%; max-width: 250px; zoom: 1.12; }
+  .cap { font-size: 16px; }
+  .cap { flex: 1; }
+  .more { margin-top: 14px; font-size: 13px; color: var(--ink-3); transition: color .2s; }
+  .more span { display: inline-block; transition: translate .3s var(--ease-spring); }
+  .principle:hover .more { color: var(--ink); }
+  .principle:hover .more span { translate: 3px 0; }
 
-  /* Shared context: a thread, and the doc both people and the agent are adding to. */
-  .thread { padding: 14px; display: grid; gap: 12px; }
-  .thread .msg p { color: var(--ink-2); }
-  .docref { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--muted); }
-  .doc-icon { color: var(--ink-3); flex: none; }
-  .doc-name { font-weight: 500; color: var(--ink); }
-  .faces { margin-left: auto; display: flex; }
-  .faces img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--muted); }
-  .faces img + img { margin-left: -5px; }
+  .win-bar :global(svg) { color: var(--ink-3); flex: none; }
+  img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; flex: none; }
+  img.agent { border-radius: 4.5px; image-rendering: pixelated; }
 
-  /* Scoped access: who is in, and what each may do. */
-  .members .row { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--border); }
-  .members .win-bar + .row { border-top: 0; }
-  .members .name { color: var(--ink); font-weight: 500; }
-  .members .chip { margin-left: auto; }
+  /* Shared context: the Brief, each line added by a person or an agent. */
+  .brief .line { display: flex; align-items: center; gap: 10px; padding: 9px 12px; }
+  .brief .line + .line { padding-top: 0; }
+  .ln.added { background: color-mix(in srgb, var(--accent) 35%, transparent); }
 
-  /* Yours to keep: where it runs and which agents, both your choice. */
-  .choose { padding: 14px; display: grid; gap: 14px; }
-  .group { display: grid; gap: 6px; }
-  .label { font-size: 11px; font-weight: 600; color: var(--ink-3); }
-  .seg { display: flex; padding: 2px; border-radius: 8px; background: var(--muted); border: 1px solid var(--border); }
-  .seg span { flex: 1; text-align: center; padding: 5px 4px; border-radius: 6px; font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
-  .seg .on { background: var(--card); color: var(--ink); font-weight: 500; box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 0 0 1px var(--border); }
-  .keys { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--accent-soft-ink); }
+  /* Scoped access: who can do what with the Brief. */
+  .access .row { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--border); }
+  .access .win-bar + .row { border-top: 0; }
+  .access .name { color: var(--ink); font-weight: 500; }
+  .access .chip { margin-left: auto; }
 
-  @media (max-width: 1100px) { .media > .win { zoom: 1; } }
-  @media (max-width: 900px) {
-    .tiles { grid-template-columns: 1fr; }
-    .media { height: 280px; }
+  /* Ownership and privacy: where the Brief is kept. */
+  .store .opt { display: flex; align-items: center; gap: 9px; padding: 7px 12px; color: var(--ink-3); }
+  .store .opt.on { color: var(--ink); font-weight: 500; }
+  .radio { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--border-strong); }
+  .opt.on .radio { border-color: var(--accent); box-shadow: inset 0 0 0 2.5px var(--card), inset 0 0 0 6px var(--accent); }
+  .note { display: flex; align-items: center; gap: 7px; margin: 4px 12px 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--accent-soft-ink); }
+
+  /* Independence: the agent changes, the Brief doesn't. */
+  .pick { display: flex; align-items: center; gap: 10px; padding: 16px 12px 8px; }
+  .was { color: var(--ink-4); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .arrow { color: var(--ink-4); }
+  .now { color: var(--ink); font-weight: 600; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-soft-ink); }
+
+  @media (max-width: 1100px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .art { height: 200px; }
+    .principle:nth-child(3) { border-left: 0; }
+    .principle:nth-child(n+3) { border-top: 1px solid var(--border); }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .principle + .principle { border-left: 0; border-top: 1px solid var(--border); }
+    .art { height: 230px; }
   }
 </style>
