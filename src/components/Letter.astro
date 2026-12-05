@@ -31,7 +31,7 @@
           <img src="/people/pete-profile-128.webp" width="128" height="128" loading="lazy" decoding="async" alt="" />
           <img src="/people/andy-profile-128.webp" width="128" height="128" loading="lazy" decoding="async" alt="" />
         </span>
-        <p class="role"><strong>Co-founders</strong><span>Ambulando</span></p>
+        <p class="role"><strong>Pete Winn &amp; Andy David</strong><span class="title">Co-founders</span><span class="co">Ambulando</span></p>
       </div>
     </footer>
   </article>
@@ -104,11 +104,12 @@
   }
   .who { display: flex; align-items: center; gap: 16px; }
   .founders { display: flex; }
-  .founders img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--page); }
-  .founders img + img { margin-left: -12px; }
+  .founders img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--page); }
+  .founders img + img { margin-left: -16px; }
   .role { margin: 0 !important; display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.35; }
   .role strong { color: var(--ink); font-weight: 500; }
-  .role span { color: var(--ink-4); font-family: var(--font-mono); font-size: 13px; }
+  .role .title { color: var(--ink-3); }
+  .role .co { color: var(--ink-4); font-family: var(--font-mono); font-size: 13px; }
 
   @media (max-width: 560px) { .edited { display: none; } .doc { font-size: 17px; } }
 </style>
