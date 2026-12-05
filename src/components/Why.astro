@@ -17,14 +17,14 @@ const doc = `<svg width="13" height="15" viewBox="0 0 14 16" fill="none" stroke=
 const lock = `<svg width="12" height="13" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="6" width="9" height="6.5" rx="1.5"/><path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6"/></svg>`;
 const check = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5 4.8 9 10 3"/></svg>`;
 ---
-<section id="why" class="why panel" aria-labelledby="why-title">
-  <header class="head inset" data-reveal>
+<section id="why" class="why" aria-labelledby="why-title">
+  <header class="head panel inset" data-reveal>
     <p class="two-tone" id="why-title"><b>Why Ambulando.</b> Built for working with agents, not around them.</p>
   </header>
 
   <div class="grid">
     {principles.map((p, i) => (
-      <a class="principle" href="#" data-planned={`/why/${p.id}`} data-reveal style={`--i:${i}`}>
+      <a class="principle panel" href="#" data-planned={`/why/${p.id}`} data-reveal style={`--i:${i}`}>
         <div class="art" aria-hidden="true">
           {i === 0 && (
             <div class="win brief">
@@ -68,32 +68,32 @@ const check = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" strok
 </section>
 
 <style>
-  /* Sized to its content, well inside one screen, so it reads as the stack's conclusion. */
-  .why { display: flex; flex-direction: column; }
-  .head { padding-block: clamp(32px, 5vh, 56px) clamp(20px, 3vh, 32px); }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid var(--border);
-  }
-  .principle {
+  /* The page's conventions: panels on the chrome with the gutter between them, an intro panel, then tiles
+     with art above a two-tone caption (as in 02). The two rows together fill exactly one screen. */
+  .why {
+    height: calc(100svh - 56px - var(--gutter));
+    min-height: 600px;
     display: flex;
     flex-direction: column;
-    text-decoration: none;
-    color: inherit;
-    padding: 0 clamp(20px, 2vw, 32px) clamp(24px, 3.4vh, 40px);
-    transition: background-color .2s;
+    gap: var(--gutter);
   }
-  .principle + .principle { border-left: 1px solid var(--border); }
-  .principle:hover { background: color-mix(in srgb, var(--ink) 2%, transparent); }
+  .head { padding-block: clamp(28px, 5vh, 56px); }
 
-  /* A fixed art height keeps the four captions on one line across the columns. */
-  .art { height: clamp(220px, 30vh, 290px); display: grid; place-items: center; }
+  .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); }
+  .principle { display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: background-color .2s; }
+  .principle:hover { background: color-mix(in srgb, var(--ink) 1.5%, var(--page)); }
+
+  .art {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+    padding: clamp(20px, 2vw, 32px);
+    background: radial-gradient(70% 60% at 50% 55%, color-mix(in srgb, var(--ink) 3.5%, transparent), transparent 70%);
+  }
   .art .win { width: 100%; max-width: 250px; zoom: 1.12; }
-  .cap { font-size: 16px; }
-  .cap { flex: 1; }
-  .more { margin-top: 14px; font-size: 13px; color: var(--ink-3); transition: color .2s; }
+  .cap { padding: 0 clamp(20px, 2vw, 32px); font-size: 16px; min-height: calc(4 * 1.45em); } /* four lines, so the captions start level */
+  .more { padding: 12px clamp(20px, 2vw, 32px) clamp(24px, 3vh, 36px); font-size: 13px; color: var(--ink-3); transition: color .2s; }
   .more span { display: inline-block; transition: translate .3s var(--ease-spring); }
   .principle:hover .more { color: var(--ink); }
   .principle:hover .more span { translate: 3px 0; }
@@ -127,14 +127,12 @@ const check = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" strok
   .now { color: var(--ink); font-weight: 600; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-soft-ink); }
 
   @media (max-width: 1100px) {
+    .why { height: auto; min-height: 0; }
     .grid { grid-template-columns: repeat(2, 1fr); }
-    .art { height: 200px; }
-    .principle:nth-child(3) { border-left: 0; }
-    .principle:nth-child(n+3) { border-top: 1px solid var(--border); }
+    .art { flex: none; height: 200px; }
   }
   @media (max-width: 640px) {
     .grid { grid-template-columns: 1fr; }
-    .principle + .principle { border-left: 0; border-top: 1px solid var(--border); }
-    .art { height: 230px; }
+    .art { height: 220px; }
   }
 </style>
