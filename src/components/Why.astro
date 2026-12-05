@@ -1,0 +1,115 @@
+---
+// 04 Why Ambulando: the argument, glanceable. Three principles, each a tile in the 02 style (a small
+// piece of real UI over a two-tone caption), in equal columns so the rhythm differs from 02's 60/40.
+// Ownership and independence share the third tile; 05 makes that case at length.
+---
+<section id="why" class="why" aria-labelledby="why-title">
+  <div class="intro panel inset" data-reveal>
+    <p class="two-tone" id="why-title">
+      <b>Why Ambulando.</b> Built for working with agents, not around them.
+    </p>
+  </div>
+
+  <div class="tiles">
+    <!-- Shared context -->
+    <article class="tile panel" data-reveal style="--i:0">
+      <div class="media">
+        <div class="win thread">
+          <div class="msg"><img class="face" src="/people/andy-profile-128.webp" alt="" /><div><span class="who">Andy</span><p>Add the call notes to the brief.</p></div></div>
+          <div class="msg"><img class="face agent" src="/people/rick-agent-128.png" alt="" /><div><span class="who">Rick</span><p>Done, and flagged two open questions.</p></div></div>
+          <div class="docref">
+            <svg class="doc-icon" width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 1.5h6l3 3v10h-9z"/><path d="M8.5 1.5v3h3M4.8 8.5h4.4M4.8 11h4.4"/></svg>
+            <span class="doc-name">Brief</span>
+            <span class="faces"><img src="/people/andy-profile-128.webp" alt="" /><img class="agent" src="/people/rick-agent-128.png" alt="" /><img src="/people/pete-profile-128.webp" alt="" /></span>
+          </div>
+        </div>
+      </div>
+      <p class="two-tone small cap"><b>Shared context.</b> People and agents add to one body of work, so nobody starts from scratch.</p>
+    </article>
+
+    <!-- Scoped access -->
+    <article class="tile panel" data-reveal style="--i:1">
+      <div class="media">
+        <div class="win members">
+          <div class="win-bar">Members</div>
+          <div class="row"><img class="face" src="/people/andy-profile-128.webp" alt="" /><span class="name">Andy</span><span class="chip">Owner</span></div>
+          <div class="row"><img class="face" src="/people/pete-profile-128.webp" alt="" /><span class="name">Pete</span><span class="chip">Can edit</span></div>
+          <div class="row"><img class="face agent" src="/people/rick-agent-128.png" alt="" /><span class="name">Rick <span class="kind">agent</span></span><span class="chip accent">Runs tasks</span></div>
+          <div class="row"><span class="av" style="--av:#B4552D">S</span><span class="name">Sam <span class="kind">client</span></span><span class="chip">Can read</span></div>
+        </div>
+      </div>
+      <p class="two-tone small cap"><b>Scoped access.</b> Every person and agent has their own identity, permissions and job.</p>
+    </article>
+
+    <!-- Yours to keep -->
+    <article class="tile panel" data-reveal style="--i:2">
+      <div class="media">
+        <div class="win choose">
+          <div class="group">
+            <span class="label">Runs on</span>
+            <div class="seg"><span class="on">Your server</span><span>Community</span><span>Provider</span></div>
+          </div>
+          <div class="group">
+            <span class="label">Agents</span>
+            <div class="seg"><span>Claude Code</span><span class="on">Codex</span><span>Goose</span></div>
+          </div>
+          <div class="keys"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="5.5" cy="10.5" r="3"/><path d="M7.7 8.3 13.5 2.5M11.5 4.5l1.5 1.5M10 6l1.2 1.2"/></svg>Your keys, your data</div>
+        </div>
+      </div>
+      <p class="two-tone small cap"><b>Yours to keep.</b> Choose where your data lives and who sees it. Change agents, models or hosting whenever you like.</p>
+    </article>
+  </div>
+</section>
+
+<style>
+  .why { display: grid; gap: var(--gutter); }
+  .intro { padding-block: clamp(40px, 6vw, 72px); }
+
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
+  .tile { display: flex; flex-direction: column; }
+  .media {
+    height: clamp(280px, 26vw, 400px);
+    display: grid;
+    place-items: center;
+    padding: clamp(20px, 2.4vw, 36px);
+    background: radial-gradient(70% 60% at 50% 55%, color-mix(in srgb, var(--ink) 3.5%, transparent), transparent 70%);
+  }
+  .media > .win { zoom: 1.2; width: 100%; max-width: 300px; }
+  .cap { padding: 0 clamp(20px, 2.6vw, 40px) clamp(28px, 3vw, 40px); max-width: 520px; font-size: 17px; }
+
+  .face { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; }
+  .face.agent, .faces img.agent { border-radius: 5px; image-rendering: pixelated; }
+  .who { font-weight: 600; color: var(--ink); }
+  .kind { font: 500 10px/1 var(--font-mono); color: var(--ink-4); font-weight: 400; margin-left: 3px; }
+
+  /* Shared context: a thread, and the doc both people and the agent are adding to. */
+  .thread { padding: 14px; display: grid; gap: 12px; }
+  .thread .msg p { color: var(--ink-2); }
+  .docref { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--muted); }
+  .doc-icon { color: var(--ink-3); flex: none; }
+  .doc-name { font-weight: 500; color: var(--ink); }
+  .faces { margin-left: auto; display: flex; }
+  .faces img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--muted); }
+  .faces img + img { margin-left: -5px; }
+
+  /* Scoped access: who is in, and what each may do. */
+  .members .row { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--border); }
+  .members .win-bar + .row { border-top: 0; }
+  .members .name { color: var(--ink); font-weight: 500; }
+  .members .chip { margin-left: auto; }
+
+  /* Yours to keep: where it runs and which agents, both your choice. */
+  .choose { padding: 14px; display: grid; gap: 14px; }
+  .group { display: grid; gap: 6px; }
+  .label { font-size: 11px; font-weight: 600; color: var(--ink-3); }
+  .seg { display: flex; padding: 2px; border-radius: 8px; background: var(--muted); border: 1px solid var(--border); }
+  .seg span { flex: 1; text-align: center; padding: 5px 4px; border-radius: 6px; font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
+  .seg .on { background: var(--card); color: var(--ink); font-weight: 500; box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 0 0 1px var(--border); }
+  .keys { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--accent-soft-ink); }
+
+  @media (max-width: 1100px) { .media > .win { zoom: 1; } }
+  @media (max-width: 900px) {
+    .tiles { grid-template-columns: 1fr; }
+    .media { height: 280px; }
+  }
+</style>
