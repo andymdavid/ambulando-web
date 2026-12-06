@@ -16,7 +16,7 @@
     </span>
     <button class="toggle" type="button" aria-pressed="true" data-toggle>
       <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" stroke-linejoin="round"/></svg>
-      <span>Comments</span><span class="count">3</span>
+      <span>Comments</span><span class="count" data-count>3</span>
     </button>
   </div>
 
@@ -47,17 +47,17 @@
       <p class="quote">“usually out loud”</p>
       <div class="c"><img src="/people/andy-profile-128.webp" alt="" /><div><span class="author">Andy</span><span class="when">2d</span><p>Can confirm. Pete narrates every walk.</p></div></div>
       <div class="c reply"><img src="/people/pete-profile-128.webp" alt="" /><div><span class="author">Pete</span><span class="when">2d</span><p>It's called thinking.</p></div></div>
-      <div class="actions"><span>Reply</span><span>Resolve</span></div>
+      <div class="actions"><span>Reply</span><button type="button" data-act="resolve">Resolve</button></div>
     </div>
     <div class="thread" data-for="c2">
       <p class="quote">Suggested edit: <s>sat us</s> → put us</p>
       <div class="c"><img class="agent" src="/people/rick-agent-128.png" alt="" /><div><span class="author">Rick <span class="kind">agent</span></span><span class="when">1h</span><p>“Put us” reads a little lighter. Accept?</p></div></div>
-      <div class="actions"><span>Reject</span><span class="accept">Accept</span></div>
+      <div class="actions"><button type="button" data-act="reject">Reject</button><button type="button" class="accept" data-act="accept">Accept</button></div>
     </div>
     <div class="thread" data-for="c3">
       <p class="quote">“nowhere to bring anyone else in”</p>
       <div class="c"><img src="/people/pete-profile-128.webp" alt="" /><div><span class="author">Pete</span><span class="when">3d</span><p>This is the whole reason we started. Keep it.</p></div></div>
-      <div class="actions"><span>Reply</span><span>Resolve</span></div>
+      <div class="actions"><span>Reply</span><button type="button" data-act="resolve">Resolve</button></div>
     </div>
   </div>
   </div>
@@ -85,6 +85,7 @@
       if (letter.dataset.comments !== "on" || getComputedStyle(column).display === "none") return;
       let floor = 0;
       for (const t of threads) {
+        if (t.hidden) continue;
         const anchor = document.getElementById(t.dataset.for!);
         if (!anchor) continue;
         const top = Math.max(topIn(anchor) - 10, floor);
@@ -93,7 +94,28 @@
       }
     };
 
+    // Resolve, accept and reject work: the thread leaves and the text settles. Toggling the column
+    // puts every comment back, so the demo starts over each time.
+    const count = letter.querySelector<HTMLElement>("[data-count]")!;
+    const open = () => threads.filter((t) => !t.hidden && !t.classList.contains("leaving"));
+    const reset = () => {
+      threads.forEach((t) => { t.hidden = false; t.classList.remove("leaving"); });
+      letter.querySelectorAll<HTMLElement>("#c1, #c2, #c3").forEach((a) => { a.removeAttribute("data-state"); });
+      count.textContent = String(threads.length);
+    };
+    column.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-act]");
+      const t = btn?.closest<HTMLElement>(".thread");
+      if (!btn || !t || t.classList.contains("leaving")) return;
+      const anchor = document.getElementById(t.dataset.for!);
+      anchor?.setAttribute("data-state", btn.dataset.act === "reject" ? "rejected" : btn.dataset.act === "accept" ? "accepted" : "resolved");
+      t.classList.add("leaving");
+      count.textContent = String(open().length);
+      setTimeout(() => { if (t.classList.contains("leaving")) { t.hidden = true; place(); } }, 320);
+    });
+
     toggle.addEventListener("click", () => {
+      reset();
       const on = letter.dataset.comments !== "on";
       letter.dataset.comments = on ? "on" : "off";
       toggle.setAttribute("aria-pressed", String(on));
@@ -206,6 +228,11 @@
   .change ins { text-decoration: none; }
   .letter[data-comments="on"] .change del { display: inline; color: var(--urgent); text-decoration-thickness: 1px; margin-right: 3px; }
   .letter[data-comments="on"] .change ins { color: var(--accent-soft-ink); background: var(--accent-soft); border-radius: 3px; padding: 0 2px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  /* Once a comment is dealt with, its anchor reads as plain text: resolved, accepted or rejected. */
+  .letter[data-comments="on"] mark[data-state] { background: transparent; box-shadow: none; }
+  .letter[data-comments="on"] .change[data-state] del, .letter[data-comments="on"] .change[data-state] ins { color: inherit; background: none; text-decoration: none; padding: 0; margin: 0; transition: color .3s, background-color .3s; }
+  .letter .change[data-state="accepted"] del, .letter .change[data-state="rejected"] ins { display: none; }
+  .letter .change[data-state="rejected"] del { display: inline; }
 
   .comments { position: relative; overflow: hidden; border-left: 1px solid var(--border); background: var(--chrome); }
   .letter[data-comments="off"] .comments { border-left-color: transparent; }
@@ -215,8 +242,10 @@
     background: var(--card); border: 1px solid var(--border);
     font-size: 12.5px; line-height: 1.45; color: var(--ink-2);
     display: grid; gap: 8px;
-    transition: top .3s var(--ease-out), opacity .3s;
+    transition: top .3s var(--ease-out), opacity .3s, translate .3s var(--ease-out);
   }
+  .thread.leaving { opacity: 0; translate: 12px 0; pointer-events: none; }
+  .thread[hidden] { display: none; }
   .letter[data-comments="off"] .thread { opacity: 0; }
   .quote { margin: 0; color: var(--accent-soft-ink); font-size: 12px; }
   .quote s { color: var(--ink-4); }
@@ -229,7 +258,11 @@
   .kind { font: 500 10px/1 var(--font-mono); color: var(--ink-4); font-weight: 400; margin-left: 2px; }
   .when { color: var(--ink-4); font-size: 11px; }
   .actions { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-3); }
+  .actions button { font: inherit; color: inherit; background: none; border: 0; padding: 2px 4px; margin: -2px -4px; border-radius: 4px; cursor: pointer; transition: background-color .15s, color .15s; }
+  .actions button:hover { background: var(--hover); color: var(--ink); }
+  .actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .accept { color: var(--accent-soft-ink); font-weight: 500; }
+  .actions .accept:hover { color: var(--accent-soft-ink); background: var(--accent-soft); }
 
   @media (max-width: 1000px) {
     .body, .letter[data-comments="on"] .body { grid-template-columns: 1fr 0; }
