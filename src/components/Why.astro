@@ -34,7 +34,7 @@ const principles = [
               {i === 1 && <Fragment><span class="zone"></span><span class="mark person in m1"></span><span class="mark agent in m2"></span><span class="mark person out m3"></span></Fragment>}
               {i === 2 && <span class="badge lock-badge"><Fragment set:html={lock} /></span>}
             </div>
-            {i === 0 && <Fragment><span class="tether t1"></span><span class="tether t2"></span><span class="token person k1"></span><span class="token agent k2"></span></Fragment>}
+            {i === 0 && <Fragment><span class="tether t1"></span><span class="tether t2"></span><span class="token person k1"><img src="/people/pete-profile-128.webp" alt="" /></span><span class="token agent k2"><img class="pixel" src="/people/rick-agent-128.png" alt="" /></span></Fragment>}
             {i === 1 && <Fragment><span class="tether t1"></span><span class="token agent keytok"><Fragment set:html={key} /></span></Fragment>}
             {i === 2 && <Fragment><span class="tether down"></span><span class="packet"></span></Fragment>}
             {i === 3 && <Fragment><span class="tether t1"></span><div class="plate agent ag1"><span class="glyph g1"></span></div><div class="plate agent ag2"><span class="glyph g2"></span></div></Fragment>}
@@ -127,6 +127,8 @@ const principles = [
   .token::before { content: ""; position: absolute; inset: -1.5px; border-radius: inherit; border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); background: var(--muted); transform: translateZ(-5px); }
   .token { transform: translateZ(var(--h)); }
   .token svg { position: absolute; inset: 18%; width: 64%; height: 64%; color: var(--accent); }
+  .token img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+  .token img.pixel { image-rendering: pixelated; }
 
   /* Lit: what the principle is about, in violet with a soft glow. */
   @keyframes lit {
@@ -147,8 +149,10 @@ const principles = [
   .mark { width: 15%; height: 15%; }
   .mark.in { border-color: var(--accent); background: var(--accent-soft); }
   .m1 { left: 20%; top: 24%; } .m2 { left: 20%; top: 60%; } .m3 { left: 72%; top: 42%; }
-  .s2 .t1 { left: 36%; top: 50%; }
+  .s2 .t1 { left: 36%; top: 50%; animation: reach 6s .75s var(--ease-out) infinite both; }
   .keytok { left: 27%; top: 41%; border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--glow); animation: key 6s .75s var(--ease-out) infinite both; }
+  /* The link shortens with the key, so it never shows through it. */
+  @keyframes reach { 0%, 100% { height: var(--h); } 30% { height: calc(var(--h) * .72); } 55% { height: var(--h); } }
   @keyframes key { 0%, 100% { transform: translateZ(var(--h)); } 30% { transform: translateZ(calc(var(--h) * .72)); } 55% { transform: translateZ(var(--h)); } }
   @keyframes zone { 0%, 22%, 70%, 100% { background: color-mix(in srgb, var(--accent) 7%, transparent); box-shadow: none; } 34%, 50% { background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: var(--glow); } }
 
