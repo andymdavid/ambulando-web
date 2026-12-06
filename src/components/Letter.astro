@@ -86,14 +86,21 @@
     const place = () => {
       if (letter.dataset.comments !== "on" || getComputedStyle(column).display === "none") return;
       let floor = 0;
+      const placed: [HTMLElement, number][] = [];
       for (const t of threads) {
         if (t.hidden) continue;
         const anchor = document.getElementById(t.dataset.for!);
         if (!anchor) continue;
         const top = Math.max(topIn(anchor) - 10, floor);
-        t.style.top = `${top}px`;
+        placed.push([t, top]);
         floor = top + t.offsetHeight + 12;
       }
+      if (!placed.length) return;
+      // Lift the stack towards the middle of the column, but only so far that the first card still
+      // sits beside its highlight.
+      const first = placed[0][1], height = floor - 12 - first;
+      const lift = Math.max(0, Math.min(first - (column.offsetHeight - height) / 2, placed[0][0].offsetHeight - 48));
+      for (const [t, top] of placed) t.style.top = `${top - lift}px`;
     };
 
     // Resolve, accept and reject work: the thread leaves and the text settles. Toggling the column
