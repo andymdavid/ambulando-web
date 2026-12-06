@@ -1,0 +1,107 @@
+---
+// FAQ: the practical questions left after the letter, answered before the call to start. One panel: the
+// lead on the left, the questions on the right as a hairline list that opens one answer at a time.
+const faqs = [
+  {
+    q: "Can I use Ambulando on my own?",
+    a: "Yes. You can use Ambulando to organise your own work and manage your agents without involving anyone else. When you need to collaborate, you can bring other people into a shared workspace.",
+  },
+  {
+    q: "Can I use my existing AI agents?",
+    a: "Yes. Ambulando is designed to work with different agents and models. You can connect supported agents you already use or get started with a hosted agent. Your knowledge and working history aren't tied to any one AI provider.",
+  },
+  {
+    q: "Do I need to run my own infrastructure?",
+    a: "No. We can host it for you, or you can run NStack on infrastructure you control. You don't need to manage your own server to get started.",
+  },
+  {
+    q: "How much does Ambulando cost?",
+    a: "Ambulando starts at $49.95 per month. You can purchase additional credits as your agent usage and storage needs grow.",
+    link: { label: "Learn more about pricing", href: "/pricing" },
+  },
+];
+---
+<section id="faq" class="faq panel inset" aria-labelledby="faq-title" data-reveal>
+  <p class="two-tone lead" id="faq-title"><b>Questions.</b> The short answers, before you start.</p>
+
+  <div class="list" data-faq>
+    {faqs.map((f, i) => (
+      <details name="faq" open={i === 0}>
+        <summary>
+          <span class="n">{String(i + 1).padStart(2, "0")}</span>
+          <span class="q">{f.q}</span>
+          <span class="icon" aria-hidden="true"></span>
+        </summary>
+        <div class="a">
+          <p>{f.a}</p>
+          {f.link && <a class="link" href={f.link.href}>{f.link.label} <span aria-hidden="true">→</span></a>}
+        </div>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .faq {
+    display: grid;
+    grid-template-columns: minmax(260px, 5fr) 7fr;
+    gap: clamp(32px, 5vw, 80px);
+    padding-block: clamp(48px, 7vw, 96px);
+    align-items: start;
+  }
+  .lead { max-width: 380px; position: sticky; top: 96px; }
+
+  .list { border-top: 1px solid var(--border); }
+  details { border-bottom: 1px solid var(--border); }
+
+  summary {
+    display: grid;
+    grid-template-columns: 36px 1fr 20px;
+    align-items: baseline;
+    gap: 8px;
+    padding: 22px 0;
+    cursor: pointer;
+    list-style: none;
+    color: var(--ink-2);
+    transition: color .2s;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, details[open] summary { color: var(--ink); }
+  summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+
+  .n { font: 500 12px/1 var(--font-mono); color: var(--ink-4); transition: color .2s; }
+  details[open] .n { color: var(--accent-soft-ink); }
+  .q { font-size: 18px; font-weight: 500; letter-spacing: -.01em; line-height: 1.35; }
+
+  /* A plus that turns into a minus. */
+  .icon { position: relative; width: 12px; height: 12px; align-self: center; justify-self: end; }
+  .icon::before, .icon::after { content: ""; position: absolute; left: 0; top: 5.25px; width: 12px; height: 1.5px; border-radius: 1px; background: var(--ink-3); transition: rotate .35s var(--ease-spring), background-color .2s; }
+  .icon::after { rotate: 90deg; }
+  details[open] .icon::after { rotate: 0deg; }
+  summary:hover .icon::before, summary:hover .icon::after { background: var(--ink); }
+
+  /* Answers open smoothly where the browser can animate to auto height. */
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size .4s var(--ease-out), content-visibility .4s allow-discrete;
+  }
+  details[open]::details-content { block-size: auto; }
+  @supports (interpolate-size: allow-keywords) { .faq { interpolate-size: allow-keywords; } }
+
+  .a { padding: 0 28px 24px 44px; max-width: 620px; }
+  .a p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink-3); }
+  .link { display: inline-block; margin-top: 14px; font: 500 13px/1.4 var(--font-mono); color: var(--accent-soft-ink); text-decoration: none; }
+  .link span { display: inline-block; transition: translate .3s var(--ease-spring); }
+  .link:hover span { translate: 3px 0; }
+
+  @media (max-width: 900px) {
+    .faq { grid-template-columns: 1fr; gap: 24px; }
+    .lead { position: static; }
+    .a { padding-left: 0; padding-right: 0; }
+    summary { grid-template-columns: 28px 1fr 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details::details-content, .icon::before, .icon::after { transition: none; }
+  }
+</style>
