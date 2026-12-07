@@ -16,7 +16,8 @@ one violet accent. Buttons and nav links are Geist Mono.
 
 ## Product pages (`/product/*`): the pattern
 
-Built so far: `/product/agents` (Pete + Rick) and `/product/agent-management` (Andy + Lara). Copy the structure
+Built so far: `/product/agents` (Pete + Rick), `/product/agent-management` (Andy + Lara), `/product/chief-of-staff`
+(Pete + Rick), `/product/work-management` (Andy + Lara). Alternate the pair page to page. Copy the structure
 of `src/pages/product/agent-management.astro`. Each page brief arrives with copy; use it verbatim.
 
 1. **Hero**: `product/ProductHero` (kicker, heading, text, Get started) with an isometric scene on the right.
@@ -31,6 +32,9 @@ of `src/pages/product/agent-management.astro`. Each page brief arrives with copy
 3. **Key characteristics**: a header panel (`SectionHead n="03"`) then three `product/Characteristic` cards,
    each a small piece of real UI showing one idea. Cards size with `min(Npx, calc(100% - 32px))`.
    Columns side by side share one grid so dividers line up.
+3b. **Optional editorial section** (when a brief asks for one): `product/Editorial` places two equally weighted
+   panels (`items`, art in slots `art-0` / `art-1`) between How it works and Key characteristics, and the later
+   sections renumber. Work management's types of work use `work/Plate` (a tilted dot-grid plate) for both arts.
 4. **Related**: `product/Related` with `n="04"`, a header line, and four square cards. Keep the four
    descriptions roughly equal in length.
 5. **Closing CTA**: `Start`.
