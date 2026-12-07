@@ -1,0 +1,134 @@
+---
+// The Mac app's window, at its real proportions, drawn from the lab Test app (captures in the session
+// scratchpad, lab/ch-a and th-a). Title bar with traffic lights, the place's name, the centred search and
+// the right-hand actions; the sidebar with workspace switcher, places, Solo and scopes; the inset content
+// panel. Laid out at a fixed native size and scaled to fit, so it keeps the app's shape at any width.
+// Slots: default = the panel's content; "sheet" = a sheet over the window (dims everything behind it).
+import { icons } from "./icons";
+import "../../styles/twin.css";
+
+interface Channel { name: string; sel?: boolean; unread?: boolean; }
+interface Scope { name: string; open?: boolean; channels?: Channel[]; }
+interface Props {
+  title: string;
+  workspace: { initials: string; name: string };
+  user: { name: string; img: string };
+  scopes: Scope[];
+  activity?: number;
+  bell?: number;
+  width?: number;
+  height?: number;
+  dim?: boolean;
+}
+const { title, workspace, user, scopes, activity = 0, bell = 0, width = 1200, height = 750 } = Astro.props;
+---
+<div class="aw-fit" style={`--w:${width}; --h:${height}`} data-appwin>
+  <div class="aw" style={`width:${width}px; height:${height}px`}>
+    <header class="aw-bar">
+      <span class="lights"><i></i><i></i><i></i></span>
+      <span class="place">{title}</span>
+      <span class="search"><Fragment set:html={icons.search} />Search or jump to…<span class="keys"><kbd>⌘</kbd><kbd>K</kbd></span></span>
+      <span class="acts">
+        <Fragment set:html={icons.compose} />
+        <span class="bell"><Fragment set:html={icons.bell} />{bell > 0 && <b>{bell}</b>}</span>
+        <span class="pin"><Fragment set:html={icons.pin} /></span>
+        <Fragment set:html={icons.globe} />
+      </span>
+    </header>
+
+    <nav class="aw-side">
+      <span class="ws"><span class="ini">{workspace.initials}</span>{workspace.name}<Fragment set:html={icons.updown} /></span>
+      <span class="it"><Fragment set:html={icons.home} />Home</span>
+      <span class="it"><Fragment set:html={icons.activity} />Activity{activity > 0 && <em>{activity}</em>}</span>
+      <span class="it"><Fragment set:html={icons.apps} />Apps</span>
+      <span class="lbl">Solo<Fragment set:html={icons.plus} /></span>
+      <span class="note">Your private chats with agents appear here.</span>
+      <span class="lbl">Scopes<Fragment set:html={icons.sliders} /></span>
+      {scopes.map((s) => (
+        <Fragment>
+          <span class="it scope"><Fragment set:html={icons.scope} />{s.name}<Fragment set:html={icons.down} /></span>
+          {s.open && s.channels?.map((c) => (
+            <span class={`it ch${c.sel ? " sel" : ""}`}><span class="hash">#</span>{c.name}{c.unread && <i class="dot"></i>}</span>
+          ))}
+        </Fragment>
+      ))}
+      <span class="me"><img src={user.img} alt="" />{user.name}</span>
+    </nav>
+
+    <section class="aw-panel"><slot /></section>
+
+    {Astro.slots.has("sheet") && <div class="aw-scrim" data-scrim></div>}
+    <slot name="sheet" />
+  </div>
+</div>
+
+<script>
+  // Scale each window to its container: the layout stays at native size, only the rendering scales.
+  const fit = (el: HTMLElement) => el.style.setProperty("--s", String(el.clientWidth / Number(getComputedStyle(el).getPropertyValue("--w"))));
+  const ro = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target as HTMLElement)));
+  document.querySelectorAll<HTMLElement>("[data-appwin]").forEach((el) => { fit(el); ro.observe(el); });
+</script>
+
+<style>
+  .aw-fit { position: relative; width: 100%; aspect-ratio: var(--w) / var(--h); }
+  .aw {
+    position: absolute; left: 0; top: 0;
+    transform-origin: 0 0; scale: var(--s, 1);
+    display: grid; grid-template-columns: 200px 1fr; grid-template-rows: 48px 1fr;
+    background: var(--chrome);
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--border-strong), 0 30px 70px -30px rgba(0, 0, 0, .5);
+    overflow: hidden;
+    font-size: 13.5px; line-height: 1.35; color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .aw :global(svg) { width: 17px; height: 17px; flex: none; }
+
+  /* Title bar. */
+  .aw-bar { grid-column: 1 / -1; display: grid; grid-template-columns: 200px 1fr auto; align-items: center; padding: 0 16px 0 18px; position: relative; }
+  .lights { position: absolute; left: 18px; display: flex; gap: 8px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; background: #FF5F57; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.15); }
+  .lights i:nth-child(2) { background: #FEBC2E; }
+  .lights i:nth-child(3) { background: #28C840; }
+  .place { grid-column: 1; padding-left: 78px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+  .search {
+    grid-column: 2; justify-self: center; width: 340px; height: 30px;
+    display: flex; align-items: center; gap: 8px; padding: 0 6px 0 10px;
+    border-radius: 8px; background: var(--page); box-shadow: 0 0 0 1px var(--border-strong);
+    color: var(--ink-3); font-size: 13px;
+  }
+  .search :global(svg) { width: 14px; height: 14px; }
+  .keys { margin-left: auto; display: flex; gap: 3px; }
+  kbd { font: 500 10.5px/1 var(--font-sans); padding: 3px 5px; border-radius: 4px; background: var(--muted); color: var(--ink-2); box-shadow: 0 0 0 1px var(--border); }
+  .acts { grid-column: 3; display: flex; align-items: center; gap: 22px; color: var(--ink-2); }
+  .acts :global(svg) { width: 19px; height: 19px; }
+  .bell { position: relative; display: flex; }
+  .bell b { position: absolute; right: -7px; top: -6px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px; background: #B3261E; color: #fff; font-size: 9.5px; font-weight: 600; display: grid; place-items: center; }
+  .pin { color: var(--accent); display: flex; }
+
+  /* Sidebar. */
+  .aw-side { display: flex; flex-direction: column; gap: 2px; padding: 6px 10px 12px; font-size: 13.5px; }
+  .aw-side :global(svg) { width: 15px; height: 15px; color: var(--ink-3); }
+  .ws { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 6px; margin-bottom: 10px; font-weight: 600; }
+  .ws .ini { width: 22px; height: 22px; border-radius: 6px; background: var(--selected); display: grid; place-items: center; font-size: 9.5px; font-weight: 600; color: var(--ink-2); }
+  .ws :global(svg) { margin-left: auto; }
+  .it { display: flex; align-items: center; gap: 10px; height: 28px; padding: 0 8px; border-radius: 7px; color: var(--ink); }
+  .it em { margin-left: auto; font-style: normal; font-size: 12px; font-weight: 600; color: var(--accent-soft-ink); }
+  .lbl { display: flex; align-items: center; justify-content: space-between; margin: 16px 8px 4px; font-size: 13px; font-weight: 500; color: var(--ink-3); }
+  .lbl :global(svg) { width: 14px; height: 14px; }
+  .note { padding: 0 8px; font-size: 12.5px; color: var(--ink-4); line-height: 1.4; }
+  .scope :global(svg:last-child) { width: 12px; height: 12px; margin-left: -4px; }
+  .ch { padding-left: 30px; }
+  .ch .hash { color: var(--ink-3); margin-right: -2px; }
+  .ch.sel { background: var(--selected); font-weight: 600; }
+  .dot { margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .me { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 0 6px; }
+  .me img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+
+  /* Content panel, inset from the chrome. */
+  .aw-panel { margin: 0 8px 8px 0; background: var(--page); border-radius: 10px; box-shadow: 0 0 0 1px var(--border); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+
+  /* A sheet dims the whole window behind it, as in the app. */
+  .aw-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, .18); pointer-events: none; }
+  @media (prefers-color-scheme: dark) { .aw-scrim { background: rgba(0, 0, 0, .45); } }
+</style>
