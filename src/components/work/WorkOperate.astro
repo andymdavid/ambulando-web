@@ -1,0 +1,56 @@
+---
+// Operational work: a known sequence, laid down from the start. Three steps, each with who does it (Lara or
+// Andy), joined in a line to the output. Work moves through as a dot, lighting each step in turn; a second
+// dot follows half a cycle behind, because the process repeats. Reduced motion shows the line at rest.
+import Plate from "./Plate.astro";
+import { icons } from "../twin/icons";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+// Equal-width cards, evenly spaced, 36px in from each end of the plate: centres 124px apart.
+const steps = [
+  { x: 84, label: "Gather", img: lara, agent: true },
+  { x: 208, label: "Draft", img: lara, agent: true },
+  { x: 332, label: "Review", img: andy, agent: false },
+];
+---
+<Plate>
+  <svg class="line" viewBox="0 0 540 300" fill="none">
+    <path d="M84 150 H456" />
+  </svg>
+  <span class="dot" style="--o:0s"></span>
+  <span class="dot" style="--o:-3s"></span>
+  {steps.map((s, i) => (
+    <span class="step" style={`left:${s.x}px; --i:${i}`}>
+      <img class={s.agent ? "a" : "p"} src={s.img} alt="" />{s.label}
+    </span>
+  ))}
+  <span class="out" style="left:456px; --i:3"><Fragment set:html={icons.doc} />Report</span>
+</Plate>
+
+<style>
+  /* Lifted to the cards' height so the line runs through each card's middle, not its foot. */
+  .line { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .line path { stroke: var(--ink-3); stroke-width: 1.5; }
+  .step, .out {
+    position: absolute; top: 150px; transform: translate(-50%, -50%) translateZ(14px);
+    display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 96px; gap: 7px; height: 34px; padding: 0 8px; border-radius: 9px;
+    background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13.5px; font-weight: 500; color: var(--ink); white-space: nowrap;
+  }
+  .step img { width: 16px; height: 16px; flex: none; }
+  .step img.p { border-radius: 50%; object-fit: cover; }
+  .step img.a { border-radius: 4px; image-rendering: pixelated; }
+  .out :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  /* Each card lights as a dot reaches it: a dot crosses in 2.76s (one card every .92s) and the dots are 3s apart. */
+  .step, .out { animation: lit 3s calc(var(--i) * .92s - 3.24s) infinite; }
+  @keyframes lit {
+    0%, 30%, 100% { box-shadow: 0 0 0 1px var(--border-strong); }
+    8%, 18% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 70%, transparent), 0 0 18px -4px color-mix(in srgb, var(--accent) 55%, transparent); }
+  }
+  .dot { position: absolute; top: 150px; left: 84px; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent); transform: translateZ(15px); animation: run 6s linear infinite var(--o); }
+  @keyframes run { 0% { left: 84px; opacity: 0; } 4% { opacity: 1; } 46% { left: 456px; opacity: 1; } 50%, 100% { left: 456px; opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .step, .out, .dot { animation: none; }
+    .dot { display: none; }
+  }
+</style>

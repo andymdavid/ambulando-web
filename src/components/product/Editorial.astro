@@ -1,0 +1,40 @@
+---
+// An optional editorial section for product pages: a numbered header panel, then two equally weighted panels,
+// each a larger illustration above a two-tone caption and an optional link. For contrasting two ideas (two
+// ways of working, before and after). Illustrations go in the named slots "art-0" and "art-1".
+import SectionHead from "./SectionHead.astro";
+interface Item { title: string; text: string; link?: { label: string; href: string } }
+interface Props { n: string; id: string; items: [Item, Item]; }
+const { n, id, items } = Astro.props;
+const arts = [await Astro.slots.render("art-0"), await Astro.slots.render("art-1")];
+---
+<section class="ed-wrap" aria-labelledby={id}>
+  <div class="head panel inset head-panel">
+    <SectionHead n={n} id={id}><slot /></SectionHead>
+  </div>
+  <div class="ed">
+    {items.map((it, i) => (
+      <article class="item panel" data-reveal style={`--i:${i}`}>
+        <div class="art" aria-hidden="true" set:html={arts[i]} />
+        <div class="cap">
+          <p class="two-tone small"><b>{it.title}.</b> {it.text}</p>
+          {it.link && <a class="more" href={it.link.href}>{it.link.label}<span aria-hidden="true">→</span></a>}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .ed-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+  .ed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  .item { display: flex; flex-direction: column; }
+  .art { position: relative; height: clamp(300px, 30vw, 420px); display: grid; place-items: center; overflow: hidden; }
+  .cap { display: grid; justify-items: start; gap: 14px; padding: 0 clamp(20px, 2.4vw, 36px) clamp(24px, 2.8vw, 40px); }
+  .cap .two-tone { font-size: 17px; max-width: 46ch; margin: 0; }
+  .more { display: inline-flex; gap: 8px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; transition: color .2s; }
+  .more span { transition: translate .3s var(--ease-spring); }
+  .more:hover { color: var(--ink); }
+  .more:hover span { translate: 4px 0; }
+  @media (max-width: 960px) { .ed { grid-template-columns: 1fr; } }
+</style>

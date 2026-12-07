@@ -1,4 +1,102 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Work management: how people and agents organise, plan and do work together, from exploring to delivering.
+// Same structure as the other product pages plus an editorial section (Editorial) on two types of work. Andy
+// and Lara throughout. Copy from the page brief (Dec 2026). Threads, Docs with comments, Tasks grouped by
+// status with assignees and sizes (Rock / Pebble / Sand), subtasks in task detail and Deck's Inbox are the
+// app's (lab captures and docs/task-hierarchy.md, Dec 2026).
+//
+// Claims review (to confirm before publishing):
+// - Goals: not shown. NStack carries an "Ambulando Goals" app schema, but goals aren't a core surface in the app.
+//   "Start with an outcome" is shown as a parent task with subtasks, which the app has.
+// - Workflows: nothing in the lab or NStack runs a repeatable process. The operational work illustration is
+//   conceptual (steps, who does each, an output), not a product screen; /product/workflows needs its own check.
+// - Lara writes the brief and the proposal as docs in #kestrel and is assigned tasks: assumes her runtime has
+//   those tools and access to the channel.
+// - Review: Andy comments and moves the task back to In progress himself; the app has comments and the state
+//   menu. Lara replying to a doc comment assumes she's notified of comments on her doc.
+// - Characteristic 3 shows one person and one agent (cast rule: one pair per page), not a wider team.
+// - Related: "AI chief of staff" uses the Agent management page's wording; "Multiplayer" is lengthened from
+//   the brief's so the four read evenly.
+// - Invented for the scenario: Kestrel (a new client), the pilot and its details, the Clients scope and its
+//   #kestrel and #fernhill channels.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Start from "../../components/Start.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import SectionHead from "../../components/product/SectionHead.astro";
+import Characteristic from "../../components/product/Characteristic.astro";
+import Editorial from "../../components/product/Editorial.astro";
+import Related from "../../components/product/Related.astro";
+import WorkHeroArt from "../../components/work/WorkHeroArt.astro";
+import WorkDemo from "../../components/work/WorkDemo.astro";
+import WorkExplore from "../../components/work/WorkExplore.astro";
+import WorkOperate from "../../components/work/WorkOperate.astro";
+import TraitOutcome from "../../components/work/TraitOutcome.astro";
+import TraitConnected from "../../components/work/TraitConnected.astro";
+import TraitResponsible from "../../components/work/TraitResponsible.astro";
+import { route } from "../../data/routes";
+
+const r = route("/product/work-management");
+const types: [{ title: string; text: string; link?: { label: string; href: string } }, { title: string; text: string; link?: { label: string; href: string } }] = [
+  { title: "Exploratory work", text: "You know what you want to achieve, but you're still figuring out how to get there. Explore ideas with your agents, test assumptions and develop a plan as your understanding of the problem improves." },
+  { title: "Operational work", text: "You know what needs to happen. Establish the steps, define responsibilities and work with your agents to execute the process consistently.", link: { label: "Explore workflows and automation", href: "/product/workflows" } },
+];
+const related = [
+  { title: "AI chief of staff", text: "Use agents to help you stay on top of your priorities and commitments.", href: "/product/chief-of-staff" },
+  { title: "Multiplayer", text: "Work alongside other people and their agents in shared conversations, documents and tasks.", href: "/product/multiplayer" },
+  { title: "Workflows and automation", text: "Turn repeatable work into processes your agents can help execute.", href: "/product/workflows" },
+  { title: "Artifacts", text: "Develop documents, whiteboards, reports and other working surfaces with your agents.", href: "/product/artifacts" },
+];
 ---
-<Shell path="/product/work-management" />
+<Base
+  title="Work management · Ambulando"
+  description="Start with a conversation, an idea or something you need to get done. Organise the work as it develops, with your agents helping you plan, execute and keep track of it."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Work management"
+      heading="Give your work a place to take shape."
+      text="Start with a conversation, an idea or something you need to get done. Organise the work as it develops, with your agents helping you plan, execute and keep track of it."
+    >
+      <WorkHeroArt />
+    </ProductHero>
+
+    <WorkDemo />
+
+    <Editorial n="03" id="types-title" items={types}>
+      <b>Not all work follows a plan.</b>
+      <WorkExplore slot="art-0" />
+      <WorkOperate slot="art-1" />
+    </Editorial>
+
+    <section class="traits-wrap panel inset head-panel" aria-labelledby="traits-title">
+      <SectionHead n="04" id="traits-title"><b>Organise around the work.</b></SectionHead>
+    </section>
+    <div class="traits">
+      <Characteristic i={0} title="Start with an outcome" text="Work towards something you want to achieve, even when you're still figuring out how to get there. Develop the plan with your agent as you learn more.">
+        <TraitOutcome />
+      </Characteristic>
+      <Characteristic i={1} title="Keep the work connected" text="Conversations, briefs, tasks, decisions and outputs live within the context of the work they relate to. The next conversation can build on what's already been done.">
+        <TraitConnected />
+      </Characteristic>
+      <Characteristic i={2} title="Make responsibilities clear" text="Establish what people and agents are responsible for, see where work stands and review the outcomes before deciding what happens next.">
+        <TraitResponsible />
+      </Characteristic>
+    </div>
+
+    <Related n="05" items={related}><b>Related capabilities.</b> More on working with agents, and the work around them, in Ambulando.</Related>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  .traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  @media (max-width: 960px) { .traits { grid-template-columns: 1fr; } }
+</style>

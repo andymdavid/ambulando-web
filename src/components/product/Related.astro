@@ -8,7 +8,7 @@ const { items, n } = Astro.props;
 const group = (href: string) => (href.startsWith("/infrastructure") ? "Infrastructure" : href.startsWith("/learn") ? "Learn" : "Product");
 ---
 <section class="related-wrap" aria-labelledby="related-title">
-  <div class="head panel inset">
+  <div class="head panel inset head-panel">
     <SectionHead n={n} id="related-title"><slot /></SectionHead>
   </div>
   <div class="related">
@@ -24,7 +24,6 @@ const group = (href: string) => (href.startsWith("/infrastructure") ? "Infrastru
 
 <style>
   .related-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
-  .head { padding-block: clamp(48px, 6vw, 80px) clamp(32px, 4vw, 48px); }
   .related { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
   .card {
     aspect-ratio: 1;

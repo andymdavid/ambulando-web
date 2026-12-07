@@ -1,0 +1,72 @@
+---
+// Exploratory work: from a conversation towards an outcome that's known from the start (faint until reached).
+// Paths branch and are drawn in turn: one is dropped early, one leads to research, one goes further and is
+// dropped, and the last becomes a brief that reaches the outcome. Loops; reduced motion shows the end state.
+import Plate from "./Plate.astro";
+import { icons } from "../twin/icons";
+const andy = "/people/andy-profile-128.webp";
+---
+<Plate>
+  <svg class="paths" viewBox="0 0 540 300" fill="none"><g transform="translate(30 0)">
+    <path class="p a" pathLength="1" d="M70 150 C120 150 130 62 190 62" />
+    <path class="p b" pathLength="1" d="M70 150 L200 150" />
+    <path class="p c" pathLength="1" d="M200 150 C250 150 250 236 300 236" />
+    <path class="p d" pathLength="1" d="M200 150 C250 150 262 96 322 96 C372 96 380 150 418 150" />
+    <g class="x xa"><circle cx="190" cy="62" r="7" /><path d="M187 59l6 6M193 59l-6 6" /></g>
+    <g class="x xc"><circle cx="300" cy="236" r="7" /><path d="M297 233l6 6M303 233l-6 6" /></g>
+  </g></svg>
+  <span class="node start" style="left:100px; top:150px"><img src={andy} alt="" />Conversation</span>
+  <span class="node res" style="left:230px; top:150px"><Fragment set:html={icons.doc} />Research</span>
+  <span class="node brief" style="left:352px; top:96px"><Fragment set:html={icons.doc} />Brief</span>
+  <span class="node goal" style="left:448px; top:150px"><Fragment set:html={icons.task} />Outcome</span>
+</Plate>
+
+<style>
+  /* Lifted to the cards' height so the paths meet each card in its middle, not at its foot. */
+  .paths { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: translateZ(14px); }
+  .p { stroke: var(--ink-3); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: 10s var(--ease-out) infinite; }
+  .a { animation-name: draw-a; }
+  .b { animation-name: draw-b; }
+  .c { animation-name: draw-c; }
+  .d { stroke: var(--accent); stroke-width: 2; animation-name: draw-d; }
+  .x { fill: var(--page); stroke: var(--ink-4); stroke-width: 1.2; stroke-linecap: round; opacity: 0; animation: 10s infinite; }
+  .xa { animation-name: x-a; }
+  .xc { animation-name: x-c; }
+
+  .node {
+    position: absolute; transform: translate(-50%, -50%) translateZ(14px);
+    display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border-radius: 9px;
+    background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13.5px; font-weight: 500; color: var(--ink); white-space: nowrap;
+    animation: 10s var(--ease-out) infinite;
+  }
+  .node :global(svg) { width: 14px; height: 14px; color: var(--ink-3); flex: none; }
+  .node img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
+  .res { animation-name: pop-res; }
+  .brief { animation-name: pop-brief; }
+  .brief :global(svg) { color: var(--accent); }
+  .goal { box-shadow: 0 0 0 1px var(--border-strong); background: transparent; border: 1px dashed var(--ink-4); box-shadow: none; color: var(--ink-3); animation-name: reach; }
+
+  /* One 10s cycle: a tries and stops, b finds research, c goes further and stops, d becomes the brief and arrives. */
+  @keyframes draw-a { 0% { stroke-dashoffset: 1; opacity: 1; } 14% { stroke-dashoffset: 0; opacity: 1; } 22%, 92% { stroke-dashoffset: 0; opacity: .3; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes x-a { 0%, 14% { opacity: 0; } 18%, 92% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes draw-b { 0%, 16% { stroke-dashoffset: 1; opacity: 1; } 28%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes pop-res { 0%, 26% { opacity: 0; scale: .9; } 31%, 92% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
+  @keyframes draw-c { 0%, 32% { stroke-dashoffset: 1; opacity: 1; } 44% { stroke-dashoffset: 0; opacity: 1; } 52%, 92% { stroke-dashoffset: 0; opacity: .3; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes x-c { 0%, 44% { opacity: 0; } 48%, 92% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes draw-d { 0%, 50% { stroke-dashoffset: 1; opacity: 1; } 70%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes pop-brief { 0%, 58% { opacity: 0; scale: .9; } 63%, 92% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
+  @keyframes reach {
+    0%, 69% { color: var(--ink-3); border-color: var(--ink-4); background: transparent; box-shadow: none; }
+    74%, 92% { color: var(--ink); border-color: transparent; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -4px color-mix(in srgb, var(--accent) 50%, transparent); }
+    100% { color: var(--ink-3); border-color: var(--ink-4); background: transparent; box-shadow: none; }
+  }
+  .goal :global(svg) { color: currentColor; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .p, .x, .node { animation: none; }
+    .p { stroke-dashoffset: 0; }
+    .a, .c { opacity: .3; }
+    .x { opacity: 1; }
+    .goal { color: var(--ink); border-color: transparent; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+  }
+</style>

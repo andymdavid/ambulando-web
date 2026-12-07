@@ -1,0 +1,202 @@
+---
+// Work management, 02 How it works: Andy and Lara turn a new client's request into a proposal, in #kestrel.
+// Seven beats over four steps: Explore (Andy talks the opportunity through; Lara asks what they don't know yet;
+// Andy answers), Define (the brief: outcome, decisions, open questions, next steps), Execute (Tasks grouped by
+// status, with assignees and sizes; Lara's draft moves to Review), Review (Andy comments on the proposal and
+// sends it back to In progress). Thread, Docs with comments and Tasks are the app's (lab captures, Dec 2026).
+import StepDemo from "../product/StepDemo.astro";
+import AppWindow from "../twin/AppWindow.astro";
+import { icons } from "../twin/icons";
+
+const steps = [
+  { title: "Explore", text: "Talk through the opportunity with your agent, considering the requirements and identifying what you still need to understand." },
+  { title: "Define", text: "Develop a brief that captures the desired outcome, decisions and next steps." },
+  { title: "Execute", text: "Break the work into tasks and establish who is responsible for each. People and agents contribute to the work within their permissions." },
+  { title: "Review", text: "Inspect the completed work, provide feedback and decide whether it's ready or needs further attention." },
+];
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+---
+<StepDemo n="02" id="work-demo-title" steps={steps} beats={[4200, 3400, 4400, 3200, 3200, 3400, 3400]} rail={[0, 0, 1, 2, 2, 3, 3]} still={2}>
+  <b>You don't need the whole plan to get started.</b> Sometimes you know exactly what needs to happen. Other times, you need to explore a problem before you can decide how to approach it.
+  <p slot="more">Work through it with your agent, capture what you've agreed, and give the work enough structure to move forward.</p>
+
+  <div slot="app">
+    <AppWindow
+      title="Chat"
+      workspace={{ initials: "OS", name: "Other Stuff" }}
+      user={{ name: "Andy David", img: andy }}
+      activity={1}
+      solo={[{ name: "Lara", img: lara, agent: true }, { name: "Notes to self", icon: "note" }]}
+      scopes={[
+        { name: "Clients", open: true, channels: [{ name: "general" }, { name: "kestrel", sel: true }, { name: "fernhill" }] },
+        { name: "Ambulando" },
+      ]}
+    >
+      <Fragment slot="title"><span class="t-chat">Chat</span><span class="t-docs">Docs</span><span class="t-tasks">Tasks</span></Fragment>
+
+      <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb">Clients <i>/</i> <b># kestrel</b></span><Fragment set:html={icons.refresh} /></div>
+      <div class="tw-tabs"><span>Deck</span><span class="tw-tab chat">Chat</span><span class="tw-tab tasks">Tasks</span><span class="tw-tab docs">Docs</span><span>Files</span></div>
+
+      <div class="tw-views">
+        <!-- Explore: the thread where the work starts. -->
+        <div class="tw-view v-chat">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Kestrel enquiry</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>Today</span></div>
+            <div class="tw-m">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">10:02 am</span><p><span class="tw-at">@Lara</span> Kestrel want help getting their ops team working with agents. They'd like a proposal by the end of the month. Can you help me think it through?</p></div>
+            </div>
+            <div class="tw-m" data-at="0">
+              <img class="agent" src={lara} alt="" />
+              <div><span class="tw-n">Lara</span><span class="tw-tm">10:03 am</span><p>Happy to. What I'd want to know first: how big is the team, what do they use today, and are they after training or a working pilot?</p></div>
+            </div>
+            <div class="tw-m" data-at="1">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">10:06 am</span><p>Twelve people, mostly spreadsheets and email. A pilot, I think, starting with their weekly reporting.</p></div>
+            </div>
+            <div class="tw-m" data-at="1">
+              <img class="agent" src={lara} alt="" />
+              <div><span class="tw-n">Lara</span><span class="tw-tm">10:07 am</span><p>Then I'll write up a brief with what we've agreed and what's still open.</p></div>
+            </div>
+          </div>
+          <div class="tw-composer"><span class="tw-ph">Reply</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
+        </div>
+
+        <!-- Define: the brief. -->
+        <div class="tw-view v-brief">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Kestrel brief</b><span class="tw-sub">Docs</span>
+            <span class="tw-v-acts"><span class="tw-faces"><img class="agent" src={lara} alt="" /></span><span class="tw-btn">Edit</span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-page brief">
+            <h4>Kestrel brief</h4>
+            <span class="tw-by"><img class="agent" src={lara} alt="" />Lara · 10:12 am</span>
+            <div class="sec" style="--d:0"><h5>Outcome</h5><p>Kestrel's ops team using agents for their weekly reporting within six weeks.</p></div>
+            <div class="sec" style="--d:1"><h5>Decided</h5><ul><li>A six-week pilot, not a workshop.</li><li>Start with weekly reporting.</li></ul></div>
+            <div class="sec" style="--d:2"><h5>Still open</h5><ul><li>Who owns the pilot at Kestrel?</li><li>Budget range.</li></ul></div>
+            <div class="sec" style="--d:3"><h5>Next steps</h5><ul><li>Draft the proposal</li><li>Price the pilot</li><li>Collect two case studies</li></ul></div>
+          </div>
+        </div>
+
+        <!-- Execute: Tasks in #kestrel, grouped by status. -->
+        <div class="tw-view v-tasks">
+          <div class="tlist">
+            <div class="thead"><span>Task</span><span>Assignee</span><span>Size</span></div>
+            <div class="tw-tgroup"><span class="tw-si ready"></span>Ready<em>1</em></div>
+            <div class="tw-trow"><span>Ask Kestrel who owns the pilot</span><span class="a"><img class="p" src={andy} alt="" />Andy</span><span class="sz sand">Sand</span></div>
+            <div class="tw-tgroup"><span class="tw-si progress"></span>In progress<em><span class="b3">2</span><span class="b4">1</span></em></div>
+            <div class="tw-trow"><span>Price the pilot</span><span class="a"><img class="p" src={andy} alt="" />Andy</span><span class="sz">Pebble</span></div>
+            <div class="tw-trow draft-a"><span>Draft the proposal</span><span class="a"><img src={lara} alt="" />Lara</span><span class="sz rock">Rock</span></div>
+            <div class="tw-tgroup g-review"><span class="tw-si review"></span>Review<em>1</em></div>
+            <div class="tw-trow draft-b"><span>Draft the proposal</span><span class="a"><img src={lara} alt="" />Lara</span><span class="sz rock">Rock</span></div>
+            <div class="tw-tgroup"><span class="tw-si done"></span>Done<em>1</em></div>
+            <div class="tw-trow done"><span>Collect two case studies</span><span class="a"><img src={lara} alt="" />Lara</span><span class="sz sand">Sand</span></div>
+          </div>
+        </div>
+
+        <!-- Review: the proposal, Andy's comment, then back to In progress. -->
+        <div class="tw-view v-doc">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Kestrel proposal</b><span class="tw-sub">Docs</span>
+            <span class="tw-v-acts">
+              <span class="task-state"><span class="r"><span class="tw-si review"></span>Review</span><span class="p"><span class="tw-si progress"></span>In progress</span></span>
+              <span class="tw-faces"><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} />
+            </span>
+          </div>
+          <div class="doc-body">
+            <div class="tw-page">
+              <h4>Kestrel proposal</h4>
+              <span class="tw-by"><img class="agent" src={lara} alt="" />Lara · 3:40 pm</span>
+              <h5>Pricing</h5>
+              <p><mark>A fixed fee for the six-week pilot, with an optional second phase.</mark></p>
+              <span class="lns"><span class="ln" style="--w:90%"></span><span class="ln" style="--w:64%"></span></span>
+              <h5>What your team gets</h5>
+              <span class="lns"><span class="ln" style="--w:96%"></span><span class="ln" style="--w:88%"></span><span class="ln" style="--w:72%"></span></span>
+            </div>
+            <aside class="comment">
+              <div class="cm"><img src={andy} alt="" /><div><b>Andy</b><span>4:05 pm</span><p>Lead with what the team gets. Move pricing to the end.</p></div></div>
+              <div class="cm reply"><img class="agent" src={lara} alt="" /><div><b>Lara</b><span>4:06 pm</span><p>Will do.</p></div></div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </AppWindow>
+  </div>
+</StepDemo>
+
+<style>
+  /* Which view, tab and title are current at each beat. */
+  :global(.demo[data-step="0"]) .v-chat, :global(.demo[data-step="1"]) .v-chat, :global(.demo[data-step="2"]) .v-brief,
+  :global(.demo[data-step="3"]) .v-tasks, :global(.demo[data-step="4"]) .v-tasks,
+  :global(.demo[data-step="5"]) .v-doc, :global(.demo[data-step="6"]) .v-doc { opacity: 1; translate: 0 0; pointer-events: auto; }
+  :global(.demo[data-step="0"]) .tw-tab.chat, :global(.demo[data-step="1"]) .tw-tab.chat, :global(.demo[data-step="2"]) .tw-tab.docs,
+  :global(.demo[data-step="3"]) .tw-tab.tasks, :global(.demo[data-step="4"]) .tw-tab.tasks,
+  :global(.demo[data-step="5"]) .tw-tab.docs, :global(.demo[data-step="6"]) .tw-tab.docs { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .t-docs, .t-tasks { display: none; }
+  :global(.demo[data-step="2"]) .t-docs, :global(.demo[data-step="5"]) .t-docs, :global(.demo[data-step="6"]) .t-docs { display: inline; }
+  :global(.demo[data-step="3"]) .t-tasks, :global(.demo[data-step="4"]) .t-tasks { display: inline; }
+  :global(.demo[data-step="2"]) .t-chat, :global(.demo[data-step="3"]) .t-chat, :global(.demo[data-step="4"]) .t-chat,
+  :global(.demo[data-step="5"]) .t-chat, :global(.demo[data-step="6"]) .t-chat { display: none; }
+
+  /* Explore: replies arrive in turn; the newest stays in view. */
+  .thread { justify-content: flex-end; }
+  .tw-m img.agent { border-radius: 9px; image-rendering: pixelated; }
+  :global(.demo[data-step="0"]) [data-at="1"] { display: none; }
+  :global(.demo[data-step="0"]) [data-at="0"], :global(.demo[data-step="1"]) [data-at="1"] { animation: arrive .5s .4s var(--ease-out) both; }
+  :global(.demo[data-step="1"]) [data-at="1"] + [data-at="1"] { animation-delay: 1.6s; }
+  @keyframes arrive { from { opacity: 0; translate: 0 10px; } }
+
+  /* Define: the brief's sections fill in. */
+  .brief { padding-top: 26px; }
+  .brief h5 { margin-top: 16px; }
+  .brief ul { margin: 0; padding-left: 20px; }
+  :global(.demo[data-step="2"]) .sec { animation: arrive .5s var(--ease-out) both; animation-delay: calc(.3s + var(--d) * .7s); }
+
+  /* Execute: Tasks with assignees and sizes; Lara's draft moves from In progress to Review. */
+  .tlist { flex: 1; min-height: 0; overflow: hidden; padding-top: 6px; }
+  .thead, .tlist .tw-trow { grid-template-columns: 1fr 130px 100px; }
+  .thead { display: grid; gap: 12px; height: 34px; align-items: center; padding: 0 16px 0 40px; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--ink-3); }
+  .tlist .tw-tgroup { padding-left: 18px; }
+  .tlist .a img.p { border-radius: 50%; object-fit: cover; image-rendering: auto; }
+  .sz { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); }
+  .sz::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+  .sz.rock { color: #B4532A; }
+  .sz.rock::before { width: 8px; height: 8px; background: #B4532A; }
+  .sz.sand::before { width: 3px; height: 3px; }
+  .b4, .draft-b, .g-review { display: none; }
+  :global(.demo[data-step="4"]) .g-review { display: flex; }
+  :global(.demo[data-step="4"]) .b3, :global(.demo[data-step="4"]) .draft-a { display: none; }
+  :global(.demo[data-step="4"]) .b4 { display: inline; }
+  :global(.demo[data-step="4"]) .draft-b { display: grid; animation: land 1.6s .2s var(--ease-out) both; }
+  @keyframes land { from { opacity: 0; background: var(--accent-soft); } 30% { opacity: 1; background: var(--accent-soft); } }
+
+  /* Review: comments beside the proposal; the task goes back to In progress. */
+  .doc-body { flex: 1; display: grid; grid-template-columns: 1fr 260px; min-height: 0; }
+  .doc-body .tw-page { width: auto; margin: 0; padding: 30px 40px 30px 90px; }
+  .tw-page mark { background: color-mix(in srgb, #F5C542 30%, transparent); color: inherit; border-radius: 3px; box-shadow: 0 2px 0 color-mix(in srgb, #E0A800 70%, transparent); }
+  .lns { display: grid; gap: 9px; margin-top: 10px; }
+  .ln { display: block; height: 7px; width: var(--w); border-radius: 4px; background: var(--muted); }
+  .comment { border-left: 1px solid var(--border); background: var(--chrome); padding: 92px 14px 14px; display: grid; align-content: start; gap: 8px; }
+  .cm { display: flex; gap: 8px; padding: 10px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--border); font-size: 12.5px; line-height: 1.45; opacity: 0; translate: 8px 0; transition: opacity .4s, translate .5s var(--ease-out); }
+  .cm.reply { margin-left: 18px; }
+  :global(.demo[data-step="5"]) .cm:not(.reply), :global(.demo[data-step="6"]) .cm { opacity: 1; translate: 0 0; }
+  .cm img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; }
+  .cm img.agent { border-radius: 5px; image-rendering: pixelated; }
+  .cm b { font-weight: 600; margin-right: 6px; }
+  .cm span { font-size: 11px; color: var(--ink-4); }
+  .cm p { margin: 2px 0 0; color: var(--ink-2); }
+  .task-state { position: relative; display: inline-grid; height: 28px; }
+  .task-state > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border-radius: 7px; box-shadow: 0 0 0 1px var(--border-strong); font-size: 12.5px; color: var(--ink); transition: opacity .35s, scale .35s var(--ease-spring); }
+  .task-state .p { opacity: 0; scale: .9; }
+  :global(.demo[data-step="6"]) .task-state .r { opacity: 0; scale: .9; }
+  :global(.demo[data-step="6"]) .task-state .p { opacity: 1; scale: 1; background: color-mix(in srgb, #FB923C 14%, transparent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-at], .sec, .draft-b, .cm, .task-state > span { animation: none !important; transition: none !important; }
+  }
+</style>

@@ -39,6 +39,10 @@ img { display: block; max-width: 100%; }
 /* Shared horizontal inset for text inside panels. */
 .inset { padding-inline: clamp(20px, 4.4vw, 64px); }
 
+/* A section's title panel (homepage Why Ambulando, product pages' numbered heads): text centred vertically,
+   the same height everywhere for a one-line title. */
+.head-panel { padding-block: clamp(28px, 5vh, 56px); }
+
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;

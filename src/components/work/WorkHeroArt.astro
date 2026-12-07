@@ -1,0 +1,70 @@
+---
+// Work management hero: one piece of work taking shape. The app lies flat on the #kestrel conversation where
+// it started; above it three cards step up as the work develops: the brief (lowest), the tasks it produced and
+// the finished proposal (highest, lit). Same camera and simplified window as the other product heroes, with
+// Andy and Lara.
+import MiniWindow from "../twin/MiniWindow.astro";
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <MiniWindow place="Chat" scope="Clients" agent={{ name: "Lara", img: lara }} channels={["general", "kestrel", "fernhill"]} selected="kestrel">
+      <div class="th"><b># kestrel</b></div>
+    </MiniWindow>
+
+    <div class="float card f-brief">
+      <span class="col"><Fragment set:html={icons.doc} />Kestrel brief</span>
+      <span class="ln" style="--w:92%"></span><span class="ln" style="--w:70%"></span>
+    </div>
+    <div class="float card f-tasks">
+      <div class="row"><span class="tw-si done"></span>Collect case studies<img class="a" src={lara} alt="" /></div>
+      <div class="row"><span class="tw-si progress"></span>Price the pilot<img class="p" src={andy} alt="" /></div>
+    </div>
+    <div class="float card f-out">
+      <span class="col"><Fragment set:html={icons.doc} />Kestrel proposal</span>
+      <div class="row"><span class="tw-si review"></span><span>Ready for Andy to review</span></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .iso {
+    position: relative;
+    width: 540px;
+    height: 380px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
+    transform-style: preserve-3d;
+  }
+  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+
+  .th { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--ink-2); }
+  .th i { font-style: normal; color: var(--ink-4); }
+  .th b { font-weight: 600; color: var(--ink); }
+
+  /* Three cards, stepping up as the work takes shape: brief, tasks, proposal. */
+  .float { position: absolute; transform: translateZ(var(--z)); }
+  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 7px; }
+  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+  .col :global(svg) { color: var(--accent); width: 14px; height: 14px; }
+  .ln { display: block; height: 5px; width: var(--w); border-radius: 3px; background: var(--muted); }
+  .row { display: flex; align-items: center; gap: 8px; color: var(--ink); }
+  .row img { margin-left: auto; width: 16px; height: 16px; flex: none; }
+  .row img.p { border-radius: 50%; object-fit: cover; }
+  .row img.a { border-radius: 4px; image-rendering: pixelated; }
+  .row span:last-child { color: var(--ink-2); }
+  .f-brief { left: 226px; top: 274px; --z: 18px; }
+  .f-tasks { left: 226px; top: 176px; --z: 38px; }
+  .f-out { left: 226px; top: 78px; --z: 58px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
+
+  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+
+  @media (max-width: 1280px) { .iso { --k: .86; } }
+  @media (max-width: 960px) { .iso { --k: .8; } }
+  @media (max-width: 560px) { .iso { --k: .56; } }
+  @media (prefers-reduced-motion: reduce) { .f-out { animation: none; } }
+</style>
