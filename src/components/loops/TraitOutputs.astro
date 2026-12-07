@@ -1,42 +1,46 @@
 ---
-// Retain oversight: each month's report stays in #kestrel's Docs, with the task that tracks it. December's is in
-// Review, so it's in Andy's Needs you.
+// Retain oversight: what the Loop has found stays in Pipeline, the studio's app, with each firm's stage. This
+// week's strong fit is waiting on Andy, so the review task is in his Needs you.
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
 const rows = [
-  { m: "December", s: "review", st: "Review", hi: true },
-  { m: "November", s: "done", st: "Done" },
-  { m: "October", s: "done", st: "Done" },
+  { f: "Halden & Moore", w: "Found 7 December", st: "Qualified", c: "q", hi: true },
+  { f: "Ashby Partners", w: "Found 30 November", st: "Pursuing", c: "p" },
+  { f: "Linfield Tax", w: "Found 23 November", st: "Not a fit", c: "n" },
 ];
 ---
 <div class="wrap">
   <div class="card">
-    <div class="hd"><Fragment set:html={icons.doc} /><b># kestrel</b><span>Docs</span></div>
+    <div class="hd"><span class="ic"><Fragment set:html={icons.apps} /></span><b>Pipeline</b><span># new-business</span></div>
     {rows.map((r) => (
       <div class={`r${r.hi ? " hi" : ""}`}>
         <span class="lm"><Fragment set:html={icons.loop} /></span>
-        <span class="t">{r.m} progress report<small>From Monthly progress report</small></span>
-        <span class={`tw-st ${r.s}`}><span class={`tw-si ${r.s}`}></span>{r.st}</span>
+        <span class="t">{r.f}<small>{r.w}</small></span>
+        <span class={`stg ${r.c}`}>{r.st}</span>
       </div>
     ))}
   </div>
-  <div class="needs"><span class="lbl">Needs you</span>December's report, in Review</div>
+  <div class="needs"><span class="lbl">Needs you</span>This week's strong fits, in Review</div>
 </div>
 
 <style>
   .wrap { width: min(340px, calc(100% - 32px)); display: grid; gap: 8px; font-size: 12.5px; }
   .card { border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); padding: 12px 14px 4px; }
   .hd { display: flex; align-items: center; gap: 7px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-  .hd :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .ic { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 12px; height: 12px; color: var(--accent-soft-ink); }
   .hd b { font-weight: 600; }
-  .hd > span { margin-left: auto; font-size: 11.5px; color: var(--ink-3); }
+  .hd > span:last-child { margin-left: auto; font-size: 11.5px; color: var(--ink-3); }
   .r { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
   .r:last-child { border-bottom: 0; }
   .lm { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--accent-soft); flex: none; }
   .lm :global(svg) { width: 12px; height: 12px; color: var(--accent-soft-ink); }
   .t { flex: 1; font-weight: 500; color: var(--ink); }
   .t small { display: block; font-size: 11px; font-weight: 400; color: var(--ink-3); }
-  .tw-st { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; }
+  .stg { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+  .stg.q { background: color-mix(in srgb, #34D399 16%, transparent); color: #2FB585; }
+  .stg.p { background: var(--accent-soft); color: var(--accent-soft-ink); }
+  .stg.n { background: var(--muted); color: var(--ink-3); }
   .r.hi { margin: 0 -8px; padding-inline: 8px; border-radius: 8px; background: var(--accent-soft); border-bottom-color: transparent; }
   .needs { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border); color: var(--ink-2); font-size: 12px; }
   .needs .lbl { font-weight: 600; color: var(--urgent); white-space: nowrap; }

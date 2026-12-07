@@ -1,15 +1,15 @@
 ---
-// Agents for judgement: Lara (Andy's agent) reading around the report rather than down a sequence. Three
-// sources on the left light in no fixed order; one shows something significant (reporting time down 40%); then
-// her commentary on the right explains it. Laid out on a 40px margin with equal gaps: sources, Lara, commentary.
+// Agents for judgement: Lara (Andy's agent) researching a prospective client rather than following a sequence.
+// Three sources on the left light in no fixed order; one shows something significant (they're hiring an operations
+// lead); then her assessment on the right says why they fit and how to approach them. Laid out on a 40px margin with equal gaps: sources, Lara, commentary.
 import Plate from "../product/Plate.astro";
 import { icons } from "../twin/icons";
 const lara = "/people/lara-agent-128.png";
-// Sources: 132 wide from x 40 (centre 106), at y 74 / 130 / 186. Lara at x 236. Commentary: 136 wide to x 440 (centre 372).
+// Sources: 132 wide from x 40 (centre 106), at y 74 / 130 / 186. Lara at x 236. Assessment: 136 wide to x 440 (centre 372).
 const src = [
-  { id: "s0", y: 74, icon: "task", t: "Task activity" },
-  { id: "s1", y: 130, icon: "apps", t: "Timesheets", sig: true },
-  { id: "s2", y: 186, icon: "doc", t: "Last month" },
+  { id: "s0", y: 74, icon: "globe", t: "Their website" },
+  { id: "s1", y: 130, icon: "doc", t: "Job posts", sig: true },
+  { id: "s2", y: 186, icon: "doc", t: "Client profile" },
 ] as const;
 ---
 <Plate w={480} h={260}>
@@ -17,9 +17,9 @@ const src = [
     <path class="l l0" d="M172 74 L220 122" /><path class="l l1" d="M172 130 H220" /><path class="l l2" d="M172 186 L220 138" />
     <path class="lo" d="M252 130 H304" />
   </svg>
-  {src.map((s) => <span class={`src ${s.id}`} style={`top:${s.y}px`}><Fragment set:html={icons[s.icon]} />{s.t}{s.sig && <em class="flag">−40%</em>}</span>)}
+  {src.map((s) => <span class={`src ${s.id}`} style={`top:${s.y}px`}><Fragment set:html={icons[s.icon]} />{s.t}{s.sig && <em class="flag">Ops lead</em>}</span>)}
   <span class="me"><img src={lara} alt="" /><small>Lara</small></span>
-  <span class="note"><b>Commentary</b>Reporting time fell 40% after the new template.</span>
+  <span class="note"><b>Strong fit</b>Hiring an ops lead. Open with Kestrel's pilot.</span>
 </Plate>
 
 <style>
@@ -30,7 +30,7 @@ const src = [
   .src { position: absolute; left: 106px; transform: translate(-50%, -50%) translateZ(14px); box-sizing: border-box; width: 132px; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 8px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 11.5px; font-weight: 500; color: var(--ink); white-space: nowrap; animation: 9s infinite; }
   .src :global(svg) { width: 13px; height: 13px; color: var(--ink-3); flex: none; }
   .s0 { animation-name: sr-0; } .s1 { animation-name: sr-1; } .s2 { animation-name: sr-2; }
-  /* Not in order: last month, task activity, then timesheets, where the change is. */
+  /* Not in order: the profile, their website, then the job posts, where the signal is. */
   @keyframes sr-2 { 0%, 4%, 16%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 6%, 14% { box-shadow: 0 0 0 1px var(--accent); } }
   @keyframes sr-0 { 0%, 16%, 28%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 18%, 26% { box-shadow: 0 0 0 1px var(--accent); } }
   @keyframes sr-1 { 0%, 28%, 52%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 30%, 50% { box-shadow: 0 0 0 1px var(--accent), 0 0 16px -4px color-mix(in srgb, var(--accent) 55%, transparent); } }

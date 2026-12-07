@@ -1,8 +1,8 @@
 ---
-// Loops hero: a conversation becoming a Loop. The app lies flat on #kestrel; above it three cards step up: the
-// first report, worked out with Lara in conversation (lowest), the Loop it became (code gathers and calculates the figures,
-// Lara writes the commentary, Andy reviews; lit, a pass running down it), and this month's report, ready for
-// Andy (highest). Same camera and simplified window as the other product heroes, with Andy and Lara.
+// Loops hero: a conversation becoming a Loop. The app lies flat on #new-business; above it three cards step up:
+// the ideal client profile, worked out with Lara (lowest), the Loop it became (code collects new firms, Lara
+// researches and qualifies them, Andy decides; lit, a pass running down it), and this week's strong fits in
+// Pipeline, the studio's own app, ready for Andy (highest). Same camera and simplified window as the other product heroes, with Andy and Lara.
 import MiniWindow from "../twin/MiniWindow.astro";
 import LoopCard from "./LoopCard.astro";
 import { icons } from "../twin/icons";
@@ -12,23 +12,23 @@ const lara = "/people/lara-agent-128.png";
 ---
 <div class="scene" aria-hidden="true">
   <div class="iso">
-    <MiniWindow place="Chat" scope="Clients" agent={{ name: "Lara", img: lara }} channels={["general", "kestrel", "fernhill"]} selected="kestrel">
-      <div class="th"><b># kestrel</b></div>
+    <MiniWindow place="Chat" scope="Studio" agent={{ name: "Lara", img: lara }} channels={["general", "new-business"]} selected="new-business">
+      <div class="th"><b># new-business</b></div>
     </MiniWindow>
 
     <div class="float card f-conv">
-      <span class="col"><Fragment set:html={icons.chat} />First progress report<em>October</em></span>
+      <span class="col"><Fragment set:html={icons.doc} />Ideal client profile<em>November</em></span>
       <span class="pair"><img class="p" src={andy} alt="" /><img class="a" src={lara} alt="" />Worked out with Lara</span>
     </div>
     <div class="float f-loop">
-      <LoopCard name="Monthly progress report" width={244} compact lit run steps={[
-        { kind: "code", label: "Gather and calculate the figures" },
-        { kind: "agent", label: "Write the commentary", img: lara },
-        { kind: "person", label: "Review before it's sent", img: andy },
+      <LoopCard name="New business" meta="Each week" width={244} compact lit run steps={[
+        { kind: "code", label: "Collect new firms" },
+        { kind: "agent", label: "Research and qualify", img: lara },
+        { kind: "person", label: "Decide who to pursue", img: andy },
       ]} />
     </div>
     <div class="float card f-out">
-      <span class="col"><Fragment set:html={icons.doc} />December progress report</span>
+      <span class="col"><Fragment set:html={icons.apps} />Pipeline<em>2 strong fits</em></span>
       <span class="pair"><span class="tw-si review"></span>Ready for Andy to review</span>
     </div>
   </div>
@@ -49,7 +49,7 @@ const lara = "/people/lara-agent-128.png";
   .th { display: flex; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); }
   .th b { font-weight: 600; }
 
-  /* Three cards stepping up: the conversation, the Loop, the latest output. */
+  /* Three cards stepping up: the profile, the Loop, this week's results. */
   .float { position: absolute; left: 226px; transform: translateZ(var(--z)); }
   .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
   .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }

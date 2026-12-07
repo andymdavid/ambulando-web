@@ -1,6 +1,6 @@
 ---
-// Keep your processes connected to your work: the Loop draws on what's already in #kestrel (the brief, the
-// channel's tasks, the Timesheets app's records) rather than a copy kept for it.
+// Keep your processes connected to your work: the Loop draws on what's already in #new-business (the ideal client
+// profile, past proposals, Pipeline's records) rather than a copy kept for it.
 import LoopCard from "./LoopCard.astro";
 import { icons } from "../twin/icons";
 const andy = "/people/andy-profile-128.webp";
@@ -8,15 +8,15 @@ const lara = "/people/lara-agent-128.png";
 ---
 <div class="wrap">
   <div class="ins">
-    <span class="in"><Fragment set:html={icons.doc} />Kestrel brief</span>
-    <span class="in"><span class="tw-si done"></span>#kestrel tasks</span>
-    <span class="in"><Fragment set:html={icons.apps} />Timesheets</span>
+    <span class="in"><Fragment set:html={icons.doc} />Client profile</span>
+    <span class="in"><Fragment set:html={icons.doc} />Proposals</span>
+    <span class="in"><Fragment set:html={icons.apps} />Pipeline</span>
   </div>
   <span class="arrow" aria-hidden="true"></span>
-  <LoopCard name="Monthly progress report" width={300} compact steps={[
-    { kind: "code", label: "Gather tasks and timesheets" },
-    { kind: "agent", label: "Write the commentary", img: lara },
-    { kind: "person", label: "Review before it's sent", img: andy },
+  <LoopCard name="New business" meta="Each week" width={300} compact steps={[
+    { kind: "code", label: "Collect new firms, remove duplicates" },
+    { kind: "agent", label: "Research, qualify and draft", img: lara },
+    { kind: "person", label: "Decide who to pursue", img: andy },
   ]} />
 </div>
 

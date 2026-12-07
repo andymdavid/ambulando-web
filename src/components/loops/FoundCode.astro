@@ -1,17 +1,18 @@
 ---
-// Software for predictable work: the report's records go through the same three operations every time
-// (fetch, sum, format) and come out as a table. One batch runs through on a fixed beat, then rests: the same
-// steps, the same result, no interpretation. The row is centred on the plate with equal gaps and margins.
+// Software for predictable work: new firms from the saved sources go through the same three operations every time
+// (retrieve, remove duplicates, update) and land in Pipeline's records. One batch of three runs through on a fixed
+// beat; the duplicate drops out at De-dupe; then it rests: the same steps, the same result, no interpretation. The
+// row is centred on the plate with equal gaps and margins.
 import Plate from "../product/Plate.astro";
 import { icons } from "../twin/icons";
-const ops = ["Fetch", "Sum hours", "Format"];
+const ops = ["Retrieve", "De-dupe", "Update"];
 ---
 <Plate w={480} h={260}>
   <div class="row">
     <span class="line"></span>
     <span class="pk p0"></span><span class="pk p1"></span><span class="pk p2"></span>
     {ops.map((o, i) => <span class={`op o${i}`}><span class="k"><Fragment set:html={icons.code} /></span>{o}</span>)}
-    <span class="out"><span class="hd">Hours saved</span><span class="r"><i></i><b>22</b></span><span class="r"><i></i><b>9</b></span></span>
+    <span class="out"><span class="hd"><Fragment set:html={icons.apps} />Pipeline</span><span class="r"><i></i><b>New</b></span><span class="r"><i></i><b>New</b></span></span>
   </div>
 </Plate>
 
@@ -28,16 +29,18 @@ const ops = ["Fetch", "Sum hours", "Format"];
   @keyframes tick-1 { 0%, 18%, 30%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 20%, 28% { box-shadow: 0 0 0 1px var(--accent); } }
   @keyframes tick-2 { 0%, 28%, 40%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 30%, 38% { box-shadow: 0 0 0 1px var(--accent); } }
   .out { display: grid; gap: 5px; width: 92px; padding: 8px 10px; font-size: 10.5px; animation: done 8s infinite; }
-  .out .hd { font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .out .hd { display: flex; align-items: center; gap: 5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .out .hd :global(svg) { width: 11px; height: 11px; color: var(--accent); }
   .out .r { display: flex; align-items: center; gap: 6px; }
   .out .r i { flex: 1; height: 4px; border-radius: 2px; background: var(--muted); }
-  .out .r b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .out .r b { font-weight: 500; font-size: 9.5px; color: var(--ink-3); }
   @keyframes done { 0%, 40%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 44%, 60% { box-shadow: 0 0 0 1px var(--accent), 0 0 18px -4px color-mix(in srgb, var(--accent) 55%, transparent); } }
-  /* One batch of three records along the row, under the boxes, then a pause. */
+  /* One batch of three records along the row, under the boxes, then a pause. The middle one is a firm Pipeline
+     already has: it stops at De-dupe (a third of the way along). */
   .pk { position: absolute; top: 50%; left: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 2px; background: var(--accent); opacity: 0; transform: translateZ(15px); animation: 8s linear infinite; }
   .p0 { animation-name: run-0; } .p1 { animation-name: run-1; } .p2 { animation-name: run-2; }
   @keyframes run-0 { 0% { left: 0; opacity: 0; } 1% { opacity: 1; } 40% { left: 100%; opacity: 1; } 42%, 100% { left: 100%; opacity: 0; } }
-  @keyframes run-1 { 0%, 3% { left: 0; opacity: 0; } 4% { opacity: 1; } 43% { left: 100%; opacity: 1; } 45%, 100% { left: 100%; opacity: 0; } }
+  @keyframes run-1 { 0%, 3% { left: 0; opacity: 0; } 4% { opacity: 1; } 17% { left: 33.3%; opacity: 1; } 21%, 100% { left: 33.3%; opacity: 0; } }
   @keyframes run-2 { 0%, 6% { left: 0; opacity: 0; } 7% { opacity: 1; } 46% { left: 100%; opacity: 1; } 48%, 100% { left: 100%; opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .pk { display: none; } .op, .out { animation: none; } }
 </style>

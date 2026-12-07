@@ -1,24 +1,25 @@
 ---
-// People for decisions: Andy with the draft the Loop produced, its sources beside it. He leaves a note, then
-// marks it Done himself (the task's status, as in the app): the decision that it's ready is his. One row on a
-// 40px margin with equal gaps: Andy, the draft (his note beneath it), the two sources.
+// People for decisions: Andy with a strong fit the Loop recorded, Lara's research and drafted approach beside it.
+// He leaves a note on how he'll approach them, then moves the record from Qualified to Pursue himself: whether the
+// relationship is worth pursuing is his decision. One row on a 40px margin with equal gaps: Andy, the record (his
+// note beneath it), the two sources.
 import Plate from "../product/Plate.astro";
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
 const andy = "/people/andy-profile-128.webp";
-// Andy centred at x 54 (40–68); draft 168 wide at x 212 (128–296); sources 104 wide at x 388 (336–440).
+// Andy centred at x 54 (40–68); record 168 wide at x 212 (128–296); sources 104 wide at x 388 (336–440).
 ---
 <Plate w={480} h={260}>
   <svg class="lines" viewBox="0 0 480 260" fill="none"><path class="mine" d="M68 116 H128" /><path class="srcl" d="M296 92 H336 M296 140 H336" /></svg>
   <span class="me"><img src={andy} alt="" /><small>Andy</small></span>
   <div class="draft">
-    <span class="hd"><Fragment set:html={icons.doc} />December report</span>
+    <span class="hd"><Fragment set:html={icons.apps} />Halden &amp; Moore</span>
     <span class="ln" style="--w:92%"></span><span class="ln" style="--w:76%"></span>
-    <span class="st"><span class="r"><span class="tw-si review"></span>Review</span><span class="d"><span class="tw-si done"></span>Done</span></span>
+    <span class="st"><span class="r">Qualified</span><span class="d">Pursue</span></span>
   </div>
-  <span class="src" style="top:92px"><Fragment set:html={icons.apps} />Timesheets</span>
-  <span class="src" style="top:140px"><Fragment set:html={icons.doc} />Commentary</span>
-  <span class="say">Lead with adoption.</span>
+  <span class="src" style="top:92px"><Fragment set:html={icons.doc} />Research</span>
+  <span class="src" style="top:140px"><Fragment set:html={icons.doc} />Approach</span>
+  <span class="say">I'll call them myself.</span>
 </Plate>
 
 <style>
@@ -35,12 +36,13 @@ const andy = "/people/andy-profile-128.webp";
   .st { position: relative; display: inline-grid; justify-self: start; height: 24px; }
   .st > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 5px; padding: 0 8px; border-radius: 6px; box-shadow: 0 0 0 1px var(--border-strong); font-size: 11px; color: var(--ink); }
   .st .r { animation: off 8s infinite; }
-  .st .d { opacity: 0; animation: on 8s infinite; background: color-mix(in srgb, #60A5FA 14%, transparent); }
+  .st .r { color: var(--ink-2); }
+  .st .d { opacity: 0; animation: on 8s infinite; background: var(--accent-soft); color: var(--accent-soft-ink); font-weight: 600; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
   @keyframes off { 0%, 62%, 100% { opacity: 1; } 66%, 96% { opacity: 0; } }
   @keyframes on { 0%, 62%, 100% { opacity: 0; } 66%, 96% { opacity: 1; } }
   .src { position: absolute; left: 388px; transform: translate(-50%, -50%) translateZ(14px); box-sizing: border-box; width: 104px; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 8px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 11px; font-weight: 500; color: var(--ink); white-space: nowrap; }
   .src :global(svg) { width: 12px; height: 12px; color: var(--ink-3); flex: none; }
-  /* Andy's note sits under the draft, the same gap below it as the plate's margin. */
+  /* Andy's note sits under the record, the same gap below it as the plate's margin. */
   .say { position: absolute; left: 212px; top: 196px; transform: translate(-50%, -50%) translateZ(18px); padding: 6px 11px; border-radius: 2px 9px 9px 9px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); font-size: 11px; color: var(--ink); white-space: nowrap; opacity: 0; animation: say 8s infinite; }
   @keyframes say { 0%, 18%, 96%, 100% { opacity: 0; } 24%, 92% { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .st .r, .st .d, .say { animation: none; } .say { opacity: 1; } }

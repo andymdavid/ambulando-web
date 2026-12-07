@@ -1,8 +1,10 @@
 ---
 // Loops (was Workflows and automation; /product/workflows redirects here): repeatable processes that grow out
-// of working with agents. Same structure as the other Editorial pages; the three panels are software, agents and
-// people in one reporting process. Andy and Lara throughout, on the Kestrel pilot from Work management and
-// Identity and permissions. Copy and SEO title/description from the page brief (Dec 2026). The Loop card
+// of working with agents. Same structure as the other Editorial pages. One story throughout, with Andy and Lara:
+// Andy's studio wants more clients like Kestrel, works out with Lara what a promising firm looks like, and turns
+// that into a weekly New business Loop that collects, researches, qualifies and records firms in Pipeline (an app
+// the studio built on NStack) for Andy to decide on. The three editorial panels are software, agents and people
+// in that same process. Copy and SEO title/description from the page briefs (Dec 2026). The Loop card
 // (loops/LoopCard) is the site's treatment of a Loop: named steps marked code / agent / person, and a rail that
 // returns to the top.
 //
@@ -11,13 +13,20 @@
 //   process (NStack only notes apps may run scheduled jobs). It lives, if anywhere, in Wingman, which isn't local.
 //   So the page shows no builder, trigger or schedule UI, and the demo's Loop is drawn as a doc (steps, what it
 //   draws on, what it produces). How a Loop runs, what starts it, and where it's defined are all unverified.
-// - "Each month" on the Loop and the December report arriving "ready for review" imply a recurring run; unverified.
-// - Lara changing the Loop when Andy asks assumes she can edit its definition.
-// - Code steps ("Gather", "Calculate") assume Loops can run conventional code steps alongside agent steps.
-// - Review is Andy reading the report and moving its task from Review to Done himself (the app's task states);
-//   there's no approval gate.
+// - "Each week" on the Loop and this week's results arriving on a Monday imply a recurring run; unverified.
+// - Code steps ("Collect new firms, remove duplicates", "Record in Pipeline") assume Loops can run conventional
+//   code alongside agent steps, and that code can read "saved sources". What those sources are is left vague on
+//   purpose: no named directories, databases or integrations, and no prospect data supplied by Ambulando.
+// - Lara researching firms (their website, job posts) assumes agents can read the public web; not verified here.
+// - Pipeline is not an Ambulando feature: it's drawn as an app the studio built (Custom apps). Workspace apps with
+//   typed records, statuses and notes are real (lab installed-napplets: "Project Register" reads and saves its
+//   statuses and notes through org data). A Loop or an agent writing records into such an app is unverified.
+// - No outreach is automated: Lara drafts approaches; Andy decides who to pursue and contacts them himself.
+// - "A review task for Andy" uses the app's task states (Review) and Deck's Needs you; the Loop creating that task
+//   is unverified. Lara changing the Loop and the profile when Andy asks assumes she can edit their definitions.
 // - Related: "Work management", "Agent management" and "Skills" use the wording already on other pages.
-// - Invented for the scenario: the monthly report, its figures, the Timesheets app's role, Kestrel's requests.
+// - Invented for the scenario: the firms (Halden & Moore, Oakrow Legal, Teague Engineering, Brackley Surveyors,
+//   Ashby Partners, Linfield Tax), their sizes, the profile's criteria, the weekly counts.
 import Base from "../../layouts/Base.astro";
 import Nav from "../../components/Nav.astro";
 import Footer from "../../components/Footer.astro";
