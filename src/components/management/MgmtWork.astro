@@ -9,13 +9,13 @@ import { icons } from "../twin/icons";
 
 const steps = [
   { title: "Delegate", text: "Andy turns his message into a task with Get it done, assigned to Lara, with a link back to the conversation." },
-  { title: "Move on", text: "He gets on with something else in #design while Lara works on the draft." },
+  { title: "Move on", text: "He gets on with something else, editing the homepage copy in #design, while Lara works on the draft." },
   { title: "Catch up", text: "Back in #launch, Deck shows what needs him, what's in progress and what's just finished." },
   { title: "Review", text: "He reads the draft, leaves a comment and marks the task done, or sends it back." },
 ];
 const andy = "/people/andy-profile-128.webp";
 const lara = "/people/lara-agent-128.png";
-const reply = "Going with option two. I'll trim the subhead to match.";
+const reply = "Talk the work through, hand it off, and keep sight of what needs you.";
 ---
 <StepDemo n="02" id="mgmt-work-title" steps={steps} beats={[2600, 2600, 3400, 1800, 3800, 3000, 2800]} rail={[0, 0, 1, 1, 2, 3, 3]} still={4}>
   <b>Keep the work moving without constantly checking in.</b> Hand work off to your agents and move on to something else.
@@ -75,23 +75,20 @@ const reply = "Going with option two. I'll trim the subhead to match.";
           </div>
         </div>
 
-        <!-- Move on: Andy elsewhere, in #design. -->
+        <!-- Move on: Andy elsewhere, editing the homepage copy in #design. -->
         <div class="tw-view v-design">
-          <div class="tw-v-head"><Fragment set:html={icons.back} /><b>Homepage hero</b></div>
-          <div class="tw-col">
-            <div class="tw-day"><span>Today</span></div>
-            <div class="tw-m">
-              <img src={andy} alt="" />
-              <div><span class="tw-n">Andy</span><span class="tw-tm">2:20 pm</span><p>Two options for the hero below. I prefer the second, shorter line.</p></div>
-            </div>
-            <div class="tw-m sent">
-              <img src={andy} alt="" />
-              <div><span class="tw-n">Andy</span><span class="tw-tm">2:22 pm</span><p>{reply}</p></div>
-            </div>
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Homepage copy</b><span class="tw-sub">Docs</span>
+            <span class="tw-v-acts"><span class="saved">Saved</span><span class="tw-btn">Done</span><Fragment set:html={icons.more} /></span>
           </div>
-          <div class="tw-composer">
-            <span class="tw-ph"><span class="empty">Reply</span><span class="typed">{[...reply].map((c, i) => <span class="ch" style={`--i:${i}`}>{c}</span>)}</span><i class="caret"></i></span>
-            <span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span>
+          <div class="tw-page edit">
+            <h4>Homepage copy</h4>
+            <span class="tw-by"><img src={andy} alt="" />Andy · editing</span>
+            <h5>Hero</h5>
+            <p>Ambulando is a workspace for you, the people you work with, and your agents.</p>
+            <p class="line"><span class="empty"></span><span class="typed">{[...reply].map((c, i) => <span class="ch" style={`--i:${i}`}>{c}</span>)}</span><i class="caret"></i></p>
+            <h5>Why Ambulando</h5>
+            <span class="lns"><span class="ln" style="--w:90%"></span><span class="ln" style="--w:76%"></span></span>
           </div>
         </div>
 
@@ -150,7 +147,7 @@ const reply = "Going with option two. I'll trim the subhead to match.";
   :global(.demo[data-step="0"]) .v-launch, :global(.demo[data-step="1"]) .v-launch,
   :global(.demo[data-step="2"]) .v-design, :global(.demo[data-step="3"]) .v-design, :global(.demo[data-step="4"]) .v-deck,
   :global(.demo[data-step="5"]) .v-doc, :global(.demo[data-step="6"]) .v-doc { opacity: 1; translate: 0 0; pointer-events: auto; }
-  :global(.demo[data-step="0"]) .tw-tab.chat, :global(.demo[data-step="1"]) .tw-tab.chat, :global(.demo[data-step="2"]) .tw-tab.chat, :global(.demo[data-step="3"]) .tw-tab.chat,
+  :global(.demo[data-step="0"]) .tw-tab.chat, :global(.demo[data-step="1"]) .tw-tab.chat, :global(.demo[data-step="2"]) .tw-tab.docs, :global(.demo[data-step="3"]) .tw-tab.docs,
   :global(.demo[data-step="4"]) .tw-tab.deck, :global(.demo[data-step="5"]) .tw-tab.docs, :global(.demo[data-step="6"]) .tw-tab.docs { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
   .t-design { display: none; }
   :global(.demo[data-step="2"]) .t-design, :global(.demo[data-step="3"]) .t-design { display: inline; }
@@ -172,21 +169,23 @@ const reply = "Going with option two. I'll trim the subhead to match.";
   [data-from] { transition: opacity .5s var(--ease-out), max-height .6s var(--ease-out), margin .6s var(--ease-out); max-height: 160px; }
   :global(.demo[data-step="0"]) [data-from] { opacity: 0; max-height: 0; margin-top: -20px; overflow: hidden; }
 
-  /* Move on: Andy types a reply in #design, then sends it. */
-  .tw-ph { display: flex; align-items: center; white-space: nowrap; }
+  /* Move on: Andy types a line into the doc; then it saves. */
+  .edit { padding-top: 26px; }
+  .edit .tw-by img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+  .edit p { margin-bottom: 8px; }
+  .line { display: flex; align-items: center; min-height: 1.55em; white-space: nowrap; }
   /* One letter at a time: each is collapsed until its turn, so the caret follows the text. */
-  .typed { display: none; color: var(--ink); white-space: pre; }
+  .typed { display: none; color: var(--ink-2); white-space: pre; }
   .typed .ch { display: inline-block; max-width: 0; overflow: hidden; vertical-align: bottom; }
-  .caret { display: none; width: 1.5px; height: 1.05em; margin-left: 1px; background: var(--accent); animation: blink 1s steps(1) infinite; }
-  :global(.demo[data-step="2"]) .empty { display: none; }
-  :global(.demo[data-step="2"]) .typed { display: inline; }
-  :global(.demo[data-step="2"]) .typed .ch { animation: type 0s calc(.3s + var(--i) * 42ms) forwards; }
+  .caret { display: none; width: 1.5px; height: 1.1em; margin-left: 1px; background: var(--accent); animation: blink 1s steps(1) infinite; }
+  :global(.demo[data-step="2"]) .typed, :global(.demo[data-step="3"]) .typed { display: inline; }
+  :global(.demo[data-step="2"]) .typed .ch { animation: type 0s calc(.3s + var(--i) * 38ms) forwards; }
+  :global(.demo[data-step="3"]) .typed .ch { max-width: none; }
   :global(.demo[data-step="2"]) .caret { display: inline-block; }
-  :global(.demo[data-step="2"]) .tw-send { background: var(--accent); color: #fff; transition: background-color .3s 2.6s, color .3s 2.6s; }
+  .saved { font-size: 12.5px; color: var(--ink-3); opacity: 0; transition: opacity .3s; }
+  :global(.demo[data-step="3"]) .saved { opacity: 1; }
   @keyframes type { to { max-width: 1em; } }
   @keyframes blink { 50% { opacity: 0; } }
-  .sent { max-height: 0; opacity: 0; margin-top: -20px; overflow: hidden; transition: opacity .4s var(--ease-out), max-height .5s var(--ease-out), margin .5s var(--ease-out); }
-  :global(.demo[data-step="3"]) .sent { max-height: 120px; opacity: 1; margin-top: 0; }
 
   /* Catch up: the item that needs Andy is lit. */
   .tw-di.hi { margin: 0 -10px; padding-inline: 10px; border-radius: 8px; background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); border-bottom-color: transparent; }
