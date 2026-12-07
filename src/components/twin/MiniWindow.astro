@@ -1,6 +1,6 @@
 ---
 // The app window, simplified for hero showcases: title bar (lights, place, a few actions), sidebar (workspace,
-// Home, Activity, your agent under Solo, one scope's channels) and the inset panel. No search, no tabs: the
+// Home, Activity, your agent under Solo, one scope's channels) and the inset panel. `selected` names a channel, or the agent for a Solo chat. No search, no tabs: the
 // hero makes one point, the How it works demo carries the detail. Panel content goes in the default slot.
 import { icons } from "./icons";
 
@@ -9,8 +9,9 @@ interface Props {
   agent: { name: string; img: string };
   channels: string[];
   selected: string;
+  scope?: string;
 }
-const { place, agent, channels, selected } = Astro.props;
+const { place, agent, channels, selected, scope = "Ambulando" } = Astro.props;
 ---
 <div class="base">
   <div class="hb-bar">
@@ -23,9 +24,9 @@ const { place, agent, channels, selected } = Astro.props;
     <span class="it"><Fragment set:html={icons.home} />Home</span>
     <span class="it"><Fragment set:html={icons.activity} />Activity</span>
     <span class="lbl">Solo</span>
-    <span class="it"><img src={agent.img} alt="" />{agent.name}</span>
+    <span class={`it${selected === agent.name ? " sel" : ""}`}><img src={agent.img} alt="" />{agent.name}</span>
     <span class="lbl">Scopes</span>
-    <span class="it"><Fragment set:html={icons.scope} />Ambulando</span>
+    <span class="it"><Fragment set:html={icons.scope} />{scope}</span>
     {channels.map((c) => <span class={`it ch${c === selected ? " sel" : ""}`}><span class="hash">#</span>{c}</span>)}
   </nav>
   <div class="hb-panel"><slot /></div>

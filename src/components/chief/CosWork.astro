@@ -1,0 +1,212 @@
+---
+// AI chief of staff, 02 How it works: Pete empties his head into a Solo chat with Rick, and it comes back as
+// organised work. Seven beats over four steps: Capture (Pete types three unrelated things, then sends), Clarify
+// (Rick splits them and asks one question each; Pete answers), Organise (Rick files three tasks and a note, then
+// the Studio scope's Tasks), Review (two days later, Pete asks what needs him and Rick brings back the
+// commitment). Solo, Tasks grouped by status and records linked in messages are the app's (lab, Dec 2026).
+import StepDemo from "../product/StepDemo.astro";
+import AppWindow from "../twin/AppWindow.astro";
+import { icons } from "../twin/icons";
+
+const steps = [
+  { title: "Capture", text: "Talk through what's on your mind without worrying about how to organise it." },
+  { title: "Clarify", text: "Work with your agent to establish what needs to happen and identify the next steps." },
+  { title: "Organise", text: "Capture tasks, commitments and decisions within the relevant areas of your working environment." },
+  { title: "Review", text: "Revisit outstanding work with your agent, assess progress and decide where to focus next." },
+];
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const dump = "A few things on my mind. I told Marta I'd send her the workshop agenda by Thursday. The onboarding case study is still half written. And I keep thinking about a fixed-price AI audit for small teams.";
+// Typed a letter at a time; words stay whole so lines wrap where they would.
+let at = 0;
+const words = dump.split(" ").map((w) => { const chars = [...w].map((c) => ({ c, i: at++ })); at++; return chars; });
+---
+<StepDemo n="02" id="cos-work-title" steps={steps} beats={[5600, 1800, 4200, 2800, 3400, 3800, 5600]} rail={[0, 0, 1, 1, 2, 2, 3]} still={4}>
+  <b>Get things out of your head.</b> Talk through ideas, plans and commitments with your agent without having to organise everything upfront.
+  <p slot="more">Work together to establish what needs to happen, capture the work and regularly review where things
+  stand. Build a system you can trust, so you can spend less time remembering what needs to be done and more time doing it.</p>
+
+  <div slot="app">
+    <AppWindow
+      title="Chat"
+      workspace={{ initials: "OS", name: "Other Stuff" }}
+      user={{ name: "Pete Winn", img: pete }}
+      activity={1}
+      solo={[{ name: "Rick", img: rick, agent: true }, { name: "Notes to self", icon: "note" }]}
+      scopes={[
+        { name: "Studio", open: true, channels: [{ name: "clients" }, { name: "writing" }, { name: "ideas" }] },
+        { name: "Ambulando" },
+      ]}
+    >
+      <Fragment slot="title"><span class="t-chat">Chat</span><span class="t-tasks">Tasks</span></Fragment>
+
+      <div class="tw-views">
+        <!-- Capture, Clarify, Organise: one Solo conversation with Rick. -->
+        <div class="tw-view v-chat">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Things on my mind</b><span class="tw-sub">Rick</span>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={pete} alt="" /><img class="agent" src={rick} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>Monday</span></div>
+            <div class="tw-m" data-from="1">
+              <img src={pete} alt="" />
+              <div><span class="tw-n">Pete</span><span class="tw-tm">9:12 am</span><p>{dump}</p></div>
+            </div>
+            <div class="tw-m" data-from="2">
+              <img class="agent" src={rick} alt="" />
+              <div>
+                <span class="tw-n">Rick</span><span class="tw-tm">9:13 am</span>
+                <p>Three things, then:</p>
+                <ol class="qs">
+                  <li>Marta's agenda, due Thursday. Shall I draft it from last week's call notes in <span class="ch">#clients</span>?</li>
+                  <li>The case study stops at Results. Will you finish it, or shall I outline the rest?</li>
+                  <li>The AI audit: keep it as an idea for now?</li>
+                </ol>
+              </div>
+            </div>
+            <div class="tw-m" data-from="3">
+              <img src={pete} alt="" />
+              <div><span class="tw-n">Pete</span><span class="tw-tm">9:15 am</span><p>Yes, draft the agenda. I'll finish the case study myself. Park the audit for now.</p></div>
+            </div>
+            <div class="tw-m" data-from="4">
+              <img class="agent" src={rick} alt="" />
+              <div>
+                <span class="tw-n">Rick</span><span class="tw-tm">9:16 am</span>
+                <p>Done. I've filed these:</p>
+                <div class="filed">
+                  <span class="tw-link"><span class="tw-si progress"></span>Draft the workshop agenda</span>
+                  <span class="tw-link"><span class="tw-si ready"></span>Send Marta the workshop agenda by Thursday</span>
+                  <span class="tw-link"><span class="tw-si ready"></span>Finish the onboarding case study</span>
+                  <span class="tw-link"><Fragment set:html={icons.doc} />Fixed-price AI audit</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tw-composer">
+            <span class="field">
+              <span class="tw-ph">Reply</span>
+              <span class="typed">{words.map((w) => <><span class="w">{w.map(({ c, i }) => <span class="c" style={`--i:${i}`}>{c}</span>)}</span>{" "}</>)}</span><i class="caret"></i>
+            </span>
+            <span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span>
+          </div>
+        </div>
+
+        <!-- Organise: the Studio scope's Tasks, grouped by status. -->
+        <div class="tw-view v-tasks">
+          <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb"><b>Studio</b></span><Fragment set:html={icons.refresh} /></div>
+          <div class="tw-tabs"><span>Deck</span><span>Chat</span><span class="tw-tab on">Tasks</span><span>Docs</span><span>Files</span></div>
+          <div class="tasks">
+            <div class="thead"><span>Task</span><span>Assignee</span><span>Channel</span></div>
+            <div class="tw-tgroup"><span class="tw-si ready"></span>Ready<em>3</em></div>
+            <div class="tw-trow new" style="--d:0"><span>Send Marta the workshop agenda by Thursday</span><span class="a"><img class="p" src={pete} alt="" />Pete</span><span class="chn">#clients</span></div>
+            <div class="tw-trow new" style="--d:1"><span>Finish the onboarding case study</span><span class="a"><img class="p" src={pete} alt="" />Pete</span><span class="chn">#writing</span></div>
+            <div class="tw-trow"><span>Invoice for the November workshops</span><span class="a"><img class="p" src={pete} alt="" />Pete</span><span class="chn">#clients</span></div>
+            <div class="tw-tgroup"><span class="tw-si progress"></span>In progress<em>1</em></div>
+            <div class="tw-trow new" style="--d:2"><span>Draft the workshop agenda</span><span class="a"><img src={rick} alt="" />Rick</span><span class="chn">#clients</span></div>
+            <div class="tw-tgroup"><span class="tw-si done"></span>Done<em>1</em></div>
+            <div class="tw-trow done"><span>Send the proposal to Marta</span><span class="a"><img class="p" src={pete} alt="" />Pete</span><span class="chn">#clients</span></div>
+          </div>
+        </div>
+
+        <!-- Review: Wednesday, a new Solo chat. Rick brings back the commitment. -->
+        <div class="tw-view v-review">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>What needs me today?</b><span class="tw-sub">Rick</span>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={pete} alt="" /><img class="agent" src={rick} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>Wednesday</span></div>
+            <div class="tw-m">
+              <img src={pete} alt="" />
+              <div><span class="tw-n">Pete</span><span class="tw-tm">8:40 am</span><p>What needs me today?</p></div>
+            </div>
+            <div class="tw-m brief">
+              <img class="agent" src={rick} alt="" />
+              <div>
+                <span class="tw-n">Rick</span><span class="tw-tm">8:41 am</span>
+                <p>Two things.</p>
+                <p class="hi">Marta's agenda is due tomorrow. My draft is ready for you to review.</p>
+                <p>The case study still stops at Results. The audit idea is parked in <span class="ch">#ideas</span> when you want to decide on it.</p>
+                <div class="filed">
+                  <span class="tw-link"><span class="tw-si review"></span>Draft the workshop agenda<span class="tw-st review">Review</span></span>
+                  <span class="tw-link"><span class="tw-si ready"></span>Finish the onboarding case study</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tw-composer"><span class="tw-ph">Reply</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
+        </div>
+      </div>
+    </AppWindow>
+  </div>
+</StepDemo>
+
+<style>
+  /* Which view and title are current at each beat. */
+  :global(.demo[data-step="0"]) .v-chat, :global(.demo[data-step="1"]) .v-chat, :global(.demo[data-step="2"]) .v-chat,
+  :global(.demo[data-step="3"]) .v-chat, :global(.demo[data-step="4"]) .v-chat,
+  :global(.demo[data-step="5"]) .v-tasks, :global(.demo[data-step="6"]) .v-review { opacity: 1; translate: 0 0; pointer-events: auto; }
+  .t-tasks { display: none; }
+  :global(.demo[data-step="5"]) .t-tasks { display: inline; }
+  :global(.demo[data-step="5"]) .t-chat { display: none; }
+  /* The sidebar follows: Rick's chat under Solo, then the Studio scope for its Tasks. */
+  :global(.demo:not([data-step="5"]) [data-solo="Rick"]), :global(.demo[data-step="5"] [data-scope="Studio"]) { background: var(--selected); font-weight: 600; }
+
+  /* The conversation keeps its newest message in view, as a chat does. */
+  .thread { justify-content: flex-end; }
+  .tw-m p + p { margin-top: 6px; }
+  .tw-m img.agent { border-radius: 9px; image-rendering: pixelated; }
+  .ch { color: var(--accent-soft-ink); font-weight: 500; }
+  .qs { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; line-height: 1.45; }
+  .filed { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .filed .tw-link { height: 28px; font-size: 12.5px; gap: 7px; }
+  .filed .tw-st { margin-left: 2px; }
+
+  /* Messages arrive in turn. */
+  [data-from] { transition: opacity .5s var(--ease-out), translate .5s var(--ease-out); }
+  :global(.demo[data-step="0"]) [data-from="1"], :global(.demo[data-step="0"]) [data-from="2"], :global(.demo[data-step="0"]) [data-from="3"], :global(.demo[data-step="0"]) [data-from="4"],
+  :global(.demo[data-step="1"]) [data-from="2"], :global(.demo[data-step="1"]) [data-from="3"], :global(.demo[data-step="1"]) [data-from="4"],
+  :global(.demo[data-step="2"]) [data-from="3"], :global(.demo[data-step="2"]) [data-from="4"],
+  :global(.demo[data-step="3"]) [data-from="4"] { display: none; }
+  :global(.demo[data-step="1"]) [data-from="1"], :global(.demo[data-step="2"]) [data-from="2"],
+  :global(.demo[data-step="3"]) [data-from="3"], :global(.demo[data-step="4"]) [data-from="4"] { animation: arrive .5s var(--ease-out) both; }
+  @keyframes arrive { from { opacity: 0; translate: 0 10px; } }
+  /* Filed records light up one after another. */
+  :global(.demo[data-step="4"]) [data-from="4"] .tw-link { animation: lit 1.2s var(--ease-out) both; }
+  :global(.demo[data-step="4"]) [data-from="4"] .tw-link:nth-child(2) { animation-delay: .25s; }
+  :global(.demo[data-step="4"]) [data-from="4"] .tw-link:nth-child(3) { animation-delay: .5s; }
+  :global(.demo[data-step="4"]) [data-from="4"] .tw-link:nth-child(4) { animation-delay: .75s; }
+  @keyframes lit { from { opacity: 0; box-shadow: 0 0 0 1px var(--accent); background: var(--accent-soft); } 40% { opacity: 1; box-shadow: 0 0 0 1px var(--accent); background: var(--accent-soft); } }
+
+  /* Capture: Pete types into the composer, a letter at a time. */
+  .field { display: block; min-height: 1.45em; font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+  .typed, .caret { display: none; }
+  .w { display: inline-block; white-space: nowrap; }
+  .c { display: inline-block; max-width: 0; overflow: hidden; vertical-align: bottom; }
+  :global(.demo[data-step="0"]) .field .tw-ph { display: none; }
+  :global(.demo[data-step="0"]) .typed { display: inline; }
+  :global(.demo[data-step="0"]) .caret { display: inline-block; width: 1.5px; height: 1.1em; margin-left: 1px; vertical-align: text-bottom; background: var(--accent); animation: blink 1s steps(1) infinite; }
+  :global(.demo[data-step="0"]) .c { animation: type 0s calc(.3s + var(--i) * 22ms) forwards; }
+  @keyframes type { to { max-width: 1em; } }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Organise: Tasks for the Studio scope, the new rows lit as they land. */
+  .tw-tab.on { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .tasks { flex: 1; min-height: 0; overflow: hidden; padding-top: 6px; }
+  .thead, .tasks .tw-trow { grid-template-columns: 1fr 130px 110px; }
+  .thead { display: grid; gap: 12px; height: 34px; align-items: center; padding: 0 16px 0 40px; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--ink-3); }
+  .tasks .tw-tgroup { padding-left: 18px; }
+  .chn { font-size: 12.5px; color: var(--ink-2); }
+  .tasks .a img.p { border-radius: 50%; object-fit: cover; image-rendering: auto; }
+  :global(.demo[data-step="5"]) .new { animation: land 1.6s var(--ease-out) both; animation-delay: calc(.3s + var(--d) * .25s); }
+  @keyframes land { from { opacity: 0; background: var(--accent-soft); } 30% { opacity: 1; background: var(--accent-soft); } }
+
+  /* Review: the commitment Rick brings back is lit. */
+  .brief .hi { width: fit-content; margin-left: -8px; padding: 4px 8px; border-radius: 8px; background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
+  :global(.demo[data-step="6"]) .brief { animation: arrive .5s .6s var(--ease-out) both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-from], .new, .brief, .tw-link { animation: none !important; transition: none !important; }
+  }
+</style>

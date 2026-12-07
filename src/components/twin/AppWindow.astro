@@ -4,7 +4,7 @@
 // the right-hand actions; the sidebar with workspace switcher, places, Solo and scopes; the inset content
 // panel. Laid out at a fixed native size and scaled to fit, so it keeps the app's shape at any width.
 // Slots: default = the panel's content; "sheet" = a sheet over the window (dims everything behind it).
-// Each channel row carries data-ch so a demo can move the selection; the "title" slot replaces the place name.
+// Channel, Solo and scope rows carry data-ch, data-solo and data-scope so a demo can move the selection; the "title" slot replaces the place name.
 // `solo` lists the Solo section: private chats with your agents, and Notes to self.
 import { icons } from "./icons";
 import "../../styles/twin.css";
@@ -48,12 +48,12 @@ const { title, workspace, user, scopes, solo = [], activity = 0, bell = 0, width
       <span class="lbl">Solo<Fragment set:html={icons.plus} /></span>
       {solo.length === 0 && <span class="note">Your private chats with agents appear here.</span>}
       {solo.map((d) => (
-        <span class="it dm">{d.img ? <img class={d.agent ? "agent" : ""} src={d.img} alt="" /> : <Fragment set:html={icons[d.icon ?? "doc"]} />}{d.name}</span>
+        <span class="it dm" data-solo={d.name}>{d.img ? <img class={d.agent ? "agent" : ""} src={d.img} alt="" /> : <Fragment set:html={icons[d.icon ?? "doc"]} />}{d.name}</span>
       ))}
       <span class="lbl">Scopes<Fragment set:html={icons.sliders} /></span>
       {scopes.map((s) => (
         <Fragment>
-          <span class="it scope"><Fragment set:html={icons.scope} />{s.name}<Fragment set:html={icons.down} /></span>
+          <span class="it scope" data-scope={s.name}><Fragment set:html={icons.scope} />{s.name}<Fragment set:html={icons.down} /></span>
           {s.open && s.channels?.map((c) => (
             <span class={`it ch${c.sel ? " sel" : ""}`} data-ch={c.name}><span class="hash">#</span>{c.name}{c.unread && <i class="dot"></i>}</span>
           ))}

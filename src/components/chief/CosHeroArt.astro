@@ -1,0 +1,70 @@
+---
+// AI chief of staff hero: one commitment on its way from Pete's head to his week. The app lies flat on his Solo
+// chat with Rick; above it three cards step up: what Pete said on Monday (lowest), the task Rick filed in
+// #clients, and Rick bringing it back on Wednesday (highest, lit). Same camera and simplified window as the
+// other product heroes, with Pete and Rick.
+import MiniWindow from "../twin/MiniWindow.astro";
+import "../../styles/twin.css";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <MiniWindow place="Chat" scope="Studio" agent={{ name: "Rick", img: rick }} channels={["clients", "writing", "ideas"]} selected="Rick">
+      <div class="th">Solo <i>/</i> <b>Rick</b></div>
+    </MiniWindow>
+
+    <div class="float card f-said">
+      <span class="col">Pete · Monday</span>
+      <div class="row"><img class="p" src={pete} alt="" /><span>I told Marta I'd send her the workshop agenda by Thursday…</span></div>
+    </div>
+    <div class="float card f-task">
+      <span class="col">Task in #clients</span>
+      <div class="row"><span class="tw-si ready"></span><span><b>Send Marta the workshop agenda</b><small>Pete · Ready</small></span></div>
+    </div>
+    <div class="float card f-back">
+      <span class="col">Rick · Wednesday</span>
+      <div class="row"><img class="a" src={rick} alt="" /><span>Marta's agenda is due tomorrow. Draft's ready.</span></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .iso {
+    position: relative;
+    width: 540px;
+    height: 380px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
+    transform-style: preserve-3d;
+  }
+  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+
+  .th { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--ink-2); }
+  .th i { font-style: normal; color: var(--ink-4); }
+  .th b { font-weight: 600; }
+
+  /* Three cards, stepping up from what Pete said to Rick bringing it back. */
+  .float { position: absolute; transform: translateZ(var(--z)); }
+  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; }
+  .col { display: block; font-size: 11px; font-weight: 600; color: var(--ink-3); margin-bottom: 6px; }
+  .row { display: flex; gap: 8px; align-items: flex-start; color: var(--ink); line-height: 1.35; }
+  .row .tw-si { margin-top: 3px; }
+  .row b { display: block; font-weight: 600; }
+  .row small { display: block; margin-top: 3px; font-size: 11.5px; color: var(--ink-3); }
+  .row img { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+  .row img.p { border-radius: 50%; object-fit: cover; }
+  .row img.a { border-radius: 5px; image-rendering: pixelated; }
+  .f-said { left: 226px; top: 274px; --z: 18px; }
+  .f-said .row span { color: var(--ink-2); }
+  .f-task { left: 226px; top: 176px; --z: 38px; }
+  .f-back { left: 226px; top: 78px; --z: 58px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
+
+  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+
+  @media (max-width: 1280px) { .iso { --k: .86; } }
+  @media (max-width: 960px) { .iso { --k: .8; } }
+  @media (max-width: 560px) { .iso { --k: .56; } }
+  @media (prefers-reduced-motion: reduce) { .f-back { animation: none; } }
+</style>

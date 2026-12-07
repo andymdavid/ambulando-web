@@ -1,4 +1,88 @@
 ---
-import Shell from "../../components/Shell.astro";
+// AI chief of staff: a working relationship with one agent that keeps you organised. Same structure as the
+// Agent management page; Pete and Rick throughout. Copy from the page brief (Dec 2026). Chief of staff is a
+// role Rick plays, not a product feature: everything shown is a conversation, tasks and docs. Solo (private
+// chats with agents), Tasks grouped by status and records linked in messages are the app's (lab, Dec 2026).
+//
+// Claims review (to confirm before publishing):
+// - Rick creates tasks, assigns them and writes a doc from a Solo chat: assumes his runtime has those tools and
+//   permissions in Studio's channels. Tasks have no due date in the app; the date lives in the title.
+// - Review is Pete asking. Briefings Rick sends unprompted (scheduled or proactive) aren't shown: not in the
+//   lab or NStack, possibly in Wingman. NStack's Daily Scope (personal focus items and an agent-written morning
+//   brief, per-agent access) is real on the server but isn't in the native app, so it isn't shown either.
+// - "How I work" (characteristic 3) is a doc Rick follows. How guidance reaches an agent (skills, instructions)
+//   is Wingman's and unverified; the page shows no settings for it.
+// - A doc living in Pete's Solo chat with Rick: Solo chats are DM channels; docs in a DM channel unverified.
+// - Rick linking a Monday conversation from a Wednesday reply (characteristic 2): links to records are real;
+//   Rick finding it assumes he can search Pete's past conversations with him.
+// - Invented for the scenario: Marta (a client), the workshop, the onboarding case study, the fixed-price AI
+//   audit, the Studio scope and its #clients, #writing and #ideas channels.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Start from "../../components/Start.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import SectionHead from "../../components/product/SectionHead.astro";
+import Characteristic from "../../components/product/Characteristic.astro";
+import Related from "../../components/product/Related.astro";
+import CosHeroArt from "../../components/chief/CosHeroArt.astro";
+import CosWork from "../../components/chief/CosWork.astro";
+import TraitCapture from "../../components/chief/TraitCapture.astro";
+import TraitResurface from "../../components/chief/TraitResurface.astro";
+import TraitGuidance from "../../components/chief/TraitGuidance.astro";
+import { route } from "../../data/routes";
+
+const r = route("/product/chief-of-staff");
+const related = [
+  { title: "Agent management", text: "Keep track of your agents, their work and what needs your attention.", href: "/product/agent-management" },
+  { title: "Work management", text: "Organise tasks, projects and responsibilities across people and agents.", href: "/product/work-management" },
+  { title: "Skills", text: "Extend what your agents can do and shape how they approach the work you give them.", href: "/product/skills" },
+  { title: "Ways of working", text: "Explore different approaches to working effectively with agents.", href: "/learn/ways-of-working" },
+];
 ---
-<Shell path="/product/chief-of-staff" />
+<Base
+  title="AI chief of staff · Ambulando"
+  description="Give your agent a role beyond executing tasks. Help it understand your priorities, keep track of your commitments and identify the work that needs your attention."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="AI chief of staff"
+      heading="An AI chief of staff for the way you work."
+      text="Give your agent a role beyond executing tasks. Help it understand your priorities, keep track of your commitments and identify the work that needs your attention."
+    >
+      <CosHeroArt />
+    </ProductHero>
+
+    <CosWork />
+
+    <section class="traits-wrap panel inset" aria-labelledby="traits-title">
+      <SectionHead n="03" id="traits-title"><b>A way of working you can trust.</b></SectionHead>
+    </section>
+    <div class="traits">
+      <Characteristic i={0} title="Get things out of your head" text="Talk through ideas, commitments and unfinished work with your agent. Give them somewhere to live so you don't have to remember everything yourself.">
+        <TraitCapture />
+      </Characteristic>
+      <Characteristic i={1} title="Keep commitments from slipping" text="Revisit unresolved conversations, outstanding tasks and decisions that still need to be made. Give your agent the context it needs to help you stay on track.">
+        <TraitResurface />
+      </Characteristic>
+      <Characteristic i={2} title="Develop your own way of working" text="Give your chief of staff skills and guidance that reflect how you like to organise your work, review progress and manage your attention.">
+        <TraitGuidance />
+      </Characteristic>
+    </div>
+
+    <Related n="04" items={related}><b>Related capabilities.</b> More on working with agents, and the work around them, in Ambulando.</Related>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  .traits-wrap { padding-block: clamp(48px, 6vw, 80px) clamp(32px, 4vw, 48px); }
+  .traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  @media (max-width: 960px) { .traits { grid-template-columns: 1fr; } }
+</style>
