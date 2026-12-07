@@ -22,7 +22,8 @@ const andy = "/people/andy-profile-128.webp";
 </Plate>
 
 <style>
-  .paths { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  /* Lifted to the cards' height so the paths meet each card in its middle, not at its foot. */
+  .paths { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: translateZ(14px); }
   .p { stroke: var(--ink-3); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: 10s var(--ease-out) infinite; }
   .a { animation-name: draw-a; }
   .b { animation-name: draw-b; }

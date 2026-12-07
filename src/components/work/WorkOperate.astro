@@ -28,7 +28,8 @@ const steps = [
 </Plate>
 
 <style>
-  .line { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Lifted to the cards' height so the line runs through each card's middle, not its foot. */
+  .line { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
   .line path { stroke: var(--ink-3); stroke-width: 1.5; }
   .step, .out {
     position: absolute; top: 150px; transform: translate(-50%, -50%) translateZ(14px);
@@ -46,7 +47,7 @@ const steps = [
     0%, 30%, 100% { box-shadow: 0 0 0 1px var(--border-strong); }
     8%, 18% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 70%, transparent), 0 0 18px -4px color-mix(in srgb, var(--accent) 55%, transparent); }
   }
-  .dot { position: absolute; top: 150px; left: 66px; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent); transform: translateZ(2px); animation: run 6s linear infinite var(--o); }
+  .dot { position: absolute; top: 150px; left: 66px; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent); transform: translateZ(15px); animation: run 6s linear infinite var(--o); }
   @keyframes run { 0% { left: 66px; opacity: 0; } 4% { opacity: 1; } 46% { left: 488px; opacity: 1; } 50%, 100% { left: 488px; opacity: 0; } }
 
   @media (prefers-reduced-motion: reduce) {
