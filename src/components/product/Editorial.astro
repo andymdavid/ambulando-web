@@ -9,7 +9,7 @@ const { n, id, items } = Astro.props;
 const arts = [await Astro.slots.render("art-0"), await Astro.slots.render("art-1")];
 ---
 <section class="ed-wrap" aria-labelledby={id}>
-  <div class="head panel inset">
+  <div class="head panel inset head-panel">
     <SectionHead n={n} id={id}><slot /></SectionHead>
   </div>
   <div class="ed">
@@ -27,7 +27,6 @@ const arts = [await Astro.slots.render("art-0"), await Astro.slots.render("art-1
 
 <style>
   .ed-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
-  .head { padding-block: clamp(48px, 6vw, 80px) clamp(32px, 4vw, 48px); }
   .ed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
   .item { display: flex; flex-direction: column; }
   .art { position: relative; height: clamp(300px, 30vw, 420px); display: grid; place-items: center; overflow: hidden; }

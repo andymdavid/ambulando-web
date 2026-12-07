@@ -72,7 +72,7 @@ const related = [
       <WorkOperate slot="art-1" />
     </Editorial>
 
-    <section class="traits-wrap panel inset" aria-labelledby="traits-title">
+    <section class="traits-wrap panel inset head-panel" aria-labelledby="traits-title">
       <SectionHead n="04" id="traits-title"><b>Organise around the work.</b></SectionHead>
     </section>
     <div class="traits">
@@ -97,7 +97,6 @@ const related = [
 <script src="../../scripts/site.js"></script>
 
 <style>
-  .traits-wrap { padding-block: clamp(48px, 6vw, 80px) clamp(32px, 4vw, 48px); }
   .traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
   @media (max-width: 960px) { .traits { grid-template-columns: 1fr; } }
 </style>
