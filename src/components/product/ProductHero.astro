@@ -1,6 +1,7 @@
 ---
 // Product page hero: the proposition and a call to action on the left, the page's primary visual on the
-// right. Shorter than the homepage hero; product pages open with the idea, not a full screen.
+// right. Shorter than the homepage hero; product pages open with the idea, not a full screen. The visual's
+// scene is centred by what it actually draws, so every product page sits the same way.
 interface Props {
   heading: string;
   text: string;
@@ -20,6 +21,34 @@ const { heading, text, cta = { label: "Get started", href: "/learn/getting-start
     <slot />
   </div>
 </section>
+
+<script>
+  // Every product hero centres its scene the same way: measure what's actually drawn (the tilted window plus
+  // anything floating above it) and move the scene so that box sits in the middle of the visual area.
+  const centre = (visual: HTMLElement) => {
+    const scene = visual.firstElementChild as HTMLElement | null;
+    const parts = visual.querySelectorAll<HTMLElement>(".iso > *");
+    if (!scene || !parts.length) return;
+    scene.style.translate = "0 0";
+    const box = { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity };
+    parts.forEach((p) => {
+      const r = p.getBoundingClientRect();
+      if (!r.width) return;
+      box.l = Math.min(box.l, r.left); box.t = Math.min(box.t, r.top);
+      box.r = Math.max(box.r, r.right); box.b = Math.max(box.b, r.bottom);
+    });
+    const v = visual.getBoundingClientRect();
+    const dx = v.left + v.width / 2 - (box.l + box.r) / 2;
+    const dy = v.top + v.height / 2 - (box.t + box.b) / 2;
+    scene.style.translate = `${dx.toFixed(1)}px ${dy.toFixed(1)}px`;
+  };
+  document.querySelectorAll<HTMLElement>(".p-hero .visual").forEach((v) => {
+    const run = () => centre(v);
+    run();
+    document.fonts?.ready.then(run);
+    new ResizeObserver(run).observe(v);
+  });
+</script>
 
 <style>
   .p-hero {

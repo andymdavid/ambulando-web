@@ -37,7 +37,6 @@ const lara = "/people/lara-agent-128.png";
     height: 380px;
     transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
     transform-style: preserve-3d;
-    translate: -2% 12%;
   }
   .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
 
@@ -62,7 +61,7 @@ const lara = "/people/lara-agent-128.png";
   @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
 
   @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; translate: 0 2%; } }
+  @media (max-width: 960px) { .iso { --k: .8; } }
   @media (max-width: 560px) { .iso { --k: .56; } }
   @media (prefers-reduced-motion: reduce) { .f-needs { animation: none; } }
 </style>
