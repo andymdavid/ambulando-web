@@ -1,7 +1,7 @@
 ---
-// Agent management, 02 How it works: Andy hands Lara the launch post and gets on with something else. Six
+// Agent management, 02 How it works: Andy hands Lara the launch post and gets on with something else. Seven
 // beats over four steps: Delegate (Andy uses "Get it done" on his message, and the task appears, assigned to
-// Lara), Move on (Andy in #design), Catch up (Deck for #launch: Needs you, In progress, Just finished), Review
+// Lara), Move on (Andy types a reply in #design and sends it), Catch up (Deck for #launch: Needs you, In progress, Just finished), Review
 // (the doc, Andy's comment, then the task to Done). Every surface is one the app has (lab captures, Dec 2026).
 import StepDemo from "../product/StepDemo.astro";
 import AppWindow from "../twin/AppWindow.astro";
@@ -15,8 +15,9 @@ const steps = [
 ];
 const andy = "/people/andy-profile-128.webp";
 const lara = "/people/lara-agent-128.png";
+const reply = "Going with option two. I'll trim the subhead to match.";
 ---
-<StepDemo n="02" id="mgmt-work-title" steps={steps} beats={[2600, 2600, 2800, 3800, 3000, 2800]} rail={[0, 0, 1, 2, 3, 3]} still={3}>
+<StepDemo n="02" id="mgmt-work-title" steps={steps} beats={[2600, 2600, 3400, 1800, 3800, 3000, 2800]} rail={[0, 0, 1, 1, 2, 3, 3]} still={4}>
   <b>Keep the work moving without constantly checking in.</b> Hand work off to your agents and move on to something else.
   <p slot="more">Conversations, tasks, files and outputs remain organised within the relevant working environment. When
   you return, you can see what's progressed, pick up where you left off and attend to the work that needs your input.</p>
@@ -83,9 +84,13 @@ const lara = "/people/lara-agent-128.png";
               <img src={andy} alt="" />
               <div><span class="tw-n">Andy</span><span class="tw-tm">2:20 pm</span><p>Two options for the hero below. I prefer the second, shorter line.</p></div>
             </div>
+            <div class="tw-m sent">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">2:22 pm</span><p>{reply}</p></div>
+            </div>
           </div>
-          <div class="tw-composer typing">
-            <span class="tw-ph">Going with option two, and trimming the <i class="caret"></i></span>
+          <div class="tw-composer">
+            <span class="tw-ph"><span class="empty">Reply</span><span class="typed">{[...reply].map((c, i) => <span class="ch" style={`--i:${i}`}>{c}</span>)}</span><i class="caret"></i></span>
             <span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span>
           </div>
         </div>
@@ -143,15 +148,15 @@ const lara = "/people/lara-agent-128.png";
 <style>
   /* Which view, tab, title and channel are current at each beat. */
   :global(.demo[data-step="0"]) .v-launch, :global(.demo[data-step="1"]) .v-launch,
-  :global(.demo[data-step="2"]) .v-design, :global(.demo[data-step="3"]) .v-deck,
-  :global(.demo[data-step="4"]) .v-doc, :global(.demo[data-step="5"]) .v-doc { opacity: 1; translate: 0 0; pointer-events: auto; }
-  :global(.demo[data-step="0"]) .tw-tab.chat, :global(.demo[data-step="1"]) .tw-tab.chat, :global(.demo[data-step="2"]) .tw-tab.chat,
-  :global(.demo[data-step="3"]) .tw-tab.deck, :global(.demo[data-step="4"]) .tw-tab.docs, :global(.demo[data-step="5"]) .tw-tab.docs { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  :global(.demo[data-step="2"]) .v-design, :global(.demo[data-step="3"]) .v-design, :global(.demo[data-step="4"]) .v-deck,
+  :global(.demo[data-step="5"]) .v-doc, :global(.demo[data-step="6"]) .v-doc { opacity: 1; translate: 0 0; pointer-events: auto; }
+  :global(.demo[data-step="0"]) .tw-tab.chat, :global(.demo[data-step="1"]) .tw-tab.chat, :global(.demo[data-step="2"]) .tw-tab.chat, :global(.demo[data-step="3"]) .tw-tab.chat,
+  :global(.demo[data-step="4"]) .tw-tab.deck, :global(.demo[data-step="5"]) .tw-tab.docs, :global(.demo[data-step="6"]) .tw-tab.docs { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
   .t-design { display: none; }
-  :global(.demo[data-step="2"]) .t-design { display: inline; }
-  :global(.demo[data-step="2"]) .t-launch { display: none; }
-  :global(.demo[data-step="2"] [data-ch="launch"]) { background: transparent; font-weight: 400; }
-  :global(.demo[data-step="2"] [data-ch="design"]) { background: var(--selected); font-weight: 600; }
+  :global(.demo[data-step="2"]) .t-design, :global(.demo[data-step="3"]) .t-design { display: inline; }
+  :global(.demo[data-step="2"]) .t-launch, :global(.demo[data-step="3"]) .t-launch { display: none; }
+  :global(.demo[data-step="2"] [data-ch="launch"]), :global(.demo[data-step="3"] [data-ch="launch"]) { background: transparent; font-weight: 400; }
+  :global(.demo[data-step="2"] [data-ch="design"]), :global(.demo[data-step="3"] [data-ch="design"]) { background: var(--selected); font-weight: 600; }
 
   /* Delegate: the message menu, then the task Get it done makes. */
   .msg-andy { position: relative; }
@@ -167,10 +172,21 @@ const lara = "/people/lara-agent-128.png";
   [data-from] { transition: opacity .5s var(--ease-out), max-height .6s var(--ease-out), margin .6s var(--ease-out); max-height: 160px; }
   :global(.demo[data-step="0"]) [data-from] { opacity: 0; max-height: 0; margin-top: -20px; overflow: hidden; }
 
-  /* Move on: Andy typing in #design. */
-  .caret { display: inline-block; width: 1.5px; height: 1em; background: var(--accent); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
-  .typing .tw-ph { color: var(--ink); }
+  /* Move on: Andy types a reply in #design, then sends it. */
+  .tw-ph { display: flex; align-items: center; white-space: nowrap; }
+  /* One letter at a time: each is collapsed until its turn, so the caret follows the text. */
+  .typed { display: none; color: var(--ink); white-space: pre; }
+  .typed .ch { display: inline-block; max-width: 0; overflow: hidden; vertical-align: bottom; }
+  .caret { display: none; width: 1.5px; height: 1.05em; margin-left: 1px; background: var(--accent); animation: blink 1s steps(1) infinite; }
+  :global(.demo[data-step="2"]) .empty { display: none; }
+  :global(.demo[data-step="2"]) .typed { display: inline; }
+  :global(.demo[data-step="2"]) .typed .ch { animation: type 0s calc(.3s + var(--i) * 42ms) forwards; }
+  :global(.demo[data-step="2"]) .caret { display: inline-block; }
+  :global(.demo[data-step="2"]) .tw-send { background: var(--accent); color: #fff; transition: background-color .3s 2.6s, color .3s 2.6s; }
+  @keyframes type { to { max-width: 1em; } }
   @keyframes blink { 50% { opacity: 0; } }
+  .sent { max-height: 0; opacity: 0; margin-top: -20px; overflow: hidden; transition: opacity .4s var(--ease-out), max-height .5s var(--ease-out), margin .5s var(--ease-out); }
+  :global(.demo[data-step="3"]) .sent { max-height: 120px; opacity: 1; margin-top: 0; }
 
   /* Catch up: the item that needs Andy is lit. */
   .tw-di.hi { margin: 0 -10px; padding-inline: 10px; border-radius: 8px; background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); border-bottom-color: transparent; }
@@ -181,7 +197,7 @@ const lara = "/people/lara-agent-128.png";
   .tw-page mark { background: color-mix(in srgb, #F5C542 30%, transparent); color: inherit; border-radius: 3px; box-shadow: 0 2px 0 color-mix(in srgb, #E0A800 70%, transparent); }
   .comment { border-left: 1px solid var(--border); background: var(--chrome); padding: 92px 14px 14px; }
   .cm { display: flex; gap: 8px; padding: 10px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--border); font-size: 12.5px; line-height: 1.45; opacity: 0; translate: 8px 0; transition: opacity .4s, translate .5s var(--ease-out); }
-  :global(.demo[data-step="4"]) .cm, :global(.demo[data-step="5"]) .cm { opacity: 1; translate: 0 0; }
+  :global(.demo[data-step="5"]) .cm, :global(.demo[data-step="6"]) .cm { opacity: 1; translate: 0 0; }
   .cm img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; }
   .cm b { font-weight: 600; margin-right: 6px; }
   .cm span { font-size: 11px; color: var(--ink-4); }
@@ -189,11 +205,12 @@ const lara = "/people/lara-agent-128.png";
   .task-state { position: relative; display: inline-grid; height: 28px; }
   .task-state > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border-radius: 7px; box-shadow: 0 0 0 1px var(--border-strong); font-size: 12.5px; color: var(--ink); transition: opacity .35s, scale .35s var(--ease-spring); }
   .task-state .d { opacity: 0; scale: .9; }
-  :global(.demo[data-step="5"]) .task-state .r { opacity: 0; scale: .9; }
-  :global(.demo[data-step="5"]) .task-state .d { opacity: 1; scale: 1; background: color-mix(in srgb, #60A5FA 14%, transparent); }
+  :global(.demo[data-step="6"]) .task-state .r { opacity: 0; scale: .9; }
+  :global(.demo[data-step="6"]) .task-state .d { opacity: 1; scale: 1; background: color-mix(in srgb, #60A5FA 14%, transparent); }
 
   @media (prefers-reduced-motion: reduce) {
     .menu, [data-from], .cm, .task-state > span { transition: none !important; }
-    .caret { animation: none; }
+    .caret, .typed .ch { animation: none !important; }
+    .typed .ch { max-width: none; }
   }
 </style>
