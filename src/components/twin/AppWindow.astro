@@ -4,23 +4,26 @@
 // the right-hand actions; the sidebar with workspace switcher, places, Solo and scopes; the inset content
 // panel. Laid out at a fixed native size and scaled to fit, so it keeps the app's shape at any width.
 // Slots: default = the panel's content; "sheet" = a sheet over the window (dims everything behind it).
+// `solo` lists the Solo section: private chats with your agents, and Notes to self.
 import { icons } from "./icons";
 import "../../styles/twin.css";
 
 interface Channel { name: string; sel?: boolean; unread?: boolean; }
 interface Scope { name: string; open?: boolean; channels?: Channel[]; }
+interface Solo { name: string; img?: string; agent?: boolean; icon?: keyof typeof icons; }
 interface Props {
   title: string;
   workspace: { initials: string; name: string };
   user: { name: string; img: string };
   scopes: Scope[];
+  solo?: Solo[];
   activity?: number;
   bell?: number;
   width?: number;
   height?: number;
   dim?: boolean;
 }
-const { title, workspace, user, scopes, activity = 0, bell = 0, width = 1200, height = 750 } = Astro.props;
+const { title, workspace, user, scopes, solo = [], activity = 0, bell = 0, width = 1200, height = 750 } = Astro.props;
 ---
 <div class="aw-fit" style={`--w:${width}; --h:${height}`} data-appwin>
   <div class="aw" style={`width:${width}px; height:${height}px`}>
@@ -42,7 +45,10 @@ const { title, workspace, user, scopes, activity = 0, bell = 0, width = 1200, he
       <span class="it"><Fragment set:html={icons.activity} />Activity{activity > 0 && <em>{activity}</em>}</span>
       <span class="it"><Fragment set:html={icons.apps} />Apps</span>
       <span class="lbl">Solo<Fragment set:html={icons.plus} /></span>
-      <span class="note">Your private chats with agents appear here.</span>
+      {solo.length === 0 && <span class="note">Your private chats with agents appear here.</span>}
+      {solo.map((d) => (
+        <span class="it dm">{d.img ? <img class={d.agent ? "agent" : ""} src={d.img} alt="" /> : <Fragment set:html={icons[d.icon ?? "doc"]} />}{d.name}</span>
+      ))}
       <span class="lbl">Scopes<Fragment set:html={icons.sliders} /></span>
       {scopes.map((s) => (
         <Fragment>
@@ -116,6 +122,8 @@ const { title, workspace, user, scopes, activity = 0, bell = 0, width = 1200, he
   .it em { margin-left: auto; font-style: normal; font-size: 12px; font-weight: 600; color: var(--accent-soft-ink); }
   .lbl { display: flex; align-items: center; justify-content: space-between; margin: 16px 8px 4px; font-size: 13px; font-weight: 500; color: var(--ink-3); }
   .lbl :global(svg) { width: 14px; height: 14px; }
+  .dm img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; flex: none; }
+  .dm img.agent { border-radius: 5px; image-rendering: pixelated; }
   .note { padding: 0 8px; font-size: 12.5px; color: var(--ink-4); line-height: 1.4; }
   .scope :global(svg:last-child) { width: 12px; height: 12px; margin-left: -4px; }
   .ch { padding-left: 30px; }

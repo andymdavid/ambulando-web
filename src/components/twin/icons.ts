@@ -31,4 +31,6 @@ export const icons = {
   clip: svg('<path d="m13 7.6-5 5a3 3 0 0 1-4.3-4.2l5.3-5.3a2 2 0 0 1 2.9 2.8l-5.2 5.2a1 1 0 0 1-1.4-1.4L10 4.9"/>'),
   at: svg('<circle cx="8" cy="8" r="2.4"/><path d="M10.4 8v.9a1.7 1.7 0 0 0 3.4 0V8a5.8 5.8 0 1 0-2.3 4.6"/>'),
   send: svg('<path d="M8 13V3M4 7l4-4 4 4"/>'),
+  note: svg('<rect x="3" y="2" width="10" height="12" rx="1.5"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"/>'),
+  back: svg('<path d="M10 3.5 5.5 8l4.5 4.5"/>'),
 };
