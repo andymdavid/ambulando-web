@@ -1,0 +1,78 @@
+---
+// Shared context hero: what a piece of work leaves behind, and someone building on it. The app lies flat on
+// #brightwater; above it three cards step up: October's conversation (lowest), the records it produced (a
+// table of margins by channel, read by Rick and by Pete's Pipeline app), and Rick in November drawing on both (highest, lit). Same camera and simplified
+// window as the other product heroes, with Pete and Rick.
+import MiniWindow from "../twin/MiniWindow.astro";
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <MiniWindow place="Chat" scope="Clients" agent={{ name: "Rick", img: rick }} channels={["general", "brightwater", "fernhill"]} selected="brightwater">
+      <div class="th"><b># brightwater</b></div>
+    </MiniWindow>
+
+    <div class="float card f-then">
+      <span class="col"><Fragment set:html={icons.chat} />Wholesale strategy<em>October</em></span>
+      <span class="pair"><img class="p" src={pete} alt="" /><img class="a" src={rick} alt="" />Pete and Rick</span>
+    </div>
+    <div class="float card f-data">
+      <span class="col"><Fragment set:html={icons.apps} />Margins by channel</span>
+      <span class="tbl"><span>Cafés</span><b>34%</b><i></i><span>Supermarkets</span><b>18%</b></span>
+      <span class="used">Read by <img class="a" src={rick} alt="" />Rick and <span class="app"><Fragment set:html={icons.apps} /></span>Pipeline</span>
+    </div>
+    <div class="float card f-now">
+      <span class="col"><img class="a" src={rick} alt="" />Rick<em>November</em></span>
+      <span class="txt">Building on October's recommendation…</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .iso {
+    position: relative;
+    width: 540px;
+    height: 380px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
+    transform-style: preserve-3d;
+  }
+  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+
+  .th { display: flex; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .th b { font-weight: 600; }
+
+  /* Three cards stepping up: the conversation, the records, the return. */
+  .float { position: absolute; transform: translateZ(var(--z)); }
+  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
+  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
+  .pair { display: flex; align-items: center; font-size: 11.5px; color: var(--ink-3); }
+  .pair img { width: 18px; height: 18px; box-shadow: 0 0 0 2px var(--raised); }
+  .pair img + img { margin-left: -4px; margin-right: 8px; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .col img { width: 18px; height: 18px; }
+  .tbl { display: grid; grid-template-columns: auto auto 1fr auto auto; column-gap: 6px; font-size: 12px; color: var(--ink-2); }
+  .tbl b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .used { display: flex; align-items: center; gap: 5px; padding-top: 6px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--ink-3); }
+  .used img { width: 15px; height: 15px; }
+  .app { display: grid; place-items: center; width: 15px; height: 15px; border-radius: 4px; background: var(--accent-soft); }
+  .app :global(svg) { width: 10px; height: 10px; color: var(--accent-soft-ink); }
+  .txt { font-size: 12.5px; color: var(--ink-2); }
+  .f-then { left: 226px; top: 287px; --z: 18px; }
+  .f-data { left: 226px; top: 163px; --z: 38px; }
+  .f-now { left: 226px; top: 52px; --z: 58px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
+
+  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+
+  @media (max-width: 1280px) { .iso { --k: .86; } }
+  @media (max-width: 960px) { .iso { --k: .8; } }
+  @media (max-width: 560px) { .iso { --k: .56; } }
+  @media (prefers-reduced-motion: reduce) { .f-now { animation: none; } }
+</style>

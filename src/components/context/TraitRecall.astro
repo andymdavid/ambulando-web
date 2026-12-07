@@ -1,0 +1,34 @@
+---
+// Less explaining yourself: a new conversation, and Rick answering from the earlier work, with links to where
+// it came from, rather than Pete restating the background.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+---
+<div class="wrap">
+  <div class="card">
+    <div class="m"><img class="p" src={pete} alt="" /><div><b>Pete</b><span>Today</span><p>Where did we land on Brightwater's wholesale plan?</p></div></div>
+    <div class="m"><img class="a" src={rick} alt="" /><div><b>Rick</b><span>Today</span><p>Cafés first, supermarkets later. You decided that on 9 October, based on margins of 34% against 18%.</p>
+      <div class="links"><span class="lk"><Fragment set:html={icons.doc} />Recommendation · 9 Oct</span></div>
+    </div></div>
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(340px, calc(100% - 32px)); font-size: 12.5px; }
+  .card { border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); padding: 14px; display: grid; gap: 14px; }
+  .m { display: flex; gap: 9px; }
+  .m > img { width: 26px; height: 26px; flex: none; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 7px; image-rendering: pixelated; }
+  .m b { font-weight: 600; margin-right: 6px; }
+  .m span { font-size: 11px; color: var(--ink-4); }
+  .m p { margin: 2px 0 0; color: var(--ink-2); line-height: 1.45; }
+  .links { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .lk { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 8px; border-radius: 7px; box-shadow: 0 0 0 1px var(--border-strong); font-size: 11.5px; color: var(--ink) !important; animation: glow 6s ease-in-out infinite; }
+  .lk + .lk { animation-delay: .6s; }
+  .lk :global(svg) { width: 13px; height: 13px; color: var(--ink-3); }
+  @keyframes glow { 0%, 60%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 72%, 84% { box-shadow: 0 0 0 1px var(--accent), 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); } }
+  @media (prefers-reduced-motion: reduce) { .lk { animation: none; } }
+</style>

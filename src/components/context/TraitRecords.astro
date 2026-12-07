@@ -1,0 +1,43 @@
+---
+// More than documents: Pete's Pipeline app (installed in the workspace) and Rick working on the same records.
+// Rick moves Brightwater to a new stage; the app shows the same row, changed, with no copy in between.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const rick = "/people/rick-agent-128.png";
+const rows = [
+  { c: "Brightwater", st: "Revised recommendation", hi: true },
+  { c: "Fernhill", st: "Build" },
+  { c: "Marta Ruiz", st: "Workshop" },
+];
+---
+<div class="wrap">
+  <div class="card">
+    <div class="hd"><span class="ic"><Fragment set:html={icons.apps} /></span><b>Pipeline</b><span>App</span></div>
+    <div class="th"><span>Client</span><span>Stage</span></div>
+    {rows.map((r) => (
+      <div class={`r${r.hi ? " hi" : ""}`}><span>{r.c}</span><span class="st">{r.st}</span></div>
+    ))}
+  </div>
+  <div class="note"><img src={rick} alt="" /><span><b>Rick</b> updated Brightwater's stage in Pipeline</span></div>
+</div>
+
+<style>
+  .wrap { width: min(340px, calc(100% - 32px)); display: grid; gap: 8px; font-size: 12.5px; }
+  .card { border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); padding: 12px 14px 6px; }
+  .hd { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .hd b { font-weight: 600; }
+  .hd > span:last-child { margin-left: auto; font-size: 11.5px; color: var(--ink-3); }
+  .ic { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 12px; height: 12px; color: var(--accent-soft-ink); }
+  .th, .r { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
+  .th { padding: 8px 0 6px; font-size: 11px; font-weight: 600; color: var(--ink-3); }
+  .r { padding: 8px 0; border-top: 1px solid var(--border); color: var(--ink); }
+  .st { color: var(--ink-2); }
+  .r.hi { margin: 0 -8px; padding-inline: 8px; border-radius: 8px; border-top-color: transparent; animation: upd 6s ease-in-out infinite; }
+  .r.hi .st { color: var(--accent-soft-ink); font-weight: 500; }
+  .note { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border); color: var(--ink-2); font-size: 12px; }
+  .note img { width: 18px; height: 18px; border-radius: 5px; image-rendering: pixelated; }
+  .note b { color: var(--ink); font-weight: 600; }
+  @keyframes upd { 0%, 50%, 100% { background: var(--accent-soft); } 60%, 70% { background: color-mix(in srgb, var(--accent) 22%, transparent); } }
+  @media (prefers-reduced-motion: reduce) { .r.hi { animation: none; background: var(--accent-soft); } }
+</style>

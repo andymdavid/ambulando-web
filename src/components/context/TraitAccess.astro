@@ -1,0 +1,46 @@
+---
+// Share what matters: where Rick can and can't read. Pete's Solo chats with him and the client project, yes;
+// #finance, Pete's alone, no. Each area keeps its own people.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const areas = [
+  { n: "Pete · Solo", who: [pete, rick], ok: true },
+  { n: "#brightwater", who: [pete, rick], extra: "SA", ok: true },
+  { n: "#finance", who: [pete], ok: false },
+];
+---
+<div class="wrap">
+  <div class="card">
+    <div class="hd"><img class="a" src={rick} alt="" /><b>What Rick can read</b></div>
+    {areas.map((a) => (
+      <div class={`r${a.ok ? "" : " no"}`}>
+        <span class="n">{a.n}</span>
+        <span class="who">{a.who.map((w) => <img class={w === rick ? "a" : "p"} src={w} alt="" />)}{a.extra && <i>{a.extra}</i>}</span>
+        <span class={`mark${a.ok ? " yes" : ""}`}>{a.ok ? "Yes" : "No"}</span>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(340px, calc(100% - 32px)); font-size: 12.5px; }
+  .card { border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); padding: 12px 14px 4px; }
+  .hd { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .hd b { font-weight: 600; }
+  .hd img { width: 20px; height: 20px; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .r { display: grid; grid-template-columns: 1fr auto 44px; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+  .r:last-child { border-bottom: 0; }
+  .n { font-weight: 500; color: var(--ink); }
+  .who { display: flex; }
+  .who img, .who i { width: 20px; height: 20px; box-shadow: 0 0 0 2px var(--card); }
+  .who > * + * { margin-left: -5px; }
+  .who i { display: grid; place-items: center; border-radius: 50%; background: var(--muted); font: 600 8px/1 var(--font-sans); font-style: normal; color: var(--ink-2); }
+  .mark { justify-self: end; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--muted); color: var(--ink-3); }
+  .mark.yes { background: var(--accent-soft); color: var(--accent-soft-ink); }
+  .r.no .n { color: var(--ink-3); }
+  .r.no .who { opacity: .6; }
+</style>

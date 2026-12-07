@@ -1,4 +1,106 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Shared context: the knowledge work leaves behind, and building on it later. Same structure as Multiplayer,
+// with the three-panel Editorial for the foundations. Pete and Rick throughout. Copy from the page brief (Dec
+// 2026). Threads, the agent activity strip, Docs (with tables), Search (grouped Tasks / Documents / Messages,
+// each with its place) are the app's (lab, Dec 2026).
+//
+// Claims review (to confirm before publishing):
+// - Retrieval: Tower serves the records a participant may see (by family, paged, with version history); it does
+//   no semantic ranking or cross-thread relatedness, which is left to the agent's runtime (NStack
+//   agent-chat-runtime-retrieval contract). The demo shows Rick reading named October records when Pete asks him
+//   to pick up from them; it doesn't claim he remembers on his own or that conversations become structured data.
+// - Apps on the same records: installed WApps read and write typed records through a capability-scoped bridge
+//   (lab installed-napplets doc); agents have per-app permissions in NStack. "Pipeline" and Rick updating the
+//   same row assumes Rick holds that app permission. NStack App Data v5 is still a candidate; native-v1 and
+//   rows-v1 are the current routes.
+// - Runtimes in "Context is independent": Claude Code, Codex and Goose are runtimes Wingman runs (product notes);
+//   which are supported, and how an agent is switched between them, is Wingman's and unverified.
+// - Search: the app's Search groups results as shown; it searches the local store of what you can access.
+// - Related: "Multiplayer" and "Identity and permissions" use the wording already on Work management and
+//   Multiplayer.
+// - Invented for the scenario: Brightwater (a client) and its wholesale plan, the margins, the supermarket
+//   offer, Sam (the client contact, "SA"), #finance, and the Pipeline app.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Start from "../../components/Start.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import SectionHead from "../../components/product/SectionHead.astro";
+import Characteristic from "../../components/product/Characteristic.astro";
+import Editorial from "../../components/product/Editorial.astro";
+import Related from "../../components/product/Related.astro";
+import CtxHeroArt from "../../components/context/CtxHeroArt.astro";
+import CtxDemo from "../../components/context/CtxDemo.astro";
+import FoundAccrue from "../../components/context/FoundAccrue.astro";
+import FoundShare from "../../components/context/FoundShare.astro";
+import FoundIndependent from "../../components/context/FoundIndependent.astro";
+import TraitRecall from "../../components/context/TraitRecall.astro";
+import TraitRecords from "../../components/context/TraitRecords.astro";
+import TraitAccess from "../../components/context/TraitAccess.astro";
+import { route } from "../../data/routes";
+
+const r = route("/product/shared-context");
+const foundations = [
+  { title: "Context accumulates", text: "Every conversation, document, decision and piece of research can contribute to the knowledge you build through your work. Over time, you have more to draw on when approaching new problems." },
+  { title: "Context is participatory", text: "People, agents and applications can contribute to and draw from the same underlying information, within their permissions. What one participant produces can inform the work of another.", link: { label: "Explore multiplayer", href: "/product/multiplayer" } },
+  { title: "Context is independent", text: "The knowledge you accumulate through your work shouldn't belong to an individual agent or AI provider. Keep your knowledge and data separate from the models and agents you use.", link: { label: "Explore independence", href: "/infrastructure/independence" } },
+];
+const related = [
+  { title: "Multiplayer", text: "Work alongside other people and their agents in shared conversations, documents and tasks.", href: "/product/multiplayer" },
+  { title: "Identity and permissions", text: "Define what people and agents can access within your working environment.", href: "/product/identity-and-permissions" },
+  { title: "Malleable software", text: "Build software around your work using the knowledge and data you've already accumulated.", href: "/product/malleable-software" },
+  { title: "Data ownership", text: "Retain control over the data and knowledge you accumulate through your work.", href: "/infrastructure/data-ownership" },
+];
 ---
-<Shell path="/product/shared-context" />
+<Base
+  title="Shared context · Ambulando"
+  description="The conversations, decisions, documents and data behind your work become a growing body of knowledge that you and your agents can draw on, independently or alongside others."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Shared context"
+      heading="Knowledge that accumulates as you work."
+      text="The conversations, decisions, documents and data behind your work become a growing body of knowledge that you and your agents can draw on, independently or alongside others."
+    >
+      <CtxHeroArt />
+    </ProductHero>
+
+    <CtxDemo />
+
+    <Editorial n="03" id="found-title" items={foundations}>
+      <b>A foundation that grows with your work.</b>
+      <FoundAccrue slot="art-0" />
+      <FoundShare slot="art-1" />
+      <FoundIndependent slot="art-2" />
+    </Editorial>
+
+    <section class="traits-wrap panel inset head-panel" aria-labelledby="traits-title">
+      <SectionHead n="04" id="traits-title"><b>Put your knowledge to work.</b></SectionHead>
+    </section>
+    <div class="traits">
+      <Characteristic i={0} title="Less explaining yourself" text="Give your agents access to relevant information from previous work, rather than repeatedly providing the same background, requirements and decisions.">
+        <TraitRecall />
+      </Characteristic>
+      <Characteristic i={1} title="More than documents" text="Work with structured data as well as conversations, files and documents. Agents and applications can use the same underlying records without maintaining separate copies of that information.">
+        <TraitRecords />
+      </Characteristic>
+      <Characteristic i={2} title="Share what matters" text="Keep knowledge accessible to the people and agents who need it, while retaining appropriate boundaries between personal work, shared projects and other working areas.">
+        <TraitAccess />
+      </Characteristic>
+    </div>
+
+    <Related n="05" items={related}><b>Related capabilities.</b> More on working with agents, and the work around them, in Ambulando.</Related>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  .traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  @media (max-width: 960px) { .traits { grid-template-columns: 1fr; } }
+</style>
