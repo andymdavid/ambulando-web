@@ -1,12 +1,17 @@
 ---
-// Related pages: small square cards, four to a row, like a shorter Why Ambulando row. Reusable on any page.
+// Related pages: a numbered header panel, then small square cards four to a row, like a shorter Why
+// Ambulando row. Reusable on any page; the page passes the section number and the header line.
+import SectionHead from "./SectionHead.astro";
 interface Item { title: string; text: string; href: string; }
-interface Props { items: Item[]; heading?: string; }
-const { items, heading = "Related" } = Astro.props;
+interface Props { items: Item[]; n: string; }
+const { items, n } = Astro.props;
 const group = (href: string) => (href.startsWith("/infrastructure") ? "Infrastructure" : href.startsWith("/learn") ? "Learn" : "Product");
 ---
-<section class="related" aria-labelledby="related-title">
-  <h2 id="related-title" class="sr-only">{heading}</h2>
+<section class="related-wrap" aria-labelledby="related-title">
+  <div class="head panel inset">
+    <SectionHead n={n} id="related-title"><slot /></SectionHead>
+  </div>
+  <div class="related">
   {items.map((r, i) => (
     <a class="card panel" href={r.href} data-reveal style={`--i:${i}`}>
       <span class="group">{group(r.href)}</span>
@@ -14,10 +19,13 @@ const group = (href: string) => (href.startsWith("/infrastructure") ? "Infrastru
       <span class="go" aria-hidden="true">→</span>
     </a>
   ))}
+  </div>
 </section>
 
 <style>
-  .related { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); }
+  .related-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+  .head { padding-block: clamp(48px, 6vw, 80px) clamp(32px, 4vw, 48px); }
+  .related { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
   .card {
     aspect-ratio: 1;
     display: flex;
