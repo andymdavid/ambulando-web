@@ -1,0 +1,62 @@
+# Ambulando website
+
+Astro 5, static. Dev server: `npx astro dev --port 4380` (port 4321 is a different project; never stop it).
+Light and dark follow the system; tokens in `src/styles/tokens.css` come from the lab app. Geist, neutral greys,
+one violet accent. Buttons and nav links are Geist Mono.
+
+## Working agreement
+
+- One short-lived branch per page (`page/<slug>`). Atomic commits, pushed to origin as we go. When Andy is happy:
+  merge to main with `--no-ff` and a "Merge the <X> page" commit, build, push, then delete the branch locally and
+  on origin.
+- Iterate on screen: after each change, screenshot it (dark and light, 1440 / 1024 / 390) and check it before
+  reporting. Report what changed, plainly, and flag anything invented (copy, scenario details) and any product
+  claim that isn't verified.
+- Small changes when asked for small changes. Ask once if a request is ambiguous after a miss.
+
+## Product pages (`/product/*`): the pattern
+
+Built so far: `/product/agents` (Pete + Rick) and `/product/agent-management` (Andy + Lara). Copy the structure
+of `src/pages/product/agent-management.astro`. Each page brief arrives with copy; use it verbatim.
+
+1. **Hero**: `product/ProductHero` (kicker, heading, text, Get started) with an isometric scene on the right.
+   The scene is a conceptual showcase: `twin/MiniWindow` (simplified app: no search bar, no tabs) tilted with
+   `rotateX(48deg) rotateZ(-30deg)`, plus a few floating UI cards above it. Floats step in height, sit fully inside
+   the window, never overlap, and have even padding. ProductHero centres the scene automatically.
+2. **How it works**: `product/StepDemo` (narrow column with heading and a clickable numbered rail; the app on
+   the right). The app is `twin/AppWindow` at its real shape, in tab view (not modals), with the page's own views
+   in `.tw-view` panels keyed to beats via `:global(.demo[data-step="N"])`. `beats` (ms) and `rail` (beat to
+   step) let one step span several beats. Animate what explains the product (typing, a reply arriving, a
+   status changing).
+3. **Key characteristics**: a header panel (`SectionHead n="03"`) then three `product/Characteristic` cards,
+   each a small piece of real UI showing one idea. Cards size with `min(Npx, calc(100% - 32px))`.
+   Columns side by side share one grid so dividers line up.
+4. **Related**: `product/Related` with `n="04"`, a header line, and four square cards. Keep the four
+   descriptions roughly equal in length.
+5. **Closing CTA**: `Start`.
+
+Page-specific pieces go in `src/components/<page>/`. Shared app styles are in `src/styles/twin.css` (prefix
+`tw-`): thread, activity strip, composer, doc page, Deck columns, task rows, status marks, message menu.
+Add new shared pieces there rather than per page.
+
+## Fidelity and accuracy
+
+- The twin copies the lab app (`~/Coding/Ambulando-UX-Lab`, read only). Reference captures and capture tools
+  are in `private/reference/lab/` and `private/tools/README.md`. Check the real UI before inventing a surface.
+  Never touch `~/Coding/Ambulando` (Andy's real app).
+- Product facts: the lab README and docs; NStack source is https://github.com/humansinstitute/nostr-stack.
+  Wingman isn't local. Put a "Claims review" list at the top of each page file for anything unverified.
+- Cast: Pete + his agent Rick, or Andy + his agent Lara. One pair per page, never mixed. People round avatars,
+  agents square pixel avatars (`public/people/`). Workspace "Other Stuff", scope "Ambulando", channels like
+  #pricing, #launch, #design. Scenarios are concrete but plain; no one talks to themselves.
+
+## Gotchas
+
+- The dev server sometimes serves stale component CSS. Check with
+  `curl -s 'localhost:4380/src/components/<path>.astro?astro&type=style&index=0&lang.css' | grep <new rule>`;
+  if missing, kill only the PID on 4380 (verify it's this project's `astro dev`), `rm -rf node_modules/.vite`,
+  restart.
+- Elements inside `.rise` lose filter-based hovers (the animation fixes `filter`); animate a wrapper instead.
+- Grids of fixed-width cards need `minmax(0, 1fr)` columns to avoid horizontal overflow.
+- Unpublished pages are noindex shells; `src/data/routes.ts` holds titles and the `published` flag that also
+  drives `/sitemap.xml`.
