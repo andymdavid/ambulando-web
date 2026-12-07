@@ -1,0 +1,49 @@
+---
+// Delegated authority: two kinds of line. Each person directs their own agent (Andy to Lara, Pete to Rick:
+// violet, "directs"); each agent contributes to the shared work in #kestrel (grey, "contributes"). There is no
+// line from either person to the other's agent. Instructions travel down each pair in turn.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const nodes = [
+  { x: 58, y: 62, n: "Andy", img: "/people/andy-profile-128.webp", a: false },
+  { x: 58, y: 192, n: "Lara", img: "/people/lara-agent-128.png", a: true },
+  { x: 422, y: 62, n: "Pete", img: "/people/pete-profile-128.webp", a: false },
+  { x: 422, y: 192, n: "Rick", img: "/people/rick-agent-128.png", a: true },
+];
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none">
+    <path class="dir" d="M58 84 V168" /><path class="dir" d="M422 84 V168" />
+    <path class="con" d="M82 192 H172" /><path class="con" d="M398 192 H308" />
+  </svg>
+  <span class="lbl" style="left:72px; top:126px">directs</span>
+  <span class="lbl in" style="left:408px; top:126px">directs</span>
+  <span class="lbl g" style="left:127px; top:178px">contributes</span>
+  <span class="lbl g" style="left:353px; top:178px">contributes</span>
+  <span class="dot d0"></span><span class="dot d1"></span>
+  {nodes.map((p) => <span class="who" style={`left:${p.x}px; top:${p.y}px`}><img class={p.a ? "a" : "p"} src={p.img} alt="" /><small>{p.n}</small></span>)}
+  <span class="work"><Fragment set:html={icons.task} />Kestrel tasks</span>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .dir { stroke: var(--accent); stroke-width: 2; }
+  .con { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .lbl { position: absolute; transform: translate(-50%, -50%) translateZ(14px); font: 500 10px/1 var(--font-mono); color: var(--accent-soft-ink); white-space: nowrap; }
+  .lbl:not(.g) { transform: translate(0, -50%) translateZ(14px); }
+  .lbl.in { transform: translate(-100%, -50%) translateZ(14px); }
+  .lbl.g { color: var(--ink-3); }
+  .who { position: absolute; transform: translate(-50%, -50%) translateZ(14px); display: grid; justify-items: center; gap: 4px; }
+  .who img { width: 28px; height: 28px; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 7px; image-rendering: pixelated; }
+  .who small { font-size: 11px; font-weight: 500; color: var(--ink-2); }
+  .work { position: absolute; left: 240px; top: 192px; transform: translate(-50%, -50%) translateZ(14px); display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 13px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .work :global(svg) { width: 15px; height: 15px; color: var(--accent); }
+  /* An instruction down each pair in turn. */
+  .dot { position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); opacity: 0; transform: translateZ(15px); animation: 6s linear infinite; }
+  .d0 { offset-path: path("M58 84 V168"); animation-name: go; }
+  .d1 { offset-path: path("M422 84 V168"); animation-name: go; animation-delay: 3s; }
+  @keyframes go { 0% { offset-distance: 0%; opacity: 0; } 5% { opacity: 1; } 28% { offset-distance: 100%; opacity: 1; } 32%, 100% { offset-distance: 100%; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .dot { display: none; } }
+</style>

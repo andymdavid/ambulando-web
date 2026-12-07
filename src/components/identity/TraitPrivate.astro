@@ -1,0 +1,35 @@
+---
+// Keep personal work personal: Andy's Solo chats with Lara. Only the two of them are in it; Pete, working with
+// Andy on Kestrel, isn't.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+const pete = "/people/pete-profile-128.webp";
+const threads = ["Pricing my time for next year", "Hiring: first notes", "What I'd change on Kestrel"];
+---
+<div class="wrap">
+  <div class="card">
+    <div class="hd"><Fragment set:html={icons.chat} /><b>Andy · Solo</b><span class="faces"><img class="p" src={andy} alt="" /><img class="a" src={lara} alt="" /></span></div>
+    {threads.map((t) => <div class="r"><img class="a" src={lara} alt="" />{t}</div>)}
+  </div>
+  <div class="out"><img class="p" src={pete} alt="" /><span>Pete can't see Andy's Solo chats</span></div>
+</div>
+
+<style>
+  .wrap { width: min(340px, calc(100% - 32px)); display: grid; gap: 8px; font-size: 12.5px; }
+  .card { border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); padding: 12px 14px 4px; }
+  .hd { display: flex; align-items: center; gap: 7px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .hd :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .hd b { font-weight: 600; }
+  .faces { margin-left: auto; display: flex; }
+  .faces img { width: 20px; height: 20px; box-shadow: 0 0 0 2px var(--card); }
+  .faces img + img { margin-left: -5px; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .r { display: flex; align-items: center; gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--border); color: var(--ink); }
+  .r:last-child { border-bottom: 0; }
+  .r img { width: 18px; height: 18px; }
+  .out { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border); color: var(--ink-3); font-size: 12px; }
+  .out img { width: 18px; height: 18px; opacity: .6; }
+</style>

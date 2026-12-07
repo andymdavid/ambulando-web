@@ -1,0 +1,40 @@
+---
+// Build on the same permissions: an Invoices app whose data sits with #finance. Andy, who has #finance, sees its
+// records; Pete, who doesn't, gets nothing from it. The app reads with the viewer's own access; it needs no
+// permissions of its own.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const andy = "/people/andy-profile-128.webp";
+const pete = "/people/pete-profile-128.webp";
+---
+<div class="wrap">
+  <div class="card">
+    <div class="hd"><span class="ic"><Fragment set:html={icons.apps} /></span><b>Invoices</b><span># finance</span></div>
+    <div class="view"><img class="p" src={andy} alt="" /><span class="who">Andy</span>
+      <span class="rows"><span>Kestrel · pilot<em>Sent</em></span><span>Fernhill · site<em>Paid</em></span></span>
+    </div>
+    <div class="view no"><img class="p" src={pete} alt="" /><span class="who">Pete</span>
+      <span class="none">No access to #finance, so nothing to show</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(340px, calc(100% - 32px)); font-size: 12.5px; }
+  .card { border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); padding: 12px 14px 6px; }
+  .hd { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .hd b { font-weight: 600; }
+  .hd > span:last-child { margin-left: auto; font-size: 11.5px; color: var(--ink-3); }
+  .ic { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 12px; height: 12px; color: var(--accent-soft-ink); }
+  .view { display: grid; grid-template-columns: 20px 44px 1fr; align-items: start; gap: 8px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+  .view:last-child { border-bottom: 0; }
+  .view img { width: 20px; height: 20px; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  .who { padding-top: 2px; font-weight: 600; color: var(--ink); }
+  .rows { display: grid; gap: 5px; }
+  .rows span { display: flex; justify-content: space-between; padding: 5px 8px; border-radius: 6px; background: var(--muted); color: var(--ink); }
+  .rows em { font-style: normal; color: var(--ink-3); font-size: 11.5px; }
+  .none { padding: 5px 8px; border-radius: 6px; border: 1px dashed var(--ink-4); color: var(--ink-3); font-size: 11.5px; }
+  .view.no img { opacity: .6; }
+</style>
