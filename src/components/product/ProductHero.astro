@@ -15,7 +15,7 @@ const { heading, text, cta = { label: "Get started", href: "/learn/getting-start
     {kicker && <span class="kicker rise" style="--i:0">{kicker}</span>}
     <h1 id="p-hero-title" class="rise" style="--i:1">{heading}</h1>
     <p class="text rise" style="--i:2">{text}</p>
-    <a class="btn primary rise" style="--i:3" href={cta.href}>{cta.label}</a>
+    <span class="rise" style="--i:3"><a class="btn primary" href={cta.href}>{cta.label}</a></span>
   </div>
   <div class="visual">
     <slot />
@@ -69,9 +69,12 @@ const { heading, text, cta = { label: "Get started", href: "/learn/getting-start
     text-decoration: none;
     background: var(--accent);
     color: var(--accent-ink);
-    transition: filter .15s;
+    transition: filter .15s, translate .3s var(--ease-spring);
   }
+  /* The entrance animation sits on a wrapper: it fixes `filter` when it ends, which would cancel this hover. */
+  .btn { display: inline-block; }
   .btn:hover { filter: brightness(1.08); }
+  .btn:active { translate: 0 1px; }
   .visual { position: relative; align-self: stretch; min-height: 480px; overflow: hidden; }
 
   @media (max-width: 960px) {
