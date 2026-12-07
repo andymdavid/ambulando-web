@@ -8,8 +8,8 @@
 // Claims review (to confirm before publishing):
 // - Goals: not shown. NStack carries an "Ambulando Goals" app schema, but goals aren't a core surface in the app.
 //   "Start with an outcome" is shown as a parent task with subtasks, which the app has.
-// - Workflows: nothing in the lab or NStack runs a repeatable process. The operational work illustration is
-//   conceptual (steps, who does each, an output), not a product screen; /product/workflows needs its own check.
+// - Loops: nothing in the lab or NStack runs a repeatable process. The operational work illustration is
+//   conceptual (steps, who does each, an output), not a product screen; /product/loops carries its own claims.
 // - Lara writes the brief and the proposal as docs in #kestrel and is assigned tasks: assumes her runtime has
 //   those tools and access to the channel.
 // - Review: Andy comments and moves the task back to In progress himself; the app has comments and the state
@@ -40,12 +40,12 @@ import { route } from "../../data/routes";
 const r = route("/product/work-management");
 const types = [
   { title: "Exploratory work", text: "You know what you want to achieve, but you're still figuring out how to get there. Explore ideas with your agents, test assumptions and develop a plan as your understanding of the problem improves." },
-  { title: "Operational work", text: "You know what needs to happen. Establish the steps, define responsibilities and work with your agents to execute the process consistently.", link: { label: "Explore workflows and automation", href: "/product/workflows" } },
+  { title: "Operational work", text: "You know what needs to happen. Establish the steps, define responsibilities and work with your agents to execute the process consistently.", link: { label: "Explore Loops", href: "/product/loops" } },
 ];
 const related = [
   { title: "AI chief of staff", text: "Use agents to help you stay on top of your priorities and commitments.", href: "/product/chief-of-staff" },
   { title: "Multiplayer", text: "Work alongside other people and their agents in shared conversations, documents and tasks.", href: "/product/multiplayer" },
-  { title: "Workflows and automation", text: "Turn repeatable work into processes your agents can help execute.", href: "/product/workflows" },
+  { title: "Loops", text: "Turn repeatable work into processes your agents can help execute.", href: "/product/loops" },
   { title: "Artifacts", text: "Develop documents, whiteboards, reports and other working surfaces with your agents.", href: "/product/artifacts" },
 ];
 ---
