@@ -1,0 +1,63 @@
+---
+// A common body of knowledge: Pete and Rick add to #fernhill one record at a time (the brief, research, a
+// decision, a table) and the record set grows; then Lara, working for Andy, draws on it. Contribution in from
+// the left, retrieval out to the right. Loops; reduced motion shows the full set.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const lara = "/people/lara-agent-128.png";
+const rows = [
+  { icon: "doc", t: "Site brief", by: pete, a: false },
+  { icon: "doc", t: "Customer research", by: rick, a: true },
+  { icon: "task", t: "Decision: trade first", by: pete, a: false },
+  { icon: "apps", t: "Top requests table", by: rick, a: true },
+] as const;
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none"><path d="M70 80 C110 80 110 110 150 110 M70 180 C110 180 110 150 150 150 M330 130 H400" /></svg>
+  <span class="dot pete"></span><span class="dot rick"></span><span class="dot out"></span>
+  <span class="av" style="left:56px; top:80px"><img class="p" src={pete} alt="" /></span>
+  <span class="av" style="left:56px; top:180px"><img class="a" src={rick} alt="" /></span>
+  <span class="av lara" style="left:418px; top:130px"><img class="a" src={lara} alt="" /></span>
+  <div class="set">
+    <span class="hd"># fernhill</span>
+    {rows.map((r, i) => (
+      <span class="row" ><Fragment set:html={icons[r.icon]} /><span>{r.t}</span><img class={r.a ? "a" : "p"} src={r.by} alt="" /></span>
+    ))}
+  </div>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .lines path { stroke: var(--ink-3); stroke-width: 1.5; }
+  .av { position: absolute; transform: translate(-50%, -50%) translateZ(14px); }
+  .av img { display: block; width: 30px; height: 30px; box-shadow: 0 0 0 1px var(--border-strong); }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 8px; image-rendering: pixelated; }
+  .lara img { animation: draw 10s infinite; }
+  .set { position: absolute; left: 240px; top: 130px; width: 180px; transform: translate(-50%, -50%) translateZ(14px); padding: 8px 10px 10px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; gap: 5px; font-size: 11.5px; }
+  .hd { font-weight: 600; color: var(--ink); padding-bottom: 5px; border-bottom: 1px solid var(--border); }
+  .row { display: flex; align-items: center; gap: 6px; height: 22px; color: var(--ink); animation: 10s infinite; }
+  .row:nth-of-type(2) { animation-name: add-0; } .row:nth-of-type(3) { animation-name: add-1; }
+  .row:nth-of-type(4) { animation-name: add-2; } .row:nth-of-type(5) { animation-name: add-3; }
+  .row :global(svg) { width: 12px; height: 12px; color: var(--ink-3); flex: none; }
+  .row span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row img { width: 14px; height: 14px; }
+  .row img.a { border-radius: 4px; }
+  /* Rows arrive one by one and stay; at the end the set lights and Lara draws on it. */
+  @keyframes add-0 { 0%, 5% { opacity: 0; } 8%, 92% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes add-1 { 0%, 18% { opacity: 0; } 21%, 92% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes add-2 { 0%, 31% { opacity: 0; } 34%, 92% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes add-3 { 0%, 44% { opacity: 0; } 47%, 92% { opacity: 1; } 100% { opacity: 0; } }
+  .dot { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--accent); opacity: 0; transform: translateZ(15px); animation: 10s linear infinite; }
+  .dot.pete { offset-path: path("M70 80 C110 80 110 110 150 110"); left: 0; top: 0; margin: 0; animation-name: from-pete; }
+  .dot.rick { offset-path: path("M70 180 C110 180 110 150 150 150"); left: 0; top: 0; margin: 0; animation-name: from-rick; }
+  .dot.out { offset-path: path("M330 130 H400"); left: 0; top: 0; margin: 0; animation-name: along-out; }
+  /* Pete adds rows 1 and 3, Rick rows 2 and 4: each dot arrives as its row appears. */
+  @keyframes from-pete { 0% { offset-distance: 0%; opacity: 0; } 1% { opacity: 1; } 6% { offset-distance: 100%; opacity: 1; } 7%, 25% { offset-distance: 0%; opacity: 0; } 27% { opacity: 1; } 32% { offset-distance: 100%; opacity: 1; } 33%, 100% { offset-distance: 100%; opacity: 0; } }
+  @keyframes from-rick { 0%, 12% { offset-distance: 0%; opacity: 0; } 14% { opacity: 1; } 19% { offset-distance: 100%; opacity: 1; } 20%, 38% { offset-distance: 0%; opacity: 0; } 40% { opacity: 1; } 45% { offset-distance: 100%; opacity: 1; } 46%, 100% { offset-distance: 100%; opacity: 0; } }
+  @keyframes along-out { 0%, 62% { offset-distance: 0%; opacity: 0; } 63% { opacity: 1; } 70% { offset-distance: 100%; opacity: 1; } 71%, 100% { offset-distance: 100%; opacity: 0; } }
+  @keyframes draw { 0%, 68%, 92%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 72%, 88% { box-shadow: 0 0 0 2px var(--accent), 0 0 16px -2px color-mix(in srgb, var(--accent) 60%, transparent); } }
+  @media (prefers-reduced-motion: reduce) { .dot { display: none; } .row, .lara img { animation: none; } }
+</style>

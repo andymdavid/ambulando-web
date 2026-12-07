@@ -1,0 +1,48 @@
+---
+// People and their agents: each person and their own agent as one unit, Pete with Rick and Andy with Lara,
+// both feeding the same piece of work in the middle. Contributions travel in from each side in turn; the
+// pairs keep their own frames, so neither agent becomes shared. Reduced motion shows it at rest.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const pairs = [
+  { x: 86, person: { n: "Pete", img: "/people/pete-profile-128.webp" }, agent: { n: "Rick", img: "/people/rick-agent-128.png" } },
+  { x: 394, person: { n: "Andy", img: "/people/andy-profile-128.webp" }, agent: { n: "Lara", img: "/people/lara-agent-128.png" } },
+];
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none"><path d="M140 130 H186 M294 130 H340" /></svg>
+  <span class="dot l"></span><span class="dot r"></span>
+  {pairs.map((p, i) => (
+    <span class={`pair p${i}`} style={`left:${p.x}px`}>
+      <span class="who"><img class="p" src={p.person.img} alt="" /><small>{p.person.n}</small></span>
+      <span class="link"></span>
+      <span class="who"><img class="a" src={p.agent.img} alt="" /><small>{p.agent.n}</small></span>
+    </span>
+  ))}
+  <span class="work"><Fragment set:html={icons.doc} />Fernhill site</span>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .lines path { stroke: var(--ink-3); stroke-width: 1.5; }
+  .pair, .work { position: absolute; top: 130px; transform: translate(-50%, -50%) translateZ(14px); }
+  .pair { display: flex; align-items: center; gap: 6px; padding: 10px 12px 8px; border-radius: 12px; border: 1px dashed var(--ink-4); background: var(--page); }
+  .who { display: grid; justify-items: center; gap: 4px; }
+  .who img { width: 28px; height: 28px; }
+  .who small { font-size: 11px; font-weight: 500; color: var(--ink-2); }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 7px; image-rendering: pixelated; }
+  .link { width: 10px; height: 1.5px; margin-bottom: 15px; background: var(--ink-3); }
+  .work { left: 240px; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); font-size: 13.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .work :global(svg) { width: 15px; height: 15px; color: var(--accent); }
+  /* Contributions: a dot from each pair to the work, alternately; the sending pair's frame lights. */
+  .dot { position: absolute; top: 130px; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent); opacity: 0; transform: translateZ(15px); animation: 6s linear infinite; }
+  .dot.l { animation-name: in-l; }
+  .dot.r { animation-name: in-r; }
+  @keyframes in-l { 0% { left: 140px; opacity: 0; } 5% { opacity: 1; } 22% { left: 186px; opacity: 1; } 26%, 100% { left: 186px; opacity: 0; } }
+  @keyframes in-r { 0%, 50% { left: 340px; opacity: 0; } 55% { opacity: 1; } 72% { left: 294px; opacity: 1; } 76%, 100% { left: 294px; opacity: 0; } }
+  .p0 { animation: send 6s infinite; }
+  .p1 { animation: send 6s -3s infinite; }
+  @keyframes send { 0%, 30%, 100% { border-color: var(--ink-4); } 4%, 22% { border-color: var(--accent); } }
+  @media (prefers-reduced-motion: reduce) { .dot { display: none; } .p0, .p1 { animation: none; } }
+</style>
