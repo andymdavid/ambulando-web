@@ -1,0 +1,198 @@
+---
+// Identity and permissions, 02 How it works: Andy, a consultant, brings Pete (an outside reporting specialist)
+// and Pete's agent Rick into the Kestrel pilot. Six beats over four steps: Establish the workspace (#kestrel,
+// with the brief and tasks), Bring people in (workspace members: Pete and Rick added by their own keys, each as
+// person or agent; then #kestrel's access: both get Contribute, nothing else is granted), Work together (Pete asks
+// his agent Rick; Andy asks his agent Lara), Retain your boundaries (Pete's own app: in Andy's workspace he sees
+// #kestrel and nothing else). Members, the channel access editor (View / Contribute / Manage) and the sidebar are
+// the app's (lab docs workspace-management and channel-access, Dec 2026); the settings layout is simplified.
+import StepDemo from "../product/StepDemo.astro";
+import AppWindow from "../twin/AppWindow.astro";
+import { icons } from "../twin/icons";
+
+const steps = [
+  { title: "Establish the workspace", text: "Create a working environment for the client project, containing the relevant brief, documents and tasks." },
+  { title: "Bring people in", text: "Give the external specialist and their agent appropriate access to the project." },
+  { title: "Work together", text: "Both people work with their respective agents, drawing on the project's shared knowledge and contributing to the work." },
+  { title: "Retain your boundaries", text: "The consultant's other client projects, internal business information and personal working areas remain separate from the shared project." },
+];
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const composer = `<div class="tw-composer"><span class="tw-ph">Reply</span><span class="tw-c-acts">${icons.image}${icons.clip}${icons.at}<span class="tw-send">${icons.send}</span></span></div>`;
+---
+<StepDemo n="02" id="id-demo-title" steps={steps} beats={[3600, 3600, 3800, 4200, 4000, 4600]} rail={[0, 1, 1, 2, 2, 3]} still={2}>
+  <b>Share the work, not everything else.</b> Bring people and their agents into a shared project without exposing unrelated conversations, documents or data.
+  <p slot="more">Each participant works within the access boundaries of that environment.</p>
+
+  <div slot="app" class="stack">
+    <!-- Andy's app. -->
+    <AppWindow
+      title="Chat"
+      workspace={{ initials: "OS", name: "Other Stuff" }}
+      user={{ name: "Andy David", img: andy }}
+      solo={[{ name: "Lara", img: lara, agent: true }, { name: "Notes to self", icon: "note" }]}
+      scopes={[
+        { name: "Clients", open: true, channels: [{ name: "kestrel", sel: true }, { name: "fernhill" }] },
+        { name: "Studio", open: true, channels: [{ name: "finance" }, { name: "operations" }] },
+      ]}
+    >
+      <Fragment slot="title"><span class="t-chat">Chat</span><span class="t-set">Settings</span></Fragment>
+
+      <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb">Clients <i>/</i> <b># kestrel</b></span><Fragment set:html={icons.refresh} /></div>
+      <div class="tw-tabs"><span>Deck</span><span class="tw-tab chat">Chat</span><span>Tasks</span><span>Docs</span><span>Files</span></div>
+
+      <div class="tw-views">
+        <!-- Establish: the project thread, with its brief and tasks. -->
+        <div class="tw-view v-start">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Kestrel pilot</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>Monday</span></div>
+            <div class="tw-m">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">9:10 am</span><p>Kestrel signed the pilot. The brief and the first tasks are here. I'm bringing in Pete for the reporting side.</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.doc} />Kestrel brief</span><span class="tw-link"><span class="tw-si ready"></span>Rebuild the weekly report</span><span class="tw-link"><span class="tw-si progress"></span>Draft the proposal</span></div>
+              </div>
+            </div>
+          </div>
+          <Fragment set:html={composer} />
+        </div>
+
+        <!-- Bring people in: workspace members, added by their keys. -->
+        <div class="tw-view v-members">
+          <div class="tw-v-head"><b>Groups &amp; Members</b><span class="tw-sub">Members</span><span class="tw-v-acts"><span class="tw-btn">Add</span></span></div>
+          <div class="set">
+            <div class="mrow"><img src={andy} alt="" /><span class="nm">Andy David<small>npub1q8…r4ma</small></span><span class="kind">Person</span><span class="role">Admin</span></div>
+            <div class="mrow"><img class="agent" src={lara} alt="" /><span class="nm">Lara<small>npub1lr…7xq2</small></span><span class="kind">Agent</span><span class="role">Member</span></div>
+            <div class="mrow new" style="--d:0"><img src={pete} alt="" /><span class="nm">Pete Winn<small>npub1pw…k3zd</small></span><span class="kind">Person</span><span class="role">Member</span></div>
+            <div class="mrow new" style="--d:1"><img class="agent" src={rick} alt="" /><span class="nm">Rick<small>npub1rk…9fmc</small></span><span class="kind">Agent</span><span class="role">Member</span></div>
+          </div>
+        </div>
+
+        <!-- Bring people in: #kestrel's access. -->
+        <div class="tw-view v-access">
+          <div class="tw-v-head"><Fragment set:html={icons.back} /><b># kestrel</b><span class="tw-sub">Channel settings · Access</span></div>
+          <div class="set">
+            <div class="mrow"><img src={andy} alt="" /><span class="nm">Andy David</span><span class="lvl">Manage<Fragment set:html={icons.updown} /></span></div>
+            <div class="mrow"><img class="agent" src={lara} alt="" /><span class="nm">Lara<small>Andy's agent</small></span><span class="lvl">Contribute<Fragment set:html={icons.updown} /></span></div>
+            <div class="mrow new" style="--d:0"><img src={pete} alt="" /><span class="nm">Pete Winn<small>Reporting specialist</small></span><span class="lvl">Contribute<Fragment set:html={icons.updown} /></span></div>
+            <div class="mrow new" style="--d:1"><img class="agent" src={rick} alt="" /><span class="nm">Rick<small>Pete's agent</small></span><span class="lvl">Contribute<Fragment set:html={icons.updown} /></span></div>
+            <p class="foot">Access is set per channel. Pete and Rick have nothing outside #kestrel.</p>
+          </div>
+        </div>
+
+        <!-- Work together: each person asks their own agent. -->
+        <div class="tw-view v-work">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Weekly report</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /><img src={pete} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>Wednesday</span></div>
+            <div class="tw-m">
+              <img src={pete} alt="" />
+              <div><span class="tw-n">Pete</span><span class="tw-tm">10:02 am</span><p><span class="tw-at">@Rick</span> draft a weekly report template from the brief and last month's figures.</p></div>
+            </div>
+            <div class="tw-act reading">
+              <div class="tw-a-top"><span class="tw-spin"></span><b>Rick</b><span>Working…</span></div>
+              <ol><li style="--d:0"><span>Reading Kestrel brief</span><time>10:02</time></li><li style="--d:1"><span>Drafting Weekly report template</span><time>10:04</time></li></ol>
+            </div>
+            <div class="tw-m later">
+              <img class="agent" src={rick} alt="" />
+              <div><span class="tw-n">Rick</span><span class="tw-tm">10:11 am</span><p>Template's ready, one page per week, with the three figures the brief asks for.</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.doc} />Weekly report template</span></div></div>
+            </div>
+            <div class="tw-m later2">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">10:20 am</span><p><span class="tw-at">@Lara</span> add Rick's template to the proposal appendix.</p></div>
+            </div>
+          </div>
+          <Fragment set:html={composer} />
+        </div>
+      </div>
+    </AppWindow>
+
+    <!-- Retain your boundaries: Pete's own app, in Andy's workspace. -->
+    <div class="pete">
+      <AppWindow
+        title="Chat"
+        workspace={{ initials: "OS", name: "Other Stuff" }}
+        user={{ name: "Pete Winn", img: pete }}
+        solo={[{ name: "Rick", img: rick, agent: true }]}
+        scopes={[{ name: "Clients", open: true, channels: [{ name: "kestrel", sel: true }] }]}
+      >
+        <Fragment slot="title"><span class="nw">Chat<span class="badge">Pete's view</span></span></Fragment>
+        <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb">Clients <i>/</i> <b># kestrel</b></span><Fragment set:html={icons.refresh} /></div>
+        <div class="tw-tabs"><span>Deck</span><span class="tw-tab on">Chat</span><span>Tasks</span><span>Docs</span><span>Files</span></div>
+        <div class="tw-col thread own">
+          <div class="tw-m">
+            <img class="agent" src={rick} alt="" />
+            <div><span class="tw-n">Rick</span><span class="tw-tm">10:11 am</span><p>Template's ready, one page per week, with the three figures the brief asks for.</p></div>
+          </div>
+          <div class="tw-m">
+            <img src={andy} alt="" />
+            <div><span class="tw-n">Andy</span><span class="tw-tm">10:20 am</span><p><span class="tw-at">@Lara</span> add Rick's template to the proposal appendix.</p></div>
+          </div>
+          <div class="cant"><span>Not in Pete's view of Other Stuff:</span><s>#fernhill</s><s>Studio</s><s>Andy's Solo chats</s></div>
+        </div>
+      </AppWindow>
+    </div>
+  </div>
+</StepDemo>
+
+<style>
+  .stack { position: relative; }
+  /* Which view and title are current at each beat; Pete's window covers Andy's at the last. */
+  :global(.demo[data-step="0"]) .v-start, :global(.demo[data-step="1"]) .v-members, :global(.demo[data-step="2"]) .v-access,
+  :global(.demo[data-step="3"]) .v-work, :global(.demo[data-step="4"]) .v-work { opacity: 1; translate: 0 0; pointer-events: auto; }
+  :global(.demo[data-step="0"]) .tw-tab.chat, :global(.demo[data-step="3"]) .tw-tab.chat, :global(.demo[data-step="4"]) .tw-tab.chat { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .t-set { display: none; }
+  :global(.demo[data-step="1"]) .t-set, :global(.demo[data-step="2"]) .t-set { display: inline; }
+  :global(.demo[data-step="1"]) .t-chat, :global(.demo[data-step="2"]) .t-chat { display: none; }
+  .pete { position: absolute; inset: 0; opacity: 0; translate: 24px 12px; pointer-events: none; transition: opacity .5s var(--ease-out), translate .6s var(--ease-out); }
+  :global(.demo[data-step="5"]) .pete { opacity: 1; translate: 0 0; }
+  .nw { white-space: nowrap; }
+  .badge { margin-left: 10px; padding: 3px 9px; border-radius: 999px; background: var(--accent); color: #fff; font: 500 11.5px/1.3 var(--font-mono); vertical-align: 2px; white-space: nowrap; }
+
+  .thread { justify-content: flex-end; }
+  .tw-m img.agent { border-radius: 9px; image-rendering: pixelated; }
+  .tw-links { flex-wrap: wrap; }
+  @keyframes arrive { from { opacity: 0; translate: 0 10px; } }
+
+  /* Settings: members and channel access. */
+  .set { width: 620px; margin: 0 auto; padding: 18px 0; display: grid; }
+  .mrow { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+  .mrow img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex: none; }
+  .mrow img.agent { border-radius: 7px; image-rendering: pixelated; }
+  .nm { flex: 1; font-weight: 500; color: var(--ink); }
+  .nm small { display: block; font: 400 11.5px/1.4 var(--font-mono); color: var(--ink-3); }
+  .v-access .nm small { font-family: var(--font-sans); }
+  .kind, .role { width: 70px; font-size: 12.5px; color: var(--ink-2); }
+  .lvl { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px 4px 10px; border-radius: 7px; box-shadow: 0 0 0 1px var(--border-strong); font-size: 12.5px; color: var(--ink); }
+  .lvl svg { width: 12px; height: 12px; color: var(--ink-3); }
+  .foot { margin: 14px 4px 0; font-size: 12.5px; color: var(--ink-3); }
+  :global(.demo[data-step="1"]) .v-members .new, :global(.demo[data-step="2"]) .v-access .new { animation: land 1.8s var(--ease-out) both; animation-delay: calc(.4s + var(--d) * .5s); }
+  @keyframes land { from { opacity: 0; background: var(--accent-soft); } 30% { opacity: 1; background: var(--accent-soft); } }
+
+  /* Work together: Rick reads and drafts, then replies; Andy asks Lara. */
+  .later, .later2 { display: none; }
+  :global(.demo[data-step="3"]) .reading li { animation: arrive .4s var(--ease-out) both; animation-delay: calc(.6s + var(--d) * 1s); }
+  :global(.demo[data-step="4"]) .reading { display: none; }
+  :global(.demo[data-step="4"]) .later, :global(.demo[data-step="4"]) .later2 { display: flex; animation: arrive .5s var(--ease-out) both; }
+  :global(.demo[data-step="4"]) .later2 { animation-delay: 1.4s; }
+
+  /* Pete's view: his sidebar holds #kestrel and nothing else of Andy's. */
+  .own { padding-top: 24px; }
+  .tw-tabs .on { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .cant { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: 48px; padding: 10px 12px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border); font-size: 12.5px; color: var(--ink-3); }
+  .cant s { padding: 2px 8px; border-radius: 6px; background: var(--muted); text-decoration-color: var(--ink-4); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .new, .reading li, .later, .later2 { animation: none !important; }
+    .pete { transition: none; }
+  }
+</style>

@@ -1,0 +1,71 @@
+---
+// Identity and permissions hero: three areas of Andy's work, each with its own people. The app lies flat on
+// #kestrel; above it three cards step up: Andy's Solo chats with Lara (lowest), #finance (Andy alone), and the
+// Kestrel client project, where Pete and his agent Rick join Andy and Lara (highest, lit). Who's in each area
+// is the point; no one has everything. Same camera and simplified window as the other product heroes.
+import MiniWindow from "../twin/MiniWindow.astro";
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const areas = [
+  { cls: "f-solo", icon: "chat", n: "Andy · Solo", d: "Private chats", who: [[andy, 0], [lara, 1]] },
+  { cls: "f-fin", icon: "scope", n: "# finance", d: "Studio", who: [[andy, 0]] },
+  { cls: "f-client", icon: "scope", n: "# kestrel", d: "Client project", who: [[andy, 0], [lara, 1], [pete, 0], [rick, 1]] },
+] as const;
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <MiniWindow place="Chat" scope="Clients" agent={{ name: "Lara", img: lara }} channels={["general", "kestrel", "fernhill"]} selected="kestrel">
+      <div class="th"><b># kestrel</b></div>
+    </MiniWindow>
+
+    {areas.map((a) => (
+      <div class={`float card ${a.cls}`}>
+        <span class="col"><Fragment set:html={icons[a.icon]} />{a.n}<em>{a.d}</em></span>
+        <span class="who">{a.who.map(([img, agent]) => <img class={agent ? "a" : "p"} src={img} alt="" />)}<small>{a.who.length === 1 ? "Only Andy" : `${a.who.length} people and agents`}</small></span>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .iso {
+    position: relative;
+    width: 540px;
+    height: 380px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
+    transform-style: preserve-3d;
+  }
+  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+
+  .th { display: flex; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .th b { font-weight: 600; }
+
+  /* Three areas stepping up, each with the people and agents in it. */
+  .float { position: absolute; transform: translateZ(var(--z)); }
+  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
+  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
+  .who { display: flex; align-items: center; font-size: 11.5px; color: var(--ink-3); }
+  .who img { width: 18px; height: 18px; box-shadow: 0 0 0 2px var(--raised); }
+  .who img + img { margin-left: -4px; }
+  .who small { margin-left: 8px; font-size: 11.5px; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .f-solo { left: 226px; top: 274px; --z: 18px; }
+  .f-fin { left: 226px; top: 176px; --z: 38px; }
+  .f-client { left: 226px; top: 78px; --z: 58px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
+
+  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+
+  @media (max-width: 1280px) { .iso { --k: .86; } }
+  @media (max-width: 960px) { .iso { --k: .8; } }
+  @media (max-width: 560px) { .iso { --k: .56; } }
+  @media (prefers-reduced-motion: reduce) { .f-client { animation: none; } }
+</style>

@@ -1,0 +1,56 @@
+---
+// Scoped access: three separate areas, #kestrel (the client project), #finance (Studio) and Andy's Solo chats.
+// The view takes each participant in turn and draws lines only to the areas they're in: Andy, all three; Lara,
+// #kestrel and Andy's Solo; Pete, only #kestrel. Reduced motion shows Pete's.
+import Plate from "../product/Plate.astro";
+const areas = [
+  { id: "k", x: 96, n: "# kestrel" },
+  { id: "f", x: 240, n: "# finance" },
+  { id: "s", x: 384, n: "Andy · Solo" },
+];
+const people = [
+  { id: "andy", x: 120, img: "/people/andy-profile-128.webp", a: false },
+  { id: "lara", x: 240, img: "/people/lara-agent-128.png", a: true },
+  { id: "pete", x: 360, img: "/people/pete-profile-128.webp", a: false },
+];
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none">
+    <path class="l andy" d="M120 182 L96 104" /><path class="l andy" d="M120 182 L240 104" /><path class="l andy" d="M120 182 L384 104" />
+    <path class="l lara" d="M240 182 L96 104" /><path class="l lara" d="M240 182 L384 104" />
+    <path class="l pete" d="M360 182 L96 104" />
+  </svg>
+  {areas.map((a) => <span class={`area ${a.id}`} style={`left:${a.x}px`}>{a.n}</span>)}
+  {people.map((p) => <span class={`who ${p.id}`} style={`left:${p.x}px`}><img class={p.a ? "a" : "p"} src={p.img} alt="" /></span>)}
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .l { stroke: var(--accent); stroke-width: 1.5; opacity: 0; animation: 9s infinite; }
+  .l.andy { animation-name: s0; } .l.lara { animation-name: s1; } .l.pete { animation-name: s2; }
+  .area { position: absolute; top: 80px; transform: translate(-50%, -50%) translateZ(14px); display: grid; place-items: center; width: 118px; height: 52px; box-sizing: border-box; border-radius: 10px; border: 1px dashed var(--ink-4); background: var(--page); font-size: 12px; font-weight: 600; color: var(--ink-3); white-space: nowrap; animation: 9s infinite; }
+  .area.k { animation-name: lit-k; } .area.f { animation-name: lit-f; } .area.s { animation-name: lit-s; }
+  .who { position: absolute; top: 196px; transform: translate(-50%, -50%) translateZ(14px); border-radius: 50%; animation: 9s infinite; }
+  .who.lara { border-radius: 7px; }
+  .who img { display: block; width: 28px; height: 28px; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 7px; image-rendering: pixelated; }
+  .who.andy { animation-name: me-0; } .who.lara { animation-name: me-1; } .who.pete { animation-name: me-2; }
+  /* Three states of 3s: Andy, then Lara, then Pete. */
+  @keyframes s0 { 0%, 30% { opacity: 1; } 33%, 97% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes s1 { 0%, 33% { opacity: 0; } 36%, 63% { opacity: 1; } 66%, 100% { opacity: 0; } }
+  @keyframes s2 { 0%, 66% { opacity: 0; } 69%, 97% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes me-0 { 0%, 30%, 100% { box-shadow: 0 0 0 2px var(--accent); } 33%, 97% { box-shadow: none; } }
+  @keyframes me-1 { 0%, 33%, 66%, 100% { box-shadow: none; } 36%, 63% { box-shadow: 0 0 0 2px var(--accent); } }
+  @keyframes me-2 { 0%, 66% { box-shadow: none; } 69%, 97% { box-shadow: 0 0 0 2px var(--accent); } 100% { box-shadow: none; } }
+  /* #kestrel is everyone's; #finance only Andy's; the Solo chats Andy's and Lara's. */
+  @keyframes lit-k { 0%, 100% { border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); color: var(--ink); background: color-mix(in srgb, var(--accent) 6%, var(--page)); } }
+  @keyframes lit-f { 0%, 30%, 100% { border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); color: var(--ink); background: color-mix(in srgb, var(--accent) 6%, var(--page)); } 33%, 97% { border: 1px dashed var(--ink-4); color: var(--ink-3); background: var(--page); } }
+  @keyframes lit-s { 0%, 63%, 100% { border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); color: var(--ink); background: color-mix(in srgb, var(--accent) 6%, var(--page)); } 66%, 97% { border: 1px dashed var(--ink-4); color: var(--ink-3); background: var(--page); } }
+  @media (prefers-reduced-motion: reduce) {
+    .l, .area, .who { animation: none; }
+    .l.pete { opacity: 1; }
+    .area.k { border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); color: var(--ink); }
+    .who.pete { box-shadow: 0 0 0 2px var(--accent); }
+  }
+</style>

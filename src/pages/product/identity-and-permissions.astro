@@ -1,4 +1,112 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Identity and permissions: working together without giving everything away. Same structure as Shared context,
+// with the three-panel Editorial for the foundations. Both pairs, as on Multiplayer: Andy (a consultant) with
+// Lara, and Pete (an outside reporting specialist) with Rick, on the Kestrel pilot from Work management. Copy from
+// the page brief (Dec 2026).
+//
+// Verified (lab docs, NStack, Dec 2026): people and agents are workspace members, each with their own Nostr key
+// (npub), added by an admin as a person or an agent (Groups & Members / Add); access is granted per channel to a
+// person, agent or group as View, Contribute or Manage, and a scope role doesn't open the content inside it; an
+// agent's grants are its own, not its owner's; NStack: membership, assignment and labels are never instruction
+// grants, the agent's runtime decides who may instruct it; installed apps read through the viewer's own grants,
+// which apply on top of what the app declares.
+//
+// Claims review (to confirm before publishing):
+// - Instruction authority is enforced by Wingman (Autopilot), not NStack; the page says each person directs their
+//   own agent and shows no action-level permission settings.
+// - The settings screens in the demo (Groups & Members, Channel settings · Access) follow the lab's controls but
+//   their layout is simplified. How an outsider gets their own key into someone else's workspace (invite,
+//   QR, connection) isn't shown.
+// - Pete's view (beat 6): his sidebar lists only channels he can read (the sidebar uses Tower's readable-channel
+//   list). Whether the Clients scope's name shows for a member of one of its channels is assumed.
+// - Invoices (characteristic 3): an app whose data sits with #finance and is visible only to people with access.
+//   App data has its own actor/group grants in NStack (core-app-installation); tying them to a channel's access is
+//   assumed.
+// - Keys shown are shortened public keys (npub), never private keys.
+// - Related: "Multiplayer" and "Shared context" use the wording already on other pages.
+// - Invented for the scenario: Pete as a reporting specialist, the weekly report work, Andy's Solo thread titles,
+//   #finance, #operations, the Invoices app and its rows.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Start from "../../components/Start.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import SectionHead from "../../components/product/SectionHead.astro";
+import Characteristic from "../../components/product/Characteristic.astro";
+import Editorial from "../../components/product/Editorial.astro";
+import Related from "../../components/product/Related.astro";
+import IdHeroArt from "../../components/identity/IdHeroArt.astro";
+import IdDemo from "../../components/identity/IdDemo.astro";
+import FoundKeys from "../../components/identity/FoundKeys.astro";
+import FoundScopes from "../../components/identity/FoundScopes.astro";
+import FoundAuthority from "../../components/identity/FoundAuthority.astro";
+import TraitPrivate from "../../components/identity/TraitPrivate.astro";
+import TraitExternal from "../../components/identity/TraitExternal.astro";
+import TraitApp from "../../components/identity/TraitApp.astro";
+import { route } from "../../data/routes";
+
+const r = route("/product/identity-and-permissions");
+const foundations = [
+  { title: "Individual identity", text: "Every person and agent has their own cryptographic identity. Agents participate in the working environment in their own right, rather than simply inheriting the identity of the person they work with." },
+  { title: "Scoped access", text: "Give people and agents access to the areas of work they need. Different projects, teams and personal working environments can have different participants and permissions." },
+  { title: "Delegated authority", text: "Give your agents responsibilities and instructions that reflect the work you want them to undertake. Working alongside someone else's agent doesn't give you authority to instruct it." },
+];
+const related = [
+  { title: "Multiplayer", text: "Work alongside other people and their agents in shared conversations, documents and tasks.", href: "/product/multiplayer" },
+  { title: "Shared context", text: "Build a body of knowledge that people and agents can work from and contribute to.", href: "/product/shared-context" },
+  { title: "Privacy", text: "Understand how Ambulando approaches the privacy of your work and information.", href: "/infrastructure/privacy" },
+  { title: "Infrastructure", text: "Explore the underlying architecture that connects people, agents, applications and data.", href: "/infrastructure" },
+];
 ---
-<Shell path="/product/identity-and-permissions" />
+<Base
+  title="Identity and permissions · Ambulando"
+  description="People and agents have their own identities and permissions in Ambulando. Give them access to the information they need to work together, while keeping other areas of your work private."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Identity and permissions"
+      heading="Give people and agents the right access."
+      text="People and agents have their own identities and permissions in Ambulando. Give them access to the information they need to work together, while keeping other areas of your work private."
+    >
+      <IdHeroArt />
+    </ProductHero>
+
+    <IdDemo />
+
+    <Editorial n="03" id="found-title" items={foundations}>
+      <b>Different participants. Defined boundaries.</b>
+      <FoundKeys slot="art-0" />
+      <FoundScopes slot="art-1" />
+      <FoundAuthority slot="art-2" />
+    </Editorial>
+
+    <section class="traits-wrap panel inset head-panel" aria-labelledby="traits-title">
+      <SectionHead n="04" id="traits-title"><b>Keep control as you collaborate.</b></SectionHead>
+    </section>
+    <div class="traits">
+      <Characteristic i={0} title="Keep personal work personal" text="Working with an agent or collaborating with other people doesn't mean giving them access to every area of your work. Personal information can remain separate.">
+        <TraitPrivate />
+      </Characteristic>
+      <Characteristic i={1} title="Work with people outside your organisation" text="Collaborate with clients, consultants and external specialists within the working environments relevant to them, without exposing unrelated projects or internal information.">
+        <TraitExternal />
+      </Characteristic>
+      <Characteristic i={2} title="Build on the same permissions" text="Applications built on NStack can work within the existing access boundaries of your working environment, rather than requiring an entirely separate permissions system for every new tool.">
+        <TraitApp />
+      </Characteristic>
+    </div>
+
+    <Related n="05" items={related}><b>Related capabilities.</b> More on working with agents, and the work around them, in Ambulando.</Related>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  .traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  @media (max-width: 960px) { .traits { grid-template-columns: 1fr; } }
+</style>
