@@ -1,0 +1,38 @@
+---
+// Pick up where you left off: the app's own "saved thread" bar over a thread that still carries what came out
+// of it, the task Get it done made and the doc Lara wrote.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const lara = "/people/lara-agent-128.png";
+---
+<div class="wrap">
+  <div class="bar"><Fragment set:html={icons.chat} /><span>Your saved thread and drafts are kept.</span><b>Resume saved thread</b></div>
+  <div class="card">
+    <div class="hd"><Fragment set:html={icons.chat} /><b>Launch post</b><span>#launch</span></div>
+    <div class="m"><img src={lara} alt="" /><div><b>Lara</b><span>3:02 pm</span><p>Draft's ready for you. I kept it short and led with the one-line description.</p></div></div>
+    <div class="links">
+      <span class="lk"><span class="tw-si done"></span>Draft the launch post</span>
+      <span class="lk"><Fragment set:html={icons.doc} />Launch post</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .wrap { width: 340px; display: grid; gap: 8px; font-size: 12.5px; }
+  .wrap :global(svg) { width: 14px; height: 14px; color: var(--ink-3); flex: none; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px var(--border); font-size: 11.5px; color: var(--ink-2); }
+  .bar b { margin-left: auto; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-soft-ink); font-weight: 500; white-space: nowrap; animation: nudge 6s ease-in-out infinite; }
+  .card { border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); padding: 12px 14px 14px; display: grid; gap: 12px; }
+  .hd { display: flex; align-items: center; gap: 7px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .hd b { font-weight: 600; }
+  .hd span { color: var(--ink-3); font-size: 11.5px; }
+  .m { display: flex; gap: 9px; }
+  .m img { width: 26px; height: 26px; border-radius: 7px; image-rendering: pixelated; flex: none; }
+  .m b { font-weight: 600; margin-right: 6px; }
+  .m span { font-size: 11px; color: var(--ink-4); }
+  .m p { margin: 2px 0 0; color: var(--ink-2); }
+  .links { display: flex; gap: 6px; flex-wrap: wrap; padding-left: 35px; }
+  .lk { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px; border-radius: 7px; box-shadow: 0 0 0 1px var(--border-strong); font-size: 12px; color: var(--ink); }
+  @keyframes nudge { 0%, 70%, 100% { box-shadow: none; } 80%, 90% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); } }
+  @media (prefers-reduced-motion: reduce) { .bar b { animation: none; } }
+</style>

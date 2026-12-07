@@ -174,3 +174,53 @@
 
 
 @media (prefers-reduced-motion: reduce) { .tw-spin { animation: none; } .tw-view, .tw-tab, .tw-link { transition: none; } }
+
+/* Task status marks, in the app's colours: ready (ring), in progress (half), review (three-quarters), done (filled). */
+.tw-si { flex: none; width: 13px; height: 13px; border-radius: 50%; border: 1.6px solid var(--c); box-sizing: border-box; background: conic-gradient(var(--c) var(--f, 0), transparent 0); background-clip: content-box; padding: 1.6px; }
+.tw-si.ready { --c: #F87171; }
+.tw-si.progress { --c: #FB923C; --f: 50%; }
+.tw-si.review { --c: #34D399; --f: 75%; }
+.tw-si.done { --c: #60A5FA; --f: 100%; }
+.tw-st { font-size: 12px; }
+.tw-st.progress { color: #EA8A3C; }
+.tw-st.review { color: #2FB585; }
+.tw-st.done { color: var(--ink-3); }
+
+/* "Agent working" (Deck card label while a turn's lease is live). */
+.tw-working { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 500; color: var(--accent-soft-ink); }
+.tw-working::before { content: "✦"; font-size: 10px; animation: tw-pulse 1.6s ease-in-out infinite; }
+@keyframes tw-pulse { 50% { opacity: .35; } }
+
+/* Deck: the greeting, then Needs you, In progress and Just finished. */
+.tw-deck { padding: 26px 40px; }
+.tw-deck h4 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -.015em; color: var(--ink); }
+.tw-deck .sub { margin-top: 3px; font-size: 13.5px; color: var(--ink-3); }
+.tw-cols { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 28px; }
+.tw-dcol { padding: 0 18px; border-left: 1px solid var(--border); }
+.tw-dcol:first-child { padding-left: 0; border-left: 0; }
+.tw-dcol h5 { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 600; color: var(--ink); }
+.tw-dcol h5 em { font-style: normal; font-weight: 400; color: var(--ink-3); margin-left: 6px; }
+.tw-dcol.needs h5 { color: var(--urgent); }
+.tw-di { display: flex; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.tw-di > svg, .tw-di > .tw-si { margin-top: 2px; }
+.tw-di svg { width: 15px; height: 15px; color: var(--ink-3); flex: none; }
+.tw-di img { width: 18px; height: 18px; border-radius: 5px; image-rendering: pixelated; flex: none; }
+.tw-di b { display: block; font-weight: 500; color: var(--ink); }
+.tw-di div > span { display: block; color: var(--ink-2); margin-top: 2px; }
+.tw-di small { display: block; margin-top: 3px; font-size: 11.5px; color: var(--ink-3); }
+
+/* Task table rows (Tasks, grouped by status). */
+.tw-tgroup { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; font-size: 13.5px; font-weight: 600; border-bottom: 1px solid var(--border); }
+.tw-tgroup em { font-style: normal; font-weight: 400; color: var(--ink-3); }
+.tw-trow { display: grid; grid-template-columns: 1fr 130px 120px; align-items: center; gap: 12px; height: 40px; padding: 0 16px 0 40px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+.tw-trow .s { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); }
+.tw-trow .a { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); }
+.tw-trow .a img { width: 18px; height: 18px; border-radius: 5px; image-rendering: pixelated; }
+.tw-trow.done > span:first-child { color: var(--ink-3); }
+
+/* A message's menu (the ⋮ menu: React, Get it done, Branch from here, Copy message). */
+.tw-menu { position: absolute; width: 190px; padding: 5px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 16px 36px -12px rgba(0, 0, 0, .4); font-size: 13px; }
+.tw-menu span { display: block; padding: 6px 10px; border-radius: 6px; color: var(--ink); }
+.tw-menu span.hi { background: var(--accent); color: #fff; }
+
+@media (prefers-reduced-motion: reduce) { .tw-working::before { animation: none; } }

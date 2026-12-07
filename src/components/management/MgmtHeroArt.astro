@@ -1,0 +1,83 @@
+---
+// Agent management hero: several pieces of Lara's work at once, readable at a glance. The app lies flat on
+// Deck for #launch; above it, one card from each of Deck's columns lifts out: what needs Andy (lit), what's
+// in progress (Agent working) and what's just finished. The same camera and simplified window as the AI
+// agents hero, with Andy and Lara.
+import MiniWindow from "../twin/MiniWindow.astro";
+import "../../styles/twin.css";
+const lara = "/people/lara-agent-128.png";
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <MiniWindow place="Deck" agent={{ name: "Lara", img: lara }} channels={["general", "launch", "design"]} selected="launch">
+      <div class="crumb">Ambulando <i>/</i> <b># launch</b></div>
+      <div class="deck">
+        <b class="hi">Good afternoon, Andy</b>
+        <span class="sub">1 thing needs you here</span>
+      </div>
+    </MiniWindow>
+
+    <span class="tether t1"></span>
+    <span class="tether t2"></span>
+    <span class="tether t3"></span>
+
+    <div class="float card f-needs">
+      <span class="col needs">Needs you</span>
+      <div class="row"><span class="tw-si review"></span><span><b>Draft the launch post</b><small>Assigned to you · <span class="tw-st review">Review</span></small></span></div>
+    </div>
+    <div class="float card f-prog">
+      <span class="col">In progress</span>
+      <div class="row"><span class="tw-si progress"></span><span><b>Update the pricing table</b><small><img src={lara} alt="" />Lara · <span class="tw-working">Agent working</span></small></span></div>
+    </div>
+    <div class="float card f-done">
+      <span class="col">Just finished</span>
+      <div class="row"><span class="tw-si done"></span><span><b>Tidy the changelog</b><small><img src={lara} alt="" />Lara · Done</small></span></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .iso {
+    position: relative;
+    width: 540px;
+    height: 340px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
+    transform-style: preserve-3d;
+    translate: -2% 12%;
+  }
+  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+
+  .crumb { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--ink-2); }
+  .crumb i { font-style: normal; color: var(--ink-4); }
+  .deck { padding: 14px 18px; display: grid; gap: 2px; }
+  .deck .hi { font-size: 14px; }
+  .deck .sub { color: var(--ink-3); font-size: 10.5px; }
+
+  /* The three cards, lifted from their columns. */
+  .float { position: absolute; transform: translateZ(var(--z)); }
+  .card { width: 214px; padding: 10px 12px 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; }
+  .col { display: block; font-size: 11px; font-weight: 600; color: var(--ink-3); margin-bottom: 8px; }
+  .col.needs { color: var(--urgent); }
+  .row { display: flex; gap: 8px; align-items: flex-start; }
+  .row .tw-si { margin-top: 3px; }
+  .row b { display: block; font-weight: 600; color: var(--ink); }
+  .row small { display: flex; align-items: center; gap: 4px; margin-top: 3px; font-size: 11.5px; color: var(--ink-3); }
+  .row small img { width: 14px; height: 14px; border-radius: 4px; image-rendering: pixelated; }
+  .f-needs { left: 246px; top: 162px; --z: 96px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
+  .f-prog { left: 276px; top: 246px; --z: 60px; }
+  .f-done { left: 306px; top: 322px; --z: 28px; opacity: .92; }
+
+  .tether { position: absolute; width: 0; height: var(--h); border-left: 1.5px dashed color-mix(in srgb, var(--accent) 70%, transparent); transform-origin: top; transform: rotateX(90deg); }
+  .t1 { left: 264px; top: 212px; --h: 96px; }
+  .t2 { left: 294px; top: 296px; --h: 60px; }
+  .t3 { left: 324px; top: 340px; --h: 28px; }
+
+  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 10px)); } }
+
+  @media (max-width: 1280px) { .iso { --k: .86; } }
+  @media (max-width: 960px) { .iso { --k: .8; translate: 0 2%; } }
+  @media (max-width: 560px) { .iso { --k: .56; } }
+  @media (prefers-reduced-motion: reduce) { .f-needs { animation: none; } }
+</style>
