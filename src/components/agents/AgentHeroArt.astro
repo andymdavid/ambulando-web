@@ -1,0 +1,141 @@
+---
+// AI agents hero: an agent as a participant, not a feature. The working environment lies flat (the app,
+// #pricing in the Ambulando scope, simplified from the twin window); above it floats Rick's identity: whose agent he is, his own key and
+// what he can reach. Linked to it, the things he works with: the brief, the interview files and his task.
+// The homepage's isometric camera, built from the twin rather than abstract plates.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <div class="base">
+      <div class="hb-bar">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <b>#pricing</b>
+        <span class="acts"><Fragment set:html={icons.bell} /><span class="pin"><Fragment set:html={icons.pin} /></span><Fragment set:html={icons.globe} /></span>
+      </div>
+      <nav class="hb-side">
+        <span class="ws"><span class="ini">OS</span>Other Stuff</span>
+        <span class="it"><Fragment set:html={icons.home} />Home</span>
+        <span class="it"><Fragment set:html={icons.activity} />Activity</span>
+        <span class="lbl">Solo</span>
+        <span class="it"><img class="agent" src="/people/rick-agent-128.png" alt="" />Rick</span>
+        <span class="lbl">Scopes</span>
+        <span class="it"><Fragment set:html={icons.scope} />Ambulando</span>
+        <span class="it ch"><span class="hash">#</span>general</span>
+        <span class="it ch sel"><span class="hash">#</span>pricing</span>
+        <span class="it ch"><span class="hash">#</span>design</span>
+      </nav>
+      <div class="hb-panel">
+        <div class="crumb">Ambulando <i>/</i> <b># pricing</b></div>
+        <div class="th"><Fragment set:html={icons.back} /><b>Pricing research</b></div>
+        <div class="msgs">
+          <div class="m">
+            <img src="/people/pete-profile-128.webp" alt="" />
+            <div><span class="n">Pete</span><span class="tm">10:02 am</span><p><span class="at">@Rick</span> can you research pricing for three comparable tools?</p></div>
+          </div>
+          <div class="act"><span class="tw-spin"></span><b>Rick</b><span>Working…</span></div>
+        </div>
+      </div>
+    </div>
+
+    <span class="tether t1"></span>
+    <span class="tether t2"></span>
+    <span class="tether t3"></span>
+    <span class="tether t4"></span>
+
+    <div class="float f-task tw-task"><Fragment set:html={icons.task} /><span>Research pricing</span><span class="tw-status progress">In progress</span></div>
+    <div class="float f-doc tw-ref"><Fragment set:html={icons.doc} />Pricing brief</div>
+    <div class="float f-files tw-ref"><Fragment set:html={icons.folder} />Customer interviews</div>
+
+    <div class="float f-id tw-id">
+      <div class="top">
+        <img class="tw-av agent" src="/people/rick-agent-128.png" alt="" />
+        <span><b>Rick</b><small>Agent · Pete's</small></span>
+      </div>
+      <div class="key"><Fragment set:html={icons.key} />npub1r1ck…q7h4</div>
+      <ul>
+        <li>Ambulando scope</li>
+        <li>Docs and files</li>
+        <li class="no">Finance</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .iso {
+    --lift: 64px;
+    position: relative;
+    width: 540px;
+    height: 340px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
+    transform-style: preserve-3d;
+    translate: -2% 12%;
+  }
+  /* The app, simplified: the same title bar, sidebar and inset panel as the window in How it works. */
+  .base {
+    position: absolute; inset: 0; display: grid; grid-template-columns: 150px 1fr; grid-template-rows: 34px 1fr;
+    background: var(--chrome); border-radius: 12px; box-shadow: 0 0 0 1px var(--border-strong);
+    overflow: hidden; font-size: 11.5px; line-height: 1.35; color: var(--ink);
+  }
+  .base :global(svg) { width: 12px; height: 12px; flex: none; }
+  .hb-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+  .lights { display: flex; gap: 5px; margin-right: 6px; }
+  .lights i { width: 8px; height: 8px; border-radius: 50%; background: #FF5F57; }
+  .lights i:nth-child(2) { background: #FEBC2E; }
+  .lights i:nth-child(3) { background: #28C840; }
+  .hb-bar b { font-size: 12px; }
+  .acts { margin-left: auto; display: flex; gap: 12px; color: var(--ink-2); }
+  .pin { color: var(--accent); display: flex; }
+  .hb-side { display: flex; flex-direction: column; gap: 1px; padding: 2px 8px; }
+  .ws { display: flex; align-items: center; gap: 6px; height: 22px; font-weight: 600; margin-bottom: 4px; }
+  .ini { width: 16px; height: 16px; border-radius: 4px; background: var(--selected); display: grid; place-items: center; font-size: 7px; color: var(--ink-2); }
+  .it { display: flex; align-items: center; gap: 7px; height: 20px; padding: 0 6px; border-radius: 5px; }
+  .it :global(svg) { color: var(--ink-3); }
+  .it img { width: 13px; height: 13px; border-radius: 3px; image-rendering: pixelated; }
+  .lbl { margin: 8px 6px 2px; font-size: 10.5px; color: var(--ink-3); }
+  .ch { padding-left: 20px; }
+  .ch .hash { color: var(--ink-3); }
+  .sel { background: var(--selected); font-weight: 600; }
+  .hb-panel { margin: 0 6px 6px 0; background: var(--page); border-radius: 8px; box-shadow: 0 0 0 1px var(--border); overflow: hidden; display: flex; flex-direction: column; }
+  .crumb { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--ink-2); }
+  .crumb i { font-style: normal; color: var(--ink-4); }
+  .th { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-bottom: 1px solid var(--border); font-size: 12px; }
+  .th :global(svg) { color: var(--ink-3); }
+  .msgs { padding: 12px 28px; display: grid; gap: 10px; }
+  .m { display: flex; gap: 8px; }
+  .m img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex: none; }
+  .n { font-weight: 600; margin-right: 6px; }
+  .tm { color: var(--ink-3); font-size: 10px; }
+  .m p { margin: 2px 0 0; }
+  .at { color: var(--accent-soft-ink); background: var(--accent-soft); border-radius: 3px; padding: 0 2px; }
+  .act { margin-left: 30px; display: flex; align-items: center; gap: 5px; padding: 6px 8px; border-radius: 6px; background: color-mix(in srgb, var(--muted) 80%, transparent); }
+  .act span:last-child { color: var(--ink-3); }
+  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+
+  .float { position: absolute; transform: translateZ(var(--z, var(--lift))); background: var(--raised); border-color: var(--border-strong); font-size: 13.5px; }
+  .f-id :global(.top b) { font-size: 15.5px; }
+  .f-id :global(.top small), .f-id :global(.key) { font-size: 12.5px; }
+  .f-id { left: 372px; top: 6px; width: 210px; --z: 110px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 24px -4px color-mix(in srgb, var(--accent) 45%, transparent); animation: bob 6s ease-in-out infinite; }
+  .f-task { left: 286px; top: 300px; width: 250px; --z: 48px; white-space: nowrap; }
+  .f-doc { left: 372px; top: 232px; --z: 48px; }
+  .f-files { left: 168px; top: 250px; --z: 48px; }
+  .f-task :global(svg), .f-doc :global(svg), .f-files :global(svg) { width: 14px; height: 14px; color: var(--ink-3); }
+  .f-task .tw-status { margin-left: auto; }
+
+  /* Tethers: dashed violet lines standing up from the window to what floats above it. */
+  .tether { position: absolute; width: 0; height: var(--h); border-left: 1.5px dashed color-mix(in srgb, var(--accent) 70%, transparent); transform-origin: top; transform: rotateX(90deg); }
+  .t1 { left: 470px; top: 120px; --h: 110px; }
+  .t2 { left: 412px; top: 244px; --h: 48px; }
+  .t3 { left: 336px; top: 318px; --h: 48px; }
+  .t4 { left: 214px; top: 262px; --h: 48px; }
+
+  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 10px)); } }
+
+  @media (max-width: 1280px) { .iso { --k: .86; } }
+  @media (max-width: 960px) { .iso { --k: .8; translate: 0 2%; } }
+  @media (max-width: 560px) { .iso { --k: .56; } }
+  @media (prefers-reduced-motion: reduce) { .f-id { animation: none; } }
+</style>

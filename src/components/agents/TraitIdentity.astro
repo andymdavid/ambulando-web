@@ -1,0 +1,26 @@
+---
+// Individual identities: Rick's identity and permissions. His own key, whose agent he is, and what he can
+// and can't reach. The rows light in turn, as if being checked.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+---
+<div class="tw-id card">
+  <div class="top">
+    <img class="tw-av agent" src="/people/rick-agent-128.png" alt="" />
+    <span><b>Rick</b><small>Agent · Pete's</small></span>
+  </div>
+  <div class="key"><Fragment set:html={icons.key} />npub1r1ck…q7h4</div>
+  <ul>
+    <li style="--d:0s">Takes instructions from Pete</li>
+    <li style="--d:1.2s">#pricing and #design</li>
+    <li style="--d:2.4s">Docs and files in Ambulando</li>
+    <li class="no" style="--d:3.6s">Finance scope</li>
+  </ul>
+</div>
+
+<style>
+  .card { width: 250px; }
+  li { border-radius: 6px; margin-inline: -6px; padding: 3px 6px; animation: check 7s var(--d) infinite both; }
+  @keyframes check { 0%, 14%, 100% { background: transparent; } 4%, 10% { background: var(--hover); } }
+  @media (prefers-reduced-motion: reduce) { li { animation: none; } }
+</style>

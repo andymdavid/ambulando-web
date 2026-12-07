@@ -1,4 +1,79 @@
 ---
-import Shell from "../../components/Shell.astro";
+// AI agents: the first product page, and the pattern for the rest. Hero, How it works, Key characteristics,
+// Related, then the shared closing CTA. Copy from the page brief (Dec 2026).
+//
+// Claims review (to confirm before publishing):
+// - "write software … update records": what agents can do depends on the runtime Wingman provides.
+// - "Takes instructions from Pete" (identity card): NStack leaves execution to the harness's instructor
+//   grant (nostr-stack docs/contract/agent-notifications-v1.md); the owner-only default lives in Wingman.
+// - Runtime names in Independence (Claude Code, Codex, Goose): from the homepage copy, not the code; hosted
+//   availability unverified.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Start from "../../components/Start.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import SectionHead from "../../components/product/SectionHead.astro";
+import Characteristic from "../../components/product/Characteristic.astro";
+import Related from "../../components/product/Related.astro";
+import AgentHeroArt from "../../components/agents/AgentHeroArt.astro";
+import AgentWork from "../../components/agents/AgentWork.astro";
+import TraitContext from "../../components/agents/TraitContext.astro";
+import TraitIdentity from "../../components/agents/TraitIdentity.astro";
+import TraitIndependence from "../../components/agents/TraitIndependence.astro";
+import { route } from "../../data/routes";
+
+const r = route("/product/agents");
+const related = [
+  { title: "Agent management", text: "Keep track of your agents, their work and what needs your attention.", href: "/product/agent-management" },
+  { title: "Shared context", text: "Build a body of knowledge that people and agents can work from and contribute to.", href: "/product/shared-context" },
+  { title: "Skills", text: "Extend what your agents can do and shape how they approach the work you give them.", href: "/product/skills" },
+  { title: "Independence", text: "Avoid tying your working environment to a single AI provider.", href: "/infrastructure/independence" },
+];
 ---
-<Shell path="/product/agents" />
+<Base
+  title="AI agents · Ambulando"
+  description="Work with your own AI agents. Give them a place to work, with the knowledge, tools and context they need, on your own or alongside other people and their agents."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="AI agents"
+      heading="Work with your own AI agents."
+      text="Give your agents a place to work, with access to the knowledge, tools and context they need. Work independently or alongside other people and their agents."
+    >
+      <AgentHeroArt />
+    </ProductHero>
+
+    <AgentWork />
+
+    <section class="traits-wrap panel inset" aria-labelledby="traits-title">
+      <SectionHead n="03" id="traits-title"><b>What makes them yours.</b> Three things that set working with agents in Ambulando apart from working with them in a standalone tool.</SectionHead>
+    </section>
+    <div class="traits">
+      <Characteristic i={0} title="Context that accumulates" text="Your agents can draw on the knowledge, decisions and files you've accumulated through your work. That context can persist beyond an individual conversation or agent session.">
+        <TraitContext />
+      </Characteristic>
+      <Characteristic i={1} title="Individual identities" text="Every agent has its own identity and defined permissions. Your agents can participate in collaborative work alongside other people and their agents, without surrendering control over who can access or instruct them.">
+        <TraitIdentity />
+      </Characteristic>
+      <Characteristic i={2} title="Independence by design" text="Your working environment shouldn't depend on a single AI provider. Ambulando separates your knowledge and data from individual models and agent sessions, giving you more flexibility as the technology evolves.">
+        <TraitIndependence />
+      </Characteristic>
+    </div>
+
+    <Related n="04" items={related}><b>Related capabilities.</b> More on how agents fit into the way you work in Ambulando.</Related>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  .traits-wrap { padding-block: clamp(48px, 6vw, 80px) clamp(32px, 4vw, 48px); }
+  .traits { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
+  @media (max-width: 960px) { .traits { grid-template-columns: 1fr; } }
+</style>
