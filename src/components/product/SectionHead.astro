@@ -1,0 +1,19 @@
+---
+// A section's opening line on product pages: a mono number, then the two-tone heading and description.
+interface Props { n: string; id: string; }
+const { n, id } = Astro.props;
+---
+<header class="s-head" data-reveal>
+  <span class="n">{n}</span>
+  <h2 class="two-tone" id={id}><slot /></h2>
+  {Astro.slots.has("more") && <div class="more"><slot name="more" /></div>}
+</header>
+
+<style>
+  .s-head { display: grid; grid-template-columns: 40px minmax(0, 720px); column-gap: 8px; row-gap: 14px; }
+  .n { font: 500 12px/1 var(--font-mono); color: var(--ink-4); padding-top: .55em; }
+  h2 { font-weight: 400; }
+  .more { grid-column: 2; max-width: 600px; font-size: 16px; line-height: 1.55; color: var(--ink-3); }
+  .more :global(p) { margin: 0; }
+  @media (max-width: 640px) { .s-head { grid-template-columns: 1fr; } .more { grid-column: 1; } }
+</style>

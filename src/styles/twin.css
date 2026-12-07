@@ -1,0 +1,106 @@
+/* The twin: HTML copies of the app's surfaces, drawn from the lab's SwiftUI views and the Test app
+   (Ambulando/Views, lab/01-launch). Used flat on product pages and, later, filmed (private/film-plan.md).
+   Everything is prefixed .tw- so it never collides with page styles. Sizes are the app's, in px at 1x. */
+
+.tw-window {
+  display: grid;
+  grid-template-columns: 196px 1fr;
+  grid-template-rows: 38px 1fr;
+  background: var(--chrome);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 24px 48px -24px rgba(0, 0, 0, .28);
+}
+.tw-titlebar { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 0 14px; }
+.tw-lights { display: flex; gap: 7px; }
+.tw-lights i { width: 11px; height: 11px; border-radius: 50%; background: var(--border-strong); }
+.tw-titlebar .name { margin-left: 18px; font-weight: 600; font-size: 13px; }
+
+/* Sidebar: places, then scopes with their channels. */
+.tw-side { padding: 4px 8px 12px; display: grid; align-content: start; gap: 1px; font-size: 12.5px; }
+.tw-side .row { display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 8px; border-radius: 6px; color: var(--ink-2); }
+.tw-side .row.sel { background: var(--selected); color: var(--ink); font-weight: 600; }
+.tw-side .row .hash { color: var(--ink-4); width: 10px; text-align: center; }
+.tw-side .row.ch { padding-left: 24px; }
+.tw-side .label { font-size: 11.5px; font-weight: 600; color: var(--ink-3); padding: 12px 8px 4px; }
+.tw-side svg { width: 14px; height: 14px; color: var(--ink-3); flex: none; }
+
+/* The content panel, inset from the chrome like the app. */
+.tw-panel { margin: 0 8px 8px 0; background: var(--page); border-radius: 10px; border: 1px solid var(--border); display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.tw-head { display: flex; align-items: baseline; gap: 8px; padding: 12px 18px 10px; border-bottom: 1px solid var(--border); }
+.tw-head b { font-weight: 600; font-size: 14px; }
+.tw-head span { color: var(--ink-3); font-size: 12px; }
+.tw-head .hash { color: var(--ink-4); }
+
+/* Avatars: people are round, agents are rounded squares. */
+.tw-av { flex: none; width: 24px; height: 24px; border-radius: 50%; object-fit: cover; background: var(--muted); }
+.tw-av.agent { border-radius: 6px; image-rendering: pixelated; }
+.tw-av.sm { width: 18px; height: 18px; }
+.tw-av.sm.agent { border-radius: 5px; }
+
+/* Messages. */
+.tw-thread { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: 16px 18px; overflow: hidden; }
+.tw-msg { display: flex; gap: 10px; align-items: flex-start; }
+.tw-msg .who { font-weight: 600; margin-right: 6px; }
+.tw-msg .when { color: var(--ink-4); font-size: 11.5px; }
+.tw-msg p { margin: 2px 0 0; color: var(--ink-2); }
+.tw-msg .mention { color: var(--accent-soft-ink); background: var(--accent-soft); border-radius: 4px; padding: 0 3px; font-weight: 500; }
+.tw-msg .att { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+
+/* A linked record (doc, file, task) inside a message. */
+.tw-ref { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); font-size: 12px; color: var(--ink); white-space: nowrap; }
+.tw-ref svg { width: 13px; height: 13px; color: var(--ink-3); flex: none; }
+.tw-ref.lg { height: auto; padding: 8px 10px; gap: 10px; border-radius: 8px; }
+.tw-ref.lg .meta { display: block; font-size: 11px; color: var(--ink-3); }
+
+/* Live agent activity (ThreadActivityStrip): muted card, spinner, name, status, newest public lines. */
+.tw-activity { background: color-mix(in srgb, var(--muted) 60%, transparent); border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+.tw-activity .top { display: flex; align-items: center; gap: 6px; }
+.tw-activity .top b { font-weight: 600; }
+.tw-activity .top span { color: var(--ink-3); }
+.tw-activity ol { list-style: none; margin: 6px 0 0; padding: 0 0 0 20px; display: grid; gap: 3px; }
+.tw-activity li { display: flex; justify-content: space-between; gap: 12px; color: var(--ink); }
+.tw-activity li time { color: var(--ink-4); font-size: 11px; flex: none; }
+.tw-spin { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent); border-top-color: var(--ink-2); animation: tw-spin .9s linear infinite; flex: none; }
+@keyframes tw-spin { to { rotate: 360deg; } }
+
+/* Composer. */
+.tw-composer { margin: 0 14px 14px; height: 38px; border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; padding: 0 12px; color: var(--ink-4); font-size: 12.5px; }
+
+/* Document page (Docs render on a white page). */
+.tw-doc { background: var(--page); padding: 22px 26px; font-size: 12.5px; color: var(--ink-2); }
+.tw-doc h4 { margin: 0 0 4px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.tw-doc h5 { margin: 14px 0 6px; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.tw-doc .by { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ink-3); margin-bottom: 12px; }
+.tw-doc p { margin: 0 0 8px; }
+.tw-doc table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.tw-doc th { text-align: left; font-weight: 600; color: var(--ink-3); padding: 5px 6px; border-bottom: 1px solid var(--border); }
+.tw-doc td { padding: 6px; border-bottom: 1px solid var(--border); color: var(--ink-2); }
+
+/* Task row with the app's status colours. */
+.tw-task { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); font-size: 12.5px; }
+.tw-status { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--ink-2); }
+.tw-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--s, #9CA3AF); }
+.tw-status.progress { --s: #FB923C; }
+.tw-status.review { --s: #34D399; }
+.tw-status.done { --s: #60A5FA; }
+
+/* Identity card: who an agent is, whose it is, and what it can reach. */
+.tw-id { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 12.5px; box-shadow: 0 16px 40px -20px rgba(0, 0, 0, .35); }
+.tw-id .top { display: flex; align-items: center; gap: 10px; }
+.tw-id .top .tw-av { width: 36px; height: 36px; border-radius: 9px; }
+.tw-id .top b { display: block; font-size: 14px; font-weight: 600; }
+.tw-id .top small { display: block; color: var(--ink-3); font-size: 11.5px; }
+.tw-id .key { margin-top: 10px; font: 500 11px/1 var(--font-mono); color: var(--ink-3); display: flex; align-items: center; gap: 6px; }
+.tw-id .key svg { width: 12px; height: 12px; color: var(--accent); }
+.tw-id ul { list-style: none; margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--border); display: grid; gap: 6px; }
+.tw-id li { display: flex; align-items: center; gap: 8px; color: var(--ink-2); }
+.tw-id li::before { content: ""; width: 14px; height: 14px; flex: none; border-radius: 4px; background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%237C6AE6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.8 7.2l2 2 4.4-4.6'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.tw-id li.no { color: var(--ink-4); }
+.tw-id li.no::before { background: var(--muted) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%239A9CA3' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M4.5 4.5l5 5M9.5 4.5l-5 5'/%3E%3C/svg%3E") center / 14px no-repeat; }
+
+@media (prefers-reduced-motion: reduce) { .tw-spin { animation: none; } }

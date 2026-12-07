@@ -1,0 +1,39 @@
+---
+// Context that accumulates: the scope's context list. Each pass, the newest piece of work (Rick's report)
+// joins the top and stays; the conversation that made it has ended.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const rows = [
+  { icon: icons.doc, name: "Pricing brief", meta: "Pete · 2 weeks ago" },
+  { icon: icons.folder, name: "Customer interviews", meta: "6 files · Andy" },
+  { icon: icons.doc, name: "Decisions", meta: "Pete and Andy · last month" },
+];
+---
+<div class="card tw-card">
+  <div class="hd"><b>Context</b><span>Ambulando</span></div>
+  <ul>
+    <li class="new"><Fragment set:html={icons.doc} /><span class="nm">Pricing comparison<small>Rick · just now</small></span></li>
+    {rows.map((r) => <li><Fragment set:html={r.icon} /><span class="nm">{r.name}<small>{r.meta}</small></span></li>)}
+  </ul>
+</div>
+
+<style>
+  .card { width: 260px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; font-size: 12.5px; box-shadow: 0 16px 40px -24px rgba(0, 0, 0, .35); overflow: hidden; }
+  .hd { display: flex; align-items: baseline; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  .hd b { font-weight: 600; }
+  .hd span { color: var(--ink-3); font-size: 11.5px; }
+  ul { list-style: none; margin: 0; padding: 4px; display: grid; }
+  li { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 7px; }
+  li :global(svg) { width: 15px; height: 15px; color: var(--ink-3); flex: none; }
+  .nm { display: grid; color: var(--ink); }
+  small { font-size: 11px; color: var(--ink-4); }
+  .new { animation: arrive 7s var(--ease-out) infinite both; overflow: hidden; }
+  .new :global(svg) { color: var(--accent); }
+  @keyframes arrive {
+    0%, 12% { max-height: 0; opacity: 0; padding-block: 0; background: transparent; }
+    24% { max-height: 48px; opacity: 1; padding-block: 7px; background: var(--accent-soft); }
+    70% { background: var(--accent-soft); }
+    90%, 100% { max-height: 48px; opacity: 1; padding-block: 7px; background: transparent; }
+  }
+  @media (prefers-reduced-motion: reduce) { .new { animation: none; } }
+</style>

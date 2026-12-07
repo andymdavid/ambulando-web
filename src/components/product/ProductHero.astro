@@ -1,0 +1,53 @@
+---
+// Product page hero: the proposition and a call to action on the left, the page's primary visual on the
+// right. Shorter than the homepage hero; product pages open with the idea, not a full screen.
+interface Props {
+  heading: string;
+  text: string;
+  cta?: { label: string; href: string };
+  kicker?: string;
+}
+const { heading, text, cta = { label: "Get started", href: "/learn/getting-started" }, kicker } = Astro.props;
+---
+<section class="p-hero panel" aria-labelledby="p-hero-title">
+  <div class="copy inset">
+    {kicker && <span class="kicker rise" style="--i:0">{kicker}</span>}
+    <h1 id="p-hero-title" class="rise" style="--i:1">{heading}</h1>
+    <p class="text rise" style="--i:2">{text}</p>
+    <a class="btn primary rise" style="--i:3" href={cta.href}>{cta.label}</a>
+  </div>
+  <div class="visual">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .p-hero {
+    display: grid;
+    grid-template-columns: minmax(320px, 5fr) 7fr;
+    align-items: center;
+    min-height: clamp(560px, 72svh, 760px);
+  }
+  .copy { display: grid; justify-items: start; gap: 20px; padding-block: 64px; }
+  .kicker { font: 500 12px/1 var(--font-mono); color: var(--ink-4); letter-spacing: .04em; text-transform: uppercase; }
+  h1 { margin: 0; font-size: clamp(36px, 3.6vw, 52px); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; max-width: 12ch; text-wrap: balance; }
+  .text { margin: 0; max-width: 440px; font-size: 17px; line-height: 1.5; color: var(--ink-3); text-wrap: pretty; }
+  .btn {
+    margin-top: 8px;
+    padding: 9px 16px;
+    border-radius: var(--radius-control);
+    font: 500 13px/1.4 var(--font-mono);
+    text-decoration: none;
+    background: var(--accent);
+    color: var(--accent-ink);
+    transition: filter .15s;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .visual { position: relative; align-self: stretch; min-height: 480px; overflow: hidden; }
+
+  @media (max-width: 960px) {
+    .p-hero { grid-template-columns: 1fr; min-height: 0; }
+    .copy { padding-block: 48px 8px; }
+    .visual { min-height: 420px; }
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+// One supporting proposition: a small illustration above a two-tone caption. Laid out in rows of 2–4 by
+// the page (a .traits grid), so the count can change from page to page.
+interface Props { title: string; text: string; i?: number; }
+const { title, text, i = 0 } = Astro.props;
+---
+<article class="trait panel" data-reveal style={`--i:${i}`}>
+  <div class="art" aria-hidden="true"><slot /></div>
+  <p class="two-tone small cap"><b>{title}.</b> {text}</p>
+</article>
+
+<style>
+  .trait { display: flex; flex-direction: column; }
+  .art { position: relative; height: clamp(260px, 24vw, 320px); display: grid; place-items: center; overflow: hidden; }
+  .cap { padding: 0 clamp(20px, 2vw, 28px) clamp(24px, 2.4vw, 32px); font-size: 16px; }
+</style>

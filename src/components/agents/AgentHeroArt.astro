@@ -1,0 +1,100 @@
+---
+// AI agents hero: an agent as a participant, not a feature. The working environment lies flat (the app,
+// #pricing in the Ambulando scope); above it floats Rick's identity: whose agent he is, his own key and
+// what he can reach. Linked to it, the things he works with: the brief, the interview files and his task.
+// The homepage's isometric camera, built from the twin rather than abstract plates.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <div class="tw-window base">
+      <div class="tw-titlebar"><span class="tw-lights"><i></i><i></i><i></i></span><span class="name">Ambulando</span></div>
+      <nav class="tw-side">
+        <span class="row"><Fragment set:html={icons.home} />Home</span>
+        <span class="row"><Fragment set:html={icons.activity} />Activity</span>
+        <span class="label">Scopes</span>
+        <span class="row"><Fragment set:html={icons.scope} />Ambulando</span>
+        <span class="row ch"><span class="hash">#</span>general</span>
+        <span class="row ch sel"><span class="hash">#</span>pricing</span>
+        <span class="row ch"><span class="hash">#</span>design</span>
+      </nav>
+      <div class="tw-panel">
+        <div class="tw-head"><b>Pricing research</b><span># pricing</span></div>
+        <div class="tw-thread">
+          <div class="tw-msg">
+            <img class="tw-av" src="/people/pete-profile-128.webp" alt="" />
+            <div><span class="who">Pete</span><span class="when">10:02</span><p><span class="mention">@Rick</span> can you research pricing for three comparable tools?</p></div>
+          </div>
+          <div class="tw-activity">
+            <div class="top"><span class="tw-spin"></span><b>Rick</b><span>Working…</span></div>
+            <ol><li><span>Reading Pricing brief</span><time>10:02</time></li></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <span class="tether t1"></span>
+    <span class="tether t2"></span>
+    <span class="tether t3"></span>
+    <span class="tether t4"></span>
+
+    <div class="float f-task tw-task"><Fragment set:html={icons.task} /><span>Research pricing</span><span class="tw-status progress">In progress</span></div>
+    <div class="float f-doc tw-ref"><Fragment set:html={icons.doc} />Pricing brief</div>
+    <div class="float f-files tw-ref"><Fragment set:html={icons.folder} />Customer interviews</div>
+
+    <div class="float f-id tw-id">
+      <div class="top">
+        <img class="tw-av agent" src="/people/rick-agent-128.png" alt="" />
+        <span><b>Rick</b><small>Agent · Pete's</small></span>
+      </div>
+      <div class="key"><Fragment set:html={icons.key} />npub1r1ck…q7h4</div>
+      <ul>
+        <li>Ambulando scope</li>
+        <li>Docs and files</li>
+        <li class="no">Finance</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .iso {
+    --lift: 64px;
+    position: relative;
+    width: 540px;
+    height: 340px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.12));
+    transform-style: preserve-3d;
+    translate: -2% 12%;
+  }
+  .base { position: absolute; inset: 0; grid-template-columns: 168px 1fr; }
+  .base :global(.tw-thread) { justify-content: flex-start; }
+  /* A second sheet under the window gives it the slab edge the homepage plates have. */
+  .base::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+
+  .float { position: absolute; transform: translateZ(var(--z, var(--lift))); background: var(--raised); border-color: var(--border-strong); }
+  .f-task, .f-doc, .f-files { left: 22px; top: 296px; --z: 48px; }
+  .f-id { left: 372px; top: 6px; width: 210px; --z: 110px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 24px -4px color-mix(in srgb, var(--accent) 45%, transparent); animation: bob 6s ease-in-out infinite; }
+  .f-task { left: 250px; top: 296px; width: 250px; --z: 48px; white-space: nowrap; }
+  .f-doc { left: 372px; top: 232px; --z: 48px; }
+  .f-files { left: 22px; top: 296px; --z: 48px; }
+  .f-task :global(svg), .f-doc :global(svg), .f-files :global(svg) { width: 14px; height: 14px; color: var(--ink-3); }
+  .f-task .tw-status { margin-left: auto; }
+
+  /* Tethers: dashed violet lines standing up from the window to what floats above it. */
+  .tether { position: absolute; width: 0; height: var(--h); border-left: 1.5px dashed color-mix(in srgb, var(--accent) 70%, transparent); transform-origin: top; transform: rotateX(90deg); }
+  .t1 { left: 470px; top: 120px; --h: 110px; }
+  .t2 { left: 412px; top: 244px; --h: 48px; }
+  .t3 { left: 300px; top: 314px; --h: 48px; }
+  .t4 { left: 70px; top: 308px; --h: 48px; }
+
+  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 10px)); } }
+
+  @media (max-width: 1280px) { .iso { --k: .86; } }
+  @media (max-width: 960px) { .iso { --k: .8; translate: 0 2%; } }
+  @media (max-width: 560px) { .iso { --k: .56; } }
+  @media (prefers-reduced-motion: reduce) { .f-id { animation: none; } }
+</style>

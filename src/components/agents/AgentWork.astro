@@ -1,0 +1,172 @@
+---
+// AI agents, 02 How it works: one piece of work, start to finish, in the app. Pete asks his agent Rick in
+// #pricing; Rick reads the brief and the interview notes, works (his live activity, as the app shows it),
+// and returns a report as a doc in the channel. The rail below names each beat. An illustrative scenario
+// on real surfaces: thread, ThreadActivityStrip, linked records, a doc page.
+import SectionHead from "../product/SectionHead.astro";
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+
+const steps = ["Ask", "Gather context", "Do the work", "Return the result"];
+---
+<section class="work panel inset" aria-labelledby="work-title">
+  <SectionHead n="02" id="work-title">
+    <b>Your agents can do more than answer questions.</b> Talk through an idea, explore a problem or hand off
+    a piece of work.
+    <Fragment slot="more">
+      <p>Your agents can conduct research, write software, produce documents and update records using the tools
+      and information they have access to. The work, decisions and knowledge you accumulate remain in your
+      working environment, available to inform future work.</p>
+    </Fragment>
+  </SectionHead>
+
+  <div class="stage" data-work data-step="0" aria-hidden="true">
+    <div class="tw-window app">
+      <div class="tw-titlebar"><span class="tw-lights"><i></i><i></i><i></i></span><span class="name">Ambulando</span></div>
+      <nav class="tw-side">
+        <span class="row"><Fragment set:html={icons.home} />Home</span>
+        <span class="row"><Fragment set:html={icons.activity} />Activity</span>
+        <span class="row"><Fragment set:html={icons.apps} />Apps</span>
+        <span class="label">Scopes</span>
+        <span class="row"><Fragment set:html={icons.scope} />Ambulando</span>
+        <span class="row ch"><span class="hash">#</span>general</span>
+        <span class="row ch sel"><span class="hash">#</span>pricing</span>
+        <span class="row ch"><span class="hash">#</span>design</span>
+      </nav>
+      <div class="tw-panel">
+        <div class="tw-head"><b>Pricing research</b><span><span class="hash">#</span> pricing · Ambulando</span></div>
+        <div class="tw-thread">
+          <div class="tw-msg">
+            <img class="tw-av" src="/people/pete-profile-128.webp" alt="" />
+            <div>
+              <span class="who">Pete</span><span class="when">10:02</span>
+              <p><span class="mention">@Rick</span> can you research pricing for three comparable tools? Start from the brief and the interview notes.</p>
+              <div class="att">
+                <span class="tw-ref" data-lit="1"><Fragment set:html={icons.doc} />Pricing brief</span>
+                <span class="tw-ref" data-lit="1"><Fragment set:html={icons.folder} />Customer interviews</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tw-activity" data-from="1" data-to="2">
+            <div class="top"><span class="tw-spin"></span><b>Rick</b><span>Working…</span></div>
+            <ol>
+              <li data-from="1"><span>Reading Pricing brief</span><time>10:02</time></li>
+              <li data-from="1"><span>Reading 6 notes in Customer interviews</span><time>10:03</time></li>
+              <li data-from="2"><span>Comparing plans, limits and per-seat prices</span><time>10:05</time></li>
+              <li data-from="2"><span>Drafting the report</span><time>10:07</time></li>
+            </ol>
+          </div>
+
+          <div class="tw-msg" data-from="3">
+            <img class="tw-av agent" src="/people/rick-agent-128.png" alt="" />
+            <div>
+              <span class="who">Rick</span><span class="when">10:09</span>
+              <p>Done. I've compared plans, limits and per-seat prices across the three, with what customers said about cost.</p>
+              <div class="att">
+                <span class="tw-ref lg result"><Fragment set:html={icons.doc} /><span>Pricing comparison<span class="meta">Doc · in #pricing</span></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tw-composer">Reply in thread…</div>
+      </div>
+    </div>
+
+    <div class="tw-doc page" data-from="3">
+      <h4>Pricing comparison</h4>
+      <div class="by"><img class="tw-av sm agent" src="/people/rick-agent-128.png" alt="" />Rick · just now</div>
+      <h5>Summary</h5>
+      <p>Plans, limits and per-seat prices for three comparable tools, with notes from six customer interviews.</p>
+      <table>
+        <thead><tr><th>Tool</th><th>Entry plan</th><th>Per seat</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ln" style="--w:70%"></span></td><td><span class="ln" style="--w:50%"></span></td><td><span class="ln" style="--w:40%"></span></td></tr>
+          <tr><td><span class="ln" style="--w:60%"></span></td><td><span class="ln" style="--w:55%"></span></td><td><span class="ln" style="--w:35%"></span></td></tr>
+          <tr><td><span class="ln" style="--w:75%"></span></td><td><span class="ln" style="--w:45%"></span></td><td><span class="ln" style="--w:45%"></span></td></tr>
+        </tbody>
+      </table>
+      <h5>What customers said</h5>
+      <span class="lns"><span class="ln" style="--w:92%"></span><span class="ln" style="--w:78%"></span></span>
+    </div>
+  </div>
+
+  <ol class="rail" data-rail>
+    {steps.map((s, i) => <li data-n={i}><span class="k">{String(i + 1).padStart(2, "0")}</span>{s}</li>)}
+  </ol>
+</section>
+
+<script>
+  // Steps through the four beats while the stage is on screen. Reduced motion shows the finished state.
+  const stage = document.querySelector<HTMLElement>("[data-work]");
+  if (stage) {
+    const set = (n: number) => { stage.dataset.step = String(n); stage.parentElement!.dataset.step = String(n); };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) set(3);
+    else {
+      const beats = [2600, 2600, 3000, 5200];
+      let step = 0, timer = 0;
+      const tick = () => { step = (step + 1) % 4; set(step); timer = window.setTimeout(tick, beats[step]); };
+      new IntersectionObserver(([e]) => {
+        clearTimeout(timer);
+        if (e.isIntersecting) timer = window.setTimeout(tick, beats[step]);
+      }, { threshold: .35 }).observe(stage);
+    }
+  }
+</script>
+
+<style>
+  .work { display: grid; gap: clamp(32px, 4vw, 48px); padding-block: clamp(56px, 7vw, 96px); }
+
+  .stage { position: relative; padding-right: clamp(0px, 14vw, 220px); }
+  .app { height: 460px; }
+
+  /* Beats: elements appear from their step and, for the activity card, leave after theirs. */
+  [data-from] { transition: opacity .5s var(--ease-out), translate .5s var(--ease-out), max-height .6s var(--ease-out); }
+  .tw-thread > [data-from] { max-height: 240px; }
+  .stage[data-step="0"] [data-from="1"], .stage[data-step="0"] [data-from="2"], .stage[data-step="0"] [data-from="3"],
+  .stage[data-step="1"] [data-from="2"], .stage[data-step="1"] [data-from="3"],
+  .stage[data-step="2"] [data-from="3"] { opacity: 0; translate: 0 8px; }
+  .stage[data-step="0"] .tw-thread > [data-from], .stage[data-step="1"] .tw-thread > [data-from="3"], .stage[data-step="2"] .tw-thread > [data-from="3"] { max-height: 0; margin-top: -14px; }
+  .stage[data-step="0"] li[data-from], .stage[data-step="1"] li[data-from="2"] { max-height: 0; }
+  li[data-from] { max-height: 20px; overflow: hidden; }
+  .stage[data-step="3"] .tw-activity { opacity: 0; max-height: 0; margin-top: -14px; padding-block: 0; overflow: hidden; }
+
+  /* Context being read lights up; the result glows when it lands. */
+  .tw-ref { transition: border-color .4s, box-shadow .4s, background-color .4s; }
+  .stage[data-step="1"] [data-lit="1"] { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: var(--accent-soft); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
+  .result { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+
+  .page {
+    position: absolute;
+    right: 0;
+    bottom: -28px;
+    width: clamp(280px, 30vw, 380px);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    box-shadow: 0 32px 64px -28px rgba(0, 0, 0, .45);
+  }
+  .stage:not([data-step="3"]) .page { translate: 24px 12px; }
+
+  /* The rail: four beats, the current one in ink with a line that fills. */
+  .rail { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .rail li { position: relative; padding-top: 14px; font-size: 14px; color: var(--ink-4); transition: color .4s; }
+  .rail li::before, .rail li::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 1px; background: var(--border); }
+  .rail li::after { background: var(--accent); transform-origin: left; scale: 0 1; }
+  .rail .k { font: 500 12px/1 var(--font-mono); margin-right: 8px; }
+  .work[data-step="0"] .rail li[data-n="0"], .work[data-step="1"] .rail li[data-n="1"],
+  .work[data-step="2"] .rail li[data-n="2"], .work[data-step="3"] .rail li[data-n="3"] { color: var(--ink); }
+  .work[data-step="0"] .rail li[data-n="0"]::after, .work[data-step="1"] .rail li[data-n="1"]::after,
+  .work[data-step="2"] .rail li[data-n="2"]::after, .work[data-step="3"] .rail li[data-n="3"]::after { scale: 1 1; transition: scale 2.4s linear; }
+
+  @media (max-width: 900px) {
+    .stage { padding-right: 0; }
+    .page { display: none; }
+    .app { grid-template-columns: 1fr; height: 440px; }
+    .app :global(.tw-side) { display: none; }
+    .app :global(.tw-panel) { margin-left: 8px; }
+    .rail { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-from], .tw-ref, .rail li::after { transition: none !important; }
+  }
+</style>
