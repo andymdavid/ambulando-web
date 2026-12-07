@@ -3,30 +3,13 @@
 // #pricing in the Ambulando scope, simplified from the twin window); above it floats Rick's identity: whose agent he is, his own key and
 // what he can reach. Linked to it, the things he works with: the brief, the interview files and his task.
 // The homepage's isometric camera, built from the twin rather than abstract plates.
+import MiniWindow from "../twin/MiniWindow.astro";
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
 ---
 <div class="scene" aria-hidden="true">
   <div class="iso">
-    <div class="base">
-      <div class="hb-bar">
-        <span class="lights"><i></i><i></i><i></i></span>
-        <b>#pricing</b>
-        <span class="acts"><Fragment set:html={icons.bell} /><span class="pin"><Fragment set:html={icons.pin} /></span><Fragment set:html={icons.globe} /></span>
-      </div>
-      <nav class="hb-side">
-        <span class="ws"><span class="ini">OS</span>Other Stuff</span>
-        <span class="it"><Fragment set:html={icons.home} />Home</span>
-        <span class="it"><Fragment set:html={icons.activity} />Activity</span>
-        <span class="lbl">Solo</span>
-        <span class="it"><img class="agent" src="/people/rick-agent-128.png" alt="" />Rick</span>
-        <span class="lbl">Scopes</span>
-        <span class="it"><Fragment set:html={icons.scope} />Ambulando</span>
-        <span class="it ch"><span class="hash">#</span>general</span>
-        <span class="it ch sel"><span class="hash">#</span>pricing</span>
-        <span class="it ch"><span class="hash">#</span>design</span>
-      </nav>
-      <div class="hb-panel">
+    <MiniWindow place="#pricing" agent={{ name: "Rick", img: "/people/rick-agent-128.png" }} channels={["general", "pricing", "design"]} selected="pricing">
         <div class="crumb">Ambulando <i>/</i> <b># pricing</b></div>
         <div class="th"><Fragment set:html={icons.back} /><b>Pricing research</b></div>
         <div class="msgs">
@@ -36,8 +19,7 @@ import "../../styles/twin.css";
           </div>
           <div class="act"><span class="tw-spin"></span><b>Rick</b><span>Working…</span></div>
         </div>
-      </div>
-    </div>
+    </MiniWindow>
 
     <span class="tether t1"></span>
     <span class="tether t2"></span>
@@ -72,34 +54,8 @@ import "../../styles/twin.css";
     height: 340px;
     transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
     transform-style: preserve-3d;
-    translate: -2% 12%;
   }
-  /* The app, simplified: the same title bar, sidebar and inset panel as the window in How it works. */
-  .base {
-    position: absolute; inset: 0; display: grid; grid-template-columns: 150px 1fr; grid-template-rows: 34px 1fr;
-    background: var(--chrome); border-radius: 12px; box-shadow: 0 0 0 1px var(--border-strong);
-    overflow: hidden; font-size: 11.5px; line-height: 1.35; color: var(--ink);
-  }
-  .base :global(svg) { width: 12px; height: 12px; flex: none; }
-  .hb-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 0 12px; }
-  .lights { display: flex; gap: 5px; margin-right: 6px; }
-  .lights i { width: 8px; height: 8px; border-radius: 50%; background: #FF5F57; }
-  .lights i:nth-child(2) { background: #FEBC2E; }
-  .lights i:nth-child(3) { background: #28C840; }
-  .hb-bar b { font-size: 12px; }
-  .acts { margin-left: auto; display: flex; gap: 12px; color: var(--ink-2); }
-  .pin { color: var(--accent); display: flex; }
-  .hb-side { display: flex; flex-direction: column; gap: 1px; padding: 2px 8px; }
-  .ws { display: flex; align-items: center; gap: 6px; height: 22px; font-weight: 600; margin-bottom: 4px; }
-  .ini { width: 16px; height: 16px; border-radius: 4px; background: var(--selected); display: grid; place-items: center; font-size: 7px; color: var(--ink-2); }
-  .it { display: flex; align-items: center; gap: 7px; height: 20px; padding: 0 6px; border-radius: 5px; }
-  .it :global(svg) { color: var(--ink-3); }
-  .it img { width: 13px; height: 13px; border-radius: 3px; image-rendering: pixelated; }
-  .lbl { margin: 8px 6px 2px; font-size: 10.5px; color: var(--ink-3); }
-  .ch { padding-left: 20px; }
-  .ch .hash { color: var(--ink-3); }
-  .sel { background: var(--selected); font-weight: 600; }
-  .hb-panel { margin: 0 6px 6px 0; background: var(--page); border-radius: 8px; box-shadow: 0 0 0 1px var(--border); overflow: hidden; display: flex; flex-direction: column; }
+  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
   .crumb { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--ink-2); }
   .crumb i { font-style: normal; color: var(--ink-4); }
   .th { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-bottom: 1px solid var(--border); font-size: 12px; }
@@ -135,7 +91,7 @@ import "../../styles/twin.css";
   @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 10px)); } }
 
   @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; translate: 0 2%; } }
+  @media (max-width: 960px) { .iso { --k: .8; } }
   @media (max-width: 560px) { .iso { --k: .56; } }
   @media (prefers-reduced-motion: reduce) { .f-id { animation: none; } }
 </style>

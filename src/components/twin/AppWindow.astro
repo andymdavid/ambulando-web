@@ -4,6 +4,7 @@
 // the right-hand actions; the sidebar with workspace switcher, places, Solo and scopes; the inset content
 // panel. Laid out at a fixed native size and scaled to fit, so it keeps the app's shape at any width.
 // Slots: default = the panel's content; "sheet" = a sheet over the window (dims everything behind it).
+// Each channel row carries data-ch so a demo can move the selection; the "title" slot replaces the place name.
 // `solo` lists the Solo section: private chats with your agents, and Notes to self.
 import { icons } from "./icons";
 import "../../styles/twin.css";
@@ -29,7 +30,7 @@ const { title, workspace, user, scopes, solo = [], activity = 0, bell = 0, width
   <div class="aw" style={`width:${width}px; height:${height}px`}>
     <header class="aw-bar">
       <span class="lights"><i></i><i></i><i></i></span>
-      <span class="place">{title}</span>
+      <span class="place"><slot name="title">{title}</slot></span>
       <span class="search"><Fragment set:html={icons.search} />Search or jump to…<span class="keys"><kbd>⌘</kbd><kbd>K</kbd></span></span>
       <span class="acts">
         <Fragment set:html={icons.compose} />
@@ -54,7 +55,7 @@ const { title, workspace, user, scopes, solo = [], activity = 0, bell = 0, width
         <Fragment>
           <span class="it scope"><Fragment set:html={icons.scope} />{s.name}<Fragment set:html={icons.down} /></span>
           {s.open && s.channels?.map((c) => (
-            <span class={`it ch${c.sel ? " sel" : ""}`}><span class="hash">#</span>{c.name}{c.unread && <i class="dot"></i>}</span>
+            <span class={`it ch${c.sel ? " sel" : ""}`} data-ch={c.name}><span class="hash">#</span>{c.name}{c.unread && <i class="dot"></i>}</span>
           ))}
         </Fragment>
       ))}
