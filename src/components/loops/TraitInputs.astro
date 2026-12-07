@@ -1,0 +1,34 @@
+---
+// Keep your processes connected to your work: the Loop draws on what's already in #kestrel (the brief, the
+// channel's tasks, the Timesheets app's records) rather than a copy kept for it.
+import LoopCard from "./LoopCard.astro";
+import { icons } from "../twin/icons";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+---
+<div class="wrap">
+  <div class="ins">
+    <span class="in"><Fragment set:html={icons.doc} />Kestrel brief</span>
+    <span class="in"><span class="tw-si done"></span>#kestrel tasks</span>
+    <span class="in"><Fragment set:html={icons.apps} />Timesheets</span>
+  </div>
+  <span class="arrow" aria-hidden="true"></span>
+  <LoopCard name="Monthly progress report" width={300} compact steps={[
+    { kind: "code", label: "Gather tasks and timesheets" },
+    { kind: "agent", label: "Write the commentary", img: lara },
+    { kind: "person", label: "Review before it's sent", img: andy },
+  ]} />
+</div>
+
+<style>
+  .wrap { width: min(300px, calc(100% - 32px)); display: grid; justify-items: center; gap: 6px; font-size: 12px; }
+  .wrap > :global(.loop) { width: 100% !important; }
+  .ins { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .in { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--border-strong); color: var(--ink); animation: feed 6s ease-in-out infinite; }
+  .in:nth-child(2) { animation-delay: .4s; } .in:nth-child(3) { animation-delay: .8s; }
+  .in :global(svg) { width: 13px; height: 13px; color: var(--ink-3); }
+  .arrow { width: 1.5px; height: 16px; background: color-mix(in srgb, var(--accent) 60%, transparent); position: relative; }
+  .arrow::after { content: ""; position: absolute; left: -3.5px; bottom: -4px; border: 4px solid transparent; border-top: 5px solid color-mix(in srgb, var(--accent) 80%, transparent); }
+  @keyframes feed { 0%, 60%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 70%, 80% { box-shadow: 0 0 0 1px var(--accent); } }
+  @media (prefers-reduced-motion: reduce) { .in { animation: none; } }
+</style>

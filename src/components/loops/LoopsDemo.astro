@@ -1,0 +1,216 @@
+---
+// Loops, 02 How it works: Andy's monthly progress report for Kestrel, from a first draft with Lara to a Loop.
+// Six beats over four steps: Work through it (October: Andy asks Lara for the first report; she drafts it), Refine
+// the process (Andy's comment on the draft; then Lara sets out what happens each time), Create a Loop (the Loop,
+// as a doc in #kestrel: its steps, who or what does each, what it draws on, where the result goes), Review and
+// improve (December: the report is ready for review; Andy asks for an adoption section and Lara changes the Loop).
+// Thread, Docs with comments and the activity strip are the app's; the Loop's own screen is drawn as a doc,
+// because the lab has no Loops surface to copy (see the page's claims review).
+import StepDemo from "../product/StepDemo.astro";
+import AppWindow from "../twin/AppWindow.astro";
+import LoopCard from "./LoopCard.astro";
+import { icons } from "../twin/icons";
+
+const steps = [
+  { title: "Work through it", text: "Prepare the first report with your agent, establishing what information is needed and what the client finds useful." },
+  { title: "Refine the process", text: "Review the result, clarify the requirements and identify the steps that need to happen each time." },
+  { title: "Create a Loop", text: "Establish a repeatable process for gathering project records, calculating relevant figures and having an agent prepare the commentary." },
+  { title: "Review and improve", text: "Review the report and refine the Loop as the client's requirements evolve." },
+];
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+const composer = `<div class="tw-composer"><span class="tw-ph">Reply</span><span class="tw-c-acts">${icons.image}${icons.clip}${icons.at}<span class="tw-send">${icons.send}</span></span></div>`;
+---
+<StepDemo n="02" id="loops-demo-title" steps={steps} beats={[4000, 3600, 4200, 4400, 3600, 4400]} rail={[0, 1, 1, 2, 3, 3]} still={3}>
+  <b>Do it well. Then do it again.</b> Work through a process with your agent, understand the steps involved and capture what makes a good result.
+  <p slot="more">Once you've established an approach that works, turn it into a Loop.</p>
+
+  <div slot="app">
+    <AppWindow
+      title="Chat"
+      workspace={{ initials: "OS", name: "Other Stuff" }}
+      user={{ name: "Andy David", img: andy }}
+      activity={1}
+      solo={[{ name: "Lara", img: lara, agent: true }, { name: "Notes to self", icon: "note" }]}
+      scopes={[
+        { name: "Clients", open: true, channels: [{ name: "kestrel", sel: true }, { name: "fernhill" }] },
+        { name: "Studio" },
+      ]}
+    >
+      <Fragment slot="title"><span class="t-chat">Chat</span><span class="t-docs">Docs</span></Fragment>
+
+      <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb">Clients <i>/</i> <b># kestrel</b></span><Fragment set:html={icons.refresh} /></div>
+      <div class="tw-tabs"><span>Deck</span><span class="tw-tab chat">Chat</span><span>Tasks</span><span class="tw-tab docs">Docs</span><span>Files</span></div>
+
+      <div class="tw-views">
+        <!-- Work through it: the first report, in conversation. -->
+        <div class="tw-view v-first">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Progress report</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>31 October</span></div>
+            <div class="tw-m">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">2:00 pm</span><p><span class="tw-at">@Lara</span> can you draft Kestrel's first monthly progress report? They care about time saved and what's next.</p></div>
+            </div>
+            <div class="tw-m arrive">
+              <img class="agent" src={lara} alt="" />
+              <div><span class="tw-n">Lara</span><span class="tw-tm">2:18 pm</span><p>Drafted from October's tasks and timesheets. I've shown hours saved per team and listed what's planned for November.</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.doc} />October progress report</span></div></div>
+            </div>
+          </div>
+          <Fragment set:html={composer} />
+        </div>
+
+        <!-- Refine: Andy's comment on the draft. -->
+        <div class="tw-view v-draft">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>October progress report</b><span class="tw-sub">Docs</span>
+            <span class="tw-v-acts"><span class="tw-faces"><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="doc-body">
+            <div class="tw-page">
+              <h4>October progress report</h4>
+              <span class="tw-by"><img class="agent" src={lara} alt="" />Lara · 31 October</span>
+              <h5>Hours saved</h5>
+              <table><thead><tr><th>Team</th><th>Hours saved</th><th>Tasks done</th></tr></thead>
+                <tbody><tr><td>Reporting</td><td>22</td><td><mark>41</mark></td></tr><tr><td>Scheduling</td><td>9</td><td><mark>17</mark></td></tr></tbody></table>
+              <h5>Next month</h5>
+              <span class="lns"><span class="ln" style="--w:88%"></span><span class="ln" style="--w:64%"></span></span>
+            </div>
+            <aside class="comment">
+              <div class="cm"><img src={andy} alt="" /><div><b>Andy</b><span>3:05 pm</span><p>They don't need task counts. Keep hours saved, and add a short paragraph on risks.</p></div></div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Refine: what happens each time. -->
+        <div class="tw-view v-steps">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Progress report</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-m">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">3:20 pm</span><p>That's the one. We'll need this every month. What actually has to happen each time?</p></div>
+            </div>
+            <div class="tw-m arrive">
+              <img class="agent" src={lara} alt="" />
+              <div><span class="tw-n">Lara</span><span class="tw-tm">3:22 pm</span><p>Four things:</p>
+                <ol class="each">
+                  <li><b>Gather</b> the month's tasks and timesheet records. <em>Same every time: code.</em></li>
+                  <li><b>Calculate</b> hours saved per team. <em>Code.</em></li>
+                  <li><b>Write</b> the commentary and risks. <em>Me: it needs reading.</em></li>
+                  <li><b>Review</b> before it goes to Kestrel. <em>You.</em></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <Fragment set:html={composer} />
+        </div>
+
+        <!-- Create a Loop: the Loop as a doc in #kestrel. -->
+        <div class="tw-view v-loop">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Monthly progress report</b><span class="tw-sub">Loop</span>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /><img class="agent" src={lara} alt="" /></span><span class="tw-btn">Edit</span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="loop-page">
+            <LoopCard name="Monthly progress report" meta="Each month" width={340} run steps={[
+              { kind: "code", label: "Gather tasks and timesheet records" },
+              { kind: "code", label: "Calculate hours saved per team" },
+              { kind: "agent", label: "Write the commentary and risks", img: lara },
+              { kind: "person", label: "Review before it goes to Kestrel", img: andy },
+            ]} />
+            <dl class="facts">
+              <dt>Draws on</dt><dd><span class="tw-link"><Fragment set:html={icons.doc} />Kestrel brief</span><span class="tw-link"><span class="tw-si done"></span>#kestrel tasks</span><span class="tw-link"><Fragment set:html={icons.apps} />Timesheets</span></dd>
+              <dt>Produces</dt><dd><span class="tw-link"><Fragment set:html={icons.doc} />A report doc in #kestrel</span></dd>
+              <dt>Made from</dt><dd><span class="tw-link"><Fragment set:html={icons.chat} />Progress report</span><span class="tw-link"><Fragment set:html={icons.doc} />October progress report</span></dd>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Review and improve: December's report, then a change to the Loop. -->
+        <div class="tw-view v-dec">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Progress report</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>31 December</span></div>
+            <div class="tw-m">
+              <img class="agent" src={lara} alt="" />
+              <div><span class="tw-n">Lara</span><span class="tw-tm">9:00 am</span><p>December's report is ready for you to review.</p>
+                <div class="tw-links"><span class="tw-link"><span class="tw-si review"></span>December progress report<span class="tw-st review">Review</span></span></div></div>
+            </div>
+            <div class="tw-m later">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">9:40 am</span><p>Good. Kestrel now want to see adoption by team too. <span class="tw-at">@Lara</span> can you add that to the Loop?</p></div>
+            </div>
+            <div class="tw-m later2">
+              <img class="agent" src={lara} alt="" />
+              <div><span class="tw-n">Lara</span><span class="tw-tm">9:44 am</span><p>Done: step 2 now also counts active people per team, and the commentary covers it from January.</p>
+                <div class="tw-links"><span class="tw-link"><span class="lm"><Fragment set:html={icons.loop} /></span>Monthly progress report</span></div></div>
+            </div>
+          </div>
+          <Fragment set:html={composer} />
+        </div>
+      </div>
+    </AppWindow>
+  </div>
+</StepDemo>
+
+<style>
+  /* Which view, tab and title are current at each beat. */
+  :global(.demo[data-step="0"]) .v-first, :global(.demo[data-step="1"]) .v-draft, :global(.demo[data-step="2"]) .v-steps,
+  :global(.demo[data-step="3"]) .v-loop, :global(.demo[data-step="4"]) .v-dec, :global(.demo[data-step="5"]) .v-dec { opacity: 1; translate: 0 0; pointer-events: auto; }
+  :global(.demo[data-step="0"]) .tw-tab.chat, :global(.demo[data-step="2"]) .tw-tab.chat, :global(.demo[data-step="4"]) .tw-tab.chat, :global(.demo[data-step="5"]) .tw-tab.chat,
+  :global(.demo[data-step="1"]) .tw-tab.docs, :global(.demo[data-step="3"]) .tw-tab.docs { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .t-docs { display: none; }
+  :global(.demo[data-step="1"]) .t-docs, :global(.demo[data-step="3"]) .t-docs { display: inline; }
+  :global(.demo[data-step="1"]) .t-chat, :global(.demo[data-step="3"]) .t-chat { display: none; }
+
+  .thread { justify-content: flex-end; }
+  .tw-m img.agent { border-radius: 9px; image-rendering: pixelated; }
+  @keyframes arrive { from { opacity: 0; translate: 0 10px; } }
+  :global(.demo[data-step="0"]) .v-first .arrive, :global(.demo[data-step="2"]) .v-steps .arrive { animation: arrive .5s 1.2s var(--ease-out) both; }
+
+  /* Refine: the draft with Andy's comment. */
+  .doc-body { flex: 1; display: grid; grid-template-columns: 1fr 260px; min-height: 0; }
+  .doc-body .tw-page { width: auto; margin: 0; padding: 30px 40px 30px 90px; }
+  .tw-page mark { background: color-mix(in srgb, #F5C542 30%, transparent); color: inherit; border-radius: 3px; }
+  .lns { display: grid; gap: 9px; margin-top: 10px; }
+  .ln { display: block; height: 7px; width: var(--w); border-radius: 4px; background: var(--muted); }
+  .comment { border-left: 1px solid var(--border); background: var(--chrome); padding: 120px 14px 14px; }
+  .cm { display: flex; gap: 8px; padding: 10px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--border); font-size: 12.5px; line-height: 1.45; }
+  :global(.demo[data-step="1"]) .cm { animation: arrive .5s .8s var(--ease-out) both; }
+  .cm img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; }
+  .cm b { font-weight: 600; margin-right: 6px; }
+  .cm span { font-size: 11px; color: var(--ink-4); }
+  .cm p { margin: 2px 0 0; color: var(--ink-2); }
+
+  /* Refine: what happens each time, and who or what does it. */
+  .each { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+  .each em { font-style: normal; color: var(--accent-soft-ink); }
+
+  /* Create a Loop. */
+  .loop-page { flex: 1; display: grid; grid-template-columns: auto 1fr; gap: 36px; align-content: start; padding: 34px 48px; }
+  .facts { margin: 4px 0 0; display: grid; grid-template-columns: 82px 1fr; gap: 14px 12px; font-size: 13px; }
+  .facts dt { color: var(--ink-3); padding-top: 6px; }
+  .facts dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .facts .tw-link { height: 28px; font-size: 12.5px; }
+  .tw-link .lm { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: var(--accent-soft); }
+  .tw-link .lm svg { width: 12px; height: 12px; color: var(--accent-soft-ink); }
+
+  /* Review and improve. */
+  .later, .later2 { display: none; }
+  :global(.demo[data-step="5"]) .later, :global(.demo[data-step="5"]) .later2 { display: flex; animation: arrive .5s var(--ease-out) both; }
+  :global(.demo[data-step="5"]) .later2 { animation-delay: 1.6s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrive, .cm, .later, .later2 { animation: none !important; }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+// People for decisions: Andy with the draft the Loop produced, its sources beside it. He leaves a note, then
+// marks it Done himself (the task's status, as in the app): the decision that it's ready is his.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const andy = "/people/andy-profile-128.webp";
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none"><path class="mine" d="M96 130 H150" /><path class="srcl" d="M330 92 H372 M330 168 H372" /></svg>
+  <span class="me"><img src={andy} alt="" /><small>Andy</small></span>
+  <div class="draft">
+    <span class="hd"><Fragment set:html={icons.doc} />December report</span>
+    <span class="ln" style="--w:92%"></span><span class="ln" style="--w:78%"></span><span class="ln" style="--w:60%"></span>
+    <span class="st"><span class="r"><span class="tw-si review"></span>Review</span><span class="d"><span class="tw-si done"></span>Done</span></span>
+  </div>
+  <span class="src" style="left:420px; top:92px"><Fragment set:html={icons.apps} />Timesheets</span>
+  <span class="src" style="left:420px; top:168px"><Fragment set:html={icons.doc} />Commentary</span>
+  <span class="say">Lead with adoption.</span>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .mine { stroke: var(--accent); stroke-width: 2; }
+  .srcl { stroke: var(--ink-4); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .me { position: absolute; left: 76px; top: 130px; transform: translate(-50%, -50%) translateZ(14px); display: grid; justify-items: center; gap: 4px; }
+  .me img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+  .me small { font-size: 11px; font-weight: 500; color: var(--ink-2); }
+  .draft { position: absolute; left: 240px; top: 130px; width: 176px; transform: translate(-50%, -50%) translateZ(14px); box-sizing: border-box; padding: 11px 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; gap: 7px; }
+  .hd { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink); }
+  .hd :global(svg) { width: 13px; height: 13px; color: var(--accent); }
+  .ln { display: block; height: 5px; width: var(--w); border-radius: 3px; background: var(--muted); }
+  .st { position: relative; display: inline-grid; justify-self: start; height: 24px; margin-top: 2px; }
+  .st > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 5px; padding: 0 8px; border-radius: 6px; box-shadow: 0 0 0 1px var(--border-strong); font-size: 11px; color: var(--ink); }
+  .st .r { animation: off 8s infinite; }
+  .st .d { opacity: 0; animation: on 8s infinite; background: color-mix(in srgb, #60A5FA 14%, transparent); }
+  @keyframes off { 0%, 62%, 100% { opacity: 1; } 66%, 96% { opacity: 0; } }
+  @keyframes on { 0%, 62%, 100% { opacity: 0; } 66%, 96% { opacity: 1; } }
+  .src { position: absolute; transform: translate(-50%, -50%) translateZ(14px); display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px; border-radius: 8px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 11px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  .src :global(svg) { width: 12px; height: 12px; color: var(--ink-3); }
+  .say { position: absolute; left: 150px; top: 56px; transform: translate(-50%, -50%) translateZ(18px); padding: 6px 10px; border-radius: 9px 9px 9px 2px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); font-size: 11px; color: var(--ink); white-space: nowrap; opacity: 0; animation: say 8s infinite; }
+  @keyframes say { 0%, 18%, 96%, 100% { opacity: 0; } 24%, 92% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .st .r, .st .d, .say { animation: none; } .say { opacity: 1; } }
+</style>

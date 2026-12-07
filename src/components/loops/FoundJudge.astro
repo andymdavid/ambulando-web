@@ -1,0 +1,52 @@
+---
+// Agents for judgement: Lara (Andy's agent) reading around the report rather than down a sequence. Four
+// sources light in no fixed order; one shows something significant (reporting time down 40%); then her
+// commentary explains it.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const lara = "/people/lara-agent-128.png";
+const src = [
+  { id: "s0", x: 78, y: 62, icon: "apps", t: "Timesheets" },
+  { id: "s1", x: 78, y: 198, icon: "task", t: "Task activity" },
+  { id: "s2", x: 220, y: 40, icon: "doc", t: "Last month" },
+  { id: "s3", x: 226, y: 222, icon: "chat", t: "Client email", sig: false },
+] as const;
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none">
+    <path class="l l0" d="M128 70 L196 118" /><path class="l l1" d="M128 190 L196 142" /><path class="l l2" d="M220 60 L220 104" /><path class="l l3" d="M226 204 L222 156" />
+    <path class="lo" d="M246 130 H322" />
+  </svg>
+  {src.map((s) => <span class={`src ${s.id}`} style={`left:${s.x}px; top:${s.y}px`}><Fragment set:html={icons[s.icon]} />{s.t}</span>)}
+  <span class="flag">Reporting time −40%</span>
+  <span class="me"><img src={lara} alt="" /><small>Lara</small></span>
+  <span class="note"><b>Commentary</b>Reporting time fell 40% after the new template.</span>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .l { stroke: var(--ink-4); stroke-width: 1.5; animation: 9s infinite; }
+  .l0 { animation-name: ln-0; } .l1 { animation-name: ln-1; } .l2 { animation-name: ln-2; } .l3 { animation-name: ln-3; }
+  .lo { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; opacity: 0; animation: out 9s infinite; }
+  .src { position: absolute; transform: translate(-50%, -50%) translateZ(14px); display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 8px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 11.5px; font-weight: 500; color: var(--ink); white-space: nowrap; animation: 9s infinite; }
+  .src :global(svg) { width: 13px; height: 13px; color: var(--ink-3); }
+  .s0 { animation-name: sr-0; } .s1 { animation-name: sr-1; } .s2 { animation-name: sr-2; } .s3 { animation-name: sr-3; }
+  /* Not in order: activity, last month, timesheets (where the change is), the client's email. */
+  @keyframes sr-1 { 0%, 4%, 16%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 6%, 14% { box-shadow: 0 0 0 1px var(--accent); } }
+  @keyframes sr-2 { 0%, 14%, 26%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 16%, 24% { box-shadow: 0 0 0 1px var(--accent); } }
+  @keyframes sr-0 { 0%, 24%, 52%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 26%, 50% { box-shadow: 0 0 0 1px var(--accent), 0 0 16px -4px color-mix(in srgb, var(--accent) 55%, transparent); } }
+  @keyframes sr-3 { 0%, 36%, 48%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 38%, 46% { box-shadow: 0 0 0 1px var(--accent); } }
+  @keyframes ln-1 { 0%, 4%, 16%, 100% { stroke: var(--ink-4); } 6%, 14% { stroke: var(--accent); } }
+  @keyframes ln-2 { 0%, 14%, 26%, 100% { stroke: var(--ink-4); } 16%, 24% { stroke: var(--accent); } }
+  @keyframes ln-0 { 0%, 24%, 52%, 100% { stroke: var(--ink-4); } 26%, 50% { stroke: var(--accent); } }
+  @keyframes ln-3 { 0%, 36%, 48%, 100% { stroke: var(--ink-4); } 38%, 46% { stroke: var(--accent); } }
+  .flag { position: absolute; left: 78px; top: 28px; transform: translate(-50%, -50%) translateZ(16px); padding: 2px 7px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 10px; font-weight: 600; white-space: nowrap; opacity: 0; animation: flag 9s infinite; }
+  @keyframes flag { 0%, 28%, 94%, 100% { opacity: 0; } 32%, 90% { opacity: 1; } }
+  .me { position: absolute; left: 222px; top: 130px; transform: translate(-50%, -50%) translateZ(14px); display: grid; justify-items: center; gap: 4px; }
+  .me img { width: 28px; height: 28px; border-radius: 7px; image-rendering: pixelated; }
+  .me small { font-size: 11px; font-weight: 500; color: var(--ink-2); }
+  .note { position: absolute; left: 396px; top: 130px; transform: translate(-50%, -50%) translateZ(14px); width: 136px; box-sizing: border-box; padding: 9px 10px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); font-size: 11px; line-height: 1.4; color: var(--ink-2); opacity: 0; animation: out 9s infinite; }
+  .note b { display: block; margin-bottom: 2px; font-size: 11.5px; color: var(--ink); }
+  @keyframes out { 0%, 56%, 96%, 100% { opacity: 0; } 62%, 92% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .l, .src, .lo, .note, .flag { animation: none; } .lo, .note, .flag { opacity: 1; } }
+</style>

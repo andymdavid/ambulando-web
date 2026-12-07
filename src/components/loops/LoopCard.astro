@@ -1,0 +1,58 @@
+---
+// The Loop, as the site draws it: a named, repeatable process whose steps say who or what does each one: code
+// ({ }) for predictable operations, an agent for judgement, a person for decisions. A thin rail on the left runs
+// down through the steps and returns to the top, with an arrow: it recurs, it doesn't spin. Used in the Loops
+// hero, demo and characteristics; `lit` adds the accent glow; `run` animates a pass down the rail.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+interface Step { kind: "code" | "agent" | "person"; label: string; img?: string; hi?: boolean; }
+interface Props { name: string; steps: Step[]; meta?: string; lit?: boolean; run?: boolean; width?: number; compact?: boolean; }
+const { name, steps, meta, lit = false, run = false, width = 260, compact = false } = Astro.props;
+---
+<div class={`loop${lit ? " lit" : ""}${run ? " run" : ""}${compact ? " compact" : ""}`} style={`--w:${width}px; --n:${steps.length}`}>
+  <div class="lh"><span class="mark"><Fragment set:html={icons.loop} /></span><b>{name}</b>{meta && <em>{meta}</em>}</div>
+  <ol class="steps">
+    {steps.map((s, i) => (
+      <li class={`${s.kind}${s.hi ? " hi" : ""}`} style={`--i:${i}`}>
+        <span class="k">{s.kind === "code" ? <Fragment set:html={icons.code} /> : <img class={s.kind === "agent" ? "a" : "p"} src={s.img} alt="" />}</span>
+        <span class="t">{s.label}</span>
+      </li>
+    ))}
+  </ol>
+  <span class="rail" aria-hidden="true"><i></i></span>
+</div>
+
+<style>
+  .loop { position: relative; width: var(--w); box-sizing: border-box; padding: 12px 14px 12px 30px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 12.5px; }
+  .loop.lit { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 45%, transparent); }
+  .lh { display: flex; align-items: center; gap: 7px; margin: 0 0 8px -18px; }
+  .mark { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--accent-soft); flex: none; }
+  .mark :global(svg) { width: 13px; height: 13px; color: var(--accent-soft-ink); }
+  .lh b { font-weight: 600; color: var(--ink); }
+  .lh em { margin-left: auto; font-style: normal; font-size: 11px; color: var(--ink-3); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+  .steps li { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 8px; border-radius: 7px; background: var(--page); box-shadow: 0 0 0 1px var(--border); color: var(--ink); }
+  .steps li.hi { background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .k { display: grid; place-items: center; width: 18px; height: 18px; flex: none; }
+  .k :global(svg) { width: 14px; height: 14px; color: var(--ink-3); }
+  .code .k { border-radius: 5px; background: var(--muted); }
+  .k img { width: 18px; height: 18px; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .compact { padding-block: 10px; }
+  .compact .lh { margin-bottom: 6px; }
+  .compact .steps { gap: 4px; }
+  .compact .steps li { height: 24px; font-size: 12px; }
+  .compact .rail { top: 40px; bottom: 22px; }
+  .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* The rail: down the left of the steps, back up to the top, arrow pointing in. */
+  .rail { position: absolute; left: 12px; top: 46px; bottom: 26px; width: 10px; border: 1.5px solid color-mix(in srgb, var(--accent) 60%, transparent); border-right: 0; border-radius: 8px 0 0 8px; }
+  .rail::after { content: ""; position: absolute; right: -2px; top: -4.5px; border: 4px solid transparent; border-left: 6px solid color-mix(in srgb, var(--accent) 80%, transparent); }
+  .rail i { position: absolute; left: -4.5px; top: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: 0; }
+  .run .rail i { animation: pass 5s linear infinite; }
+  .run .steps li { animation: step 5s infinite; animation-delay: calc(var(--i) * 5s / var(--n) * .8); }
+  /* After the last step, the dot runs back up the rail to the first: the next time round. */
+  @keyframes pass { 0%, 76% { top: 100%; opacity: 0; } 79% { opacity: 1; } 92% { top: 0; opacity: 1; } 96%, 100% { top: 0; opacity: 0; } }
+  @keyframes step { 0%, 100% { box-shadow: 0 0 0 1px var(--border); } 4%, 12% { box-shadow: 0 0 0 1px var(--accent); } 18% { box-shadow: 0 0 0 1px var(--border); } }
+  @media (prefers-reduced-motion: reduce) { .run .rail i, .run .steps li { animation: none; } }
+</style>

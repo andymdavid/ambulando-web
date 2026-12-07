@@ -1,4 +1,104 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Loops (was Workflows and automation; /product/workflows redirects here): repeatable processes that grow out
+// of working with agents. Same structure as the other Editorial pages; the three panels are software, agents and
+// people in one reporting process. Andy and Lara throughout, on the Kestrel pilot from Work management and
+// Identity and permissions. Copy and SEO title/description from the page brief (Dec 2026). The Loop card
+// (loops/LoopCard) is the site's treatment of a Loop: named steps marked code / agent / person, and a rail that
+// returns to the top.
+//
+// Claims review (to confirm before publishing):
+// - Loops itself: neither the lab app nor NStack has Loops, pipelines, triggers, schedules or a way to run a
+//   process (NStack only notes apps may run scheduled jobs). It lives, if anywhere, in Wingman, which isn't local.
+//   So the page shows no builder, trigger or schedule UI, and the demo's Loop is drawn as a doc (steps, what it
+//   draws on, what it produces). How a Loop runs, what starts it, and where it's defined are all unverified.
+// - "Each month" on the Loop and the December report arriving "ready for review" imply a recurring run; unverified.
+// - Lara changing the Loop when Andy asks assumes she can edit its definition.
+// - Code steps ("Gather", "Calculate") assume Loops can run conventional code steps alongside agent steps.
+// - Review is Andy reading the report and moving its task from Review to Done himself (the app's task states);
+//   there's no approval gate.
+// - Related: "Work management", "Agent management" and "Skills" use the wording already on other pages.
+// - Invented for the scenario: the monthly report, its figures, the Timesheets app's role, Kestrel's requests.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Start from "../../components/Start.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import SectionHead from "../../components/product/SectionHead.astro";
+import Characteristic from "../../components/product/Characteristic.astro";
+import Editorial from "../../components/product/Editorial.astro";
+import Related from "../../components/product/Related.astro";
+import LoopsHeroArt from "../../components/loops/LoopsHeroArt.astro";
+import LoopsDemo from "../../components/loops/LoopsDemo.astro";
+import FoundCode from "../../components/loops/FoundCode.astro";
+import FoundJudge from "../../components/loops/FoundJudge.astro";
+import FoundDecide from "../../components/loops/FoundDecide.astro";
+import TraitInputs from "../../components/loops/TraitInputs.astro";
+import TraitRefine from "../../components/loops/TraitRefine.astro";
+import TraitOutputs from "../../components/loops/TraitOutputs.astro";
+import { route } from "../../data/routes";
+
+const r = route("/product/loops");
+const tools = [
+  { title: "Software for predictable work", text: "Where the steps and rules are known, conventional software can handle the work consistently without requiring an AI model to interpret the instructions each time." },
+  { title: "Agents for judgement", text: "Some work requires interpretation, research or an understanding of context. Use agents for the parts of a process where the right approach depends on the information available." },
+  { title: "People for decisions", text: "Keep people involved where their experience, judgement or authority matters. Review important outputs, resolve exceptions and decide when something is ready." },
+];
+const related = [
+  { title: "Work management", text: "Organise tasks, projects and responsibilities across people and agents.", href: "/product/work-management" },
+  { title: "Agent management", text: "Keep track of your agents, their work and what needs your attention.", href: "/product/agent-management" },
+  { title: "Skills", text: "Extend what your agents can do and shape how they approach the work you give them.", href: "/product/skills" },
+  { title: "Custom apps", text: "Build software around the processes and information your work depends on.", href: "/product/custom-apps" },
+];
 ---
-<Shell path="/product/loops" />
+<Base
+  title="Loops — AI Workflows and Automation | Ambulando"
+  description="Build repeatable workflows with your AI agents. Combine software, agent judgement and human input to automate routine work with Ambulando Loops."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Loops"
+      heading="Turn good work into repeatable processes."
+      text="Figure out what works with your agents, then turn it into a Loop. Automate routine steps, use agents where judgement is needed and stay involved where your input matters."
+    >
+      <LoopsHeroArt />
+    </ProductHero>
+
+    <LoopsDemo />
+
+    <Editorial n="03" id="tools-title" items={tools}>
+      <b>Not everything needs an agent.</b>
+      <FoundCode slot="art-0" />
+      <FoundJudge slot="art-1" />
+      <FoundDecide slot="art-2" />
+    </Editorial>
+
+    <section class="traits-wrap panel inset head-panel" aria-labelledby="traits-title">
+      <SectionHead n="04" id="traits-title"><b>Build processes around the way you work.</b></SectionHead>
+    </section>
+    <div class="traits">
+      <Characteristic i={0} title="Keep your processes connected to your work" text="Give your Loops access to the relevant documents, knowledge and data you've already accumulated, rather than maintaining that information separately.">
+        <TraitInputs />
+      </Characteristic>
+      <Characteristic i={1} title="Improve as you learn" text="Revisit the steps, instructions and tools behind a Loop as you discover better ways to achieve the outcome.">
+        <TraitRefine />
+      </Characteristic>
+      <Characteristic i={2} title="Retain oversight" text="Keep the results of recurring work accessible within your working environment, so you can review what's been done and address anything that needs your attention.">
+        <TraitOutputs />
+      </Characteristic>
+    </div>
+
+    <Related n="05" items={related}><b>Related capabilities.</b> More on working with agents, and the work around them, in Ambulando.</Related>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  .traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  @media (max-width: 960px) { .traits { grid-template-columns: 1fr; } }
+</style>
