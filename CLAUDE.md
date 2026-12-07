@@ -18,7 +18,8 @@ one violet accent. Buttons and nav links are Geist Mono.
 
 Built so far: `/product/agents` (Pete + Rick), `/product/agent-management` (Andy + Lara), `/product/chief-of-staff`
 (Pete + Rick), `/product/work-management` (Andy + Lara), `/product/multiplayer` (both pairs: the one page whose
-subject is two people with their own agents; each person only ever directs their own). Alternate the pair page to page. Copy the structure
+subject is two people with their own agents; each person only ever directs their own), `/product/shared-context`
+(Pete + Rick). Alternate the pair page to page. Copy the structure
 of `src/pages/product/agent-management.astro`. Each page brief arrives with copy; use it verbatim.
 
 1. **Hero**: `product/ProductHero` (kicker, heading, text, Get started) with an isometric scene on the right.
