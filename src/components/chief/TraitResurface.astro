@@ -1,0 +1,43 @@
+---
+// Keep commitments from slipping: what Pete said on Monday, brought back by Rick on Wednesday with a link to
+// the conversation it came from.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+---
+<div class="wrap">
+  <div class="then">
+    <span class="when">Monday · Things on my mind</span>
+    <div class="m"><img class="p" src={pete} alt="" /><p>I told Marta I'd send the agenda by Thursday.</p></div>
+  </div>
+  <div class="now">
+    <span class="when">Wednesday · What needs me today?</span>
+    <div class="m"><img class="a" src={rick} alt="" /><div><b>Rick</b><span>8:41 am</span><p class="hi">Marta's agenda is due tomorrow. My draft is ready for you to review.</p></div></div>
+    <div class="links">
+      <span class="lk"><span class="tw-si review"></span>Workshop agenda</span>
+      <span class="lk"><Fragment set:html={icons.chat} />Things on my mind</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(340px, calc(100% - 32px)); display: grid; gap: 10px; font-size: 12.5px; }
+  .wrap :global(svg) { width: 14px; height: 14px; color: var(--ink-3); flex: none; }
+  .when { display: block; font-size: 11px; font-weight: 600; color: var(--ink-3); margin-bottom: 8px; }
+  .then { padding: 12px 14px; border-radius: 12px; box-shadow: 0 0 0 1px var(--border); opacity: .7; }
+  .then p { margin: 0; color: var(--ink-2); line-height: 1.45; }
+  .now { padding: 12px 14px 14px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; gap: 10px; }
+  .now .when { margin-bottom: -2px; }
+  .m { display: flex; gap: 9px; }
+  .m img { width: 22px; height: 22px; flex: none; }
+  .m img.p { border-radius: 50%; object-fit: cover; }
+  .m img.a { width: 26px; height: 26px; border-radius: 7px; image-rendering: pixelated; }
+  .m b { font-weight: 600; margin-right: 6px; }
+  .m span { font-size: 11px; color: var(--ink-4); }
+  .hi { margin: 4px 0 0 -6px; padding: 4px 6px; border-radius: 7px; color: var(--ink); line-height: 1.45; background: var(--accent-soft); animation: glow 6s ease-in-out infinite; }
+  .links { display: flex; gap: 5px; flex-wrap: wrap; padding-left: 35px; }
+  .lk { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 7px; border-radius: 7px; box-shadow: 0 0 0 1px var(--border-strong); font-size: 11.5px; color: var(--ink); white-space: nowrap; }
+  @keyframes glow { 0%, 60%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); } 75%, 85% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); } }
+  @media (prefers-reduced-motion: reduce) { .hi { animation: none; } }
+</style>

@@ -1,0 +1,39 @@
+---
+// Develop your own way of working: a short doc of Pete's guidance for Rick, and Rick following it. Shown as a
+// plain doc, not a settings screen: how Rick picks it up (a skill, instructions) depends on how he's run.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+---
+<div class="wrap">
+  <div class="doc">
+    <div class="hd"><Fragment set:html={icons.doc} /><b>How I work</b><span>Doc</span></div>
+    <span class="by"><img src={pete} alt="" />Pete</span>
+    <ul>
+      <li style="--d:0">Ask before filing anything.</li>
+      <li style="--d:1">Client promises go in #clients, with the day in the title.</li>
+      <li style="--d:2">When I ask what needs me, start with what's due.</li>
+    </ul>
+  </div>
+  <div class="m"><img src={rick} alt="" /><div><b>Rick</b><p>Two things. Marta's agenda is due tomorrow…</p></div></div>
+</div>
+
+<style>
+  .wrap { width: min(340px, calc(100% - 32px)); display: grid; gap: 10px; font-size: 12.5px; }
+  .wrap :global(svg) { width: 14px; height: 14px; color: var(--accent); flex: none; }
+  .doc { padding: 12px 14px 14px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); }
+  .hd { display: flex; align-items: center; gap: 7px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .hd b { font-weight: 600; }
+  .hd span { margin-left: auto; color: var(--ink-3); font-size: 11.5px; }
+  .by { display: flex; align-items: center; gap: 6px; margin: 10px 0 8px; font-size: 11.5px; color: var(--ink-3); }
+  .by img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
+  ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; color: var(--ink); line-height: 1.45; }
+  li:last-child { animation: cite 6s ease-in-out infinite; border-radius: 4px; }
+  .m { display: flex; gap: 9px; padding: 10px 14px; border-radius: 12px; box-shadow: 0 0 0 1px var(--border); }
+  .m img { width: 26px; height: 26px; border-radius: 7px; image-rendering: pixelated; flex: none; }
+  .m b { font-weight: 600; }
+  .m p { margin: 2px 0 0; color: var(--ink-2); }
+  @keyframes cite { 0%, 55%, 100% { background: transparent; } 65%, 85% { background: var(--accent-soft); } }
+  @media (prefers-reduced-motion: reduce) { li:last-child { animation: none; } }
+</style>
