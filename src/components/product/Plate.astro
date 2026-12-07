@@ -29,7 +29,7 @@ const { w = 540, h = 300 } = Astro.props;
     border-radius: 14px;
     background: radial-gradient(circle, color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 1.2px) 0 0 / 20px 20px, var(--page);
     box-shadow: 0 0 0 1px var(--border-strong);
-    transform: rotateX(48deg) rotateZ(-30deg) scale(var(--k, 1));
+    transform: rotateX(48deg) rotateZ(-30deg) scale3d(var(--k, 1), var(--k, 1), var(--k, 1));
     transform-style: preserve-3d;
   }
   .pl::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--muted); box-shadow: 0 0 0 1px var(--border-strong); transform: translateZ(-8px); }

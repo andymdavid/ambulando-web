@@ -27,8 +27,9 @@ const people = [
   .area { position: absolute; border-radius: 12px; border: 1px dashed var(--ink-4); transform: translateZ(4px); transition: none; animation: 9s infinite; }
   .area b { position: absolute; left: 10px; top: 7px; font-size: 11px; font-weight: 600; color: var(--ink-3); }
   .solo { right: auto; }
+  /* Avatars as in People and their agents: flat on the plate, 28px, people round, agents with a 7px corner. */
   .who { position: absolute; transform: translate(-50%, -50%) translateZ(12px); animation: 9s infinite; border-radius: 50%; }
-  .who img, .who i { display: grid; place-items: center; width: 26px; height: 26px; box-shadow: 0 0 0 1px var(--border-strong); }
+  .who img, .who i { display: grid; place-items: center; width: 28px; height: 28px; }
   .who i { border-radius: 50%; background: var(--muted); font: 600 9.5px/1 var(--font-sans); font-style: normal; color: var(--ink-2); }
   img.p { border-radius: 50%; object-fit: cover; }
   img.a { border-radius: 7px; image-rendering: pixelated; }

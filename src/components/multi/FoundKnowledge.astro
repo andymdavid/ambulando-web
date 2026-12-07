@@ -17,9 +17,9 @@ const rows = [
 <Plate w={480} h={260}>
   <svg class="lines" viewBox="0 0 480 260" fill="none"><path d="M70 80 C110 80 110 110 150 110 M70 180 C110 180 110 150 150 150 M330 130 H400" /></svg>
   <span class="dot pete"></span><span class="dot rick"></span><span class="dot out"></span>
-  <span class="av" style="left:56px; top:80px"><img class="p" src={pete} alt="" /></span>
-  <span class="av" style="left:56px; top:180px"><img class="a" src={rick} alt="" /></span>
-  <span class="av lara" style="left:418px; top:130px"><img class="a" src={lara} alt="" /></span>
+  <span class="face" style="left:56px; top:80px"><img class="p" src={pete} alt="" /></span>
+  <span class="face" style="left:56px; top:180px"><img class="a" src={rick} alt="" /></span>
+  <span class="face lara" style="left:418px; top:130px"><img class="a" src={lara} alt="" /></span>
   <div class="set">
     <span class="hd"># fernhill</span>
     {rows.map((r, i) => (
@@ -31,10 +31,11 @@ const rows = [
 <style>
   .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
   .lines path { stroke: var(--ink-3); stroke-width: 1.5; }
-  .av { position: absolute; transform: translate(-50%, -50%) translateZ(14px); }
-  .av img { display: block; width: 30px; height: 30px; box-shadow: 0 0 0 1px var(--border-strong); }
+  /* Avatars as in People and their agents: flat on the plate, 28px, people round, agents with a 7px corner. */
+  .face { position: absolute; transform: translate(-50%, -50%) translateZ(14px); }
+  .face img { display: block; width: 28px; height: 28px; }
   img.p { border-radius: 50%; object-fit: cover; }
-  img.a { border-radius: 8px; image-rendering: pixelated; }
+  img.a { border-radius: 7px; image-rendering: pixelated; }
   .lara img { animation: draw 10s infinite; }
   .set { position: absolute; left: 240px; top: 130px; width: 180px; transform: translate(-50%, -50%) translateZ(14px); padding: 8px 10px 10px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; gap: 5px; font-size: 11.5px; }
   .hd { font-weight: 600; color: var(--ink); padding-bottom: 5px; border-bottom: 1px solid var(--border); }
@@ -58,6 +59,6 @@ const rows = [
   @keyframes from-pete { 0% { offset-distance: 0%; opacity: 0; } 1% { opacity: 1; } 6% { offset-distance: 100%; opacity: 1; } 7%, 25% { offset-distance: 0%; opacity: 0; } 27% { opacity: 1; } 32% { offset-distance: 100%; opacity: 1; } 33%, 100% { offset-distance: 100%; opacity: 0; } }
   @keyframes from-rick { 0%, 12% { offset-distance: 0%; opacity: 0; } 14% { opacity: 1; } 19% { offset-distance: 100%; opacity: 1; } 20%, 38% { offset-distance: 0%; opacity: 0; } 40% { opacity: 1; } 45% { offset-distance: 100%; opacity: 1; } 46%, 100% { offset-distance: 100%; opacity: 0; } }
   @keyframes along-out { 0%, 62% { offset-distance: 0%; opacity: 0; } 63% { opacity: 1; } 70% { offset-distance: 100%; opacity: 1; } 71%, 100% { offset-distance: 100%; opacity: 0; } }
-  @keyframes draw { 0%, 68%, 92%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 72%, 88% { box-shadow: 0 0 0 2px var(--accent), 0 0 16px -2px color-mix(in srgb, var(--accent) 60%, transparent); } }
+  @keyframes draw { 0%, 68%, 92%, 100% { box-shadow: none; } 72%, 88% { box-shadow: 0 0 0 2px var(--accent), 0 0 16px -2px color-mix(in srgb, var(--accent) 60%, transparent); } }
   @media (prefers-reduced-motion: reduce) { .dot { display: none; } .row, .lara img { animation: none; } }
 </style>
