@@ -1,0 +1,37 @@
+---
+// Make contributions visible: #fernhill's recent activity, newest first, with who did what: two people and
+// their agents, each named.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const rows = [
+  { img: "/people/lara-agent-128.png", a: true, t: "Lara finished Draft the homepage", s: "For Andy · 2:14 pm" },
+  { img: "/people/pete-profile-128.webp", a: false, t: "Pete commented on Homepage draft", s: "“They call it trade account…”" },
+  { img: "/people/rick-agent-128.png", a: true, t: "Rick updated Trade customer research", s: "For Pete · 11:40 am" },
+];
+---
+<div class="wrap">
+  <div class="card">
+    <div class="hd"><Fragment set:html={icons.activity} /><b># fernhill</b><span>Activity</span></div>
+    {rows.map((r, i) => (
+      <div class="r" style={`--d:${i}`}><img class={r.a ? "a" : "p"} src={r.img} alt="" /><span><b>{r.t}</b><small>{r.s}</small></span></div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(340px, calc(100% - 32px)); font-size: 12.5px; }
+  .card { border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); padding: 12px 14px 4px; }
+  .hd { display: flex; align-items: center; gap: 7px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .hd :global(svg) { width: 14px; height: 14px; color: var(--ink-3); }
+  .hd b { font-weight: 600; }
+  .hd span { margin-left: auto; font-size: 11.5px; color: var(--ink-3); }
+  .r { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--border); animation: ping 8s ease-in-out infinite; animation-delay: calc(var(--d) * 1s); }
+  .r:last-child { border-bottom: 0; }
+  .r img { width: 20px; height: 20px; flex: none; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .r b { display: block; font-weight: 500; color: var(--ink); }
+  .r small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ink-3); }
+  @keyframes ping { 0%, 12%, 100% { background: transparent; } 4%, 8% { background: color-mix(in srgb, var(--accent) 7%, transparent); } }
+  @media (prefers-reduced-motion: reduce) { .r { animation: none; } }
+</style>

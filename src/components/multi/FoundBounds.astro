@@ -1,0 +1,51 @@
+---
+// Defined boundaries: three areas overlap. #fernhill is the shared client project (Pete, Rick, Andy, Lara and
+// Jo, an outside specialist); Pete's Solo chats with Rick are theirs alone; #operations is Andy's internal
+// area. The view takes each participant in turn (Jo, then Rick, then Andy) and lights only the areas they can
+// reach. Reduced motion shows the areas without the cycle.
+import Plate from "../product/Plate.astro";
+const people = [
+  { id: "jo", x: 236, y: 112, initials: "JO" },
+  { id: "lara", x: 280, y: 178, img: "/people/lara-agent-128.png", a: true },
+  { id: "pete", x: 150, y: 164, img: "/people/pete-profile-128.webp" },
+  { id: "rick", x: 168, y: 206, img: "/people/rick-agent-128.png", a: true },
+  { id: "andy", x: 338, y: 74, img: "/people/andy-profile-128.webp" },
+];
+---
+<Plate w={480} h={260}>
+  <span class="area fern" style="left:118px; top:28px; width:246px; height:204px"><b># fernhill</b></span>
+  <span class="area solo" style="left:18px; top:132px; width:176px; height:116px"><b>Pete · Solo</b></span>
+  <span class="area ops" style="left:306px; top:12px; width:158px; height:108px"><b># operations</b></span>
+  {people.map((p) => (
+    <span class={`who ${p.id}`} style={`left:${p.x}px; top:${p.y}px`}>
+      {p.img ? <img class={p.a ? "a" : "p"} src={p.img} alt="" /> : <i>{p.initials}</i>}
+    </span>
+  ))}
+</Plate>
+
+<style>
+  .area { position: absolute; border-radius: 12px; border: 1px dashed var(--ink-4); transform: translateZ(4px); transition: none; animation: 9s infinite; }
+  .area b { position: absolute; left: 10px; top: 7px; font-size: 11px; font-weight: 600; color: var(--ink-3); }
+  .solo { right: auto; }
+  /* Avatars as in People and their agents: flat on the plate, 28px, people round, agents with a 7px corner. */
+  .who { position: absolute; transform: translate(-50%, -50%) translateZ(12px); animation: 9s infinite; border-radius: 50%; }
+  .who img, .who i { display: grid; place-items: center; width: 28px; height: 28px; }
+  .who i { border-radius: 50%; background: var(--muted); font: 600 9.5px/1 var(--font-sans); font-style: normal; color: var(--ink-2); }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 7px; image-rendering: pixelated; }
+  .who.rick, .who.lara { border-radius: 7px; }
+  /* Three states of 3s: Jo (only #fernhill), Rick (#fernhill and Pete's Solo), Andy (#fernhill and #operations). */
+  .fern { animation-name: lit-all; }
+  .solo { animation-name: lit-mid; }
+  .ops { animation-name: lit-end; }
+  .jo { animation-name: me-1; }
+  .rick { animation-name: me-2; }
+  .andy { animation-name: me-3; }
+  @keyframes lit-all { 0%, 100% { border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); background: color-mix(in srgb, var(--accent) 6%, transparent); } }
+  @keyframes lit-mid { 0%, 32%, 68%, 100% { border-color: var(--ink-4); background: transparent; } 36%, 64% { border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); background: color-mix(in srgb, var(--accent) 6%, transparent); } }
+  @keyframes lit-end { 0%, 66%, 100% { border-color: var(--ink-4); background: transparent; } 70%, 97% { border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); background: color-mix(in srgb, var(--accent) 6%, transparent); } }
+  @keyframes me-1 { 0%, 31%, 100% { box-shadow: 0 0 0 2px var(--accent); } 34%, 98% { box-shadow: none; } }
+  @keyframes me-2 { 0%, 33%, 67%, 100% { box-shadow: none; } 36%, 64% { box-shadow: 0 0 0 2px var(--accent); } }
+  @keyframes me-3 { 0%, 66%, 100% { box-shadow: none; } 69%, 97% { box-shadow: 0 0 0 2px var(--accent); } }
+  @media (prefers-reduced-motion: reduce) { .area, .who { animation: none; } .fern { border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); } }
+</style>

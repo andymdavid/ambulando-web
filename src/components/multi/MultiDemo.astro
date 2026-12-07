@@ -1,0 +1,260 @@
+---
+// Multiplayer, 02 How it works: Pete and Andy build Fernhill a website, each with their own agent, in #fernhill.
+// Seven beats over four steps, seen from Andy's app: Establish the brief (the thread, then Pete's brief), Divide
+// the work (Tasks: research and positioning with Pete and Rick, design and build with Andy and Lara), Build on
+// shared context (Andy asks Lara for the homepage; her activity shows her reading the brief and Rick's research;
+// her draft arrives), Review together (the canvas with the draft beside the research, then feedback in the thread,
+// each person asking their own agent). Thread, activity strip, Docs, Tasks and canvases with HTML artifacts are
+// the app's (lab, Dec 2026).
+import StepDemo from "../product/StepDemo.astro";
+import AppWindow from "../twin/AppWindow.astro";
+import { icons } from "../twin/icons";
+
+const steps = [
+  { title: "Establish the brief", text: "The two people discuss the project and capture the requirements within a shared working environment." },
+  { title: "Divide the work", text: "One person works with their agent on research and positioning, while the other works with their agent on design and development." },
+  { title: "Build on shared context", text: "The research and positioning are captured in the workspace. The second person and their agent can draw on that work as they develop the website." },
+  { title: "Review together", text: "Both people review the outputs, discuss feedback and establish what needs to happen next with their respective agents." },
+];
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+---
+<StepDemo n="02" id="multi-demo-title" steps={steps} beats={[3800, 3800, 3800, 4200, 3600, 3600, 4600]} rail={[0, 0, 1, 2, 2, 3, 3]} still={4}>
+  <b>Build on each other's work.</b> Rather than working with AI in isolation and passing the results between people, work within an environment where your agents can access the relevant context and contribute alongside you.
+  <p slot="more">The knowledge, decisions and outputs you accumulate together remain available to inform subsequent work.</p>
+
+  <div slot="app">
+    <AppWindow
+      title="Chat"
+      workspace={{ initials: "OS", name: "Other Stuff" }}
+      user={{ name: "Andy David", img: andy }}
+      activity={2}
+      solo={[{ name: "Lara", img: lara, agent: true }, { name: "Notes to self", icon: "note" }]}
+      scopes={[
+        { name: "Clients", open: true, channels: [{ name: "general" }, { name: "fernhill", sel: true }, { name: "kestrel" }] },
+        { name: "Ambulando" },
+      ]}
+    >
+      <Fragment slot="title"><span class="t-chat">Chat</span><span class="t-docs">Docs</span><span class="t-tasks">Tasks</span><span class="t-canvas">Canvas</span></Fragment>
+
+      <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb">Clients <i>/</i> <b># fernhill</b></span><Fragment set:html={icons.refresh} /></div>
+      <div class="tw-tabs"><span class="tw-tab deck">Deck</span><span class="tw-tab chat">Chat</span><span class="tw-tab tasks">Tasks</span><span class="tw-tab docs">Docs</span><span>Files</span></div>
+
+      <div class="tw-views">
+        <!-- Establish the brief: the project thread. -->
+        <div class="tw-view v-kick">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Fernhill website</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={pete} alt="" /><img src={andy} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>Monday</span></div>
+            <div class="tw-m">
+              <img src={pete} alt="" />
+              <div><span class="tw-n">Pete</span><span class="tw-tm">9:30 am</span><p>Fernhill have signed off the new site. Live in March, aimed at their trade customers rather than the public.</p></div>
+            </div>
+            <div class="tw-m">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">9:34 am</span><p>Great. I'll take design and the build. Can you and Rick take research and positioning?</p></div>
+            </div>
+            <div class="tw-m">
+              <img src={pete} alt="" />
+              <div>
+                <span class="tw-n">Pete</span><span class="tw-tm">9:41 am</span><p>Yes. I've put what they asked for in a brief.</p>
+                <div class="tw-links"><span class="tw-link doc"><Fragment set:html={icons.doc} /><span>Fernhill site brief<small>Doc · #fernhill</small></span></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="tw-composer"><span class="tw-ph">Reply</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
+        </div>
+
+        <!-- Establish the brief: Pete's brief. -->
+        <div class="tw-view v-brief">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Fernhill site brief</b><span class="tw-sub">Docs</span>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={pete} alt="" /></span><span class="tw-btn">Edit</span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-page brief">
+            <h4>Fernhill site brief</h4>
+            <span class="tw-by"><img src={pete} alt="" />Pete · 9:40 am</span>
+            <h5>Audience</h5><p>Trade customers: builders and installers ordering in bulk.</p>
+            <h5>Must have</h5><ul><li>Trade pricing on request, not on the page.</li><li>A quick reorder route for existing accounts.</li><li>Live by the end of March.</li></ul>
+            <h5>Split</h5><ul><li>Research and positioning: Pete and Rick.</li><li>Design and build: Andy and Lara.</li></ul>
+          </div>
+        </div>
+
+        <!-- Divide the work: Tasks in #fernhill, each pair with its own. -->
+        <div class="tw-view v-tasks">
+          <div class="tlist">
+            <div class="thead"><span>Task</span><span>Assignee</span><span>Status</span></div>
+            <div class="tw-trow"><span>Research Fernhill's trade customers</span><span class="a"><img src={rick} alt="" />Rick</span><span class="s"><span class="tw-si progress"></span>In progress</span></div>
+            <div class="tw-trow"><span>Write the positioning</span><span class="a"><img class="p" src={pete} alt="" />Pete</span><span class="s"><span class="tw-si ready"></span>Ready</span></div>
+            <div class="tw-trow"><span>Draft the homepage</span><span class="a"><img src={lara} alt="" />Lara</span><span class="s"><span class="tw-si ready"></span>Ready</span></div>
+            <div class="tw-trow"><span>Build the site</span><span class="a"><img class="p" src={andy} alt="" />Andy</span><span class="s"><span class="tw-si ready"></span>Ready</span></div>
+          </div>
+        </div>
+
+        <!-- Build on shared context: Andy asks Lara; she reads Pete's brief and Rick's research. -->
+        <div class="tw-view v-home">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Homepage</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>Wednesday</span></div>
+            <div class="tw-m">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">2:05 pm</span><p><span class="tw-at">@Lara</span> can you draft the homepage from the brief and Rick's research?</p></div>
+            </div>
+            <div class="tw-act reading">
+              <div class="tw-a-top"><span class="tw-spin"></span><b>Lara</b><span>Working…</span></div>
+              <ol>
+                <li style="--d:0"><span>Reading Fernhill site brief</span><time>2:05</time></li>
+                <li style="--d:1"><span>Reading Trade customer research (Rick)</span><time>2:06</time></li>
+                <li style="--d:2"><span>Drafting the homepage</span><time>2:07</time></li>
+              </ol>
+            </div>
+            <div class="tw-m reply">
+              <img class="agent" src={lara} alt="" />
+              <div>
+                <span class="tw-n">Lara</span><span class="tw-tm">2:14 pm</span><p>Draft's on the Fernhill site canvas. I led with fast reordering, the trade buyers' top request in Rick's research.</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.apps} />Homepage draft</span><span class="tw-link"><Fragment set:html={icons.doc} />Trade customer research</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="tw-composer"><span class="tw-ph">Reply</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
+        </div>
+
+        <!-- Review together: the canvas, the draft beside the research. -->
+        <div class="tw-view v-canvas">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Fernhill site</b><span class="tw-sub">Canvas</span>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={pete} alt="" /><img src={andy} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="board">
+            <div class="nap site">
+              <span class="nap-t"><Fragment set:html={icons.apps} />Homepage draft<small>HTML · Lara</small></span>
+              <div class="web">
+                <span class="nav"><b>Fernhill</b><i></i><i></i><i></i><em>Trade login</em></span>
+                <span class="h">Reorder in two clicks.</span>
+                <span class="sub">Everything your crews used last time, ready to send again.</span>
+                <span class="cta">Start a reorder</span>
+                <span class="tiles"><i></i><i></i><i></i></span>
+              </div>
+            </div>
+            <div class="nap research">
+              <span class="nap-t"><Fragment set:html={icons.doc} />Trade customer research<small>Doc · Rick</small></span>
+              <div class="tw-page mini">
+                <h5>Top requests</h5>
+                <ol><li><mark>Reorder without calling.</mark></li><li>See trade prices once logged in.</li><li>Delivery slots on site.</li></ol>
+                <span class="lns"><span class="ln" style="--w:90%"></span><span class="ln" style="--w:70%"></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review together: feedback in the thread; each person asks their own agent. -->
+        <div class="tw-view v-review">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Homepage</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={pete} alt="" /><img src={andy} alt="" /><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-m">
+              <img src={pete} alt="" />
+              <div><span class="tw-n">Pete</span><span class="tw-tm">3:02 pm</span><p>Looks right. They call it "trade account", not "trade login".</p></div>
+            </div>
+            <div class="tw-m" data-at="1">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">3:05 pm</span><p><span class="tw-at">@Lara</span> change the login label to "Trade account".</p></div>
+            </div>
+            <div class="tw-m" data-at="2">
+              <img src={pete} alt="" />
+              <div><span class="tw-n">Pete</span><span class="tw-tm">3:06 pm</span><p><span class="tw-at">@Rick</span> add two customer quotes to the research for the About page.</p></div>
+            </div>
+          </div>
+          <div class="tw-composer"><span class="tw-ph">Reply</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
+        </div>
+      </div>
+    </AppWindow>
+  </div>
+</StepDemo>
+
+<style>
+  /* Which view, tab and title are current at each beat. */
+  :global(.demo[data-step="0"]) .v-kick, :global(.demo[data-step="1"]) .v-brief, :global(.demo[data-step="2"]) .v-tasks,
+  :global(.demo[data-step="3"]) .v-home, :global(.demo[data-step="4"]) .v-home,
+  :global(.demo[data-step="5"]) .v-canvas, :global(.demo[data-step="6"]) .v-review { opacity: 1; translate: 0 0; pointer-events: auto; }
+  :global(.demo[data-step="0"]) .tw-tab.chat, :global(.demo[data-step="1"]) .tw-tab.docs, :global(.demo[data-step="2"]) .tw-tab.tasks,
+  :global(.demo[data-step="3"]) .tw-tab.chat, :global(.demo[data-step="4"]) .tw-tab.chat, :global(.demo[data-step="5"]) .tw-tab.deck,
+  :global(.demo[data-step="6"]) .tw-tab.chat { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .t-docs, .t-tasks, .t-canvas { display: none; }
+  :global(.demo[data-step="1"]) .t-docs, :global(.demo[data-step="2"]) .t-tasks, :global(.demo[data-step="5"]) .t-canvas { display: inline; }
+  :global(.demo[data-step="1"]) .t-chat, :global(.demo[data-step="2"]) .t-chat, :global(.demo[data-step="5"]) .t-chat { display: none; }
+
+  .thread { justify-content: flex-end; }
+  .tw-m img.agent { border-radius: 9px; image-rendering: pixelated; }
+  @keyframes arrive { from { opacity: 0; translate: 0 10px; } }
+
+  /* The brief. */
+  .brief { padding-top: 26px; }
+  .brief h5 { margin-top: 16px; }
+  .brief ul { margin: 0; padding-left: 20px; }
+  .brief .tw-by img { border-radius: 50%; object-fit: cover; }
+
+  /* Tasks: each pair has its own. */
+  .tlist { flex: 1; min-height: 0; overflow: hidden; padding-top: 6px; }
+  .thead, .tlist .tw-trow { grid-template-columns: 1fr 130px 120px; }
+  .tlist .tw-trow { padding-left: 24px; }
+  .thead { display: grid; gap: 12px; height: 34px; align-items: center; padding: 0 16px 0 24px; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--ink-3); }
+  .tlist .a img.p { border-radius: 50%; object-fit: cover; image-rendering: auto; }
+  :global(.demo[data-step="2"]) .tlist .tw-trow { animation: arrive .5s var(--ease-out) both; }
+  :global(.demo[data-step="2"]) .tlist .tw-trow:nth-child(3) { animation-delay: .3s; }
+  :global(.demo[data-step="2"]) .tlist .tw-trow:nth-child(4) { animation-delay: .9s; }
+  :global(.demo[data-step="2"]) .tlist .tw-trow:nth-child(5) { animation-delay: 1.2s; }
+
+  /* Build on shared context: Lara's activity, line by line, then her reply. */
+  .reading ol li { animation: none; }
+  :global(.demo[data-step="3"]) .reading li { animation: arrive .4s var(--ease-out) both; animation-delay: calc(.6s + var(--d) * .9s); }
+  .reading li:nth-child(2) span { color: var(--accent-soft-ink); }
+  .reply { display: none; }
+  :global(.demo[data-step="4"]) .reading { display: none; }
+  :global(.demo[data-step="4"]) .reply { display: flex; animation: arrive .5s .2s var(--ease-out) both; }
+
+  /* Review: the canvas, two naplets side by side on the board. */
+  .board { flex: 1; min-height: 0; position: relative; background: radial-gradient(circle, color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1.2px) 0 0 / 22px 22px, var(--chrome); display: flex; gap: 28px; align-items: flex-start; justify-content: center; padding: 40px 32px; }
+  .nap { border-radius: 10px; background: var(--page); box-shadow: 0 0 0 1px var(--border-strong), 0 14px 30px -18px rgba(0, 0, 0, .4); overflow: hidden; }
+  .nap-t { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; }
+  .nap-t svg { width: 14px; height: 14px; color: var(--accent); }
+  .nap-t small { margin-left: auto; font-size: 11.5px; font-weight: 400; color: var(--ink-3); }
+  .site { width: 430px; }
+  .research { width: 300px; margin-top: 60px; }
+  :global(.demo[data-step="5"]) .site { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 14px 30px -18px rgba(0, 0, 0, .4); }
+  .web { display: grid; justify-items: start; gap: 10px; padding: 14px 18px 20px; background: #F4F1EA; color: #1F2A1E; }
+  .nav { display: flex; align-items: center; gap: 10px; width: 100%; font-size: 12px; }
+  .nav b { font-weight: 700; margin-right: auto; }
+  .nav i { width: 34px; height: 5px; border-radius: 3px; background: color-mix(in srgb, #1F2A1E 22%, transparent); }
+  .nav em { font-style: normal; font-weight: 600; padding: 3px 8px; border-radius: 5px; box-shadow: 0 0 0 1px color-mix(in srgb, #1F2A1E 35%, transparent); }
+  .h { margin-top: 18px; font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+  .sub { font-size: 13px; color: color-mix(in srgb, #1F2A1E 70%, transparent); }
+  .cta { padding: 6px 12px; border-radius: 6px; background: #2E5B3A; color: #fff; font-size: 12.5px; font-weight: 600; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-top: 10px; }
+  .tiles i { height: 54px; border-radius: 6px; background: color-mix(in srgb, #1F2A1E 10%, transparent); }
+  .mini { width: auto; padding: 12px 16px 16px; font-size: 13px; }
+  .mini h5 { margin: 0 0 6px; font-size: 13.5px; }
+  .mini ol { margin: 0 0 10px; padding-left: 18px; display: grid; gap: 3px; }
+  .mini mark { background: color-mix(in srgb, #F5C542 30%, transparent); color: inherit; border-radius: 3px; }
+  .lns { display: grid; gap: 8px; }
+  .ln { display: block; height: 6px; width: var(--w); border-radius: 3px; background: var(--muted); }
+
+  /* Review: replies arrive. */
+  :global(.demo[data-step="6"]) [data-at] { animation: arrive .5s var(--ease-out) both; }
+  :global(.demo[data-step="6"]) [data-at="1"] { animation-delay: 1s; }
+  :global(.demo[data-step="6"]) [data-at="2"] { animation-delay: 2.2s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tw-trow, .reading li, .reply, [data-at] { animation: none !important; }
+  }
+</style>

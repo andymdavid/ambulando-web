@@ -1,4 +1,106 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Multiplayer: people and their own agents working on the same thing. Same structure as Work management,
+// with the Editorial section at three across for the foundations. Both pairs on this page, on purpose: Pete
+// with Rick and Andy with Lara, each person directing only their own agent. Copy from the page brief (Dec
+// 2026). Threads, the agent activity strip, Docs, Tasks, canvases with HTML artifacts and the channel access
+// editor (View / Contribute / Manage per person, agent or group) are the app's (lab docs and captures, Dec 2026).
+//
+// Claims review (to confirm before publishing):
+// - Lara reading Rick's research: she can because both agents have access to #fernhill; NStack gives agents
+//   their own channel grants. Her activity lines ("Reading …") are her public commentary, as the strip shows.
+// - Each person asks only their own agent (@Lara by Andy, @Rick by Pete). NStack: a mention reaches an agent,
+//   but it acts only on an instructor's request (instructor grants live in Wingman, unverified here).
+// - The homepage draft as an HTML artifact on a canvas: canvases render HTML naplets (lab build 17); an agent
+//   placing one on a canvas assumes it has canvas write access.
+// - "#fernhill Activity" (characteristic 2) approximates the app's Activity, filtered to one channel; the
+//   per-channel filter and the event wording are unverified.
+// - Jo, an outside copywriter (characteristic 3): a workspace admin adds her as a member, then she's granted
+//   Contribute on #fernhill only (workspace management and channel access docs). How a guest is invited and
+//   what a member sees outside their grants (scope names, the member list) need checking.
+// - Related: "Shared context" and "Work management" use the wording already on the AI agents and Agent
+//   management pages.
+// - Invented for the scenario: Fernhill (a client) and its brief, Jo Okafor, #operations and #finance.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Start from "../../components/Start.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import SectionHead from "../../components/product/SectionHead.astro";
+import Characteristic from "../../components/product/Characteristic.astro";
+import Editorial from "../../components/product/Editorial.astro";
+import Related from "../../components/product/Related.astro";
+import MultiHeroArt from "../../components/multi/MultiHeroArt.astro";
+import MultiDemo from "../../components/multi/MultiDemo.astro";
+import FoundPairs from "../../components/multi/FoundPairs.astro";
+import FoundKnowledge from "../../components/multi/FoundKnowledge.astro";
+import FoundBounds from "../../components/multi/FoundBounds.astro";
+import TraitHandoff from "../../components/multi/TraitHandoff.astro";
+import TraitContributions from "../../components/multi/TraitContributions.astro";
+import TraitGuest from "../../components/multi/TraitGuest.astro";
+import { route } from "../../data/routes";
+
+const r = route("/product/multiplayer");
+const foundations = [
+  { title: "People and their agents", text: "Everyone works with their own agents, bringing additional capabilities to the team. Those agents can contribute to collaborative work while retaining their individual identities." },
+  { title: "A common body of knowledge", text: "People and agents can draw from and contribute to the same knowledge, decisions and working history. What one person and their agent produce can inform the work of others.", link: { label: "Explore shared context", href: "/product/shared-context" } },
+  { title: "Defined boundaries", text: "Not everything needs to be shared. People and agents have their own identities and permissions, so they can collaborate without exposing unrelated work or giving others control of their agents.", link: { label: "Explore identity and permissions", href: "/product/identity-and-permissions" } },
+];
+const related = [
+  { title: "Shared context", text: "Build a body of knowledge that people and agents can work from and contribute to.", href: "/product/shared-context" },
+  { title: "Identity and permissions", text: "Define what people and agents can access within your working environment.", href: "/product/identity-and-permissions" },
+  { title: "Work management", text: "Organise tasks, projects and responsibilities across people and agents.", href: "/product/work-management" },
+  { title: "Small teams", text: "Explore how small teams can work effectively with their agents.", href: "/solutions/small-teams" },
+];
 ---
-<Shell path="/product/multiplayer" />
+<Base
+  title="Multiplayer · Ambulando"
+  description="Bring people and their agents together in a shared working environment. Work from the same knowledge, contribute to the same projects and build on each other's work."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Multiplayer"
+      heading="Work together with your agents."
+      text="Bring people and their agents together in a shared working environment. Work from the same knowledge, contribute to the same projects and build on each other's work."
+    >
+      <MultiHeroArt />
+    </ProductHero>
+
+    <MultiDemo />
+
+    <Editorial n="03" id="found-title" items={foundations}>
+      <b>What makes AI multiplayer?</b>
+      <FoundPairs slot="art-0" />
+      <FoundKnowledge slot="art-1" />
+      <FoundBounds slot="art-2" />
+    </Editorial>
+
+    <section class="traits-wrap panel inset head-panel" aria-labelledby="traits-title">
+      <SectionHead n="04" id="traits-title"><b>A better way to work together.</b></SectionHead>
+    </section>
+    <div class="traits">
+      <Characteristic i={0} title="Less passing information around" text="Keep the briefs, decisions and outputs behind your work accessible to the people and agents who need them, rather than repeatedly copying information between conversations and tools.">
+        <TraitHandoff />
+      </Characteristic>
+      <Characteristic i={1} title="Make contributions visible" text="Keep track of what people and agents are contributing through the conversations, tasks and outputs associated with the work.">
+        <TraitContributions />
+      </Characteristic>
+      <Characteristic i={2} title="Collaborate beyond your own team" text="Create shared working environments for projects involving clients, consultants or external specialists, with access to the work relevant to them.">
+        <TraitGuest />
+      </Characteristic>
+    </div>
+
+    <Related n="05" items={related}><b>Related capabilities.</b> More on working with agents, and the work around them, in Ambulando.</Related>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  .traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  @media (max-width: 960px) { .traits { grid-template-columns: 1fr; } }
+</style>

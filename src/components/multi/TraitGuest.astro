@@ -1,0 +1,46 @@
+---
+// Collaborate beyond your own team: #fernhill's access, as the app's channel access editor shows it. Jo, an
+// outside copywriter, can contribute to this project; the team's other channels aren't shared with her.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const rows = [
+  { img: "/people/pete-profile-128.webp", n: "Pete", lvl: "Manage" },
+  { img: "/people/andy-profile-128.webp", n: "Andy", lvl: "Manage" },
+  { ini: "JO", n: "Jo Okafor", sub: "Outside copywriter", lvl: "Contribute", hi: true },
+];
+---
+<div class="wrap">
+  <div class="card">
+    <div class="hd"><Fragment set:html={icons.key} /><b># fernhill</b><span>Access</span></div>
+    {rows.map((r) => (
+      <div class={`r${r.hi ? " hi" : ""}`}>
+        {r.img ? <img src={r.img} alt="" /> : <i>{r.ini}</i>}
+        <span class="n">{r.n}{r.sub && <small>{r.sub}</small>}</span>
+        <span class="lvl">{r.lvl}<Fragment set:html={icons.updown} /></span>
+      </div>
+    ))}
+  </div>
+  <div class="not"><Fragment set:html={icons.key} />Not shared with Jo: <span># operations</span><span># finance</span></div>
+</div>
+
+<style>
+  .wrap { width: min(340px, calc(100% - 32px)); display: grid; gap: 8px; font-size: 12.5px; }
+  .wrap :global(svg) { width: 13px; height: 13px; color: var(--ink-3); flex: none; }
+  .card { border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); padding: 12px 14px 6px; }
+  .hd { display: flex; align-items: center; gap: 7px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .hd b { font-weight: 600; }
+  .hd span { margin-left: auto; font-size: 11.5px; color: var(--ink-3); }
+  .r { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .r:last-child { border-bottom: 0; }
+  .r img, .r i { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex: none; }
+  .r i { display: grid; place-items: center; background: var(--muted); font: 600 9px/1 var(--font-sans); font-style: normal; color: var(--ink-2); }
+  .n { flex: 1; color: var(--ink); font-weight: 500; }
+  .n small { display: block; font-size: 11px; font-weight: 400; color: var(--ink-3); }
+  .lvl { display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px 3px 8px; border-radius: 6px; box-shadow: 0 0 0 1px var(--border-strong); font-size: 11.5px; color: var(--ink-2); }
+  .lvl :global(svg) { width: 11px; height: 11px; }
+  .r.hi { margin: 0 -8px; padding-inline: 8px; border-radius: 8px; background: var(--accent-soft); animation: glow 6s ease-in-out infinite; }
+  .not { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 9px 12px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border); color: var(--ink-3); font-size: 11.5px; }
+  .not span { padding: 1px 6px; border-radius: 5px; background: var(--muted); color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--ink-4); }
+  @keyframes glow { 0%, 60%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); } 75%, 85% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); } }
+  @media (prefers-reduced-motion: reduce) { .r.hi { animation: none; } }
+</style>

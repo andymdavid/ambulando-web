@@ -1,0 +1,44 @@
+---
+// Less passing information around: the research Rick wrote for Pete sits in #fernhill, and Lara, working for
+// Andy, picks it up from there. Nobody copied it into a message.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const lara = "/people/lara-agent-128.png";
+---
+<div class="wrap">
+  <div class="doc">
+    <div class="hd"><Fragment set:html={icons.doc} /><b>Trade customer research</b><span># fernhill</span></div>
+    <span class="by"><img class="a" src={rick} alt="" />Rick, for <img class="p" src={pete} alt="" />Pete</span>
+  </div>
+  <div class="m">
+    <img class="a" src={lara} alt="" />
+    <div><b>Lara</b><span>2:14 pm</span><p>Drafted the homepage. I led with fast reordering, the top request in Rick's research.</p>
+      <span class="lk"><Fragment set:html={icons.doc} />Trade customer research</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(340px, calc(100% - 32px)); display: grid; gap: 10px; font-size: 12.5px; }
+  .wrap :global(svg) { width: 14px; height: 14px; color: var(--accent); flex: none; }
+  .doc { padding: 12px 14px 14px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; gap: 8px; }
+  .hd { display: flex; align-items: center; gap: 7px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .hd b { font-weight: 600; }
+  .hd span { margin-left: auto; color: var(--ink-3); font-size: 11.5px; }
+  .by { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--ink-3); }
+  .by img { width: 16px; height: 16px; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 4px; image-rendering: pixelated; }
+  .ln { display: block; height: 6px; width: var(--w); border-radius: 3px; background: var(--muted); }
+  .m { display: flex; gap: 9px; padding: 12px 14px; border-radius: 12px; box-shadow: 0 0 0 1px var(--border); }
+  .m > img { width: 26px; height: 26px; border-radius: 7px; }
+  .m b { font-weight: 600; margin-right: 6px; }
+  .m span { font-size: 11px; color: var(--ink-4); }
+  .m p { margin: 2px 0 8px; color: var(--ink-2); line-height: 1.45; }
+  .lk { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px; border-radius: 7px; box-shadow: 0 0 0 1px var(--border-strong); font-size: 12px; color: var(--ink) !important; animation: glow 6s ease-in-out infinite; }
+  .lk :global(svg) { color: var(--ink-3); }
+  @keyframes glow { 0%, 60%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 75%, 85% { box-shadow: 0 0 0 1px var(--accent), 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); } }
+  @media (prefers-reduced-motion: reduce) { .lk { animation: none; } }
+</style>

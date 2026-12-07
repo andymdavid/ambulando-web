@@ -1,18 +1,19 @@
 ---
-// An optional editorial section for product pages: a numbered header panel, then two equally weighted panels,
-// each a larger illustration above a two-tone caption and an optional link. For contrasting two ideas (two
-// ways of working, before and after). Illustrations go in the named slots "art-0" and "art-1".
+// An optional editorial section for product pages: a numbered header panel, then two or three equally weighted
+// panels, each a larger illustration above a two-tone caption and an optional link. For contrasting two ideas
+// (two ways of working) or setting out a few principles. Illustrations go in the named slots "art-0", "art-1"
+// and "art-2".
 import SectionHead from "./SectionHead.astro";
 interface Item { title: string; text: string; link?: { label: string; href: string } }
-interface Props { n: string; id: string; items: [Item, Item]; }
+interface Props { n: string; id: string; items: Item[]; }
 const { n, id, items } = Astro.props;
-const arts = [await Astro.slots.render("art-0"), await Astro.slots.render("art-1")];
+const arts = await Promise.all(items.map((_, i) => Astro.slots.render(`art-${i}`)));
 ---
 <section class="ed-wrap" aria-labelledby={id}>
   <div class="head panel inset head-panel">
     <SectionHead n={n} id={id}><slot /></SectionHead>
   </div>
-  <div class="ed">
+  <div class={`ed n${items.length}`}>
     {items.map((it, i) => (
       <article class="item panel" data-reveal style={`--i:${i}`}>
         <div class="art" aria-hidden="true" set:html={arts[i]} />
@@ -36,5 +37,10 @@ const arts = [await Astro.slots.render("art-0"), await Astro.slots.render("art-1
   .more span { transition: translate .3s var(--ease-spring); }
   .more:hover { color: var(--ink); }
   .more:hover span { translate: 4px 0; }
+  /* Three across: the art and caption step down to the characteristic cards' scale. */
+  .ed.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .n3 .art { height: clamp(280px, 26vw, 360px); }
+  .n3 .cap .two-tone { font-size: 16px; }
+  @media (max-width: 1100px) { .ed.n3 { grid-template-columns: 1fr; } }
   @media (max-width: 960px) { .ed { grid-template-columns: 1fr; } }
 </style>

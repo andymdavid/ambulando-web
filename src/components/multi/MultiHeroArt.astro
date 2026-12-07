@@ -1,0 +1,75 @@
+---
+// Multiplayer hero: two people, each with their own agent, working on one thing. The app lies flat on
+// #fernhill; above it three cards step up: the thread all four are in (lowest), Rick's research for Pete, and
+// Lara's homepage draft for Andy, built on that research (highest, lit). Each card pairs a person with their
+// own agent; no one directs anyone else's. Same camera and simplified window as the other product heroes.
+import MiniWindow from "../twin/MiniWindow.astro";
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <MiniWindow place="Chat" scope="Clients" agent={{ name: "Lara", img: lara }} channels={["general", "fernhill", "kestrel"]} selected="fernhill">
+      <div class="th"><b># fernhill</b></div>
+    </MiniWindow>
+
+    <div class="float card f-thread">
+      <span class="col"><Fragment set:html={icons.chat} />Fernhill website</span>
+      <span class="faces"><img class="p" src={pete} alt="" /><img class="a" src={rick} alt="" /><img class="p" src={andy} alt="" /><img class="a" src={lara} alt="" /><small>4 in this thread</small></span>
+    </div>
+    <div class="float card f-research">
+      <span class="col"><Fragment set:html={icons.doc} />Trade customer research</span>
+      <span class="pair"><img class="p" src={pete} alt="" /><img class="a" src={rick} alt="" />Rick, for Pete</span>
+    </div>
+    <div class="float card f-draft">
+      <span class="col"><Fragment set:html={icons.doc} />Homepage draft</span>
+      <span class="pair"><img class="p" src={andy} alt="" /><img class="a" src={lara} alt="" />Lara, for Andy</span>
+      <span class="uses"><Fragment set:html={icons.doc} />Uses Trade customer research</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .iso {
+    position: relative;
+    width: 540px;
+    height: 380px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
+    transform-style: preserve-3d;
+  }
+  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+
+  .th { display: flex; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .th b { font-weight: 600; }
+
+  /* Three cards stepping up: the shared thread, then each pair's contribution. */
+  .float { position: absolute; transform: translateZ(var(--z)); }
+  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
+  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .faces, .pair { display: flex; align-items: center; font-size: 11.5px; color: var(--ink-3); }
+  .faces img, .pair img { width: 18px; height: 18px; box-shadow: 0 0 0 2px var(--raised); }
+  .faces img + img, .pair img + img { margin-left: -4px; }
+  .faces small { margin-left: 8px; font-size: 11.5px; }
+  .pair img:last-of-type { margin-right: 8px; }
+  .uses { display: inline-flex; align-items: center; gap: 5px; justify-self: start; height: 22px; padding: 0 8px; border-radius: 6px; box-shadow: 0 0 0 1px var(--border-strong); font-size: 11px; color: var(--ink-2); }
+  .uses :global(svg) { width: 11px; height: 11px; color: var(--ink-3); }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .f-thread { left: 226px; top: 276px; --z: 18px; }
+  .f-research { left: 226px; top: 182px; --z: 38px; }
+  .f-draft { left: 226px; top: 58px; --z: 58px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
+
+  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+
+  @media (max-width: 1280px) { .iso { --k: .86; } }
+  @media (max-width: 960px) { .iso { --k: .8; } }
+  @media (max-width: 560px) { .iso { --k: .56; } }
+  @media (prefers-reduced-motion: reduce) { .f-draft { animation: none; } }
+</style>

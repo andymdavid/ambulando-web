@@ -38,7 +38,7 @@ import TraitResponsible from "../../components/work/TraitResponsible.astro";
 import { route } from "../../data/routes";
 
 const r = route("/product/work-management");
-const types: [{ title: string; text: string; link?: { label: string; href: string } }, { title: string; text: string; link?: { label: string; href: string } }] = [
+const types = [
   { title: "Exploratory work", text: "You know what you want to achieve, but you're still figuring out how to get there. Explore ideas with your agents, test assumptions and develop a plan as your understanding of the problem improves." },
   { title: "Operational work", text: "You know what needs to happen. Establish the steps, define responsibilities and work with your agents to execute the process consistently.", link: { label: "Explore workflows and automation", href: "/product/workflows" } },
 ];
