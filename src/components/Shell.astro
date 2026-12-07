@@ -1,0 +1,35 @@
+---
+// A placeholder for a page that hasn't been designed yet: the site's frame, the page's name and nothing
+// else. Deliberately not a template; each page replaces this with its own layout when we get to it.
+import Base from "../layouts/Base.astro";
+import Nav from "./Nav.astro";
+import Footer from "./Footer.astro";
+import { route } from "../data/routes";
+
+interface Props { path: string; }
+const r = route(Astro.props.path);
+---
+<Base title={`${r.title} · Ambulando`} noindex={!r.published}>
+  <Nav />
+  <main class="frame">
+    <section class="shell panel inset" aria-labelledby="shell-title">
+      <span class="group">{r.group}</span>
+      <h1 id="shell-title">{r.title}</h1>
+      <span class="status">In progress</span>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .shell {
+    min-height: calc(100svh - 56px - var(--gutter));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    padding-block: 64px;
+  }
+  .group, .status { font: 500 12px/1 var(--font-mono); color: var(--ink-4); letter-spacing: .04em; text-transform: uppercase; }
+  h1 { margin: 0; font-size: clamp(36px, 5vw, 64px); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; }
+</style>

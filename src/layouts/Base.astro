@@ -4,10 +4,12 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 const {
   title = "Ambulando",
   description = "A workspace for you, the people you work with, and your agents.",
+  noindex = false,
 } = Astro.props;
 ---
 <!doctype html>
@@ -17,6 +19,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#F7F7F8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#08090A" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/png" href="/brand/passage-app.png" />
