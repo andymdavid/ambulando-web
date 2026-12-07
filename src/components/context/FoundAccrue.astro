@@ -1,0 +1,51 @@
+---
+// Context accumulates: #brightwater filling up as the work goes on, from a first conversation in October to a
+// revised recommendation in November: research, a decision, a task, a table of margins. Each record arrives in
+// turn and stays; a marker moves along the months beneath. Loops; reduced motion shows the full set.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const tiles = [
+  { x: 104, y: 92, icon: "chat", t: "Conversation" },
+  { x: 240, y: 92, icon: "doc", t: "Research" },
+  { x: 376, y: 92, icon: "task", t: "Decision" },
+  { x: 104, y: 156, icon: "apps", t: "Margins table" },
+  { x: 240, y: 156, icon: "task", t: "Task" },
+  { x: 376, y: 156, icon: "doc", t: "Recommendation" },
+] as const;
+---
+<Plate w={480} h={260}>
+  <span class="area"><b># brightwater</b></span>
+  {tiles.map((t, i) => (
+    <span class={`tile t${i}`} style={`left:${t.x}px; top:${t.y}px`}><Fragment set:html={icons[t.icon]} />{t.t}</span>
+  ))}
+  <svg class="time" viewBox="0 0 480 260" fill="none"><path d="M60 222 H420" /><path class="tick" d="M60 216 V228 M420 216 V228" /></svg>
+  <span class="mo" style="left:60px">Oct</span><span class="mo" style="left:420px">Nov</span>
+  <span class="now"></span>
+</Plate>
+
+<style>
+  .area { position: absolute; left: 20px; top: 40px; width: 440px; height: 152px; border-radius: 12px; border: 1px dashed var(--ink-4); transform: translateZ(2px); }
+  .area b { position: absolute; left: 12px; top: -22px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
+  .tile {
+    position: absolute; transform: translate(-50%, -50%) translateZ(14px); box-sizing: border-box; width: 124px;
+    display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 9px; border-radius: 8px;
+    background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 11px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden;
+    animation: 12s infinite;
+  }
+  .tile :global(svg) { width: 13px; height: 13px; flex: none; color: var(--accent); }
+  .t0 { animation-name: in-0; } .t1 { animation-name: in-1; } .t2 { animation-name: in-2; }
+  .t3 { animation-name: in-3; } .t4 { animation-name: in-4; } .t5 { animation-name: in-5; }
+  /* Each tile arrives (lit), settles, and stays until the cycle ends. */
+  @keyframes in-0 { 0%, 2% { opacity: 0; } 5% { opacity: 1; box-shadow: 0 0 0 1px var(--accent); } 14%, 92% { opacity: 1; box-shadow: 0 0 0 1px var(--border-strong); } 100% { opacity: 0; } }
+  @keyframes in-1 { 0%, 14% { opacity: 0; } 17% { opacity: 1; box-shadow: 0 0 0 1px var(--accent); } 26%, 92% { opacity: 1; box-shadow: 0 0 0 1px var(--border-strong); } 100% { opacity: 0; } }
+  @keyframes in-2 { 0%, 26% { opacity: 0; } 29% { opacity: 1; box-shadow: 0 0 0 1px var(--accent); } 38%, 92% { opacity: 1; box-shadow: 0 0 0 1px var(--border-strong); } 100% { opacity: 0; } }
+  @keyframes in-3 { 0%, 38% { opacity: 0; } 41% { opacity: 1; box-shadow: 0 0 0 1px var(--accent); } 50%, 92% { opacity: 1; box-shadow: 0 0 0 1px var(--border-strong); } 100% { opacity: 0; } }
+  @keyframes in-4 { 0%, 50% { opacity: 0; } 53% { opacity: 1; box-shadow: 0 0 0 1px var(--accent); } 62%, 92% { opacity: 1; box-shadow: 0 0 0 1px var(--border-strong); } 100% { opacity: 0; } }
+  @keyframes in-5 { 0%, 62% { opacity: 0; } 65% { opacity: 1; box-shadow: 0 0 0 1px var(--accent); } 74%, 92% { opacity: 1; box-shadow: 0 0 0 1px var(--border-strong); } 100% { opacity: 0; } }
+  .time { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(2px); }
+  .time path { stroke: var(--ink-4); stroke-width: 1.2; }
+  .mo { position: absolute; top: 236px; transform: translate(-50%, -50%) translateZ(2px); font-size: 11px; font-weight: 600; color: var(--ink-3); }
+  .now { position: absolute; top: 222px; left: 60px; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--accent); transform: translateZ(3px); animation: walk 12s linear infinite; }
+  @keyframes walk { 0% { left: 60px; opacity: 0; } 3% { opacity: 1; } 74% { left: 420px; } 92% { left: 420px; opacity: 1; } 100% { left: 420px; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .tile, .now { animation: none; } .now { left: 420px; } }
+</style>

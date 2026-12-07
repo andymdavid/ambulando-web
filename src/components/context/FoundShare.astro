@@ -1,0 +1,48 @@
+---
+// Context is participatory: one foundation, three participants working with it within their permissions.
+// Rick (Pete's agent) adds research, Pete records a decision, and the Pipeline app (an installed app on the same
+// records) reads and updates them. Labelled pieces travel along each line in turn: two in, one out and back.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none"><path d="M78 70 L190 112 M78 190 L190 148 M290 130 H402" /></svg>
+  <span class="slab s1"></span><span class="slab s2"></span>
+  <span class="slab top"><b># brightwater</b><i></i><i></i><i></i></span>
+  <span class="who" style="left:62px; top:64px"><img class="a" src={rick} alt="" /><small>Rick</small></span>
+  <span class="who" style="left:62px; top:196px"><img class="p" src={pete} alt="" /><small>Pete</small></span>
+  <span class="who app" style="left:420px; top:130px"><span class="ic"><Fragment set:html={icons.apps} /></span><small>Pipeline</small></span>
+  <span class="pill research">Research</span>
+  <span class="pill decision">Decision</span>
+  <span class="pill read">Margins</span>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .lines path { stroke: var(--ink-3); stroke-width: 1.5; }
+  /* The foundation: three stacked layers, the top one named. */
+  .slab { position: absolute; left: 180px; top: 78px; width: 120px; height: 104px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); }
+  .s1 { transform: translateZ(4px); }
+  .s2 { transform: translateZ(10px); }
+  .top { transform: translateZ(16px); display: grid; align-content: start; gap: 8px; padding: 12px; box-sizing: border-box; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .top b { font-size: 11.5px; font-weight: 600; color: var(--ink); }
+  .top i { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 14%, transparent); }
+  .top i:nth-of-type(2) { width: 80%; } .top i:nth-of-type(3) { width: 60%; }
+  .who { position: absolute; transform: translate(-50%, -50%) translateZ(14px); display: grid; justify-items: center; gap: 4px; }
+  .who img { width: 28px; height: 28px; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 7px; image-rendering: pixelated; }
+  .who small { font-size: 11px; font-weight: 500; color: var(--ink-2); }
+  .ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .ic :global(svg) { width: 15px; height: 15px; color: var(--accent-soft-ink); }
+  /* Pieces of context moving: research in from Rick, a decision in from Pete, margins out to the app and back. */
+  .pill { position: absolute; left: 0; top: 0; padding: 3px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 10.5px; font-weight: 600; white-space: nowrap; opacity: 0; transform: translateZ(18px); offset-rotate: 0deg; animation: 9s linear infinite; }
+  .research { offset-path: path("M78 70 L190 112"); animation-name: go-in; }
+  .decision { offset-path: path("M78 190 L190 148"); animation-name: go-in; animation-delay: 3s; }
+  .read { offset-path: path("M290 130 H402"); animation-name: out-back; animation-delay: 6s; }
+  @keyframes go-in { 0% { offset-distance: 0%; opacity: 0; } 4% { opacity: 1; } 18% { offset-distance: 100%; opacity: 1; } 22%, 100% { offset-distance: 100%; opacity: 0; } }
+  @keyframes out-back { 0% { offset-distance: 0%; opacity: 0; } 3% { opacity: 1; } 13% { offset-distance: 100%; opacity: 1; } 17% { offset-distance: 100%; opacity: 1; } 28% { offset-distance: 0%; opacity: 1; } 31%, 100% { offset-distance: 0%; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pill { display: none; } }
+</style>

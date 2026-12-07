@@ -1,0 +1,201 @@
+---
+// Shared context, 02 How it works: Pete, a consultant, returns to Brightwater's wholesale strategy six weeks on.
+// Six beats over four steps: Explore (October: Pete asks Rick to look at margins and the local market; Rick
+// reports back), Accumulate (the recommendation doc with its decision and a table of margins by channel; then
+// Search for "brightwater": the task, docs and messages the work left, each labelled with its place), Revisit (November: a new thread;
+// Rick's activity shows him reading the October records, which he's asked to and can access), Build on it (the
+// revised recommendation, what changed and why). Thread, activity strip, Docs and Deck are the app's (lab, Dec 2026).
+import StepDemo from "../product/StepDemo.astro";
+import AppWindow from "../twin/AppWindow.astro";
+import { icons } from "../twin/icons";
+
+const steps = [
+  { title: "Explore", text: "Work with your agent to understand the client's requirements, conduct research and discuss possible approaches." },
+  { title: "Accumulate", text: "Capture research, decisions, documents and relevant data within the project's working environment." },
+  { title: "Revisit", text: "Return to the project several weeks later. Your agent can access the relevant information from the earlier work." },
+  { title: "Build on it", text: "Use that knowledge to develop a revised recommendation, incorporating new information without starting from scratch." },
+];
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+---
+<StepDemo n="02" id="ctx-demo-title" steps={steps} beats={[4200, 3600, 3400, 4200, 3800, 4200]} rail={[0, 1, 1, 2, 2, 3]} still={4}>
+  <b>Build on what you already know.</b> When you return to a piece of work, you shouldn't have to explain everything again.
+  <p slot="more">Give your agents access to the research, decisions and information you've already accumulated, so you can pick up where you left off.</p>
+
+  <div slot="app">
+    <AppWindow
+      title="Chat"
+      workspace={{ initials: "OS", name: "Other Stuff" }}
+      user={{ name: "Pete Winn", img: pete }}
+      activity={1}
+      solo={[{ name: "Rick", img: rick, agent: true }, { name: "Notes to self", icon: "note" }]}
+      scopes={[
+        { name: "Clients", open: true, channels: [{ name: "general" }, { name: "brightwater", sel: true }, { name: "fernhill" }] },
+        { name: "Studio" },
+      ]}
+    >
+      <Fragment slot="title"><span class="t-chat">Chat</span><span class="t-docs">Docs</span><span class="t-find">Search</span></Fragment>
+
+      <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb">Clients <i>/</i> <b># brightwater</b></span><Fragment set:html={icons.refresh} /></div>
+      <div class="tw-tabs"><span class="tw-tab deck">Deck</span><span class="tw-tab chat">Chat</span><span>Tasks</span><span class="tw-tab docs">Docs</span><span>Files</span></div>
+
+      <div class="tw-views">
+        <!-- Explore: October's conversation. -->
+        <div class="tw-view v-oct">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Wholesale strategy</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={pete} alt="" /><img class="agent" src={rick} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>3 October</span></div>
+            <div class="tw-m">
+              <img src={pete} alt="" />
+              <div><span class="tw-n">Pete</span><span class="tw-tm">10:20 am</span><p><span class="tw-at">@Rick</span> Brightwater want to know whether to start selling wholesale. Can you look at margins by channel and who else supplies cafés locally?</p></div>
+            </div>
+            <div class="tw-m arrive">
+              <img class="agent" src={rick} alt="" />
+              <div>
+                <span class="tw-n">Rick</span><span class="tw-tm">11:05 am</span><p>Cafés look strongest: 34% margin against 18% through supermarkets, and only two local suppliers. I've written it up.</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.doc} />Market research</span><span class="tw-link"><Fragment set:html={icons.doc} />Recommendation</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="tw-composer"><span class="tw-ph">Reply</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
+        </div>
+
+        <!-- Accumulate: the recommendation, with the decision and the numbers. -->
+        <div class="tw-view v-rec">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Recommendation</b><span class="tw-sub">Docs</span>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={pete} alt="" /><img class="agent" src={rick} alt="" /></span><span class="tw-btn">Edit</span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-page rec">
+            <h4>Recommendation</h4>
+            <span class="tw-by"><img src={pete} alt="" />Pete · 9 October</span>
+            <h5>Decision</h5>
+            <p class="dec">Start wholesale with independent cafés. Revisit supermarkets once volume is proven.</p>
+            <h5>Margins by channel</h5>
+            <table><thead><tr><th>Channel</th><th>Margin</th><th>Order size</th></tr></thead>
+              <tbody><tr><td>Independent cafés</td><td>34%</td><td>Small, weekly</td></tr><tr><td>Supermarkets</td><td>18%</td><td>Large, fixed</td></tr><tr><td>Farm shops</td><td>29%</td><td>Small, seasonal</td></tr></tbody></table>
+          </div>
+        </div>
+
+        <!-- Accumulate: everything the work left, found with Search (grouped Tasks, Documents, Messages). -->
+        <div class="tw-view v-find">
+          <div class="find">
+            <span class="q"><Fragment set:html={icons.search} />brightwater</span>
+            <div class="grp" style="--d:0"><h6>Tasks</h6>
+              <div class="hit"><b>Present to Brightwater</b><span>Done · 12 October</span><em>Clients · #brightwater</em></div>
+            </div>
+            <div class="grp" style="--d:1"><h6>Documents</h6>
+              <div class="hit"><b>Recommendation</b><span>Start wholesale with independent cafés…</span><em>Clients · #brightwater</em></div>
+              <div class="hit"><b>Market research</b><span>Two local suppliers; café demand is…</span><em>Clients · #brightwater</em></div>
+            </div>
+            <div class="grp" style="--d:2"><h6>Messages</h6>
+              <div class="hit"><b>Rick</b><span>Cafés look strongest: 34% margin against 18%…</span><em>Clients · #brightwater</em></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Revisit and Build on it: November, a new thread. -->
+        <div class="tw-view v-nov">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Supermarket offer</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={pete} alt="" /><img class="agent" src={rick} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>14 November</span></div>
+            <div class="tw-m">
+              <img src={pete} alt="" />
+              <div><span class="tw-n">Pete</span><span class="tw-tm">9:15 am</span><p><span class="tw-at">@Rick</span> a supermarket chain has made Brightwater an offer. Can you pick up from our October recommendation and tell me what changes?</p></div>
+            </div>
+            <div class="tw-act reading">
+              <div class="tw-a-top"><span class="tw-spin"></span><b>Rick</b><span>Working…</span></div>
+              <ol>
+                <li style="--d:0"><span>Reading Recommendation (9 Oct)</span><time>9:15</time></li>
+                <li style="--d:1"><span>Reading Market research (3 Oct)</span><time>9:16</time></li>
+                <li style="--d:2"><span>Comparing the offer with margins by channel</span><time>9:17</time></li>
+              </ol>
+            </div>
+            <div class="tw-m reply">
+              <img class="agent" src={rick} alt="" />
+              <div>
+                <span class="tw-n">Rick</span><span class="tw-tm">9:22 am</span><p>The offer is 21%, still below cafés at 34%, but it would triple volume. I've drafted a revised recommendation: keep cafés first, take the supermarket on a six-month trial.</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.doc} />Recommendation v2</span><span class="tw-link"><Fragment set:html={icons.doc} />Recommendation (9 Oct)</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="tw-composer"><span class="tw-ph">Reply</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
+        </div>
+
+        <!-- Build on it: the revised recommendation. -->
+        <div class="tw-view v-rec2">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Recommendation v2</b><span class="tw-sub">Docs</span>
+            <span class="tw-v-acts"><span class="tw-faces"><img class="agent" src={rick} alt="" /></span><span class="tw-btn">Edit</span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-page rec">
+            <h4>Recommendation v2</h4>
+            <span class="tw-by"><img class="agent" src={rick} alt="" />Rick, for Pete · 14 November</span>
+            <h5>What's changed since October</h5>
+            <p>A supermarket chain has offered 21% on a fixed weekly order.</p>
+            <h5>Margins by channel</h5>
+            <table><thead><tr><th>Channel</th><th>Margin</th><th>Order size</th></tr></thead>
+              <tbody><tr><td>Independent cafés</td><td>34%</td><td>Small, weekly</td></tr><tr class="new"><td>Supermarket offer</td><td>21%</td><td>Large, weekly</td></tr><tr><td>Farm shops</td><td>29%</td><td>Small, seasonal</td></tr></tbody></table>
+            <h5>Recommendation</h5>
+            <p class="dec">Keep cafés first. Take the supermarket on a six-month trial, capped at a third of output.</p>
+          </div>
+        </div>
+      </div>
+    </AppWindow>
+  </div>
+</StepDemo>
+
+<style>
+  /* Which view, tab and title are current at each beat. */
+  :global(.demo[data-step="0"]) .v-oct, :global(.demo[data-step="1"]) .v-rec, :global(.demo[data-step="2"]) .v-find,
+  :global(.demo[data-step="3"]) .v-nov, :global(.demo[data-step="4"]) .v-nov, :global(.demo[data-step="5"]) .v-rec2 { opacity: 1; translate: 0 0; pointer-events: auto; }
+  :global(.demo[data-step="0"]) .tw-tab.chat, :global(.demo[data-step="1"]) .tw-tab.docs,
+  :global(.demo[data-step="3"]) .tw-tab.chat, :global(.demo[data-step="4"]) .tw-tab.chat, :global(.demo[data-step="5"]) .tw-tab.docs { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .t-docs, .t-find { display: none; }
+  :global(.demo[data-step="1"]) .t-docs, :global(.demo[data-step="5"]) .t-docs, :global(.demo[data-step="2"]) .t-find { display: inline; }
+  :global(.demo[data-step="1"]) .t-chat, :global(.demo[data-step="2"]) .t-chat, :global(.demo[data-step="5"]) .t-chat { display: none; }
+
+  .thread { justify-content: flex-end; }
+  .tw-m img.agent { border-radius: 9px; image-rendering: pixelated; }
+  @keyframes arrive { from { opacity: 0; translate: 0 10px; } }
+  :global(.demo[data-step="0"]) .arrive { animation: arrive .5s 1.4s var(--ease-out) both; }
+
+  /* The recommendation docs. */
+  .rec { padding-top: 26px; }
+  .rec h5 { margin-top: 18px; }
+  .rec .tw-by img { border-radius: 50%; object-fit: cover; }
+  .rec .tw-by img.agent { border-radius: 5px; }
+  .dec { padding: 8px 12px; border-left: 2px solid var(--accent); background: var(--accent-soft); border-radius: 0 6px 6px 0; color: var(--ink); }
+  .rec td:nth-child(2) { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+  .new td { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  :global(.demo[data-step="5"]) .new td { animation: lit 1.6s .4s var(--ease-out) both; }
+  @keyframes lit { from { background: color-mix(in srgb, var(--accent) 22%, transparent); } }
+
+  /* Accumulate: Search for "brightwater", grouped as the app groups it, each hit with its place. */
+  .find { width: 620px; margin: 0 auto; padding: 22px 0; display: grid; gap: 16px; }
+  .q { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 9px; background: var(--muted); font-size: 14px; color: var(--ink); }
+  .q svg { width: 15px; height: 15px; color: var(--ink-3); }
+  .grp h6 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+  .hit { display: grid; gap: 2px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .hit b { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .hit span { font-size: 12.5px; color: var(--ink-2); }
+  .hit em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--accent-soft-ink); }
+  :global(.demo[data-step="2"]) .grp { animation: arrive .45s var(--ease-out) both; animation-delay: calc(.3s + var(--d) * .35s); }
+
+  /* Revisit: Rick reads the October records, then replies. */
+  :global(.demo[data-step="3"]) .reading li { animation: arrive .4s var(--ease-out) both; animation-delay: calc(.6s + var(--d) * .9s); }
+  .reading li:nth-child(-n+2) span { color: var(--accent-soft-ink); }
+  .reply { display: none; }
+  :global(.demo[data-step="4"]) .reading { display: none; }
+  :global(.demo[data-step="4"]) .reply { display: flex; animation: arrive .5s .2s var(--ease-out) both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrive, .reading li, .reply, .grp, .new td { animation: none !important; }
+  }
+</style>
