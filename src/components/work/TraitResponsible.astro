@@ -1,0 +1,43 @@
+---
+// Make responsibilities clear: who has each part of the work and where it stands, and the one Andy needs to
+// look at (Lara's draft, in Review) lit, as Deck's Needs you shows it.
+import "../../styles/twin.css";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+const rows = [
+  { t: "Collect two case studies", who: "Lara", img: lara, a: true, s: "done", st: "Done" },
+  { t: "Price the pilot", who: "Andy", img: andy, a: false, s: "progress", st: "In progress" },
+  { t: "Draft the proposal", who: "Lara", img: lara, a: true, s: "review", st: "Review", hi: true },
+];
+---
+<div class="wrap">
+  <div class="card">
+    {rows.map((r) => (
+      <div class={`r${r.hi ? " hi" : ""}`}>
+        <span class={`tw-si ${r.s}`}></span>
+        <span class="t">{r.t}<small><img class={r.a ? "a" : "p"} src={r.img} alt="" />{r.who}</small></span>
+        <span class={`tw-st ${r.s}`}>{r.st}</span>
+      </div>
+    ))}
+  </div>
+  <div class="needs"><img src={andy} alt="" /><span><b>Needs you</b> · Draft the proposal is in Review</span></div>
+</div>
+
+<style>
+  .wrap { width: min(340px, calc(100% - 32px)); display: grid; gap: 8px; font-size: 12.5px; }
+  .card { border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); padding: 6px 14px; }
+  .r { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .r:last-child { border-bottom: 0; }
+  .t { flex: 1; min-width: 0; color: var(--ink); font-weight: 500; }
+  .t small { display: flex; align-items: center; gap: 5px; margin-top: 3px; font-size: 11.5px; font-weight: 400; color: var(--ink-3); }
+  img { width: 14px; height: 14px; flex: none; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 4px; image-rendering: pixelated; }
+  .tw-st.done { color: var(--ink-3); }
+  .r.hi { margin: 0 -8px; padding-inline: 8px; border-radius: 8px; background: var(--accent-soft); border-bottom-color: transparent; animation: glow 6s ease-in-out infinite; }
+  .needs { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border); color: var(--ink-2); font-size: 12px; }
+  .needs img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+  .needs b { color: var(--urgent); font-weight: 600; }
+  @keyframes glow { 0%, 60%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); } 75%, 85% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); } }
+  @media (prefers-reduced-motion: reduce) { .r.hi { animation: none; } }
+</style>

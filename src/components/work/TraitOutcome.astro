@@ -1,0 +1,37 @@
+---
+// Start with an outcome: a task for what Andy wants to achieve, and the plan growing under it as subtasks,
+// as the task detail shows them (parent, direct children with status, Add subtask).
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+---
+<div class="wrap">
+  <div class="card">
+    <div class="hd"><span class="tw-si progress"></span><b>Kestrel pilot agreed</b><img class="p" src={andy} alt="" /></div>
+    <span class="lbl">Subtasks</span>
+    <div class="kids">
+      <span class="kid" style="--d:0"><span class="tw-si done"></span>Write the brief<img class="a" src={lara} alt="" /></span>
+      <span class="kid" style="--d:1"><span class="tw-si review"></span>Draft the proposal<img class="a" src={lara} alt="" /></span>
+      <span class="kid" style="--d:2"><span class="tw-si ready"></span>Price the pilot<img class="p" src={andy} alt="" /></span>
+    </div>
+    <span class="add"><Fragment set:html={icons.plus} />Add subtask</span>
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(340px, calc(100% - 32px)); font-size: 12.5px; }
+  .card { border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); padding: 14px; display: grid; gap: 10px; }
+  .hd { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .hd b { font-weight: 600; }
+  img { width: 18px; height: 18px; flex: none; margin-left: auto; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .lbl { font-size: 11px; font-weight: 600; color: var(--ink-3); }
+  .kids { display: grid; gap: 6px; padding-left: 14px; border-left: 1px solid var(--border-strong); margin-left: 6px; }
+  .kid { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: 8px; box-shadow: 0 0 0 1px var(--border-strong); color: var(--ink); animation: grow 8s var(--ease-out) infinite; animation-delay: calc(var(--d) * .5s); }
+  .add { display: inline-flex; align-items: center; gap: 6px; margin-left: 20px; color: var(--ink-3); }
+  .add :global(svg) { width: 13px; height: 13px; }
+  @keyframes grow { 0%, 4% { opacity: 0; translate: -6px 0; } 10% { opacity: 1; translate: 0 0; box-shadow: 0 0 0 1px var(--accent); } 24%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } }
+  @media (prefers-reduced-motion: reduce) { .kid { animation: none; } }
+</style>

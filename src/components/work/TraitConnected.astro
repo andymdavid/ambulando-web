@@ -1,0 +1,34 @@
+---
+// Keep the work connected: everything about Kestrel in one place, #kestrel's Deck Inbox, newest first: the
+// conversation it started in, the brief, the task and the proposal, each with its own state.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const lara = "/people/lara-agent-128.png";
+---
+<div class="wrap">
+  <div class="card">
+    <div class="hd">Clients <i>/</i> <b># kestrel</b></div>
+    <div class="r"><Fragment set:html={icons.doc} /><span><b>Kestrel proposal</b><small><span class="tw-st review">Review</span> · 3:40 pm</small></span></div>
+    <div class="r"><span class="tw-si progress"></span><span><b>Price the pilot</b><small>Andy · <span class="tw-st progress">In progress</span></small></span></div>
+    <div class="r"><Fragment set:html={icons.doc} /><span><b>Kestrel brief</b><small><img src={lara} alt="" />Lara · 10:12 am</small></span></div>
+    <div class="r"><Fragment set:html={icons.chat} /><span><b>Kestrel enquiry</b><small>Conversation · 4 replies</small></span></div>
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(340px, calc(100% - 32px)); font-size: 12.5px; }
+  .wrap :global(svg) { width: 15px; height: 15px; color: var(--ink-3); flex: none; margin-top: 1px; }
+  .card { border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); padding: 12px 14px 4px; }
+  .hd { padding-bottom: 10px; border-bottom: 1px solid var(--border); color: var(--ink-2); }
+  .hd i { font-style: normal; color: var(--ink-4); margin: 0 3px; }
+  .hd b { color: var(--ink); font-weight: 600; }
+  .r { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--border); animation: ping 8s ease-in-out infinite; }
+  .r:last-child { border-bottom: 0; }
+  .r:nth-child(3) { animation-delay: 1s; } .r:nth-child(4) { animation-delay: 2s; } .r:nth-child(5) { animation-delay: 3s; }
+  .r .tw-si { margin: 2px 1px 0; }
+  .r b { display: block; font-weight: 500; color: var(--ink); }
+  .r small { display: flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 11.5px; color: var(--ink-3); }
+  .r small img { width: 14px; height: 14px; border-radius: 4px; image-rendering: pixelated; }
+  @keyframes ping { 0%, 12%, 100% { background: transparent; } 4%, 8% { background: color-mix(in srgb, var(--accent) 7%, transparent); } }
+  @media (prefers-reduced-motion: reduce) { .r { animation: none; } }
+</style>

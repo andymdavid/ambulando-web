@@ -1,0 +1,28 @@
+---
+// The tilted plate the two "types of work" illustrations stand on: the product heroes' camera, a faint dot
+// grid and a shadow-free edge. Content is laid out in plate coordinates (px from the top left) by the caller.
+interface Props { w?: number; h?: number; }
+const { w = 540, h = 300 } = Astro.props;
+---
+<div class="pl-scene">
+  <div class="pl" style={`width:${w}px; height:${h}px`}><slot /></div>
+</div>
+
+<style>
+  .pl-scene { position: absolute; inset: 0; }
+  /* Centred by position, not grid: the plate is wider than the column on phones and grid would pin it left. */
+  .pl {
+    position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    border-radius: 14px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 1.2px) 0 0 / 20px 20px, var(--page);
+    box-shadow: 0 0 0 1px var(--border-strong);
+    transform: rotateX(48deg) rotateZ(-30deg) scale(var(--k, 1));
+    transform-style: preserve-3d;
+  }
+  .pl::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--muted); box-shadow: 0 0 0 1px var(--border-strong); transform: translateZ(-8px); }
+  @media (max-width: 1280px) { .pl { --k: .86; } }
+  @media (max-width: 1100px) { .pl { --k: .74; } }
+  @media (max-width: 960px) { .pl { --k: 1; } }
+  @media (max-width: 700px) { .pl { --k: .76; } }
+  @media (max-width: 480px) { .pl { --k: .54; } }
+</style>
