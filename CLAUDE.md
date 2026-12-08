@@ -32,7 +32,8 @@ of `src/pages/product/agent-management.astro`. Each page brief arrives with copy
    the right). The app is `twin/AppWindow` at its real shape, in tab view (not modals), with the page's own views
    in `.tw-view` panels keyed to beats via `:global(.demo[data-step="N"])`. `beats` (ms) and `rail` (beat to
    step) let one step span several beats. Animate what explains the product (typing, a reply arriving, a
-   status changing).
+   status changing). StepDemo plays beats at 1.4× and holds each step at least 12s so it can be read; the
+   rail's violet bar is the current step's progress bar.
 3. **Key characteristics**: a header panel (`SectionHead n="03"`) then three `product/Characteristic` cards,
    each a small piece of real UI showing one idea. Cards size with `min(Npx, calc(100% - 32px))`.
    Columns side by side share one grid so dividers line up.
