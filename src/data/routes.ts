@@ -18,7 +18,7 @@ export const routes: Route[] = [
   { path: "/product/multiplayer", title: "Multiplayer", group: "Product", published: false },
   { path: "/product/shared-context", title: "Shared context", group: "Product", published: false },
   { path: "/product/identity-and-permissions", title: "Identity and permissions", group: "Product", published: false },
-  { path: "/product/workflows", title: "Workflows and automation", group: "Product", published: false },
+  { path: "/product/loops", title: "Loops", group: "Product", published: false },
   { path: "/product/malleable-software", title: "Malleable software", group: "Product", published: false },
   { path: "/product/artifacts", title: "Artifacts", group: "Product", published: false },
   { path: "/product/custom-apps", title: "Custom apps", group: "Product", published: false },

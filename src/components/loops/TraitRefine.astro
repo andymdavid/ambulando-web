@@ -1,0 +1,24 @@
+---
+// Improve as you learn: the same Loop, one step changed after Andy learned which firms don't convert. The change
+// and why are noted beneath it.
+import LoopCard from "./LoopCard.astro";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+---
+<div class="wrap">
+  <LoopCard name="New business" meta="Each week" width={300} compact steps={[
+    { kind: "code", label: "Collect new firms, remove duplicates" },
+    { kind: "agent", label: "Qualify: 30+ staff, owns operations", img: lara, hi: true },
+    { kind: "code", label: "Record in Pipeline" },
+    { kind: "person", label: "Decide who to pursue", img: andy },
+  ]} />
+  <div class="note"><img src={lara} alt="" /><span><b>Lara</b> changed step 2 · Smaller firms rarely had an ops lead</span></div>
+</div>
+
+<style>
+  .wrap { width: min(300px, calc(100% - 32px)); display: grid; gap: 8px; font-size: 12px; }
+  .wrap > :global(.loop) { width: 100% !important; }
+  .note { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border); color: var(--ink-2); font-size: 11.5px; line-height: 1.4; }
+  .note img { width: 18px; height: 18px; border-radius: 5px; image-rendering: pixelated; flex: none; }
+  .note b { color: var(--ink); font-weight: 600; }
+</style>

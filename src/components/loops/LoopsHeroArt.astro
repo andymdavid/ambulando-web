@@ -1,0 +1,71 @@
+---
+// Loops hero: a conversation becoming a Loop. The app lies flat on #new-business; above it three cards step up:
+// the ideal client profile, worked out with Lara (lowest), the Loop it became (code collects new firms, Lara
+// researches and qualifies them, Andy decides; lit, a pass running down it), and this week's strong fits in
+// Pipeline, the studio's own app, ready for Andy (highest). Same camera and simplified window as the other product heroes, with Andy and Lara.
+import MiniWindow from "../twin/MiniWindow.astro";
+import LoopCard from "./LoopCard.astro";
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <MiniWindow place="Chat" scope="Studio" agent={{ name: "Lara", img: lara }} channels={["general", "new-business"]} selected="new-business">
+      <div class="th"><b># new-business</b></div>
+    </MiniWindow>
+
+    <div class="float card f-conv">
+      <span class="col"><Fragment set:html={icons.doc} />Ideal client profile<em>November</em></span>
+      <span class="pair"><img class="p" src={andy} alt="" /><img class="a" src={lara} alt="" />Worked out with Lara</span>
+    </div>
+    <div class="float f-loop">
+      <LoopCard name="New business" meta="Each week" width={244} compact lit run steps={[
+        { kind: "code", label: "Collect new firms" },
+        { kind: "agent", label: "Research and qualify", img: lara },
+        { kind: "person", label: "Decide who to pursue", img: andy },
+      ]} />
+    </div>
+    <div class="float card f-out">
+      <span class="col"><Fragment set:html={icons.apps} />Pipeline<em>2 strong fits</em></span>
+      <span class="pair"><span class="tw-si review"></span>Ready for Andy to review</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .iso {
+    position: relative;
+    width: 540px;
+    height: 380px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
+    transform-style: preserve-3d;
+  }
+  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+
+  .th { display: flex; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .th b { font-weight: 600; }
+
+  /* Three cards stepping up: the profile, the Loop, this week's results. */
+  .float { position: absolute; left: 226px; transform: translateZ(var(--z)); }
+  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
+  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
+  .pair { display: flex; align-items: center; gap: 0; font-size: 11.5px; color: var(--ink-3); }
+  .pair img { width: 18px; height: 18px; box-shadow: 0 0 0 2px var(--raised); }
+  .pair img + img { margin-left: -4px; margin-right: 8px; }
+  .pair .tw-si { margin-right: 7px; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .f-conv { top: 291px; --z: 18px; }
+  .f-loop { top: 137px; --z: 38px; }
+  .f-out { top: 40px; --z: 58px; }
+
+  @media (max-width: 1280px) { .iso { --k: .86; } }
+  @media (max-width: 960px) { .iso { --k: .8; } }
+  @media (max-width: 560px) { .iso { --k: .56; } }
+</style>

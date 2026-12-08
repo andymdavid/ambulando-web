@@ -1,0 +1,35 @@
+---
+// Keep your processes connected to your work: the Loop draws on what's already in #new-business (the ideal client
+// profile, past proposals, Pipeline's records) rather than a copy kept for it.
+import LoopCard from "./LoopCard.astro";
+import { icons } from "../twin/icons";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+---
+<div class="wrap">
+  <div class="ins">
+    <span class="in"><Fragment set:html={icons.doc} />Client profile</span>
+    <span class="in"><Fragment set:html={icons.doc} />Proposals</span>
+    <span class="in"><Fragment set:html={icons.apps} />Pipeline</span>
+  </div>
+  <span class="arrow" aria-hidden="true"></span>
+  <LoopCard name="New business" meta="Each week" width={300} compact steps={[
+    { kind: "code", label: "Collect new firms, remove duplicates" },
+    { kind: "agent", label: "Research, qualify and draft", img: lara },
+    { kind: "person", label: "Decide who to pursue", img: andy },
+  ]} />
+</div>
+
+<style>
+  .wrap { width: min(300px, calc(100% - 32px)); display: grid; justify-items: center; gap: 6px; font-size: 12px; }
+  .wrap > :global(.loop) { width: 100% !important; }
+  .ins { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .in { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--border-strong); color: var(--ink); animation: feed 6s ease-in-out infinite; }
+  .in:nth-child(2) { animation-delay: .4s; } .in:nth-child(3) { animation-delay: .8s; }
+  .in :global(svg) { width: 13px; height: 13px; color: var(--ink-3); }
+  .arrow { width: 1.5px; height: 18px; background: linear-gradient(color-mix(in srgb, var(--accent) 60%, transparent), color-mix(in srgb, var(--accent) 60%, transparent)) top / 100% calc(100% - 5.5px) no-repeat; position: relative; }
+  /* The line stops at the arrowhead's base (5.5px up) so no stroke shows beside the tip; centred on the 1.5px stroke. */
+  .arrow::after { content: ""; position: absolute; left: -3.25px; bottom: 0; border-style: solid; border-width: 6px 4px 0 4px; border-color: color-mix(in srgb, var(--accent) 85%, transparent) transparent transparent transparent; }
+  @keyframes feed { 0%, 60%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 70%, 80% { box-shadow: 0 0 0 1px var(--accent); } }
+  @media (prefers-reduced-motion: reduce) { .in { animation: none; } }
+</style>

@@ -1,0 +1,49 @@
+---
+// Agents for judgement: Lara (Andy's agent) researching a prospective client rather than following a sequence.
+// Three sources on the left light in no fixed order; one shows something significant (they're hiring an operations
+// lead); then her assessment on the right says why they fit and how to approach them. Laid out on a 40px margin with equal gaps: sources, Lara, commentary.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const lara = "/people/lara-agent-128.png";
+// Sources: 132 wide from x 40 (centre 106), at y 74 / 130 / 186. Lara at x 236. Assessment: 136 wide to x 440 (centre 372).
+const src = [
+  { id: "s0", y: 74, icon: "globe", t: "Their website" },
+  { id: "s1", y: 130, icon: "doc", t: "Job posts", sig: true },
+  { id: "s2", y: 186, icon: "doc", t: "Client profile" },
+] as const;
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none">
+    <path class="l l0" d="M172 74 L220 122" /><path class="l l1" d="M172 130 H220" /><path class="l l2" d="M172 186 L220 138" />
+    <path class="lo" d="M252 130 H304" />
+  </svg>
+  {src.map((s) => <span class={`src ${s.id}`} style={`top:${s.y}px`}><Fragment set:html={icons[s.icon]} />{s.t}{s.sig && <em class="flag">Ops lead</em>}</span>)}
+  <span class="me"><img src={lara} alt="" /><small>Lara</small></span>
+  <span class="note"><b>Strong fit</b>Hiring an ops lead. Open with Kestrel's pilot.</span>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .l { stroke: var(--ink-4); stroke-width: 1.5; animation: 9s infinite; }
+  .l0 { animation-name: ln-0; } .l1 { animation-name: ln-1; } .l2 { animation-name: ln-2; }
+  .lo { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; opacity: 0; animation: out 9s infinite; }
+  .src { position: absolute; left: 106px; transform: translate(-50%, -50%) translateZ(14px); box-sizing: border-box; width: 132px; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 8px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 11.5px; font-weight: 500; color: var(--ink); white-space: nowrap; animation: 9s infinite; }
+  .src :global(svg) { width: 13px; height: 13px; color: var(--ink-3); flex: none; }
+  .s0 { animation-name: sr-0; } .s1 { animation-name: sr-1; } .s2 { animation-name: sr-2; }
+  /* Not in order: the profile, their website, then the job posts, where the signal is. */
+  @keyframes sr-2 { 0%, 4%, 16%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 6%, 14% { box-shadow: 0 0 0 1px var(--accent); } }
+  @keyframes sr-0 { 0%, 16%, 28%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 18%, 26% { box-shadow: 0 0 0 1px var(--accent); } }
+  @keyframes sr-1 { 0%, 28%, 52%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 30%, 50% { box-shadow: 0 0 0 1px var(--accent), 0 0 16px -4px color-mix(in srgb, var(--accent) 55%, transparent); } }
+  @keyframes ln-2 { 0%, 4%, 16%, 100% { stroke: var(--ink-4); } 6%, 14% { stroke: var(--accent); } }
+  @keyframes ln-0 { 0%, 16%, 28%, 100% { stroke: var(--ink-4); } 18%, 26% { stroke: var(--accent); } }
+  @keyframes ln-1 { 0%, 28%, 52%, 100% { stroke: var(--ink-4); } 30%, 50% { stroke: var(--accent); } }
+  .flag { position: absolute; right: -6px; top: -9px; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: #fff; font-style: normal; font-size: 10px; font-weight: 600; opacity: 0; animation: flag 9s infinite; }
+  @keyframes flag { 0%, 32%, 94%, 100% { opacity: 0; } 36%, 90% { opacity: 1; } }
+  .me { position: absolute; left: 236px; top: 130px; transform: translate(-50%, -50%) translateZ(14px); display: grid; justify-items: center; gap: 4px; }
+  .me img { width: 28px; height: 28px; border-radius: 7px; image-rendering: pixelated; }
+  .me small { position: absolute; top: 32px; font-size: 11px; font-weight: 500; color: var(--ink-2); }
+  .note { position: absolute; left: 372px; top: 130px; transform: translate(-50%, -50%) translateZ(14px); width: 136px; box-sizing: border-box; padding: 10px 11px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); font-size: 11px; line-height: 1.4; color: var(--ink-2); opacity: 0; animation: out 9s infinite; }
+  .note b { display: block; margin-bottom: 2px; font-size: 11.5px; color: var(--ink); }
+  @keyframes out { 0%, 56%, 96%, 100% { opacity: 0; } 62%, 92% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .l, .src, .lo, .note, .flag { animation: none; } .lo, .note, .flag { opacity: 1; } }
+</style>

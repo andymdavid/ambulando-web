@@ -1,0 +1,276 @@
+---
+// Loops, 02 How it works: Andy's studio builds a way of finding new clients, from a first conversation with Lara to
+// a Loop that runs each week. Six beats over four steps: Explore (Andy asks Lara to find firms like Kestrel; she
+// researches four), Refine (the Ideal client profile doc with Andy's comment; then what has to happen each time),
+// Create a Loop (the Loop, as a doc in #new-business: its steps, who or what does each, what it draws on, where the
+// results go), Operate (this week's records in Pipeline, an app Andy's studio built on NStack; then Andy picks one
+// to pursue himself and has Lara tighten the Loop). Thread, Docs with comments and the activity strip are the app's;
+// the Loop's screen is drawn as a doc and Pipeline as an installed app, because the lab has no Loops surface or CRM
+// to copy (see the page's claims review).
+import StepDemo from "../product/StepDemo.astro";
+import AppWindow from "../twin/AppWindow.astro";
+import LoopCard from "./LoopCard.astro";
+import { icons } from "../twin/icons";
+
+const steps = [
+  { title: "Explore", text: "Work with your agent to identify and research potential clients, establishing what a promising business opportunity looks like." },
+  { title: "Refine", text: "Define your ideal customer profile, qualification criteria and research requirements. Establish which information is useful when deciding whether to pursue an opportunity." },
+  { title: "Create a Loop", text: "Turn the process into a repeatable workflow that discovers, researches, qualifies and records new business opportunities." },
+  { title: "Operate", text: "Review qualified opportunities, pursue promising prospects and refine the Loop based on what you learn." },
+];
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+const composer = `<div class="tw-composer"><span class="tw-ph">Reply</span><span class="tw-c-acts">${icons.image}${icons.clip}${icons.at}<span class="tw-send">${icons.send}</span></span></div>`;
+const records = [
+  { f: "Halden & Moore", d: "Accounting · 64 staff", fit: "Strong", st: "Approach drafted", hi: true },
+  { f: "Oakrow Legal", d: "Legal · 41 staff", fit: "Strong", st: "Approach drafted" },
+  { f: "Teague Engineering", d: "Engineering · 120 staff", fit: "Possible", st: "Researched" },
+  { f: "Brackley Surveyors", d: "Surveying · 18 staff", fit: "Not a fit", st: "Researched" },
+];
+---
+<StepDemo n="02" id="loops-demo-title" steps={steps} beats={[4000, 4000, 4400, 4400, 4000, 4800]} rail={[0, 1, 1, 2, 3, 3]} still={3}>
+  <b>Do it well. Then do it again.</b> Work through a process with your agent, understand the steps involved and capture what makes a good result.
+  <p slot="more">Once you've established an approach that works, turn it into a Loop.</p>
+
+  <div slot="app">
+    <AppWindow
+      title="Chat"
+      workspace={{ initials: "OS", name: "Other Stuff" }}
+      user={{ name: "Andy David", img: andy }}
+      activity={1}
+      solo={[{ name: "Lara", img: lara, agent: true }, { name: "Notes to self", icon: "note" }]}
+      scopes={[
+        { name: "Clients" },
+        { name: "Studio", open: true, channels: [{ name: "general" }, { name: "new-business", sel: true }] },
+      ]}
+    >
+      <Fragment slot="title"><span class="t-chat">Chat</span><span class="t-docs">Docs</span><span class="t-app">Pipeline</span></Fragment>
+
+      <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb">Studio <i>/</i> <b># new-business</b></span><Fragment set:html={icons.refresh} /></div>
+      <div class="tw-tabs"><span>Deck</span><span class="tw-tab chat">Chat</span><span>Tasks</span><span class="tw-tab docs">Docs</span><span>Files</span></div>
+
+      <div class="tw-views">
+        <!-- Explore: finding firms like Kestrel, in conversation. -->
+        <div class="tw-view v-first">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>New clients</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>2 November</span></div>
+            <div class="tw-m">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">10:00 am</span><p><span class="tw-at">@Lara</span> we want two more clients like Kestrel next year. Can you find firms that look similar and tell me why they might need us?</p></div>
+            </div>
+            <div class="tw-m arrive">
+              <img class="agent" src={lara} alt="" />
+              <div><span class="tw-n">Lara</span><span class="tw-tm">10:42 am</span><p>I looked for professional services firms of Kestrel's size. Four stand out; I've written up each one: what they do, who runs operations, and what suggests they'd need help.</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.doc} />Prospect research</span></div></div>
+            </div>
+          </div>
+          <Fragment set:html={composer} />
+        </div>
+
+        <!-- Refine: the ideal client profile, with Andy's comment. -->
+        <div class="tw-view v-draft">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Ideal client profile</b><span class="tw-sub">Docs</span>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="doc-body">
+            <div class="tw-page">
+              <h4>Ideal client profile</h4>
+              <span class="tw-by"><img class="agent" src={lara} alt="" />Lara · 4 November</span>
+              <h5>Qualification</h5>
+              <table><thead><tr><th>Criterion</th><th>What we look for</th></tr></thead>
+                <tbody>
+                  <tr><td>Firm</td><td>Professional services, 20–150 staff</td></tr>
+                  <tr><td>Signals</td><td>Hiring for operations; client work run in spreadsheets</td></tr>
+                  <tr class="add"><td>Owner</td><td><mark>Someone who owns operations</mark></td></tr>
+                </tbody></table>
+              <h5>Research each firm</h5>
+              <span class="lns"><span class="ln" style="--w:84%"></span><span class="ln" style="--w:62%"></span></span>
+            </div>
+            <aside class="comment">
+              <div class="cm"><img src={andy} alt="" /><div><b>Andy</b><span>11:15 am</span><p>Add one: someone has to own operations. Without that, pilots stall.</p></div></div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Refine: what happens each time. -->
+        <div class="tw-view v-steps">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>New clients</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-m">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">11:30 am</span><p>Good. I'd like this every week, not once. What has to happen each time?</p></div>
+            </div>
+            <div class="tw-m arrive">
+              <img class="agent" src={lara} alt="" />
+              <div><span class="tw-n">Lara</span><span class="tw-tm">11:33 am</span><p>Five things:</p>
+                <ol class="each">
+                  <li><b>Collect</b> new firms from our saved sources, minus ones we have. <em>Code.</em></li>
+                  <li><b>Research</b> each and check it against the profile. <em>Me.</em></li>
+                  <li><b>Record</b> the firm and research in Pipeline. <em>Code.</em></li>
+                  <li><b>Draft</b> an approach for strong fits. <em>Me.</em></li>
+                  <li><b>Decide</b> who to pursue. <em>You.</em></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <Fragment set:html={composer} />
+        </div>
+
+        <!-- Create a Loop: the Loop as a doc in #new-business. -->
+        <div class="tw-view v-loop">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>New business</b><span class="tw-sub">Loop</span>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /><img class="agent" src={lara} alt="" /></span><span class="tw-btn">Edit</span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="loop-page">
+            <LoopCard name="New business" meta="Each week" width={340} run steps={[
+              { kind: "code", label: "Collect new firms, remove duplicates" },
+              { kind: "agent", label: "Research and qualify each firm", img: lara },
+              { kind: "code", label: "Record firm and research in Pipeline" },
+              { kind: "agent", label: "Draft approaches for strong fits", img: lara },
+              { kind: "person", label: "Decide who to pursue", img: andy },
+            ]} />
+            <dl class="facts">
+              <dt>Draws on</dt><dd><span class="tw-link"><Fragment set:html={icons.doc} />Ideal client profile</span><span class="tw-link"><Fragment set:html={icons.doc} />Saved sources</span><span class="tw-link"><Fragment set:html={icons.apps} />Pipeline</span></dd>
+              <dt>Produces</dt><dd><span class="tw-link"><Fragment set:html={icons.apps} />Records in Pipeline</span><span class="tw-link"><span class="tw-si review"></span>A review task for Andy</span></dd>
+              <dt>Made from</dt><dd><span class="tw-link"><Fragment set:html={icons.chat} />New clients</span><span class="tw-link"><Fragment set:html={icons.doc} />Ideal client profile</span></dd>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Operate: this week's records in Pipeline, the studio's own app. -->
+        <div class="tw-view v-app">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><span class="appic"><Fragment set:html={icons.apps} /></span><b>Pipeline</b><span class="tw-sub">App</span>
+            <span class="tw-v-acts"><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="app-page">
+            <div class="app-bar"><b>This week</b><span>7 December</span><span class="from"><span class="lm"><Fragment set:html={icons.loop} /></span>From New business</span></div>
+            <table class="recs">
+              <thead><tr><th>Firm</th><th>Fit</th><th>Stage</th><th>Research</th></tr></thead>
+              <tbody>
+                {records.map((r, i) => (
+                  <tr class={r.hi ? "hi" : ""} style={`--i:${i}`}>
+                    <td><b>{r.f}</b><small>{r.d}</small></td>
+                    <td><span class={`fit ${r.fit === "Strong" ? "s" : r.fit === "Possible" ? "p" : "n"}`}>{r.fit}</span></td>
+                    <td>{r.st}</td>
+                    <td><span class="tw-link"><Fragment set:html={icons.doc} />Notes</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Operate: Andy decides, and the Loop learns. -->
+        <div class="tw-view v-dec">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>New clients</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>7 December</span></div>
+            <div class="tw-m">
+              <img class="agent" src={lara} alt="" />
+              <div><span class="tw-n">Lara</span><span class="tw-tm">9:00 am</span><p>This week: 11 new firms, 3 we already had. Two strong fits are in Pipeline with approaches drafted, ready for you.</p>
+                <div class="tw-links"><span class="tw-link"><span class="tw-si review"></span>Review this week's strong fits<span class="tw-st review">Review</span></span></div></div>
+            </div>
+            <div class="tw-m later">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">9:40 am</span><p>I'll call Halden &amp; Moore myself. Firms under 30 staff never have an ops lead, so <span class="tw-at">@Lara</span> can you leave them out of the Loop?</p></div>
+            </div>
+            <div class="tw-m later2">
+              <img class="agent" src={lara} alt="" />
+              <div><span class="tw-n">Lara</span><span class="tw-tm">9:43 am</span><p>Done: the profile now starts at 30 staff, and step 2 checks it from next week.</p>
+                <div class="tw-links"><span class="tw-link"><span class="lm"><Fragment set:html={icons.loop} /></span>New business</span></div></div>
+            </div>
+          </div>
+          <Fragment set:html={composer} />
+        </div>
+      </div>
+    </AppWindow>
+  </div>
+</StepDemo>
+
+<style>
+  /* Which view, tab and title are current at each beat. */
+  :global(.demo[data-step="0"]) .v-first, :global(.demo[data-step="1"]) .v-draft, :global(.demo[data-step="2"]) .v-steps,
+  :global(.demo[data-step="3"]) .v-loop, :global(.demo[data-step="4"]) .v-app, :global(.demo[data-step="5"]) .v-dec { opacity: 1; translate: 0 0; pointer-events: auto; }
+  :global(.demo[data-step="0"]) .tw-tab.chat, :global(.demo[data-step="2"]) .tw-tab.chat, :global(.demo[data-step="5"]) .tw-tab.chat,
+  :global(.demo[data-step="1"]) .tw-tab.docs, :global(.demo[data-step="3"]) .tw-tab.docs { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .t-docs, .t-app { display: none; }
+  :global(.demo[data-step="1"]) .t-docs, :global(.demo[data-step="3"]) .t-docs, :global(.demo[data-step="4"]) .t-app { display: inline; }
+  :global(.demo[data-step="1"]) .t-chat, :global(.demo[data-step="3"]) .t-chat, :global(.demo[data-step="4"]) .t-chat { display: none; }
+
+  .thread { justify-content: flex-end; }
+  .tw-m img.agent { border-radius: 9px; image-rendering: pixelated; }
+  @keyframes arrive { from { opacity: 0; translate: 0 10px; } }
+  :global(.demo[data-step="0"]) .v-first .arrive, :global(.demo[data-step="2"]) .v-steps .arrive { animation: arrive .5s 1.2s var(--ease-out) both; }
+
+  /* Refine: the draft with Andy's comment. */
+  .doc-body { flex: 1; display: grid; grid-template-columns: 1fr 260px; min-height: 0; }
+  .doc-body .tw-page { width: auto; margin: 0; padding: 30px 40px 30px 90px; }
+  .tw-page mark { background: color-mix(in srgb, #F5C542 30%, transparent); color: inherit; border-radius: 3px; }
+  .tw-page tr.add td { border-bottom: 0; }
+  :global(.demo[data-step="1"]) tr.add { animation: arrive .5s 2s var(--ease-out) both; }
+  .lns { display: grid; gap: 9px; margin-top: 10px; }
+  .ln { display: block; height: 7px; width: var(--w); border-radius: 4px; background: var(--muted); }
+  .comment { border-left: 1px solid var(--border); background: var(--chrome); padding: 120px 14px 14px; }
+  .cm { display: flex; gap: 8px; padding: 10px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--border); font-size: 12.5px; line-height: 1.45; }
+  :global(.demo[data-step="1"]) .cm { animation: arrive .5s .8s var(--ease-out) both; }
+  .cm img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; }
+  .cm b { font-weight: 600; margin-right: 6px; }
+  .cm span { font-size: 11px; color: var(--ink-4); }
+  .cm p { margin: 2px 0 0; color: var(--ink-2); }
+
+  /* Refine: what happens each time, and who or what does it. */
+  .each { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+  .each em { font-style: normal; color: var(--accent-soft-ink); }
+
+  /* Create a Loop. */
+  .loop-page { flex: 1; display: grid; grid-template-columns: auto 1fr; gap: 36px; align-content: start; padding: 34px 48px; }
+  .facts { margin: 4px 0 0; display: grid; grid-template-columns: 82px 1fr; gap: 14px 12px; font-size: 13px; }
+  .facts dt { color: var(--ink-3); padding-top: 6px; }
+  .facts dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .facts .tw-link { height: 28px; font-size: 12.5px; }
+
+  /* Operate: Pipeline, an app the studio built on NStack; the Loop's records land in it. */
+  .appic { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--accent-soft); }
+  .appic :global(svg) { width: 13px; height: 13px; color: var(--accent-soft-ink); }
+  .app-page { flex: 1; padding: 26px 40px; display: grid; align-content: start; gap: 14px; }
+  .app-bar { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-3); }
+  .app-bar b { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .app-bar .from { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+  .recs { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .recs th { text-align: left; font-weight: 600; color: var(--ink-3); padding: 8px 10px; border-bottom: 1px solid var(--border-strong); }
+  .recs td { padding: 10px; border-bottom: 1px solid var(--border); color: var(--ink-2); vertical-align: middle; }
+  .recs td b { display: block; font-weight: 600; color: var(--ink); }
+  .recs td small { font-size: 11.5px; color: var(--ink-3); }
+  .recs tr.hi td { background: var(--accent-soft); }
+  .recs tr.hi td:first-child { border-radius: 8px 0 0 8px; } .recs tr.hi td:last-child { border-radius: 0 8px 8px 0; }
+  .recs .tw-link { height: 26px; font-size: 12px; }
+  :global(.demo[data-step="4"]) .recs tbody tr { animation: arrive .45s var(--ease-out) both; animation-delay: calc(.5s + var(--i) * .35s); }
+  .fit { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 11.5px; font-weight: 500; }
+  .fit.s { background: color-mix(in srgb, #34D399 16%, transparent); color: #2FB585; }
+  .fit.p { background: color-mix(in srgb, #FB923C 16%, transparent); color: #EA8A3C; }
+  .fit.n { background: var(--muted); color: var(--ink-3); }
+  .lm { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: var(--accent-soft); }
+  .lm :global(svg) { width: 12px; height: 12px; color: var(--accent-soft-ink); }
+
+  /* Operate: the decision, and the change to the Loop. */
+  .later, .later2 { display: none; }
+  :global(.demo[data-step="5"]) .later, :global(.demo[data-step="5"]) .later2 { display: flex; animation: arrive .5s var(--ease-out) both; }
+  :global(.demo[data-step="5"]) .later2 { animation-delay: 1.6s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrive, .cm, .later, .later2, tr.add, .recs tbody tr { animation: none !important; }
+  }
+</style>
