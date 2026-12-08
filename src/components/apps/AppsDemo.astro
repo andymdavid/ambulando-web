@@ -1,0 +1,251 @@
+---
+// Custom apps, 02 How it works: Pete's studio builds its own CRM, Pipeline, with Rick in #new-business. Seven beats
+// over four steps: Define what you need (the conversation), Build the application (the record types Rick set up in
+// the workspace's catalogue, then Pipeline installed and open), Put it to work (Pete on the opportunities board
+// with Rick's research on a record; then Pete asking Rick in the thread, and Rick writing to the same record),
+// Adapt as you grow (Pete asks for a Source field and a report; then Pipeline v2 with it, every record kept).
+// Thread and tabs are the app's; the catalogue and Pipeline are drawn from NStack org data and the lab's installed
+// napplets (see the page's claims review).
+import StepDemo from "../product/StepDemo.astro";
+import AppWindow from "../twin/AppWindow.astro";
+import { icons } from "../twin/icons";
+
+const steps = [
+  { title: "Define what you need", text: "Discuss how you identify prospective clients, qualify opportunities, manage relationships and track business development activity." },
+  { title: "Build the application", text: "Work with your agent to establish the underlying data structure and create an interface for managing businesses, contacts, opportunities and interactions." },
+  { title: "Put it to work", text: "Use the application to manage relationships while your agents research prospective clients, update records and prepare relevant information." },
+  { title: "Adapt as you grow", text: "Refine the application as you discover new requirements. Introduce new information, change how opportunities are organised or develop a more useful reporting interface." },
+];
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const composer = `<div class="tw-composer"><span class="tw-ph">Reply</span><span class="tw-c-acts">${icons.image}${icons.clip}${icons.at}<span class="tw-send">${icons.send}</span></span></div>`;
+const types = [
+  { t: "Businesses", f: ["Name", "Sector", "Staff"], n: 41 },
+  { t: "Contacts", f: ["Name", "Role", "Business →"], n: 63 },
+  { t: "Opportunities", f: ["Business →", "Stage", "Value", "Next step"], n: 38 },
+  { t: "Interactions", f: ["Contact →", "Date", "Kind", "Notes"], n: 112 },
+];
+const board = [
+  { s: "Found", cards: [["Teague Engineering", "$18k"], ["Ashby Partners", "$24k"]] },
+  { s: "Qualified", cards: [["Halden & Moore", "$30k", "hi"], ["Linfield Tax", "$12k"]] },
+  { s: "Proposal", cards: [["Oakrow Legal", "$22k"]] },
+  { s: "Won", cards: [["Kestrel", "$60k"]] },
+];
+---
+<StepDemo n="02" id="apps-demo-title" steps={steps} beats={[4200, 4200, 4400, 4600, 4400, 4200, 4600]} rail={[0, 1, 1, 2, 2, 3, 3]} still={3}>
+  <b>Build software around your business.</b> Work with your agent to create an application that reflects how your business actually operates.
+  <p slot="more">Define the information you need to capture, how you want to work with it and what you want your agents to help you do.</p>
+
+  <div slot="app">
+    <AppWindow
+      title="Chat"
+      workspace={{ initials: "OS", name: "Other Stuff" }}
+      user={{ name: "Pete Winn", img: pete }}
+      activity={1}
+      solo={[{ name: "Rick", img: rick, agent: true }, { name: "Notes to self", icon: "note" }]}
+      scopes={[
+        { name: "Clients" },
+        { name: "Studio", open: true, channels: [{ name: "finance" }, { name: "new-business", sel: true }] },
+      ]}
+    >
+      <Fragment slot="title"><span class="t-chat">Chat</span><span class="t-cat">Catalogue</span><span class="t-app">Pipeline</span></Fragment>
+
+      <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb">Studio <i>/</i> <b># new-business</b></span><Fragment set:html={icons.refresh} /></div>
+      <div class="tw-tabs"><span>Deck</span><span class="tw-tab chat">Chat</span><span>Tasks</span><span>Docs</span><span>Files</span></div>
+
+      <div class="tw-views">
+        <!-- Define what you need. -->
+        <div class="tw-view v-def">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Our own CRM</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={pete} alt="" /><img class="agent" src={rick} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>2 November</span></div>
+            <div class="tw-m">
+              <img src={pete} alt="" />
+              <div><span class="tw-n">Pete</span><span class="tw-tm">10:00 am</span><p><span class="tw-at">@Rick</span> I want our own CRM. We track firms, the people we know there, open opportunities and every call or meeting. Most leads come from referrals and events. What would it need?</p></div>
+            </div>
+            <div class="tw-m arrive">
+              <img class="agent" src={rick} alt="" />
+              <div><span class="tw-n">Rick</span><span class="tw-tm">10:09 am</span><p>Four kinds of record: businesses, contacts, opportunities and interactions. Opportunities move from Found to Qualified, Proposal, then Won or Lost. I'll set up the records and a board for you to check before you install anything.</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.doc} />Pipeline: records and screens</span></div></div>
+            </div>
+          </div>
+          <Fragment set:html={composer} />
+        </div>
+
+        <!-- Build: the record types, in the workspace's catalogue. -->
+        <div class="tw-view v-cat">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Catalogue</b><span class="tw-sub">Workspace records</span>
+            <span class="tw-v-acts"><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="cat">
+            {types.map((t, i) => (
+              <div class="type" style={`--i:${i}`}>
+                <span class="tt"><b>{t.t}</b><small>Added by Rick</small></span>
+                <span class="fields">{t.f.map((f) => <i class={f.endsWith("→") ? "ref" : ""}>{f}</i>)}</span>
+              </div>
+            ))}
+            <div class="inst">
+              <span class="ic"><Fragment set:html={icons.apps} /></span>
+              <span class="it"><b>Pipeline · v1</b><small>Published by Rick · reads and writes these four record types, with each viewer's own access</small></span>
+              <span class="btn">Install</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Build, then put to work: Pipeline, installed and in use. -->
+        <div class="tw-view v-app">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><span class="appic"><Fragment set:html={icons.apps} /></span><b>Pipeline</b><span class="tw-sub ver"><em class="x">App · v1</em><em class="y">App · v2</em></span>
+            <span class="tw-v-acts"><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="app">
+            <div class="cols">
+              {board.map((c) => (
+                <div class="col">
+                  <span class="ch">{c.s}<small>{c.cards.length}</small></span>
+                  {c.cards.map(([f, v, hi]) => <span class={`card${hi ? " hi" : ""}`}><b>{f}</b><small>{v}<em class="src">{f === "Kestrel" ? "Referral" : f === "Halden & Moore" || f === "Oakrow Legal" ? "Event" : "Referral"}</em></small></span>)}
+                </div>
+              ))}
+            </div>
+            <aside class="detail">
+              <span class="dh"><b>Halden &amp; Moore</b><small>Qualified · $30k</small></span>
+              <span class="row"><small>Contact</small>Maya Halden, Operations</span>
+              <span class="row"><small>Next step</small>Call, Thursday</span>
+              <span class="row src-row"><small>Source</small>Event</span>
+              <span class="note"><img src={rick} alt="" /><span><b>Research · Rick</b>Hiring an ops lead; client reporting is still in spreadsheets.</span></span>
+              <span class="row"><small>Interactions</small>3 · last 28 Nov</span>
+            </aside>
+            <div class="report">
+              <span class="rh"><b>Won value by source</b><small>New in v2</small></span>
+              <span class="bar"><i style="--w:86%"></i><small>Referral</small><b>$96k</b></span>
+              <span class="bar"><i style="--w:44%"></i><small>Event</small><b>$48k</b></span>
+              <span class="bar"><i style="--w:12%"></i><small>Unknown</small><b>$12k</b></span>
+            </div>
+          </div>
+          <p class="foot"><Fragment set:html={icons.apps} /><span class="x">38 opportunities · reads the workspace records with your access</span><span class="y">38 opportunities, all kept · Source added in v2</span></p>
+        </div>
+
+        <!-- Put it to work, from the conversation; then adapt. -->
+        <div class="tw-view v-talk">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Our own CRM</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={pete} alt="" /><img class="agent" src={rick} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-m b4">
+              <img src={pete} alt="" />
+              <div><span class="tw-n">Pete</span><span class="tw-tm">2:00 pm</span><p><span class="tw-at">@Rick</span> I'm calling Oakrow on Thursday. Can you get me ready?</p></div>
+            </div>
+            <div class="tw-m b4 r">
+              <img class="agent" src={rick} alt="" />
+              <div><span class="tw-n">Rick</span><span class="tw-tm">2:11 pm</span><p>Added a research note to Oakrow's opportunity and logged Thursday's call as an interaction. Their new managing partner came from Kestrel's sector.</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.apps} />Oakrow Legal · Opportunity</span></div></div>
+            </div>
+            <div class="tw-day b6"><span>12 January</span></div>
+            <div class="tw-m b6">
+              <img src={pete} alt="" />
+              <div><span class="tw-n">Pete</span><span class="tw-tm">9:00 am</span><p>Where does our won work actually come from? Can Pipeline track the source of each opportunity and show it?</p></div>
+            </div>
+            <div class="tw-m b6 r">
+              <img class="agent" src={rick} alt="" />
+              <div><span class="tw-n">Rick</span><span class="tw-tm">9:14 am</span><p>I've added an optional Source field, so all 38 opportunities stay as they are, and filled it in where the interactions say. Pipeline v2 has a report by source; install it when you're ready.</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.apps} />Pipeline · v2<span class="inst">Install</span></span></div></div>
+            </div>
+          </div>
+          <Fragment set:html={composer} />
+        </div>
+      </div>
+    </AppWindow>
+  </div>
+</StepDemo>
+
+<style>
+  /* Which view, tab and title are current at each beat. */
+  :global(.demo[data-step="0"]) .v-def, :global(.demo[data-step="1"]) .v-cat, :global(.demo[data-step="2"]) .v-app, :global(.demo[data-step="3"]) .v-app,
+  :global(.demo[data-step="4"]) .v-talk, :global(.demo[data-step="5"]) .v-talk, :global(.demo[data-step="6"]) .v-app { opacity: 1; translate: 0 0; pointer-events: auto; }
+  :global(.demo[data-step="0"]) .tw-tab.chat, :global(.demo[data-step="4"]) .tw-tab.chat, :global(.demo[data-step="5"]) .tw-tab.chat { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .t-cat, .t-app { display: none; }
+  :global(.demo[data-step="1"]) .t-cat { display: inline; }
+  :global(.demo[data-step="2"]) .t-app, :global(.demo[data-step="3"]) .t-app, :global(.demo[data-step="6"]) .t-app { display: inline; }
+  :global(.demo[data-step="1"]) .t-chat, :global(.demo[data-step="2"]) .t-chat, :global(.demo[data-step="3"]) .t-chat, :global(.demo[data-step="6"]) .t-chat { display: none; }
+
+  .thread { justify-content: flex-end; }
+  .tw-m img.agent { border-radius: 9px; image-rendering: pixelated; }
+  @keyframes arrive { from { opacity: 0; translate: 0 10px; } }
+  :global(.demo[data-step="0"]) .v-def .arrive { animation: arrive .5s 1.4s var(--ease-out) both; }
+  .tw-link .inst { margin-left: 6px; padding: 2px 8px; border-radius: 6px; background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 600; }
+  .appic { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--accent-soft); }
+  .appic :global(svg) { width: 13px; height: 13px; color: var(--accent-soft-ink); }
+
+  /* The catalogue: four record types, their fields (→ marks a link to another type), then Pipeline to install. */
+  .cat { flex: 1; min-height: 0; padding: 26px 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 14px; }
+  .type { display: grid; gap: 10px; padding: 14px 16px; border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px var(--border); }
+  :global(.demo[data-step="1"]) .type { animation: arrive .45s var(--ease-out) both; animation-delay: calc(.4s + var(--i) * .3s); }
+  .tt { display: flex; align-items: baseline; justify-content: space-between; }
+  .tt b { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .tt small { font-size: 11.5px; color: var(--ink-3); }
+  .fields { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fields i { padding: 3px 8px; border-radius: 6px; background: var(--muted); font-style: normal; font-size: 12px; color: var(--ink-2); }
+  .fields i.ref { background: var(--accent-soft); color: var(--accent-soft-ink); }
+  .inst { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 14px 16px; border-radius: 10px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); background: var(--accent-soft); }
+  :global(.demo[data-step="1"]) .inst { animation: arrive .5s 2s var(--ease-out) both; }
+  .inst .ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--page); }
+  .inst .ic :global(svg) { width: 16px; height: 16px; color: var(--accent); }
+  .inst .it { flex: 1; display: grid; gap: 2px; font-size: 13px; color: var(--ink); }
+  .inst .it small { font-size: 12px; color: var(--ink-3); }
+  .inst .btn { padding: 6px 14px; border-radius: 7px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; }
+
+  /* Pipeline: the opportunities board, Halden & Moore's record open, and (v2) the report by source. */
+  .app { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 270px; grid-template-rows: auto 1fr; }
+  .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 20px 22px; align-content: start; }
+  .col { display: grid; align-content: start; gap: 8px; }
+  .ch { display: flex; justify-content: space-between; padding: 0 2px 4px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+  .ch small { color: var(--ink-4); font-weight: 500; }
+  .card { display: grid; gap: 3px; padding: 10px 11px; border-radius: 9px; background: var(--card); box-shadow: 0 0 0 1px var(--border); font-size: 12.5px; }
+  .card b { font-weight: 600; color: var(--ink); }
+  .card small { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-3); }
+  .card.hi { box-shadow: 0 0 0 1.5px var(--accent); }
+  .src { font-style: normal; display: none; }
+  :global(.demo[data-step="6"]) .src { display: inline; color: var(--accent-soft-ink); }
+  .detail { grid-row: 1 / 3; grid-column: 2; border-left: 1px solid var(--border); background: var(--chrome); padding: 20px 18px; display: grid; align-content: start; gap: 12px; font-size: 12.5px; color: var(--ink); }
+  .dh { display: grid; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .dh b { font-size: 15px; font-weight: 600; }
+  .dh small, .row small { font-size: 11.5px; color: var(--ink-3); }
+  .row { display: grid; gap: 2px; }
+  .src-row { display: none; }
+  :global(.demo[data-step="6"]) .src-row { display: grid; }
+  .note { display: flex; gap: 8px; padding: 10px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--border); line-height: 1.45; color: var(--ink-2); }
+  .note img { width: 20px; height: 20px; border-radius: 5px; image-rendering: pixelated; flex: none; }
+  .note b { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink); }
+  :global(.demo[data-step="3"]) .note { animation: lit 2.4s 1s var(--ease-out) both; }
+  @keyframes lit { 0% { opacity: 0; translate: 0 8px; box-shadow: 0 0 0 1px var(--accent); } 30% { opacity: 1; translate: 0 0; box-shadow: 0 0 0 1px var(--accent); } 100% { box-shadow: 0 0 0 1px var(--border); } }
+  .report { display: none; margin: 0 22px; padding: 14px 16px; border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); align-content: start; gap: 10px; align-self: start; }
+  :global(.demo[data-step="6"]) .report { display: grid; animation: arrive .5s .6s var(--ease-out) both; }
+  .rh { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; }
+  .rh b { font-weight: 600; color: var(--ink); }
+  .rh small { font-size: 11.5px; color: var(--accent-soft-ink); }
+  .bar { display: grid; grid-template-columns: 80px 1fr 50px; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-3); }
+  .bar small { order: -1; }
+  .bar i { height: 8px; width: var(--w); border-radius: 4px; background: var(--accent); }
+  .bar b { font-weight: 600; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+  .ver, .foot { display: inline-grid; } .ver em { grid-area: 1 / 1; font-style: normal; }
+  .ver .y, .foot .y { display: none; }
+  :global(.demo[data-step="6"]) .ver .x, :global(.demo[data-step="6"]) .foot .x { display: none; }
+  :global(.demo[data-step="6"]) .ver .y, :global(.demo[data-step="6"]) .foot .y { display: inline; }
+  .foot { flex: none; display: flex; align-items: center; gap: 7px; margin: 0; padding: 10px 22px; border-top: 1px solid var(--border); font-size: 12px; color: var(--ink-3); }
+  .foot :global(svg) { width: 13px; height: 13px; }
+
+  /* The thread: the call prep (beat 4), then the request for v2 (beat 5). */
+  .b4, .b6 { display: none; }
+  :global(.demo[data-step="4"]) .b4, :global(.demo[data-step="5"]) .b6 { display: flex; }
+  :global(.demo[data-step="4"]) .b4:not(.r), :global(.demo[data-step="5"]) .b6:not(.r) { animation: arrive .45s var(--ease-out) both; }
+  :global(.demo[data-step="4"]) .b4.r, :global(.demo[data-step="5"]) .b6.r { animation: arrive .45s 1.4s var(--ease-out) both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrive, .type, .inst, .note, .report, .b4, .b6 { animation: none !important; }
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+// Connect software and automation: the New business Loop (the Loops page's card) adding the week's qualified firms
+// to the same opportunity records Pipeline shows (one example row, so the card fits at 1024). Conceptual: Loops aren't in the lab app or NStack yet.
+import LoopCard from "../loops/LoopCard.astro";
+import { icons } from "../twin/icons";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+---
+<div class="wrap">
+  <LoopCard name="New business" meta="Each week" width={300} compact steps={[
+    { kind: "code", label: "Collect new firms, remove duplicates" },
+    { kind: "agent", label: "Research and qualify", img: rick },
+    { kind: "person", label: "Decide who to pursue", img: pete },
+  ]} />
+  <span class="arrow" aria-hidden="true"></span>
+  <div class="card">
+    <span class="hd"><span class="ic"><Fragment set:html={icons.apps} /></span><b>Opportunities</b><em>Pipeline</em></span>
+    <span class="r new"><b>Brackley Surveyors</b><small>Found · from New business</small></span>
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(300px, calc(100% - 32px)); display: grid; justify-items: center; gap: 6px; font-size: 12px; }
+  .wrap > :global(.loop) { width: 100% !important; }
+  .arrow { width: 1.5px; height: 18px; background: linear-gradient(color-mix(in srgb, var(--accent) 60%, transparent), color-mix(in srgb, var(--accent) 60%, transparent)) top / 100% calc(100% - 5.5px) no-repeat; position: relative; }
+  /* The line stops at the arrowhead's base so no stroke shows beside the tip (as on Loops). */
+  .arrow::after { content: ""; position: absolute; left: -3.25px; bottom: 0; border-style: solid; border-width: 6px 4px 0 4px; border-color: color-mix(in srgb, var(--accent) 85%, transparent) transparent transparent transparent; }
+  .card { width: 100%; box-sizing: border-box; padding: 12px 14px 6px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; }
+  .hd { display: flex; align-items: center; gap: 8px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+  .hd b { font-weight: 600; color: var(--ink); }
+  .hd em { margin-left: auto; font-style: normal; font-size: 11.5px; color: var(--ink-3); }
+  .ic { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 12px; height: 12px; color: var(--accent-soft-ink); }
+  .r { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .r:last-child { border-bottom: 0; }
+  .r b { font-weight: 500; color: var(--ink); }
+  .r small { font-size: 11px; color: var(--accent-soft-ink); }
+</style>

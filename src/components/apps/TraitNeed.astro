@@ -1,0 +1,34 @@
+---
+// Build what you actually need: one requirement in Pete's words, and the view of Pipeline built for exactly that,
+// the opportunities nobody has touched in two weeks.
+import { icons } from "../twin/icons";
+const pete = "/people/pete-profile-128.webp";
+const rows = [["Linfield Tax", "19 days"], ["Teague Engineering", "16 days"], ["Ashby Partners", "15 days"]];
+---
+<div class="wrap">
+  <div class="need"><img src={pete} alt="" /><span>"Show me the opportunities nobody's touched in two weeks."</span></div>
+  <span class="arrow" aria-hidden="true"></span>
+  <div class="card">
+    <span class="hd"><span class="ic"><Fragment set:html={icons.apps} /></span><b>Going cold</b><em>Pipeline</em></span>
+    {rows.map(([f, d]) => <span class="r"><b>{f}</b><small>{d}</small></span>)}
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(300px, calc(100% - 32px)); display: grid; justify-items: center; gap: 6px; font-size: 12px; }
+  .need { display: flex; align-items: center; gap: 9px; width: 100%; box-sizing: border-box; padding: 9px 12px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border); color: var(--ink-2); line-height: 1.4; }
+  .need img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; }
+  .arrow { width: 1.5px; height: 18px; background: linear-gradient(color-mix(in srgb, var(--accent) 60%, transparent), color-mix(in srgb, var(--accent) 60%, transparent)) top / 100% calc(100% - 5.5px) no-repeat; position: relative; }
+  /* The line stops at the arrowhead's base so no stroke shows beside the tip (as on Loops). */
+  .arrow::after { content: ""; position: absolute; left: -3.25px; bottom: 0; border-style: solid; border-width: 6px 4px 0 4px; border-color: color-mix(in srgb, var(--accent) 85%, transparent) transparent transparent transparent; }
+  .card { width: 100%; box-sizing: border-box; padding: 12px 14px 6px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; }
+  .hd { display: flex; align-items: center; gap: 8px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+  .hd b { font-weight: 600; color: var(--ink); }
+  .hd em { margin-left: auto; font-style: normal; font-size: 11.5px; color: var(--ink-3); }
+  .ic { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 12px; height: 12px; color: var(--accent-soft-ink); }
+  .r { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .r:last-child { border-bottom: 0; }
+  .r b { font-weight: 500; color: var(--ink); }
+  .r small { font-size: 11.5px; color: var(--urgent); }
+</style>
