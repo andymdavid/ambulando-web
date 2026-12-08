@@ -42,7 +42,7 @@ of `src/pages/product/agent-management.astro`. Each page brief arrives with copy
    later sections renumber. Arts stand on `product/Plate` (a tilted dot-grid plate that scales itself to its
    panel); lay content out in plate coordinates.
 4. **Related**: `product/Related` with `n="04"`, a header line, and four square cards:
-   `items={relatedCards([...paths])}`. Descriptions live once, in `src/data/related.ts` (60–75 characters each),
+   `items={relatedCards([...paths])}`. Descriptions live once, in `src/data/related.ts` (title + description 75–86 characters),
    so a page reads the same wherever it's linked from; a brief's Related copy updates that file, not the page.
 5. **Closing CTA**: `Start`.
 

@@ -8,10 +8,10 @@ interface Props { mode: "hosted" | "self" }
 const { mode } = Astro.props;
 const pete = "/people/pete-profile-128.webp";
 const self = mode === "self";
-// Row at y 100: Pete x 60, Ambulando x 100–220, knowledge x 260–440 (y 66–134). Strip x 260–440, y 160–206.
+// Row at y 100: Pete x 56, Ambulando x 92–202, knowledge x 232–440 (y 58–142). Strip x 232–440, y 166–216.
 ---
 <Plate w={480} h={260}>
-  <svg class="lines" viewBox="0 0 480 260" fill="none"><path d="M74 100 H100" /><path d="M220 100 H260" /><path class="op" d="M350 134 V160" /></svg>
+  <svg class="lines" viewBox="0 0 480 260" fill="none"><path d="M70 100 H92" /><path d="M202 100 H232" /><path class="op" d="M336 142 V166" /></svg>
   <span class="me"><img src={pete} alt="" /><small>Pete</small></span>
   <span class="amb"><Fragment set:html={icons.chat} />Ambulando</span>
   <div class="know">
@@ -28,17 +28,17 @@ const self = mode === "self";
   .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
   .lines path { stroke: var(--ink-4); stroke-width: 1.5; }
   .lines .op { stroke-dasharray: 3 4; }
-  .me { position: absolute; left: 60px; top: 100px; transform: translate(-50%, -50%) translateZ(14px); display: grid; justify-items: center; }
+  .me { position: absolute; left: 56px; top: 100px; transform: translate(-50%, -50%) translateZ(14px); display: grid; justify-items: center; }
   .me img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
   .me small { position: absolute; top: 32px; font-size: 11px; font-weight: 500; color: var(--ink-2); }
-  .amb { position: absolute; left: 100px; top: 76px; width: 120px; height: 48px; transform: translateZ(14px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 11.5px; font-weight: 600; color: var(--ink); }
+  .amb { position: absolute; left: 92px; top: 76px; width: 110px; height: 48px; transform: translateZ(14px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 11.5px; font-weight: 600; color: var(--ink); }
   .amb :global(svg) { width: 13px; height: 13px; color: var(--accent); }
-  .know { position: absolute; left: 260px; top: 66px; width: 180px; height: 68px; transform: translateZ(14px); box-sizing: border-box; padding: 10px 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); display: grid; gap: 7px; }
+  .know { position: absolute; left: 232px; top: 58px; width: 208px; height: 84px; transform: translateZ(14px); box-sizing: border-box; padding: 10px 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); display: grid; align-content: center; gap: 8px; }
   .hd { display: grid; gap: 2px; font-size: 11.5px; font-weight: 600; color: var(--ink); }
   .hd em { font-style: normal; font-weight: 400; font-size: 10px; color: var(--accent-soft-ink); }
   .chips { display: flex; gap: 4px; }
   .chips i { padding: 2px 7px; border-radius: 5px; background: var(--muted); font-style: normal; font-size: 10px; color: var(--ink-2); }
-  .strip { position: absolute; left: 260px; top: 160px; width: 180px; height: 46px; transform: translateZ(10px); box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1.3px dashed var(--ink-4); display: grid; align-content: center; gap: 3px; }
+  .strip { position: absolute; left: 232px; top: 166px; width: 208px; height: 50px; transform: translateZ(10px); box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1.3px dashed var(--ink-4); display: grid; align-content: center; gap: 3px; }
   .strip.self { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
   .k { font: 500 9.5px/1 var(--font-mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
   .v { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; color: var(--ink); }
