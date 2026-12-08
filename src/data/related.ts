@@ -14,6 +14,7 @@ const cards: Record<string, { title: string; text: string }> = {
   "/product/malleable-software": { title: "Malleable software", text: "Create software and interfaces that adapt to the way you work." },
   "/product/artifacts": { title: "Artifacts", text: "Develop documents, whiteboards and other working surfaces with your agents." },
   "/product/custom-apps": { title: "Custom apps", text: "Build software around the processes and information your work depends on." },
+  "/product/integrations": { title: "Integrations", text: "Work with different agents, models, tools and outside services." },
   "/product/skills": { title: "Skills", text: "Extend what your agents can do and shape how they approach your work." },
   "/infrastructure": { title: "Infrastructure", text: "Explore the NStack foundation behind your apps, agents and data." },
   "/infrastructure/privacy": { title: "Privacy", text: "Understand how your information is stored, accessed and processed with AI." },

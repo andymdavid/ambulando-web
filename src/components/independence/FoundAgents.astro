@@ -1,0 +1,37 @@
+---
+// Agents: a new agent, with its own face and key, joining Andy's workspace. It's given one area (#kestrel); the
+// others (#finance, Lara's Solo chat with Andy) stay out of reach. It doesn't borrow Lara's identity or Andy's access.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+import { pixelFace } from "../infra/pixelFaces";
+const face = pixelFace(3);
+// New agent x 40–160, y 70–190. Areas x 230–440: 210 wide, 44 tall, at y 62 / 118 / 174.
+const areas = [{ t: "# kestrel", s: "Given access", on: true, y: 62 }, { t: "# finance", s: "No access", y: 118 }, { t: "Andy · Lara", s: "Private", y: 174 }];
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none"><path class="on" d="M160 130 C 195 130, 195 84, 230 84" /></svg>
+  <div class="agent">
+    <span class="pf" set:html={face} />
+    <b>New agent</b>
+    <span class="key"><Fragment set:html={icons.key} />Its own key</span>
+  </div>
+  {areas.map((a) => <span class={`area${a.on ? " on" : ""}`} style={`top:${a.y}px`}><b>{a.t}</b><small>{a.s}</small></span>)}
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .on { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 6; animation: flow 1.1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -11; } }
+  .agent { position: absolute; left: 40px; top: 70px; width: 120px; height: 120px; transform: translateZ(14px); box-sizing: border-box; padding: 12px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); display: grid; justify-items: center; align-content: center; gap: 7px; color: var(--ink); }
+  .pf { width: 34px; height: 34px; border-radius: 8px; overflow: hidden; display: block; }
+  .pf :global(svg) { width: 34px; height: 34px; display: block; }
+  .agent b { font-size: 12px; font-weight: 600; }
+  .key { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--accent-soft-ink); }
+  .key :global(svg) { width: 11px; height: 11px; }
+  .area { position: absolute; left: 230px; width: 210px; height: 44px; transform: translateZ(14px); box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1.3px dashed var(--ink-4); background: color-mix(in srgb, var(--raised) 50%, transparent); display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--ink-3); }
+  .area b { font-weight: 600; }
+  .area small { font-size: 10.5px; }
+  .area.on { border-style: solid; border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: var(--raised); color: var(--ink); }
+  .area.on small { color: var(--accent-soft-ink); }
+  @media (prefers-reduced-motion: reduce) { .on { animation: none; } }
+</style>

@@ -1,0 +1,112 @@
+---
+// Independence, 02 The principle: the regular How it works layout (StepDemo rail) with an illustration in place of
+// the app. Before and after, in three steps: Lara works from Andy's records in NStack; Andy adds a new agent (its own
+// key, given access to #kestrel only); the new agent works from the same records and Pipeline, which haven't moved.
+// Each agent keeps its own memory: Lara's stays with her and isn't copied across.
+import StepDemo from "../product/StepDemo.astro";
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+import claude from "../../assets/models/claude.svg?raw";
+import gemini from "../../assets/models/gemini.svg?raw";
+import { pixelFace } from "../infra/pixelFaces";
+const lara = "/people/lara-agent-128.png";
+const andy = "/people/andy-profile-128.webp";
+const newFace = pixelFace(3);
+const steps = [
+  { title: "Before", text: "Lara works with the project history, research, documents and records Andy has built up in NStack." },
+  { title: "Bring in another agent", text: "Andy adds a different agent with its own identity, and gives it access to the Kestrel project only." },
+  { title: "After", text: "The new agent works from the same records and apps, within its permissions. Nothing had to be rebuilt; Lara's own memory stays with Lara." },
+];
+// Plate 660 × 520, 30px margins. Agents x 50–290 and 370–610, y 40–190. Foundation x 30–630, y 250–490:
+// four cards 132 wide, 12 apart, from x 54 (y 300–380), Pipeline row x 54–606 (y 400–460).
+const items = [
+  { i: "people", t: "Kestrel history", s: "# kestrel" },
+  { i: "search", t: "Research", s: "# kestrel" },
+  { i: "doc", t: "Proposal", s: "# kestrel" },
+  { i: "apps", t: "Records", s: "Opportunities, invoices" },
+] as const;
+---
+<StepDemo n="02" id="swap-title" steps={steps} beats={[4800, 5000, 5400]} rail={[0, 1, 2]} still={2}>
+  <b>New models shouldn't mean rebuilding your context.</b> As you work with AI, you accumulate research, documents, decisions and knowledge.
+  <p slot="more">By keeping that information separate from individual agents and models, you can make it available to other agents you choose to work with.</p>
+
+  <div slot="app" class="stage">
+    <Plate w={660} h={520}>
+      <svg class="lines" viewBox="0 0 660 520" fill="none">
+        <path class="ln l-lara" d="M170 190 V250" />
+        <path class="ln l-new" d="M490 190 V250" />
+      </svg>
+
+      <div class="ag a-lara">
+        <span class="hd"><img class="a" src={lara} alt="" /><b>Lara</b><span class="m"><span class="mk" set:html={claude} />Claude</span></span>
+        <span class="mem">Lara's own memory<small>Stays with Lara</small></span>
+        <span class="act">Reading Kestrel history</span>
+      </div>
+
+      <div class="ag a-new">
+        <span class="hd"><span class="pf" set:html={newFace} /><b>New agent</b><span class="m"><span class="mk" set:html={gemini} />Gemini</span></span>
+        <span class="grant"><img class="p" src={andy} alt="" />Andy gave it access to # kestrel</span>
+        <span class="mem">Its own memory<small>Starts empty</small></span>
+        <span class="act">Reading Kestrel history and Records</span>
+      </div>
+
+      <div class="found">
+        <span class="ft"><Fragment set:html={icons.folder} />Andy's workspace<em>NStack · unchanged</em></span>
+        <span class="items">{items.map((it) => <span class="it"><Fragment set:html={icons[it.i]} /><b>{it.t}</b><small>{it.s}</small></span>)}</span>
+        <span class="app"><span class="ic"><Fragment set:html={icons.apps} /></span><b>Pipeline</b><small>App on the same records · still running</small></span>
+      </div>
+    </Plate>
+  </div>
+</StepDemo>
+
+<style>
+  .stage { position: relative; height: clamp(260px, 46vw, 620px); }
+  @media (max-width: 1100px) { .stage { margin-top: clamp(16px, 4vw, 40px); } }
+
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .ln { stroke: var(--border-strong); stroke-width: 1.5; transition: stroke .5s, opacity .5s; }
+  .l-new { opacity: 0; }
+  :global(.demo:is([data-step="1"], [data-step="2"])) .l-new { opacity: 1; }
+  @keyframes flow { to { stroke-dashoffset: 11; } }
+  :global(.demo[data-step="0"]) .l-lara, :global(.demo[data-step="2"]) .l-new { stroke: var(--accent); stroke-dasharray: 5 6; animation: flow 1.1s linear infinite; }
+
+  .ag { position: absolute; top: 40px; width: 240px; height: 150px; transform: translateZ(14px); box-sizing: border-box; padding: 14px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; align-content: start; gap: 9px; font-size: 12px; color: var(--ink); transition: box-shadow .5s, opacity .5s, translate .5s; }
+  .a-lara { left: 50px; } .a-new { left: 370px; }
+  .hd { display: flex; align-items: center; gap: 8px; }
+  .hd b { font-weight: 600; font-size: 13px; }
+  img.a, .pf { width: 24px; height: 24px; flex: none; border-radius: 6px; }
+  img.a { image-rendering: pixelated; }
+  .pf { overflow: hidden; display: block; } .pf :global(svg) { width: 24px; height: 24px; display: block; }
+  img.p { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
+  .m { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); font-size: 11px; font-weight: 600; color: var(--accent-soft-ink); }
+  .mk { line-height: 0; color: var(--ink); } .mk :global(svg) { width: 12px; height: 12px; }
+  .mem { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 9px; border-radius: 7px; box-shadow: inset 0 0 0 1px var(--border); font-size: 11px; color: var(--ink-2); }
+  .mem small { font-size: 10px; color: var(--ink-3); }
+  .grant { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--accent-soft-ink); }
+  .act { font-size: 11px; color: var(--accent-soft-ink); opacity: 0; transition: opacity .4s; }
+
+  /* Step by step: Lara at work; the new agent arrives with access; then works. */
+  .a-new { opacity: 0; translate: 0 -10px; }
+  :global(.demo:is([data-step="1"], [data-step="2"])) .a-new { opacity: 1; translate: 0 0; }
+  :global(.demo[data-step="0"]) .a-lara, :global(.demo[data-step="1"]) .a-new, :global(.demo[data-step="2"]) .a-new { box-shadow: 0 0 0 1.5px var(--accent), 0 0 30px -8px color-mix(in srgb, var(--accent) 55%, transparent); }
+  :global(.demo[data-step="0"]) .a-lara .act, :global(.demo[data-step="2"]) .a-new .act { opacity: 1; transition-delay: .8s; }
+  .a-new .act { display: none; } :global(.demo[data-step="2"]) .a-new .act { display: block; }
+  :global(.demo[data-step="2"]) .a-new .grant { display: none; }
+
+  .found { position: absolute; left: 30px; top: 250px; width: 600px; height: 240px; transform: translateZ(8px); box-sizing: border-box; padding: 16px 24px; border-radius: 14px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 30px -10px color-mix(in srgb, var(--accent) 55%, transparent); display: grid; align-content: start; gap: 14px; }
+  .ft { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .ft :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .ft em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11px; color: var(--accent-soft-ink); }
+  .items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .it { display: grid; gap: 4px; padding: 10px 11px; border-radius: 9px; background: var(--card); box-shadow: 0 0 0 1px var(--border); transition: box-shadow .5s; }
+  .it :global(svg) { width: 13px; height: 13px; color: var(--accent); }
+  .it b { font-size: 11.5px; font-weight: 600; color: var(--ink); }
+  .it small { font-size: 10px; color: var(--ink-3); }
+  :global(.demo[data-step="0"]) .it:nth-child(1), :global(.demo[data-step="2"]) .it:is(:nth-child(1), :nth-child(4)) { box-shadow: 0 0 0 1.5px var(--accent); }
+  .app { display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--border); font-size: 12px; color: var(--ink); }
+  .app b { font-weight: 600; } .app small { font-size: 11px; color: var(--ink-3); }
+  .ic { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 12px; height: 12px; color: var(--accent-soft-ink); }
+
+  @media (prefers-reduced-motion: reduce) { .ln { animation: none !important; } .ag, .act { transition: none; } }
+</style>
