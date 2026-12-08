@@ -7,9 +7,11 @@
 const lara = "/people/lara-agent-128.png";
 const rick = "/people/rick-agent-128.png";
 import { pixelFace } from "./pixelFaces";
-// Eight agents in two rows along the plate's visible front edge (the plate above hides the back): Rick and Lara in
-// the front row among six made-up faces in the same pixel style.
-const crowd: ({ img: string } | { svg: string })[] = [{ svg: pixelFace(0) }, { svg: pixelFace(1) }, { svg: pixelFace(2) }, { svg: pixelFace(3) }, { img: rick }, { img: lara }, { svg: pixelFace(4) }, { svg: pixelFace(5) }];
+// Nine agents across the plate, three by three, the back rows free to disappear under the plate above. Rick and
+// Lara sit at the front left, where they always show; the rest are made-up faces in the same pixel style. The
+// right and bottom stay clear for the plate's name.
+const crowd: ({ img: string } | { svg: string })[] = [0, 1, 2, 3, 4, 5, 6].map((n) => ({ svg: pixelFace(n) }));
+crowd.splice(6, 0, { img: rick }, { img: lara });
 const parts = ["Identity", "Records", "Files", "Access"];
 ---
 <div class="scene" aria-hidden="true">
@@ -63,7 +65,8 @@ const parts = ["Identity", "Records", "Files", "Access"];
   .apps i { display: grid; place-items: center; border-radius: 8px; background: color-mix(in srgb, var(--ink) 8%, transparent); font-style: normal; font-size: 1em; color: var(--ink-2); }
   .apps .w { grid-column: 1 / -1; }
   /* A grid of agents, each its own identity. */
-  .agents { position: absolute; inset: 34% 26% 12% 8%; display: grid; grid-template-columns: repeat(4, 1fr); align-content: end; gap: 7%; }
+  .agents { position: absolute; inset: 8% 32% 24% 8%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 6%; }
+  .agents > * { width: auto !important; height: 100%; aspect-ratio: 1; justify-self: center; }
   .agents img, .agents .pf { width: 100%; aspect-ratio: 1; border-radius: 22%; overflow: hidden; display: block; }
   .agents img { image-rendering: pixelated; object-fit: cover; }
   .agents .pf :global(svg) { width: 100%; height: 100%; display: block; }
