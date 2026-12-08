@@ -1,0 +1,265 @@
+---
+// Artifacts, 02 How it works: Andy explores a new service, a monthly retainer for firms that finish a pilot, with
+// Lara in #retainer. Six beats over four steps: Explore the idea (the conversation), Map it out (the Retainer offer
+// canvas: the conversation live beside a whiteboard Lara draws, then Andy narrows it), Test the assumptions (the
+// same canvas, the conversation beside an HTML model whose sliders Andy moves), Bring it together (the strategy
+// doc in #retainer's Docs, linking the canvas, board and model). Canvases with live conversation, whiteboard and
+// HTML naplets, docs with record links and comments are the app's (lab parity matrix, Dec 2026).
+import StepDemo from "../product/StepDemo.astro";
+import AppWindow from "../twin/AppWindow.astro";
+import { icons } from "../twin/icons";
+
+const steps = [
+  { title: "Explore the idea", text: "Discuss the proposed offering, potential customers, market opportunity and questions that need to be resolved." },
+  { title: "Map it out", text: "Create a whiteboard to explore potential customer segments, positioning and different approaches to delivering the service." },
+  { title: "Test the assumptions", text: "Create a financial model to explore different pricing, cost and revenue scenarios." },
+  { title: "Bring it together", text: "Develop a working strategy document incorporating the research, financial assumptions and decisions made throughout the process." },
+];
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+const composer = `<div class="tw-composer"><span class="tw-ph">Reply</span><span class="tw-c-acts">${icons.image}${icons.clip}${icons.at}<span class="tw-send">${icons.send}</span></span></div>`;
+---
+<StepDemo n="02" id="art-demo-title" steps={steps} beats={[4200, 4400, 4400, 4600, 4600, 4600]} rail={[0, 1, 1, 2, 2, 3]} still={3}>
+  <b>Give your ideas somewhere to develop.</b> Start with a conversation and bring different working surfaces into the discussion as you need them.
+  <p slot="more">Explore a problem visually, work through the numbers or develop a document while continuing the conversation with your agent.</p>
+
+  <div slot="app">
+    <AppWindow
+      title="Chat"
+      workspace={{ initials: "OS", name: "Other Stuff" }}
+      user={{ name: "Andy David", img: andy }}
+      activity={1}
+      solo={[{ name: "Lara", img: lara, agent: true }, { name: "Notes to self", icon: "note" }]}
+      scopes={[
+        { name: "Clients" },
+        { name: "Studio", open: true, channels: [{ name: "general" }, { name: "retainer", sel: true }] },
+      ]}
+    >
+      <Fragment slot="title"><span class="t-chat">Chat</span><span class="t-canvas">Canvas</span><span class="t-docs">Docs</span></Fragment>
+
+      <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb">Studio <i>/</i> <b># retainer</b></span><Fragment set:html={icons.refresh} /></div>
+      <div class="tw-tabs"><span>Deck</span><span class="tw-tab chat">Chat</span><span>Tasks</span><span class="tw-tab docs">Docs</span><span>Files</span></div>
+
+      <div class="tw-views">
+        <!-- Explore the idea: the conversation. -->
+        <div class="tw-view v-chat">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Retainer offer</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>1 December</span></div>
+            <div class="tw-m">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">10:00 am</span><p><span class="tw-at">@Lara</span> I'm thinking about a monthly retainer for firms that finish a pilot with us. Who would buy it, and what do we need to work out first?</p></div>
+            </div>
+            <div class="tw-m arrive">
+              <img class="agent" src={lara} alt="" />
+              <div><span class="tw-n">Lara</span><span class="tw-tm">10:06 am</span><p>Kestrel and Fernhill both asked what happens after their pilots, so there's demand. Three questions to settle: who it's for, what's included, and whether the price covers the hours.</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.board} />Retainer offer · Canvas</span></div></div>
+            </div>
+          </div>
+          <Fragment set:html={composer} />
+        </div>
+
+        <!-- Map it out, then test the assumptions: one canvas, the conversation live beside a whiteboard, then a model. -->
+        <div class="tw-view v-canvas">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Retainer offer</b><span class="tw-sub">Canvas</span>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-board">
+            <div class="tw-nap conv">
+              <span class="tw-nap-t"><Fragment set:html={icons.chat} />Retainer offer<small>Conversation</small></span>
+              <div class="msgs">
+                <div class="m b1"><img src={andy} alt="" /><p><b>Andy</b>Can you map out who it's for and how we'd deliver it?</p></div>
+                <div class="m b1 r"><img class="agent" src={lara} alt="" /><p><b>Lara</b>On the board: three groups, three ways to deliver.</p></div>
+                <div class="m b2"><img src={andy} alt="" /><p><b>Andy</b>Leave agencies out; they'd build it themselves. Pilot firms first.</p></div>
+                <div class="m b2 r"><img class="agent" src={lara} alt="" /><p><b>Lara</b>Done: pilot firms, on a fixed monthly fee.</p></div>
+                <div class="m b3"><img src={andy} alt="" /><p><b>Andy</b>What does a fixed monthly fee look like in numbers?</p></div>
+                <div class="m b3 r"><img class="agent" src={lara} alt="" /><p><b>Lara</b>The model's beside the board. $4,000 a month for six clients is a 38% margin.</p></div>
+                <div class="m b4"><img src={andy} alt="" /><p><b>Andy</b>At $5,000 we'd need a cap on hours. Try 16.</p></div>
+                <div class="m b4 r"><img class="agent" src={lara} alt="" /><p><b>Lara</b>At 16 hours it's 60%. I've added the cap as an input.</p></div>
+              </div>
+              <div class="mini-comp">Reply<span class="tw-send"><Fragment set:html={icons.send} /></span></div>
+            </div>
+
+            <!-- The whiteboard: an Excalidraw board Lara draws; Andy's call narrows it. -->
+            <div class="tw-nap wb">
+              <span class="tw-nap-t"><Fragment set:html={icons.board} />Who it's for<small>Whiteboard · Lara</small></span>
+              <div class="draw">
+                <span class="frame f1"><em>Who</em></span>
+                <span class="frame f2"><em>How we deliver</em></span>
+                <span class="note n1 pilot">After a pilot</span>
+                <span class="note n2">Ops-heavy, 20–80 staff</span>
+                <span class="note n3 agency">Agencies</span>
+                <span class="note n4">Hours bank</span>
+                <span class="note n5 fixed">Fixed monthly</span>
+                <span class="note n6">Per outcome</span>
+                <svg class="arrow" viewBox="0 0 540 240" fill="none"><path d="M230 72 C 266 72, 272 128, 307 128" /><path class="head" d="M298 122 L309 128 L298 134" /></svg>
+              </div>
+            </div>
+
+            <!-- The model: an HTML artifact with inputs; the numbers are Lara's assumptions, not live records. -->
+            <div class="tw-nap model">
+              <span class="tw-nap-t"><Fragment set:html={icons.code} />Retainer model<small>HTML · Lara</small></span>
+              <div class="mdl">
+                <div class="ins">
+                  <span class="in i-price"><small>Price per month</small><b class="sw"><em class="x">$4,000</em><em class="y">$5,000</em></b><span class="track"><i></i></span></span>
+                  <span class="in i-hours"><small>Hours per client</small><b class="sw"><em class="x">20</em><em class="y">16</em></b><span class="track"><i></i></span></span>
+                  <span class="in"><small>Clients</small><b>6</b></span>
+                </div>
+                <div class="outs">
+                  <span><small>Revenue</small><b class="sw"><em class="x">$24,000</em><em class="y">$30,000</em></b></span>
+                  <span><small>Delivery cost</small><b class="sw cost"><em class="x">$14,880</em><em class="y">$11,904</em></b></span>
+                  <span class="mg"><small>Margin</small><b class="pct"><em class="p0">38%</em><em class="p1">50%</em><em class="p2">60%</em></b><span class="gauge"><i></i></span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bring it together: the strategy doc, linking what the work produced. -->
+        <div class="tw-view v-doc">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Retainer: strategy</b><span class="tw-sub">Docs</span>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="doc-body">
+            <div class="tw-page">
+              <h4>Retainer: strategy</h4>
+              <span class="tw-by"><img class="agent" src={lara} alt="" />Lara · 4 December</span>
+              <h5>Who it's for</h5>
+              <p>Firms finishing a pilot with us, starting with Kestrel and Fernhill. Not agencies.</p>
+              <h5>The offer</h5>
+              <table><tbody>
+                <tr><td>Price</td><td>$5,000 a month</td></tr>
+                <tr><td>Included</td><td>Up to 16 hours a month</td></tr>
+                <tr><td>Margin at six clients</td><td>60%</td></tr>
+              </tbody></table>
+              <h5>Worked out in</h5>
+              <span class="refs">
+                <span class="tw-link"><Fragment set:html={icons.board} />Retainer offer</span>
+                <span class="tw-link"><Fragment set:html={icons.board} />Who it's for</span>
+                <span class="tw-link"><Fragment set:html={icons.code} />Retainer model</span>
+              </span>
+            </div>
+            <aside class="comment">
+              <div class="cm"><img src={andy} alt="" /><div><b>Andy</b><span>2:10 pm</span><p>Good. Add the three-month minimum we agreed.</p></div></div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </AppWindow>
+  </div>
+</StepDemo>
+
+<style>
+  /* Which view, tab and title are current at each beat. */
+  :global(.demo[data-step="0"]) .v-chat, :global(.demo[data-step="1"]) .v-canvas, :global(.demo[data-step="2"]) .v-canvas,
+  :global(.demo[data-step="3"]) .v-canvas, :global(.demo[data-step="4"]) .v-canvas, :global(.demo[data-step="5"]) .v-doc { opacity: 1; translate: 0 0; pointer-events: auto; }
+  :global(.demo[data-step="0"]) .tw-tab.chat, :global(.demo[data-step="5"]) .tw-tab.docs { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .t-canvas, .t-docs { display: none; }
+  :global(.demo[data-step="1"]) .t-canvas, :global(.demo[data-step="2"]) .t-canvas, :global(.demo[data-step="3"]) .t-canvas, :global(.demo[data-step="4"]) .t-canvas,
+  :global(.demo[data-step="5"]) .t-docs { display: inline; }
+  :global(.demo:not([data-step="0"])) .t-chat { display: none; }
+
+  .thread { justify-content: flex-end; }
+  .tw-m img.agent { border-radius: 9px; image-rendering: pixelated; }
+  @keyframes arrive { from { opacity: 0; translate: 0 10px; } }
+  :global(.demo[data-step="0"]) .v-chat .arrive { animation: arrive .5s 1.4s var(--ease-out) both; }
+
+  /* The canvas: the conversation naplet on the left; the whiteboard, then the model, on the right. */
+  .conv { left: 28px; top: 28px; bottom: 28px; width: 300px; }
+  .wb, .model { left: 356px; top: 28px; right: 28px; height: 300px; transition: opacity .5s var(--ease-out), translate .5s var(--ease-out); }
+  .model { height: auto; opacity: 0; translate: 24px 0; }
+  :global(.demo[data-step="3"]) .model, :global(.demo[data-step="4"]) .model { opacity: 1; translate: 0 0; }
+  :global(.demo[data-step="3"]) .wb, :global(.demo[data-step="4"]) .wb { opacity: 0; translate: -24px 0; }
+  :global(.demo[data-step="1"]) .wb, :global(.demo[data-step="2"]) .wb, :global(.demo[data-step="3"]) .model, :global(.demo[data-step="4"]) .model { box-shadow: 0 0 0 1.5px var(--accent), 0 14px 30px -18px rgba(0, 0, 0, .4); }
+
+  .msgs { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 12px 14px; }
+  .m { display: none; gap: 8px; align-items: flex-start; }
+  .m img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; flex: none; }
+  .m img.agent { border-radius: 6px; image-rendering: pixelated; }
+  .m p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--ink); }
+  .m p b { display: block; font-size: 12px; font-weight: 600; }
+  :global(.demo[data-step="1"]) .b1, :global(.demo[data-step="2"]) .b1, :global(.demo[data-step="2"]) .b2,
+  :global(.demo[data-step="3"]) .b2, :global(.demo[data-step="3"]) .b3, :global(.demo[data-step="4"]) .b3, :global(.demo[data-step="4"]) .b4 { display: flex; }
+  :global(.demo[data-step="1"]) .b1:not(.r), :global(.demo[data-step="2"]) .b2:not(.r), :global(.demo[data-step="3"]) .b3:not(.r), :global(.demo[data-step="4"]) .b4:not(.r) { animation: arrive .45s var(--ease-out) both; }
+  :global(.demo[data-step="1"]) .b1.r, :global(.demo[data-step="2"]) .b2.r, :global(.demo[data-step="3"]) .b3.r, :global(.demo[data-step="4"]) .b4.r { animation: arrive .45s 1.2s var(--ease-out) both; }
+  .mini-comp { flex: none; display: flex; align-items: center; justify-content: space-between; margin: 0 12px 12px; padding: 6px 6px 6px 12px; border-radius: 9px; box-shadow: 0 0 0 1px var(--border-strong); font-size: 12.5px; color: var(--ink-4); }
+
+  /* The whiteboard, drawn as the app draws Excalidraw: clean strokes, frames with names, notes, one arrow. */
+  .draw { position: relative; flex: 1; }
+  /* Two 250px frames, 40px apart, centred in the naplet; notes 20px in, 20px apart. */
+  .frame { position: absolute; top: 34px; height: 188px; box-sizing: border-box; border-radius: 6px; border: 1.2px solid var(--ink-4); }
+  .frame em { position: absolute; left: 0; top: -20px; font-style: normal; font-size: 11.5px; color: var(--ink-3); }
+  .f1 { left: calc(50% - 270px); width: 250px; } .f2 { left: calc(50% + 20px); width: 250px; }
+  .note { position: absolute; left: var(--x); top: var(--y); box-sizing: border-box; width: 210px; height: 36px; padding: 0 11px; display: flex; align-items: center; border-radius: 6px; border: 1.3px solid var(--ink-3); background: var(--page); font-size: 12.5px; color: var(--ink); opacity: 0; }
+  .n1, .n2, .n3 { --x: calc(50% - 250px); } .n4, .n5, .n6 { --x: calc(50% + 40px); }
+  .n1, .n4 { --y: 54px; } .n2, .n5 { --y: 110px; } .n3, .n6 { --y: 166px; }
+  @keyframes pop { from { opacity: 0; scale: .92; } to { opacity: 1; scale: 1; } }
+  :global(.demo[data-step="1"]) .note { animation: pop .35s var(--ease-out) both; }
+  :global(.demo[data-step="1"]) .n1 { animation-delay: 1.4s; } :global(.demo[data-step="1"]) .n2 { animation-delay: 1.6s; } :global(.demo[data-step="1"]) .n3 { animation-delay: 1.8s; }
+  :global(.demo[data-step="1"]) .n4 { animation-delay: 2.1s; } :global(.demo[data-step="1"]) .n5 { animation-delay: 2.3s; } :global(.demo[data-step="1"]) .n6 { animation-delay: 2.5s; }
+  :global(.demo[data-step="2"]) .note, :global(.demo[data-step="3"]) .note, :global(.demo[data-step="4"]) .note { opacity: 1; }
+  /* Andy's call: agencies struck out, pilot firms to a fixed monthly fee. */
+  .note { transition: opacity .4s, border-color .4s, background-color .4s; }
+  :global(.demo[data-step="2"]) .agency { opacity: .45; border-style: dashed; text-decoration: line-through; transition-delay: 1.6s; }
+  :global(.demo[data-step="2"]) .pilot, :global(.demo[data-step="2"]) .fixed { border-color: var(--accent); background: var(--accent-soft); transition-delay: 1.8s; }
+  /* The arrow's box starts at the left frame's edge: pilot note's right end (x 230, y 72) to fixed monthly's left (x 310, y 128). */
+  .draw svg.arrow { position: absolute; left: calc(50% - 270px); top: 0; width: 540px; height: 240px; overflow: visible; }
+  .arrow path { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 140; stroke-dashoffset: 140; transition: stroke-dashoffset .7s 2s var(--ease-out); }
+  .arrow .head { stroke-dasharray: 30; stroke-dashoffset: 30; transition-delay: 2.6s; transition-duration: .2s; }
+  :global(.demo[data-step="2"]) .arrow path { stroke-dashoffset: 0; }
+
+  /* The model: inputs on the left, what follows on the right. The sliders are Andy's. */
+  .mdl { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 26px 28px; background: var(--chrome); }
+  .ins, .outs { display: grid; align-content: start; gap: 18px; }
+  .in { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-size: 12.5px; }
+  .in small, .outs small { font-size: 12px; color: var(--ink-3); }
+  .in b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .track { grid-column: 1 / -1; position: relative; height: 4px; border-radius: 2px; background: var(--muted); }
+  .track::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--f); border-radius: 2px; background: var(--accent); transition: width .9s var(--ease-out); }
+  .track i { position: absolute; left: var(--f); top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: var(--raised); box-shadow: 0 0 0 1.5px var(--accent); transition: left .9s var(--ease-out); }
+  .i-price .track { --f: 40%; } .i-hours .track { --f: 60%; }
+  :global(.demo[data-step="3"]) .i-price .track, :global(.demo[data-step="4"]) .i-price .track { --f: 60%; }
+  :global(.demo[data-step="4"]) .i-hours .track { --f: 44%; }
+  :global(.demo[data-step="3"]) .i-price .track::before, :global(.demo[data-step="3"]) .i-price .track i { transition-delay: 2.4s; }
+  :global(.demo[data-step="4"]) .i-hours .track::before, :global(.demo[data-step="4"]) .i-hours .track i { transition-delay: 1.8s; }
+  .outs > span { display: grid; gap: 4px; padding: 12px 14px; border-radius: 9px; background: var(--card); box-shadow: 0 0 0 1px var(--border); }
+  .outs b { font-size: 20px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .sw, .pct { display: grid; } .sw em, .pct em { grid-area: 1 / 1; font-style: normal; transition: opacity .3s; }
+  .sw .y, .pct .p1, .pct .p2 { opacity: 0; }
+  /* Price first (beat 3): price and revenue change; hours next (beat 4): hours and cost change. */
+  :global(.demo[data-step="3"]) .i-price .x, :global(.demo[data-step="4"]) .i-price .x, :global(.demo[data-step="3"]) .outs span:first-child .x, :global(.demo[data-step="4"]) .outs span:first-child .x { opacity: 0; transition-delay: 2.8s; }
+  :global(.demo[data-step="3"]) .i-price .y, :global(.demo[data-step="4"]) .i-price .y, :global(.demo[data-step="3"]) .outs span:first-child .y, :global(.demo[data-step="4"]) .outs span:first-child .y { opacity: 1; transition-delay: 2.8s; }
+  :global(.demo[data-step="4"]) .i-hours .x, :global(.demo[data-step="4"]) .cost .x { opacity: 0; transition-delay: 2.2s; }
+  :global(.demo[data-step="4"]) .i-hours .y, :global(.demo[data-step="4"]) .cost .y { opacity: 1; transition-delay: 2.2s; }
+  :global(.demo[data-step="3"]) .p0 { opacity: 0; transition-delay: 2.8s; } :global(.demo[data-step="3"]) .p1 { opacity: 1; transition-delay: 2.8s; }
+  :global(.demo[data-step="4"]) .p0 { opacity: 0; } :global(.demo[data-step="4"]) .p1 { opacity: 1; }
+  :global(.demo[data-step="4"]) .p1 { opacity: 0; transition-delay: 2.2s; } :global(.demo[data-step="4"]) .p2 { opacity: 1; transition-delay: 2.2s; }
+  .mg { background: var(--accent-soft) !important; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent) !important; }
+  .gauge { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--accent) 18%, transparent); overflow: hidden; }
+  .gauge i { display: block; height: 100%; width: 38%; border-radius: 3px; background: var(--accent); transition: width .9s var(--ease-out); }
+  :global(.demo[data-step="3"]) .gauge i { width: 50%; transition-delay: 2.8s; }
+  :global(.demo[data-step="4"]) .gauge i { width: 60%; transition-delay: 2.2s; }
+
+  /* Bring it together: the doc, with links to the canvas, board and model it came from. */
+  .doc-body { flex: 1; display: grid; grid-template-columns: 1fr 260px; min-height: 0; }
+  .doc-body .tw-page { width: auto; margin: 0; padding: 30px 40px 30px 90px; }
+  .tw-page td:first-child { color: var(--ink-3); width: 180px; }
+  .refs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .comment { border-left: 1px solid var(--border); background: var(--chrome); padding: 120px 14px 14px; }
+  .cm { display: flex; gap: 8px; padding: 10px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--border); font-size: 12.5px; line-height: 1.45; }
+  :global(.demo[data-step="5"]) .cm { animation: arrive .5s 1.2s var(--ease-out) both; }
+  .cm img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; }
+  .cm b { font-weight: 600; margin-right: 6px; }
+  .cm span { font-size: 11px; color: var(--ink-4); }
+  .cm p { margin: 2px 0 0; color: var(--ink-2); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrive, .m, .note, .cm { animation: none !important; }
+    .note, .arrow path, .track::before, .track i, .sw em, .pct em, .gauge i, .wb, .model { transition: none !important; }
+  }
+</style>

@@ -1,16 +1,25 @@
 ---
 // One supporting proposition: a small illustration above a two-tone caption. Laid out in rows of 2–4 by
 // the page (a .traits grid), so the count can change from page to page.
-interface Props { title: string; text: string; i?: number; }
-const { title, text, i = 0 } = Astro.props;
+interface Props { title: string; text: string; i?: number; link?: { label: string; href: string }; }
+const { title, text, i = 0, link } = Astro.props;
 ---
 <article class="trait panel" data-reveal style={`--i:${i}`}>
   <div class="art" aria-hidden="true"><slot /></div>
-  <p class="two-tone small cap"><b>{title}.</b> {text}</p>
+  <div class="cap">
+    <p class="two-tone small"><b>{title}.</b> {text}</p>
+    {link && <a class="more" href={link.href}>{link.label}<span aria-hidden="true">→</span></a>}
+  </div>
 </article>
 
 <style>
   .trait { display: flex; flex-direction: column; }
   .art { position: relative; height: clamp(260px, 24vw, 320px); display: grid; place-items: center; overflow: hidden; }
-  .cap { padding: 0 clamp(20px, 2vw, 28px) clamp(24px, 2.4vw, 32px); font-size: 16px; }
+  .cap { display: grid; justify-items: start; gap: 14px; padding: 0 clamp(20px, 2vw, 28px) clamp(24px, 2.4vw, 32px); }
+  .cap p { margin: 0; font-size: 16px; }
+  /* Same link treatment as the Editorial panels. */
+  .more { display: inline-flex; gap: 8px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; transition: color .2s; }
+  .more span { transition: translate .3s var(--ease-spring); }
+  .more:hover { color: var(--ink); }
+  .more:hover span { translate: 4px 0; }
 </style>

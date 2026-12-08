@@ -1,0 +1,48 @@
+---
+// Create and refine: the strategy doc and the conversation shaping it. Andy asks for a change; Lara revises the
+// opening; the doc's saved version moves on (documents keep saved versions in the app). No tracked changes and no
+// simultaneous editing: one revision, saved. On a 40px margin: the doc on the left, the two messages on the right.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+// Doc: x 40–232, y 40–220. Messages: avatars x 268–296, bubbles x 304–440, at y 96 and 164.
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none"><path class="ln" d="M268 164 H232" /></svg>
+  <div class="doc">
+    <span class="hd"><Fragment set:html={icons.doc} />Retainer: strategy<b class="ver"><em class="x">v2</em><em class="y">v3</em></b></span>
+    <span class="open"><em class="x">For firms after a pilot.</em><em class="y">Up to 16 hours, $5,000 a month.</em></span>
+    <span class="ln2" style="--w:92%"></span><span class="ln2" style="--w:84%"></span><span class="ln2" style="--w:66%"></span>
+    <span class="ln2" style="--w:88%"></span><span class="ln2" style="--w:54%"></span>
+  </div>
+  <span class="m m0"><img class="p" src={andy} alt="" /><span class="b">Lead with the hours cap.</span></span>
+  <span class="m m1"><img class="a" src={lara} alt="" /><span class="b">Revised the opening.</span></span>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .ln { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .doc { position: absolute; left: 40px; top: 40px; width: 192px; height: 180px; transform: translateZ(14px); box-sizing: border-box; padding: 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); display: grid; align-content: start; gap: 9px; }
+  .hd { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink); }
+  .hd :global(svg) { width: 13px; height: 13px; color: var(--accent); }
+  .ver { margin-left: auto; display: grid; font: 500 10.5px/1 var(--font-mono); color: var(--accent-soft-ink); }
+  .ver em, .open em { grid-area: 1 / 1; font-style: normal; }
+  /* The opening line, revised: it highlights, changes, and the version moves on. */
+  .open { display: grid; padding: 5px 7px; margin: 2px -7px 2px; border-radius: 5px; font-size: 11px; font-weight: 500; color: var(--ink); animation: rev 9s infinite; }
+  .x { animation: x 9s infinite; } .y { opacity: 0; animation: y 9s infinite; }
+  @keyframes rev { 0%, 44%, 92%, 100% { background: transparent; } 50%, 86% { background: var(--accent-soft); } }
+  @keyframes x { 0%, 46%, 96%, 100% { opacity: 1; } 50%, 92% { opacity: 0; } }
+  @keyframes y { 0%, 46%, 96%, 100% { opacity: 0; } 50%, 92% { opacity: 1; } }
+  .ln2 { display: block; height: 5px; width: var(--w); border-radius: 3px; background: var(--muted); }
+  .m { position: absolute; left: 268px; transform: translateY(-50%) translateZ(14px); display: flex; align-items: center; gap: 8px; }
+  .m0 { top: 96px; } .m1 { top: 164px; }
+  .m img { width: 28px; height: 28px; flex: none; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 7px; image-rendering: pixelated; }
+  .b { box-sizing: border-box; width: 136px; padding: 7px 10px; border-radius: 2px 10px 10px 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 11px; line-height: 1.35; color: var(--ink); }
+  .m0 .b { animation: say 9s infinite; } .m1 .b { animation: say2 9s infinite; }
+  @keyframes say { 0%, 8%, 96%, 100% { opacity: 0; } 12%, 92% { opacity: 1; } }
+  @keyframes say2 { 0%, 38%, 96%, 100% { opacity: 0; } 42%, 92% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .open, .x, .y, .b { animation: none; } .x { opacity: 0; } .y, .b { opacity: 1; } }
+</style>

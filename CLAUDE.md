@@ -20,7 +20,7 @@ Built so far: `/product/agents` (Pete + Rick), `/product/agent-management` (Andy
 (Pete + Rick), `/product/work-management` (Andy + Lara), `/product/multiplayer` (both pairs: the one page whose
 subject is two people with their own agents; each person only ever directs their own), `/product/shared-context`
 (Pete + Rick), `/product/identity-and-permissions` (both pairs: Andy and Lara bring Pete and Rick into a project), `/product/loops`
-(Andy + Lara), `/product/malleable-software` (Pete + Rick). Money on the site is in US dollars. Alternate the pair page to page. Loops is the product name for what was "Workflows and automation"
+(Andy + Lara), `/product/malleable-software` (Pete + Rick), `/product/artifacts` (Andy + Lara). Money on the site is in US dollars. Alternate the pair page to page. Loops is the product name for what was "Workflows and automation"
 (`/product/workflows` redirects); its card treatment is `loops/LoopCard`. Copy the structure
 of `src/pages/product/agent-management.astro`. Each page brief arrives with copy; use it verbatim.
 
@@ -32,7 +32,8 @@ of `src/pages/product/agent-management.astro`. Each page brief arrives with copy
    the right). The app is `twin/AppWindow` at its real shape, in tab view (not modals), with the page's own views
    in `.tw-view` panels keyed to beats via `:global(.demo[data-step="N"])`. `beats` (ms) and `rail` (beat to
    step) let one step span several beats. Animate what explains the product (typing, a reply arriving, a
-   status changing).
+   status changing). StepDemo plays beats at 1.4× and holds each step at least 12s so it can be read; the
+   rail's violet bar is the current step's progress bar.
 3. **Key characteristics**: a header panel (`SectionHead n="03"`) then three `product/Characteristic` cards,
    each a small piece of real UI showing one idea. Cards size with `min(Npx, calc(100% - 32px))`.
    Columns side by side share one grid so dividers line up.

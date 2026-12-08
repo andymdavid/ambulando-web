@@ -1,4 +1,118 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Artifacts: the surfaces work develops on beyond the conversation. Same structure as the other Editorial pages;
+// the three panels are thinking and exploring, creating and refining, revisiting and building on. Andy and Lara
+// throughout, exploring a new service (a monthly retainer for firms after a pilot) in #retainer. Copy and SEO from
+// the page brief (Dec 2026).
+//
+// What's real (lab app, Dec 2026; parity matrix, document-editing, installed-napplets):
+// - Canvases: boards of live naplets over a drawing. A conversation naplet shows the thread with a reply composer,
+//   beside documents (with Comments and Edit), Excalidraw whiteboards, HTML artefacts (run inline in a sandbox, no
+//   network), task trees and other canvases. So a conversation and an artifact open side by side is a canvas.
+// - Whiteboards: Excalidraw boards, stored as Files in a channel; drawn, edited and saved as versions, which can be
+//   viewed and restored. Canvases also take text, shapes, arrows, lines and frames.
+// - Documents: rich or Markdown, one editor at a time (an edit lease), saved versions, comments (including ones
+//   anchored to selected text), and links to canvases, docs, tasks and conversations from the body.
+// - Agents edit documents through the typed Tower API, within the workspace and document they're allowed.
+// - Context and permissions: records belong to their channel; anything a viewer can't access shows only as "Not
+//   available to you" (canvas naplets keep only their frame).
+//
+// Claims review (to confirm before publishing):
+// - Lara drawing the whiteboard, creating the canvas, placing naplets and writing the HTML model assumes her
+//   runtime has those tools and write access in #retainer. Agents' document editing is documented; the rest isn't.
+// - The model's sliders assume HTML artefacts run scripts in their sandbox (they run "inline in sol's sandbox";
+//   napplets are "allow-scripts"). The model has no data bridge: its numbers are Lara's assumptions.
+// - The whiteboard is drawn as the app draws Excalidraw (clean strokes, frames, notes, an arrow); its layout is
+//   ours.
+// - Andy's message in the conversation naplet assumes "sending chat from a naplet" works on the web; it's listed as
+//   a native gap in an earlier build and live in build 17.
+// - Revisit: Lara picking up the model in a February conversation assumes she can find and read it (she has
+//   access to #retainer; retrieval is the runtime's, see Shared context).
+// - From artifact to application: Retainers is an app Lara built from the model and Andy installed (napplets are
+//   published and installed; no conversion feature). Its "Clients records" are org data the studio keeps.
+// - Related: copy from the brief.
+// - Invented for the scenario: the retainer offer, its segments, prices, hours, costs and margins, the delivery
+//   comparison, the Retainers app and its rows, Kestrel and Fernhill's interest.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Start from "../../components/Start.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import SectionHead from "../../components/product/SectionHead.astro";
+import Characteristic from "../../components/product/Characteristic.astro";
+import Editorial from "../../components/product/Editorial.astro";
+import Related from "../../components/product/Related.astro";
+import ArtHeroArt from "../../components/artifacts/ArtHeroArt.astro";
+import ArtDemo from "../../components/artifacts/ArtDemo.astro";
+import FoundExplore from "../../components/artifacts/FoundExplore.astro";
+import FoundRefine from "../../components/artifacts/FoundRefine.astro";
+import FoundRevisit from "../../components/artifacts/FoundRevisit.astro";
+import TraitRight from "../../components/artifacts/TraitRight.astro";
+import TraitSurfaces from "../../components/artifacts/TraitSurfaces.astro";
+import TraitApp from "../../components/artifacts/TraitApp.astro";
+import { route } from "../../data/routes";
+
+const r = route("/product/artifacts");
+const roles = [
+  { title: "Think and explore", text: "Work through ideas visually. Use whiteboards, diagrams, models and visualisations to understand problems, explore possibilities and test assumptions with your agent." },
+  { title: "Create and refine", text: "Develop documents, reports and other outputs with your agents. Review the work, discuss changes and refine it as your understanding develops." },
+  { title: "Revisit and build on", text: "Keep the artifacts behind your work accessible within their relevant working environment. Return to an earlier whiteboard, document or model and build on it in a new conversation.", link: { label: "Explore shared context", href: "/product/shared-context" } },
+];
+const related = [
+  { title: "Malleable software", text: "Create software and interfaces that adapt to the way you work.", href: "/product/malleable-software" },
+  { title: "Custom apps", text: "Develop functional applications around your specific requirements.", href: "/product/custom-apps" },
+  { title: "Shared context", text: "Keep the knowledge, decisions and outputs behind your work accessible to people and agents.", href: "/product/shared-context" },
+  { title: "Work management", text: "Organise your work as it develops, from initial exploration through to delivery.", href: "/product/work-management" },
+];
 ---
-<Shell path="/product/artifacts" />
+<Base
+  title="Artifacts — AI Documents, Whiteboards and Working Surfaces | Ambulando"
+  description="Work beyond the chat with Ambulando Artifacts. Create documents, whiteboards and visualisations with your AI agents, and build on them as your work develops."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Artifacts"
+      heading="Work beyond the chat."
+      text="Create documents, whiteboards, visualisations and other artifacts with your agents. Explore ideas, work through problems and develop your work using the interfaces that make the most sense."
+    >
+      <ArtHeroArt />
+    </ProductHero>
+
+    <ArtDemo />
+
+    <Editorial n="03" id="roles-title" items={roles}>
+      <b>More ways to work with your agents.</b>
+      <FoundExplore slot="art-0" />
+      <FoundRefine slot="art-1" />
+      <FoundRevisit slot="art-2" />
+    </Editorial>
+
+    <section class="traits-wrap panel inset head-panel" aria-labelledby="traits-title">
+      <SectionHead n="04" id="traits-title"><b>Keep the conversation and the work connected.</b></SectionHead>
+    </section>
+    <div class="traits">
+      <Characteristic i={0} title="The right interface for the task" text="Move beyond text when a diagram, whiteboard, visualisation or document provides a better way to work through something.">
+        <TraitRight />
+      </Characteristic>
+      <Characteristic i={1} title="Several surfaces, one piece of work" text="Develop different artifacts around the same conversation or project, keeping the research, ideas and outputs connected.">
+        <TraitSurfaces />
+      </Characteristic>
+      <Characteristic i={2} title="From artifact to application" text="When an interface becomes something you want to use regularly, work with your agent to develop it into a functional application." link={{ label: "Explore custom apps", href: "/product/custom-apps" }}>
+        <TraitApp />
+      </Characteristic>
+    </div>
+
+    <Related n="05" items={related}><b>Related capabilities.</b> More on working with agents, and the work around them, in Ambulando.</Related>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  .traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  @media (max-width: 960px) { .traits { grid-template-columns: 1fr; } }
+</style>

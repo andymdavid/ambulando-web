@@ -1,0 +1,49 @@
+---
+// Think and explore: a whiteboard beside the conversation that's filling it. Andy asks who else has the problem;
+// Lara adds groups to the board one by one, then draws the link Andy sees between two of them. Unfinished on
+// purpose: notes, a frame, an arrow. On a 40px margin: the two messages on the left, the board on the right.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+// Messages: avatars x 40–68, bubbles x 76–200, at y 96 and 164. Board: x 232–440, y 40–220.
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none"><path class="ln" d="M200 164 H232" /></svg>
+  <span class="m m0"><img class="p" src={andy} alt="" /><span class="b">Who else has this problem?</span></span>
+  <span class="m m1"><img class="a" src={lara} alt="" /><span class="b">Adding them to the board.</span></span>
+  <div class="board">
+    <span class="hd"><Fragment set:html={icons.board} />Who it's for</span>
+    <span class="note n0">After a pilot</span>
+    <span class="note n1">Ops teams</span>
+    <span class="note n2">Agencies</span>
+    <span class="note n3">Growing firms</span>
+    <svg class="arw" viewBox="0 0 208 180" fill="none"><path d="M92 62 C 112 62, 116 120, 96 120" /><path d="M104 115 L95 120 L104 126" /></svg>
+  </div>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .ln { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .m { position: absolute; left: 40px; transform: translateY(-50%) translateZ(14px); display: flex; align-items: center; gap: 8px; }
+  .m0 { top: 96px; } .m1 { top: 164px; }
+  .m img { width: 28px; height: 28px; flex: none; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 7px; image-rendering: pixelated; }
+  .b { box-sizing: border-box; width: 124px; padding: 7px 10px; border-radius: 2px 10px 10px 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 11px; line-height: 1.35; color: var(--ink); }
+  .board { position: absolute; left: 232px; top: 40px; width: 208px; height: 180px; transform: translateZ(14px); box-sizing: border-box; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .hd { position: absolute; left: 12px; top: 10px; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink); }
+  .hd :global(svg) { width: 13px; height: 13px; color: var(--accent); }
+  /* Notes arrive one by one, as Lara adds them; two get linked. */
+  .note { position: absolute; box-sizing: border-box; width: 80px; padding: 6px 8px; border-radius: 5px; border: 1.2px solid var(--ink-3); font-size: 10.5px; color: var(--ink); white-space: nowrap; animation: 10s infinite; }
+  .n0 { left: 12px; top: 46px; animation-name: add-0; } .n1 { left: 12px; top: 104px; animation-name: add-1; }
+  .n2 { left: 112px; top: 46px; animation-name: add-2; } .n3 { left: 112px; top: 104px; animation-name: add-3; }
+  @keyframes add-0 { 0%, 4% { opacity: 0; } 8%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @keyframes add-1 { 0%, 14% { opacity: 0; } 18%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @keyframes add-2 { 0%, 24% { opacity: 0; } 28%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @keyframes add-3 { 0%, 34% { opacity: 0; } 38%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  .arw { position: absolute; left: 0; top: 0; width: 208px; height: 180px; }
+  .arw path { stroke: var(--accent); stroke-width: 1.5; animation: arw 10s infinite; }
+  @keyframes arw { 0%, 46% { opacity: 0; } 52%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .note, .arw path { animation: none; } }
+</style>

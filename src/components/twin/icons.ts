@@ -33,6 +33,7 @@ export const icons = {
   send: svg('<path d="M8 13V3M4 7l4-4 4 4"/>'),
   note: svg('<rect x="3" y="2" width="10" height="12" rx="1.5"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"/>'),
   code: svg('<path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/>'),
+  board: svg('<rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5 6h3M5 9.5h2"/><circle cx="10.5" cy="9.5" r="1.5"/>'),
   loop: svg('<path d="M12.5 6.2A5 5 0 1 0 13 9.5"/><path d="M12.8 2.8v3.6H9.2"/>'),
   back: svg('<path d="M10 3.5 5.5 8l4.5 4.5"/>'),
 };
