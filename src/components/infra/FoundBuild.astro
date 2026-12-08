@@ -5,13 +5,13 @@
 import Plate from "../product/Plate.astro";
 import { icons } from "../twin/icons";
 // Existing apps x 40–140 and 40–140 at y 40–86 and 100–146; new app x 340–440, y 60–126. Foundation x 40–440,
-// y 170–220, four parts 92 wide from x 52, 8 apart (centres 98 / 198 / 298 / 398).
+// y 170–220, four parts 88 wide from x 52, 8 apart, filling the 376 inside the padding (centres 96 / 192 / 288 / 384).
 const parts = ["Identity", "Records", "Files", "Access"];
 ---
 <Plate w={480} h={260}>
   <svg class="lines" viewBox="0 0 480 260" fill="none">
     <path d="M90 146 V170" />
-    <path class="new" d="M390 126 V148 H98 V170 M198 148 V170 M298 148 V170 M398 148 V170" />
+    <path class="new" d="M390 126 V148 H96 V170 M192 148 V170 M288 148 V170 M384 148 V170" />
   </svg>
   <span class="app" style="top:40px"><span class="ic"><Fragment set:html={icons.apps} /></span>Pipeline</span>
   <span class="app" style="top:100px"><span class="ic"><Fragment set:html={icons.apps} /></span>Cash flow</span>
@@ -28,7 +28,7 @@ const parts = ["Identity", "Records", "Files", "Access"];
   .app small { font-size: 9.5px; font-weight: 600; color: var(--accent-soft-ink); }
   .ic { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: var(--accent-soft); }
   .ic :global(svg) { width: 11px; height: 11px; color: var(--accent-soft-ink); }
-  .base { position: absolute; left: 40px; top: 170px; width: 400px; height: 50px; transform: translateZ(14px); box-sizing: border-box; padding: 0 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; grid-template-columns: repeat(4, 92px); gap: 8px; align-items: center; }
+  .base { position: absolute; left: 40px; top: 170px; width: 400px; height: 50px; transform: translateZ(14px); box-sizing: border-box; padding: 0 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; grid-template-columns: repeat(4, 88px); gap: 8px; align-items: center; }
   .part { display: flex; align-items: center; justify-content: center; gap: 5px; height: 28px; border-radius: 6px; background: var(--muted); font-size: 10.5px; color: var(--ink-2); animation: tick 8s infinite; animation-delay: calc(var(--i) * .5s); }
   .part i { font-style: normal; font-weight: 700; color: var(--accent); opacity: 0; animation: mark 8s infinite; animation-delay: inherit; }
   @keyframes tick { 0%, 30%, 92%, 100% { background: var(--muted); } 36%, 86% { background: var(--accent-soft); } }

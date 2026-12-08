@@ -1,72 +1,72 @@
 ---
-// Infrastructure hero: one foundation under everything. The app lies flat on #kestrel; above it three cards step
-// up: NStack, the foundation (lowest, lit), Lara and another agent on their own runtimes, both drawing on it
-// (middle), and the studio's apps built on it (highest). Each card names what it uses from the foundation. The
-// detail is in section 02. Same camera and simplified window as the product heroes, with Andy and Lara.
-import MiniWindow from "../twin/MiniWindow.astro";
-import { icons } from "../twin/icons";
-import "../../styles/twin.css";
+// Infrastructure hero: not an app window. The homepage's layered stack, developed: four plates in space at the
+// homepage's camera. NStack is the base, larger and lit, its four parts laid out on it (identity, records, files,
+// access); above it apps, then agents (Lara and an agent on another runtime), then Ambulando, each a smaller plate
+// with a hint of what lives on it. The stack breathes gently apart and back. One foundation under everything;
+// section 02 explains how the parts relate.
 const lara = "/people/lara-agent-128.png";
+const parts = ["Identity", "Records", "Files", "Access"];
 ---
 <div class="scene" aria-hidden="true">
   <div class="iso">
-    <MiniWindow place="Chat" scope="Clients" agent={{ name: "Lara", img: lara }} channels={["kestrel", "fernhill"]} selected="kestrel">
-      <div class="th"><b># kestrel</b></div>
-    </MiniWindow>
-
-    <div class="float card f-base">
-      <span class="col"><Fragment set:html={icons.folder} />NStack<em>Foundation</em></span>
-      <span class="chips"><i>Identity</i><i>Records</i><i>Files</i><i>Access</i></span>
+    <div class="plate base">
+      <span class="grid">{parts.map((p) => <i>{p}</i>)}</span>
+      <span class="name">NStack</span>
     </div>
-    <div class="float card f-agents">
-      <span class="col"><Fragment set:html={icons.people} />Agents<em>Own runtimes</em></span>
-      <span class="ag"><img class="a" src={lara} alt="" />Lara<small>Your server</small></span>
-      <span class="ag"><i class="ph"></i>Research agent<small>Hosted</small></span>
+    <div class="plate up l1">
+      <span class="apps"><i>Pipeline</i><i>Cash flow</i><i class="w">Projects</i></span>
+      <span class="name">Apps</span>
     </div>
-    <div class="float card f-apps">
-      <span class="col"><Fragment set:html={icons.apps} />Apps<em>On the same records</em></span>
-      <span class="chips"><i class="app">Pipeline</i><i class="app">Cash flow</i><i class="app">Projects</i></span>
+    <div class="plate up l2">
+      <span class="agents"><img src={lara} alt="" /><i class="ph"></i></span>
+      <span class="name">Agents</span>
+    </div>
+    <div class="plate up l3">
+      <span class="ws"><i></i><i></i></span>
+      <span class="name">Ambulando</span>
     </div>
   </div>
 </div>
 
 <style>
   .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
   .iso {
+    --size: calc(270px * var(--k, 1));
+    --gap: calc(var(--size) * .32);
     position: relative;
-    width: 540px;
-    height: 380px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
+    width: var(--size);
+    height: var(--size);
+    transform: rotateX(58deg) rotateZ(-45deg);
     transform-style: preserve-3d;
   }
-  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+  .plate { position: absolute; border-radius: 18px; background: var(--card); border: 1px solid var(--border-strong); box-shadow: -10px 10px 0 -1px color-mix(in srgb, var(--ink) 6%, transparent); font-size: calc(11px * var(--k, 1)); }
+  .name { position: absolute; right: 7%; bottom: 6%; font: 500 1.35em/1 var(--font-mono); letter-spacing: -.01em; color: var(--ink-3); }
 
-  .th { display: flex; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); }
-  .th b { font-weight: 600; }
+  /* The base: larger, lit, with its parts. */
+  .base { inset: -12%; transform: translateZ(0); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 60%, transparent); box-shadow: 0 0 60px -14px color-mix(in srgb, var(--accent) 60%, transparent); }
+  .base .name { color: var(--accent-soft-ink); }
+  .grid { position: absolute; inset: 10% 10% 22%; display: grid; grid-template-columns: 1fr 1fr; gap: 6%; }
+  .grid i { display: grid; place-items: center; border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); font: 500 1.1em/1 var(--font-mono); font-style: normal; color: var(--accent-soft-ink); }
 
-  /* Three cards stepping up: the foundation, the agents, the apps. */
-  .float { position: absolute; left: 226px; transform: translateZ(var(--z)); }
-  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
-  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
-  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
-  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
-  .chips i { padding: 3px 7px; border-radius: 5px; background: var(--muted); font-style: normal; font-size: 10.5px; color: var(--ink-2); }
-  .chips .app { background: var(--accent-soft); color: var(--accent-soft-ink); }
-  .ag { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink); }
-  .ag small { margin-left: auto; font-size: 11px; color: var(--ink-3); }
-  .ag img, .ag .ph { width: 18px; height: 18px; flex: none; }
-  img.a { border-radius: 5px; image-rendering: pixelated; }
-  .ph { box-sizing: border-box; border-radius: 5px; border: 1.2px dashed var(--ink-4); }
-  .f-base { top: 272px; --z: 18px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); }
-  .f-agents { top: 141px; --z: 38px; }
-  .f-apps { top: 34px; --z: 58px; animation: bob 6s ease-in-out infinite; }
+  /* The upper plates, a little smaller, stepping up. */
+  .up { inset: 8%; transform: translateZ(calc(var(--n) * var(--gap) + var(--lift, 0px))); animation: breathe 7s ease-in-out infinite; }
+  .l1 { --n: 1; } .l2 { --n: 2; } .l3 { --n: 3; }
+  @keyframes breathe { 50% { --lift: calc(var(--n) * var(--gap) * .1); } }
+  @property --lift { syntax: "<length>"; inherits: false; initial-value: 0px; }
 
-  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+  .apps { position: absolute; inset: 14% 14% 26%; display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: 8%; }
+  .apps i { display: grid; place-items: center; border-radius: 8px; background: color-mix(in srgb, var(--ink) 8%, transparent); font-style: normal; font-size: 1em; color: var(--ink-2); }
+  .apps .w { grid-column: 1 / -1; }
+  .agents { position: absolute; inset: 14% 14% 26%; display: flex; align-items: center; justify-content: center; gap: 14%; }
+  .agents img, .agents .ph { width: 26%; aspect-ratio: 1; border-radius: 22%; box-sizing: border-box; }
+  .agents img { image-rendering: pixelated; }
+  .agents .ph { border: 1.5px dashed var(--ink-4); }
+  .ws { position: absolute; inset: 14% 14% 26%; display: grid; grid-template-columns: 28% 1fr; gap: 5%; }
+  .ws i { border-radius: 8px; background: color-mix(in srgb, var(--ink) 10%, transparent); }
+  .ws i + i { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
-  @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .f-apps { animation: none; } }
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 960px) { .iso { --k: .85; } }
+  @media (max-width: 560px) { .iso { --k: .7; } }
+  @media (prefers-reduced-motion: reduce) { .up { animation: none; } }
 </style>

@@ -1,10 +1,11 @@
 ---
 // Infrastructure, 02 The architecture: the regular How it works layout (StepDemo rail with the progress bar), with
-// an exploded illustration in place of the app. NStack is the base plate; Ambulando and the agents float above it
-// side by side, each joined to the foundation directly by its own pillar (not a linear stack: the agents don't go
-// through Ambulando to reach the data). Three steps, one per part, each lighting its layer as one piece of work
-// moves through: Andy asks in #kestrel; Lara, on her own runtime, reads what she's allowed to and drafts; the
-// result is saved to NStack and appears in Ambulando. A second agent on a hosted runtime shows runtimes can differ.
+// an architecture illustration in place of the app. Ambulando and the agents side by side on top, NStack below with
+// its four parts and the apps on it. Each part connects to NStack directly (not a linear stack: the agents don't go
+// through Ambulando to reach the data). Connections are fine rounded lines; the ones in use for the current step
+// carry a slow flowing dash. Three steps: Andy asks in #kestrel (Ambulando ↔ agents); Lara, on her own runtime,
+// reads what she's allowed to (records and access → agents); the draft is saved and shows in Ambulando (records →
+// Ambulando). A second agent on a hosted runtime shows runtimes can differ.
 import StepDemo from "../product/StepDemo.astro";
 import Plate from "../product/Plate.astro";
 import { icons } from "../twin/icons";
@@ -15,15 +16,15 @@ const steps = [
   { title: "The execution environment", text: "Agents and models: where your agents use AI models, tools, skills and connected services to undertake work." },
   { title: "The infrastructure", text: "NStack: the foundation for structured data, files, knowledge, identities and permissions that people, agents and applications can work with." },
 ];
-// Plate 640 × 540. Base (NStack) x 30–610, y 30–510 at z 0 (the plate itself, drawn as a raised tray). Upper
-// layer at z 90: Ambulando x 60–300, y 60–250; Agents x 340–580, y 60–250. Components on the base, y 330–480:
-// four tiles 128 wide at x 60 / 200 / 340 / 480. Pillars drop from each upper card's foot (x 175 and x 465, y 240)
-// to the base.
+// Plate 640 × 540, 40px margins. Ambulando x 40–290, Agents x 350–600, both y 40–230. NStack x 40–600, y 290–500:
+// parts 116 wide at x 64 / 196 / 328 / 460 (centres 122 / 254 / 386 / 518), y 334–414; apps row y 430–478.
+// Lines: Ambulando ↔ Agents along y 135; Ambulando ↓ Records at x 254; Agents ↓ Records via y 262; Agents ↓ Access
+// at x 518. Corners rounded at r 10.
 const comps = [
-  { k: "id", t: "Identity", s: "Nostr keys for people and agents", x: 60 },
-  { k: "rec", t: "Records", s: "Structured data in PostgreSQL", x: 200 },
-  { k: "files", t: "Files", s: "S3-compatible storage", x: 340 },
-  { k: "acc", t: "Access", s: "Groups and grants", x: 480 },
+  { k: "id", t: "Identity", s: "Nostr keys, people and agents", x: 64 },
+  { k: "rec", t: "Records", s: "Structured data in PostgreSQL", x: 196 },
+  { k: "files", t: "Files", s: "S3-compatible storage", x: 328 },
+  { k: "acc", t: "Access", s: "Groups and grants", x: 460 },
 ];
 ---
 <StepDemo n="02" id="arch-title" steps={steps} beats={[4600, 5200, 5200]} rail={[0, 1, 2]} still={2}>
@@ -32,55 +33,65 @@ const comps = [
 
   <div slot="app" class="stage">
     <Plate w={640} h={540}>
-      <div class="tray">
-        <span class="tt">NStack<em>Open-source infrastructure</em></span>
-        {comps.map((c) => <span class={`comp ${c.k}`} style={`left:${c.x}px`}><b>{c.t}</b><small>{c.s}</small></span>)}
-        <span class="apps"><span class="ic"><Fragment set:html={icons.apps} /></span>Apps on the same records<i>Pipeline</i><i>Cash flow</i></span>
-      </div>
+      <svg class="lines" viewBox="0 0 640 540" fill="none">
+        <path class="ln l-talk" d="M290 135 H350" />
+        <path class="ln l-amb" d="M254 230 V334" />
+        <path class="ln l-rec" d="M420 230 V252 Q420 262 410 262 H264 Q254 262 254 272 V334" />
+        <path class="ln l-acc" d="M518 230 V334" />
+      </svg>
 
-      <span class="pillar p-amb"><i></i></span>
-      <span class="pillar p-ag"><i></i></span>
-
-      <div class="layer amb">
-        <span class="lt">Ambulando<em># kestrel</em></span>
+      <div class="zone amb">
+        <span class="zt">Ambulando<em># kestrel</em></span>
         <span class="m"><img class="p" src={andy} alt="" /><span>@Lara draft Kestrel's renewal proposal.</span></span>
         <span class="m out"><img class="a" src={lara} alt="" /><span>Draft's in Docs: Kestrel renewal.</span></span>
         <span class="tabs"><i>Chat</i><i>Tasks</i><i class="doc">Docs</i><i>Apps</i></span>
       </div>
 
-      <div class="layer ag">
-        <span class="lt">Agents and models</span>
+      <div class="zone ag">
+        <span class="zt">Agents and models</span>
         <span class="who"><img class="a" src={lara} alt="" /><b>Lara</b><small>Your server · own keys</small></span>
         <span class="act"><i>Reading</i>Kestrel pilot notes</span>
         <span class="act"><i>Reading</i>Projects · Kestrel</span>
         <span class="who dim"><span class="ph"></span><b>Research agent</b><small>Hosted runtime</small></span>
       </div>
+
+      <div class="zone base">
+        <span class="zt">NStack<em>Open-source infrastructure</em></span>
+      </div>
+      {comps.map((c) => <span class={`comp ${c.k}`} style={`left:${c.x}px`}><b>{c.t}</b><small>{c.s}</small></span>)}
+      <span class="apps"><span class="ic"><Fragment set:html={icons.apps} /></span>Apps on the same records<i>Pipeline</i><i>Cash flow</i></span>
     </Plate>
   </div>
 </StepDemo>
 
 <style>
-  .stage { position: relative; height: clamp(260px, 48vw, 640px); }
-  /* Stacked under the rail, the lifted cards need clear space above them. */
-  @media (max-width: 1100px) { .stage { margin-top: clamp(24px, 6vw, 64px); } }
+  .stage { position: relative; height: clamp(260px, 46vw, 620px); }
 
-  /* The base: NStack as a tray across the whole plate, its components along the front. */
-  .tray { position: absolute; inset: 0; transform: translateZ(6px); }
-  .tt { position: absolute; left: 60px; top: 290px; display: flex; align-items: baseline; gap: 10px; font-size: 15px; font-weight: 600; color: var(--ink); }
-  .tt em { font-style: normal; font-weight: 400; font-size: 12px; color: var(--ink-3); }
-  .comp { position: absolute; top: 330px; width: 128px; height: 84px; box-sizing: border-box; padding: 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; align-content: start; gap: 4px; transform: translateZ(8px); transition: box-shadow .4s; }
+  /* Connections: fine and quiet; the ones in use carry a slow flowing dash. */
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .ln { stroke: var(--border-strong); stroke-width: 1.5; stroke-linecap: round; transition: stroke .5s; }
+  @keyframes flow { to { stroke-dashoffset: -11; } }
+  :global(.demo[data-step="0"]) .l-talk,
+  :global(.demo[data-step="1"]) .l-rec, :global(.demo[data-step="1"]) .l-acc,
+  :global(.demo[data-step="2"]) .l-amb { stroke: var(--accent); stroke-dasharray: 5 6; animation: flow 1.1s linear infinite; }
+  /* Reading flows up to the agent; the saved draft flows up to Ambulando. */
+  :global(.demo[data-step="1"]) .l-rec, :global(.demo[data-step="1"]) .l-acc, :global(.demo[data-step="2"]) .l-amb { animation-direction: reverse; }
+
+  .zone, .comp, .apps { position: absolute; transform: translateZ(14px); box-sizing: border-box; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); transition: box-shadow .5s; }
+  .zone { padding: 14px; display: grid; align-content: start; gap: 9px; font-size: 12px; color: var(--ink); }
+  .zt { display: flex; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 600; }
+  .zt em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11px; color: var(--ink-3); }
+  .amb { left: 40px; top: 40px; width: 250px; height: 190px; }
+  .ag { left: 350px; top: 40px; width: 250px; height: 190px; }
+  .base { left: 40px; top: 290px; width: 560px; height: 210px; transform: translateZ(8px); background: color-mix(in srgb, var(--raised) 55%, transparent); }
+  .comp { top: 334px; width: 116px; height: 80px; padding: 11px 12px; display: grid; align-content: start; gap: 4px; }
   .comp b { font-size: 13px; font-weight: 600; color: var(--ink); }
   .comp small { font-size: 11px; line-height: 1.35; color: var(--ink-3); }
-  .apps { position: absolute; left: 60px; top: 436px; width: 548px; height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1.2px dashed var(--ink-4); display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--ink); transform: translateZ(8px); }
-  .apps i { margin-left: 6px; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); font-style: normal; font-weight: 500; font-size: 11px; color: var(--accent-soft-ink); }
+  .apps { left: 64px; top: 430px; width: 512px; height: 48px; padding: 0 12px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border); background: transparent; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--ink); }
+  .apps i { margin-left: 4px; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); font-style: normal; font-weight: 500; font-size: 11px; color: var(--accent-soft-ink); }
   .ic { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: var(--accent-soft); }
   .ic :global(svg) { width: 11px; height: 11px; color: var(--accent-soft-ink); }
 
-  /* The upper layer, lifted: Ambulando and the agents side by side. */
-  .layer { position: absolute; top: 40px; width: 250px; height: 200px; box-sizing: border-box; padding: 14px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 30px 40px -30px rgba(0, 0, 0, .5); display: grid; align-content: start; gap: 9px; font-size: 12px; color: var(--ink); transform: translateZ(90px); transition: box-shadow .4s; }
-  .amb { left: 50px; } .ag { left: 340px; }
-  .lt { display: flex; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 600; }
-  .lt em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11px; color: var(--ink-3); }
   img.p, img.a { width: 22px; height: 22px; flex: none; }
   img.p { border-radius: 50%; object-fit: cover; }
   img.a { border-radius: 6px; image-rendering: pixelated; }
@@ -96,30 +107,16 @@ const comps = [
   .act { display: flex; gap: 8px; padding-left: 30px; font-size: 11.5px; color: var(--ink-2); opacity: .35; transition: opacity .4s; }
   .act i { font-style: normal; color: var(--accent-soft-ink); }
 
-  /* Pillars: each upper card stands on the foundation directly. A standing strip from the base (z 14) to the card
-     (z 90); a dot runs along it when information moves. */
-  .pillar { position: absolute; top: 240px; width: 1.5px; height: 76px; background: var(--ink-4); transform-origin: top; transform: translateZ(90px) rotateX(-90deg); transition: background-color .4s; }
-  .p-amb { left: 175px; } .p-ag { left: 465px; }
-  .pillar i { position: absolute; left: -3.5px; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); opacity: 0; }
-  @keyframes down { 0% { top: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
-  @keyframes up { 0% { top: 100%; opacity: 0; } 15%, 85% { opacity: 1; } 100% { top: 0; opacity: 0; } }
-
-  /* Step 1: Ambulando lit, Andy's ask. */
-  :global(.demo[data-step="0"]) .amb { box-shadow: 0 0 0 1.5px var(--accent), 0 0 30px -8px color-mix(in srgb, var(--accent) 55%, transparent); }
-  /* Step 2: Lara lit; she reads what she's allowed to (dot up her pillar), and her activity appears. */
-  :global(.demo[data-step="1"]) .ag { box-shadow: 0 0 0 1.5px var(--accent), 0 0 30px -8px color-mix(in srgb, var(--accent) 55%, transparent); }
-  :global(.demo[data-step="1"]) .p-ag { background: var(--accent); }
-  :global(.demo[data-step="1"]) .p-ag i { animation: up 1.2s .8s ease-in-out 2 both; }
+  /* The lit part for each step. */
+  :global(.demo[data-step="0"]) .amb,
+  :global(.demo[data-step="1"]) .ag,
+  :global(.demo[data-step="2"]) .base { box-shadow: 0 0 0 1.5px var(--accent), 0 0 30px -8px color-mix(in srgb, var(--accent) 55%, transparent); }
+  :global(.demo[data-step="1"]) .rec, :global(.demo[data-step="1"]) .acc, :global(.demo[data-step="2"]) .rec { box-shadow: 0 0 0 1px var(--accent); }
   :global(.demo[data-step="1"]) .act, :global(.demo[data-step="2"]) .act { opacity: 1; }
-  :global(.demo[data-step="1"]) .act:nth-of-type(3) { transition-delay: 1.4s; } :global(.demo[data-step="1"]) .act:nth-of-type(4) { transition-delay: 2.6s; }
-  :global(.demo[data-step="1"]) .rec, :global(.demo[data-step="1"]) .acc { box-shadow: 0 0 0 1px var(--accent); }
-  /* Step 3: the draft goes down to NStack, then shows in Ambulando. */
-  :global(.demo[data-step="2"]) .comp { box-shadow: 0 0 0 1.5px var(--accent), 0 0 24px -8px color-mix(in srgb, var(--accent) 55%, transparent); }
-  :global(.demo[data-step="2"]) .p-ag, :global(.demo[data-step="2"]) .p-amb { background: var(--accent); }
-  :global(.demo[data-step="2"]) .p-ag i { animation: down 1s .4s ease-in-out both; }
-  :global(.demo[data-step="2"]) .p-amb i { animation: up 1s 1.6s ease-in-out both; }
-  :global(.demo[data-step="2"]) .out { opacity: 1; transition-delay: 2.6s; }
-  :global(.demo[data-step="2"]) .tabs .doc { background: var(--accent-soft); color: var(--accent-soft-ink); transition-delay: 2.6s; }
+  :global(.demo[data-step="1"]) .act:nth-of-type(3) { transition-delay: 1s; } :global(.demo[data-step="1"]) .act:nth-of-type(4) { transition-delay: 2.2s; }
+  :global(.demo[data-step="2"]) .out { opacity: 1; transition-delay: 1.8s; }
+  :global(.demo[data-step="2"]) .tabs .doc { background: var(--accent-soft); color: var(--accent-soft-ink); transition-delay: 1.8s; }
 
-  @media (prefers-reduced-motion: reduce) { .pillar i { display: none; } .out, .act { opacity: 1; } }
+  @media (max-width: 1100px) { .stage { margin-top: clamp(16px, 4vw, 40px); } }
+  @media (prefers-reduced-motion: reduce) { .ln { animation: none !important; } .out, .act { opacity: 1; } }
 </style>
