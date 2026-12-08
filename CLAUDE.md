@@ -57,7 +57,7 @@ link) with a layered plate stack, not the product heroes' app window (`infra/Inf
 Foundation stack), 2 the mechanism (StepDemo rail with a large illustration instead of the app; `infra/InfraArch`:
 parts laid flat, fine rounded connection lines, the active route carrying a flowing dash), 3 why it matters (Editorial, three panels),
 4 practical choices (Editorial, two panels), 5 related principles (Related, five across), 6 Start. More explanatory
-than product pages, never technical documentation. NStack: MIT, github.com/humansinstitute/nostr-stack. Also built: `/infrastructure/privacy` (both pairs, as on Identity and permissions; no encryption claims, since workspace encryption is still a pilot).
+than product pages, never technical documentation. NStack: MIT, github.com/humansinstitute/nostr-stack. Also built: `/infrastructure/privacy` (both pairs, as on Identity and permissions; no encryption claims, since workspace encryption is still a pilot), `/infrastructure/data-ownership` (Pete + Rick). Infrastructure-page heroes use the product heroes' camera on a plain base (no app window), per Andy.
 
 ## Fidelity and accuracy
 

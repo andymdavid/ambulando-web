@@ -1,0 +1,87 @@
+---
+// Data ownership hero: the product heroes' camera, but the base is Pete's body of knowledge in NStack, not an app
+// window: tiles for each kind of information, with counts that have built up over the years. Three cards step up:
+// who it belongs to (lowest, lit), Rick working from it (middle), and Pipeline built on it (highest). The agent and
+// the app connect to the knowledge; neither holds it.
+import { icons } from "../twin/icons";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const kinds = [
+  { i: "chat", t: "Conversations", n: "1,240" },
+  { i: "doc", t: "Documents", n: "312" },
+  { i: "search", t: "Research", n: "86" },
+  { i: "apps", t: "Records", n: "2,410" },
+  { i: "skill", t: "Methods", n: "14" },
+  { i: "folder", t: "Files", n: "530" },
+] as const;
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <div class="base">
+      <span class="bh"><Fragment set:html={icons.folder} />Pete's knowledge<em>Since 2024</em></span>
+      <span class="kinds">{kinds.map((k) => <i><Fragment set:html={icons[k.i]} /><span>{k.t}<b>{k.n}</b></span></i>)}</span>
+    </div>
+
+    <div class="float card f-own">
+      <span class="col"><img class="p" src={pete} alt="" />Belongs to Pete's studio<em>Owner</em></span>
+      <span class="where"><span class="dot"></span>Kept in NStack, not in any one tool</span>
+    </div>
+    <div class="float card f-agent">
+      <span class="col"><img class="a" src={rick} alt="" />Rick<em>Works from it</em></span>
+      <span class="act">Reading 3 Kestrel decisions</span>
+    </div>
+    <div class="float card f-app">
+      <span class="col"><span class="ic"><Fragment set:html={icons.apps} /></span>Pipeline<em>Built on it</em></span>
+      <span class="act">38 opportunities from the records</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .iso {
+    position: relative;
+    width: 540px;
+    height: 380px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
+    transform-style: preserve-3d;
+  }
+  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+
+  /* The base: Pete's knowledge, by kind, in the left half (clear of the cards on the right). */
+  .base { position: absolute; inset: 0; box-sizing: border-box; padding: 18px 20px; border-radius: 12px; background: var(--chrome); box-shadow: 0 0 0 1px var(--border-strong); display: grid; align-content: start; gap: 14px; font-size: 12px; color: var(--ink); }
+  .bh { display: flex; align-items: center; gap: 7px; width: 230px; font-weight: 600; font-size: 13px; }
+  .bh :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .bh em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
+  .kinds { display: grid; grid-template-columns: repeat(2, 110px); gap: 10px; }
+  .kinds i { height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 9px; background: var(--card); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); font-style: normal; animation: grow 9s infinite; }
+  .kinds i:nth-child(2) { animation-delay: .3s; } .kinds i:nth-child(3) { animation-delay: .6s; } .kinds i:nth-child(4) { animation-delay: .9s; } .kinds i:nth-child(5) { animation-delay: 1.2s; } .kinds i:nth-child(6) { animation-delay: 1.5s; }
+  @keyframes grow { 0%, 70%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); } 76%, 84% { box-shadow: 0 0 0 1.5px var(--accent); } }
+  .kinds i :global(svg) { color: var(--accent); }
+  .kinds span { display: grid; gap: 2px; font-size: 10.5px; color: var(--ink-3); }
+  .kinds b { font-size: 13px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  /* Three cards stepping up: who owns it, an agent working from it, an app built on it. */
+  .float { position: absolute; left: 266px; transform: translateZ(var(--z)); }
+  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
+  .col { display: flex; align-items: center; gap: 7px; font-weight: 600; color: var(--ink); }
+  .col img { width: 18px; height: 18px; }
+  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .ic { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 11px; height: 11px; color: var(--accent-soft-ink); }
+  .where { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink-2); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+  .act { font-size: 11.5px; color: var(--accent-soft-ink); }
+  .f-own { top: 254px; --z: 18px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .f-agent { top: 146px; --z: 38px; }
+  .f-app { top: 38px; --z: 58px; animation: bob 6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+
+  @media (max-width: 1280px) { .iso { --k: .86; } }
+  @media (max-width: 960px) { .iso { --k: .8; } }
+  @media (max-width: 560px) { .iso { --k: .56; } }
+  @media (prefers-reduced-motion: reduce) { .f-app, .kinds i { animation: none; } }
+</style>

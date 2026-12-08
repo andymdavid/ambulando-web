@@ -1,0 +1,98 @@
+---
+// Data ownership, 02 The principle: the regular How it works layout (StepDemo rail), with an illustration in place of
+// the app. Pete's knowledge over four years. Bottom: the foundation (in NStack), whose shelves fill up step by step:
+// research, client history, decisions, methods, records. Top: the tools working with it at the time, which change
+// (Rick on one model, then Pipeline, then a new model for Rick and a second agent, then everything drawing on it). The
+// foundation is the constant. Model-specific memory isn't shown moving: only what's in the foundation carries over.
+import StepDemo from "../product/StepDemo.astro";
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+import claude from "../../assets/models/claude.svg?raw";
+import gemini from "../../assets/models/gemini.svg?raw";
+const rick = "/people/rick-agent-128.png";
+const steps = [
+  { title: "2024 · Getting started", text: "Pete's first client projects with Rick: research, conversations and the documents they produce." },
+  { title: "2025 · A client history", text: "More clients, the decisions made for each, and Pipeline, an app built on the studio's records." },
+  { title: "2026 · Methods of its own", text: "Established ways of working, captured as skills. Rick moves to a different model; the knowledge doesn't move." },
+  { title: "Today · Working from all of it", text: "Every agent and app Pete uses draws on the same growing foundation, whichever tools he chooses next." },
+];
+// Plate 660 × 520, 30px margins. Tools lane x 30–630, y 30–170. Foundation x 30–630, y 220–490, five shelves 104
+// wide, 12 apart, 16 in from the foundation's edges, each filling with blocks as the years pass.
+const shelves = [
+  { t: "Research", n: [0, 0, 1, 1, 2, 2] },
+  { t: "Client history", n: [0, 1, 1, 2, 2, 3] },
+  { t: "Decisions", n: [1, 1, 2, 2, 3, 3] },
+  { t: "Methods", n: [2, 2, 3, 3, 3, 3] },
+  { t: "Records", n: [1, 1, 2, 2, 3, 3] },
+];
+---
+<StepDemo n="02" id="years-title" steps={steps} beats={[4600, 4800, 5200, 4800]} rail={[0, 1, 2, 3]} still={3}>
+  <b>Your knowledge becomes more valuable over time.</b> Every project, conversation and decision can add to what you know. As you work with agents, that knowledge becomes increasingly useful to the work you do next.
+  <p slot="more">It shouldn't be something you risk losing when you change a model, an application or a service provider.</p>
+
+  <div slot="app" class="stage">
+    <Plate w={660} h={520}>
+      <div class="lane">
+        <span class="lt">The tools you use<em>change</em></span>
+        <span class="tool t-rick"><img class="a" src={rick} alt="" /><b>Rick</b><span class="m m1"><span class="mk" set:html={claude} />Claude</span><span class="m m2"><span class="mk" set:html={gemini} />Gemini</span></span>
+        <span class="tool t-pipe"><span class="ic"><Fragment set:html={icons.apps} /></span><b>Pipeline</b><small>App</small></span>
+        <span class="tool t-res"><span class="ph"></span><b>Research agent</b><small>New</small></span>
+      </div>
+      <svg class="lines" viewBox="0 0 660 520" fill="none"><path class="ln" d="M330 170 V220" /></svg>
+      <div class="found">
+        <span class="ft">Pete's knowledge<em>stays · in NStack</em></span>
+        {shelves.map((sh, i) => (
+          <div class="shelf" style={`left:${16 + i * 116}px`}>
+            <span class="blocks">{sh.n.map((y) => <i class={`y${y}`}></i>)}</span>
+            <span class="st">{sh.t}</span>
+          </div>
+        ))}
+      </div>
+    </Plate>
+  </div>
+</StepDemo>
+
+<style>
+  .stage { position: relative; height: clamp(260px, 46vw, 620px); }
+  @media (max-width: 1100px) { .stage { margin-top: clamp(16px, 4vw, 40px); } }
+
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .ln { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 6; animation: flow 1.1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -11; } }
+
+  /* The tools lane: what Pete works with at the time. */
+  .lane { position: absolute; left: 30px; top: 30px; width: 600px; height: 140px; transform: translateZ(14px); box-sizing: border-box; padding: 14px 16px; border-radius: 12px; border: 1.3px dashed var(--ink-4); background: color-mix(in srgb, var(--raised) 60%, transparent); display: flex; align-items: flex-end; gap: 12px; }
+  .lt { position: absolute; left: 16px; top: 14px; display: flex; gap: 8px; align-items: baseline; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .lt em { font-style: normal; font-weight: 400; font-size: 11px; color: var(--ink-3); }
+  .tool { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 12px; color: var(--ink); opacity: 0; translate: 0 6px; transition: opacity .5s, translate .5s; }
+  .tool b { font-weight: 600; }
+  .tool small { font-size: 10.5px; color: var(--ink-3); }
+  img.a { width: 24px; height: 24px; border-radius: 6px; image-rendering: pixelated; }
+  .ic { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 12px; height: 12px; color: var(--accent-soft-ink); }
+  .ph { width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: 1.3px dashed var(--ink-4); }
+  .m { display: none; align-items: center; gap: 5px; margin-left: 4px; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); font-size: 11px; font-weight: 600; color: var(--accent-soft-ink); }
+  .mk { line-height: 0; color: var(--ink); } .mk :global(svg) { width: 12px; height: 12px; }
+  /* Which tools exist, step by step. */
+  .t-rick { opacity: 1; translate: 0 0; }
+  :global(.demo:is([data-step="1"], [data-step="2"], [data-step="3"])) .t-pipe { opacity: 1; translate: 0 0; }
+  :global(.demo[data-step="3"]) .t-res { opacity: 1; translate: 0 0; }
+  :global(.demo:is([data-step="0"], [data-step="1"])) .m1 { display: inline-flex; }
+  :global(.demo:is([data-step="2"], [data-step="3"])) .m2 { display: inline-flex; }
+
+  /* The foundation: shelves fill as the years pass. */
+  .found { position: absolute; left: 30px; top: 220px; width: 600px; height: 270px; transform: translateZ(8px); box-sizing: border-box; border-radius: 14px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 30px -10px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .ft { position: absolute; left: 22px; top: 18px; display: flex; gap: 8px; align-items: baseline; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .ft em { font-style: normal; font-weight: 400; font-size: 11px; color: var(--accent-soft-ink); }
+  .shelf { position: absolute; top: 56px; width: 104px; height: 196px; display: grid; grid-template-rows: 1fr auto; gap: 8px; }
+  .blocks { display: flex; flex-direction: column-reverse; gap: 5px; padding: 6px; border-radius: 9px; background: var(--muted); }
+  .blocks i { height: 20px; border-radius: 5px; background: color-mix(in srgb, var(--accent) 70%, transparent); opacity: 0; scale: .9; transition: opacity .5s, scale .5s; }
+  .st { font-size: 11px; font-weight: 500; color: var(--ink-2); text-align: center; }
+  /* Each block appears once its year arrives (--y is the step it belongs to). */
+  :global(.demo[data-step="0"]) .y0,
+  :global(.demo[data-step="1"]) :is(.y0, .y1),
+  :global(.demo[data-step="2"]) :is(.y0, .y1, .y2),
+  :global(.demo[data-step="3"]) .blocks i { opacity: 1; scale: 1; }
+
+  @media (prefers-reduced-motion: reduce) { .ln { animation: none; } .tool, .blocks i { transition: none; } }
+</style>
