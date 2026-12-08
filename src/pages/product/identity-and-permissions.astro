@@ -23,7 +23,7 @@
 //   App data has its own actor/group grants in NStack (core-app-installation); tying them to a channel's access is
 //   assumed.
 // - Keys shown are shortened public keys (npub), never private keys.
-// - Related: "Multiplayer" and "Shared context" use the wording already on other pages.
+// - Related: the cards come from src/data/related.ts, one description per page, shared across the site.
 // - Invented for the scenario: Pete as a reporting specialist, the weekly report work, Andy's Solo thread titles,
 //   #finance, #operations, the Invoices app and its rows.
 import Base from "../../layouts/Base.astro";
@@ -44,6 +44,7 @@ import TraitPrivate from "../../components/identity/TraitPrivate.astro";
 import TraitExternal from "../../components/identity/TraitExternal.astro";
 import TraitApp from "../../components/identity/TraitApp.astro";
 import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
 
 const r = route("/product/identity-and-permissions");
 const foundations = [
@@ -51,12 +52,7 @@ const foundations = [
   { title: "Scoped access", text: "Give people and agents access to the areas of work they need. Different projects, teams and personal working environments can have different participants and permissions." },
   { title: "Delegated authority", text: "Give your agents responsibilities and instructions that reflect the work you want them to undertake. Working alongside someone else's agent doesn't give you authority to instruct it." },
 ];
-const related = [
-  { title: "Multiplayer", text: "Work alongside other people and their agents in shared conversations, documents and tasks.", href: "/product/multiplayer" },
-  { title: "Shared context", text: "Build a body of knowledge that people and agents can work from and contribute to.", href: "/product/shared-context" },
-  { title: "Privacy", text: "Understand how Ambulando approaches the privacy of your work and information.", href: "/infrastructure/privacy" },
-  { title: "Infrastructure", text: "Explore the underlying architecture that connects people, agents, applications and data.", href: "/infrastructure" },
-];
+const related = relatedCards(["/product/multiplayer", "/product/shared-context", "/infrastructure/privacy", "/infrastructure"]);
 ---
 <Base
   title="Identity and permissions · Ambulando"

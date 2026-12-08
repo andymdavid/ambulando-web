@@ -16,8 +16,7 @@
 // - Runtimes in "Context is independent": Claude Code, Codex and Goose are runtimes Wingman runs (product notes);
 //   which are supported, and how an agent is switched between them, is Wingman's and unverified.
 // - Search: the app's Search groups results as shown; it searches the local store of what you can access.
-// - Related: "Multiplayer" and "Identity and permissions" use the wording already on Work management and
-//   Multiplayer.
+// - Related: the cards come from src/data/related.ts, one description per page, shared across the site.
 // - Invented for the scenario: Brightwater (a client) and its wholesale plan, the margins, the supermarket
 //   offer, Sam (the client contact, "SA"), #finance, and the Pipeline app.
 import Base from "../../layouts/Base.astro";
@@ -38,6 +37,7 @@ import TraitRecall from "../../components/context/TraitRecall.astro";
 import TraitRecords from "../../components/context/TraitRecords.astro";
 import TraitAccess from "../../components/context/TraitAccess.astro";
 import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
 
 const r = route("/product/shared-context");
 const foundations = [
@@ -45,12 +45,7 @@ const foundations = [
   { title: "Context is participatory", text: "People, agents and applications can contribute to and draw from the same underlying information, within their permissions. What one participant produces can inform the work of another.", link: { label: "Explore multiplayer", href: "/product/multiplayer" } },
   { title: "Context is independent", text: "The knowledge you accumulate through your work shouldn't belong to an individual agent or AI provider. Keep your knowledge and data separate from the models and agents you use.", link: { label: "Explore independence", href: "/infrastructure/independence" } },
 ];
-const related = [
-  { title: "Multiplayer", text: "Work alongside other people and their agents in shared conversations, documents and tasks.", href: "/product/multiplayer" },
-  { title: "Identity and permissions", text: "Define what people and agents can access within your working environment.", href: "/product/identity-and-permissions" },
-  { title: "Malleable software", text: "Build software around your work from the knowledge and data you already have.", href: "/product/malleable-software" },
-  { title: "Data ownership", text: "Retain control over the data and knowledge you accumulate through your work.", href: "/infrastructure/data-ownership" },
-];
+const related = relatedCards(["/product/multiplayer", "/product/identity-and-permissions", "/product/malleable-software", "/infrastructure/data-ownership"]);
 ---
 <Base
   title="Shared context · Ambulando"

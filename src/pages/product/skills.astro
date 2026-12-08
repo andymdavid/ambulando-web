@@ -20,7 +20,7 @@
 //   the AI chief of staff page).
 // - Ways of working: "How I work" is Andy's own method written as a skill; no methodology engine is implied.
 //   /learn/ways-of-working isn't built yet.
-// - Related: copy from the brief.
+// - Related: the cards come from src/data/related.ts, one description per page, shared across the site.
 // - Invented for the scenario: the research subjects, findings, figures and sources, Lara's other skills
 //   (Editorial review, Charts, Weekly review, Design review, How I work), the homepage review notes.
 import Base from "../../layouts/Base.astro";
@@ -41,6 +41,7 @@ import TraitCapture from "../../components/skills/TraitCapture.astro";
 import TraitStandards from "../../components/skills/TraitStandards.astro";
 import TraitRevise from "../../components/skills/TraitRevise.astro";
 import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
 
 const r = route("/product/skills");
 const kinds = [
@@ -48,12 +49,7 @@ const kinds = [
   { title: "Expertise", text: "Capture the methods, knowledge and standards that inform good work. Give your agents guidance on how to conduct research, assess information, review designs or write for a particular audience." },
   { title: "Ways of working", text: "Teach your agents how you like to organise work, manage commitments and review progress. Develop working practices that suit you, rather than adapting to a methodology prescribed by the software.", link: { label: "Explore ways of working", href: "/learn/ways-of-working" } },
 ];
-const related = [
-  { title: "AI agents", text: "Work with your own agents, independently or alongside others.", href: "/product/agents" },
-  { title: "AI chief of staff", text: "Develop a working relationship with an agent that helps you manage commitments and priorities.", href: "/product/chief-of-staff" },
-  { title: "Loops", text: "Turn recurring work into repeatable, automated processes.", href: "/product/loops" },
-  { title: "Ways of working", text: "Explore different approaches to working effectively with agents.", href: "/learn/ways-of-working" },
-];
+const related = relatedCards(["/product/agents", "/product/chief-of-staff", "/product/loops", "/learn/ways-of-working"]);
 ---
 <Base
   title="Skills — Extend Your AI Agents | Ambulando"

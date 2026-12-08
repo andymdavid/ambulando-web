@@ -29,7 +29,7 @@
 // - "Applications can inherit the access boundaries of their working environment" (brief): org data is permissioned
 //   per workspace and per record type (members or admins), not per channel. The page says apps read "with your
 //   access", which is verified; it doesn't claim channel-level boundaries for apps.
-// - Related: copy from the brief.
+// - Related: the cards come from src/data/related.ts, one description per page, shared across the site.
 // - Invented for the scenario: the invoices, amounts, dates and cash figures, the hire, Fernhill's retainer, the
 //   pricing calculator, the whiteboard and report in "Software for the work", and the Projects app.
 import Base from "../../layouts/Base.astro";
@@ -50,6 +50,7 @@ import TraitNeed from "../../components/malleable/TraitNeed.astro";
 import TraitShared from "../../components/malleable/TraitShared.astro";
 import TraitAdapt from "../../components/malleable/TraitAdapt.astro";
 import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
 
 const r = route("/product/malleable-software");
 const kinds = [
@@ -57,12 +58,7 @@ const kinds = [
   { title: "Software for the work", text: "Develop working surfaces that evolve alongside a piece of work. Use documents, whiteboards, reports and dashboards to explore ideas, make decisions and capture what you've learned.", link: { label: "Explore artifacts", href: "/product/artifacts" } },
   { title: "Software for the business", text: "Create applications around the way your business operates. Build interfaces for managing information, undertaking recurring work and giving people access to the data they need.", link: { label: "Explore custom apps", href: "/product/custom-apps" } },
 ];
-const related = [
-  { title: "Artifacts", text: "Create documents, whiteboards, visualisations and other working surfaces with your agents.", href: "/product/artifacts" },
-  { title: "Custom apps", text: "Build persistent applications around the way you work.", href: "/product/custom-apps" },
-  { title: "Shared context", text: "Give people, agents and applications a common foundation of knowledge and data.", href: "/product/shared-context" },
-  { title: "Loops", text: "Develop repeatable workflows with your agents to automate recurring work.", href: "/product/loops" },
-];
+const related = relatedCards(["/product/artifacts", "/product/custom-apps", "/product/shared-context", "/product/loops"]);
 ---
 <Base
   title="Malleable Software | Ambulando"

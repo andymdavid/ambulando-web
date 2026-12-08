@@ -31,14 +31,10 @@ import TraitCapture from "../../components/chief/TraitCapture.astro";
 import TraitResurface from "../../components/chief/TraitResurface.astro";
 import TraitGuidance from "../../components/chief/TraitGuidance.astro";
 import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
 
 const r = route("/product/chief-of-staff");
-const related = [
-  { title: "Agent management", text: "Keep track of your agents, their work and what needs your attention.", href: "/product/agent-management" },
-  { title: "Work management", text: "Organise tasks, projects and responsibilities across people and agents.", href: "/product/work-management" },
-  { title: "Skills", text: "Extend what your agents can do and shape how they approach the work you give them.", href: "/product/skills" },
-  { title: "Ways of working", text: "Explore different approaches to working effectively with agents.", href: "/learn/ways-of-working" },
-];
+const related = relatedCards(["/product/agent-management", "/product/work-management", "/product/skills", "/learn/ways-of-working"]);
 ---
 <Base
   title="AI chief of staff · Ambulando"

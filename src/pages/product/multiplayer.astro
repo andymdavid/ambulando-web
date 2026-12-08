@@ -17,8 +17,7 @@
 // - Jo, an outside copywriter (characteristic 3): a workspace admin adds her as a member, then she's granted
 //   Contribute on #fernhill only (workspace management and channel access docs). How a guest is invited and
 //   what a member sees outside their grants (scope names, the member list) need checking.
-// - Related: "Shared context" and "Work management" use the wording already on the AI agents and Agent
-//   management pages.
+// - Related: the cards come from src/data/related.ts, one description per page, shared across the site.
 // - Invented for the scenario: Fernhill (a client) and its brief, Jo Okafor, #operations and #finance.
 import Base from "../../layouts/Base.astro";
 import Nav from "../../components/Nav.astro";
@@ -38,6 +37,7 @@ import TraitHandoff from "../../components/multi/TraitHandoff.astro";
 import TraitContributions from "../../components/multi/TraitContributions.astro";
 import TraitGuest from "../../components/multi/TraitGuest.astro";
 import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
 
 const r = route("/product/multiplayer");
 const foundations = [
@@ -45,12 +45,7 @@ const foundations = [
   { title: "A common body of knowledge", text: "People and agents can draw from and contribute to the same knowledge, decisions and working history. What one person and their agent produce can inform the work of others.", link: { label: "Explore shared context", href: "/product/shared-context" } },
   { title: "Defined boundaries", text: "Not everything needs to be shared. People and agents have their own identities and permissions, so they can collaborate without exposing unrelated work or giving others control of their agents.", link: { label: "Explore identity and permissions", href: "/product/identity-and-permissions" } },
 ];
-const related = [
-  { title: "Shared context", text: "Build a body of knowledge that people and agents can work from and contribute to.", href: "/product/shared-context" },
-  { title: "Identity and permissions", text: "Define what people and agents can access within your working environment.", href: "/product/identity-and-permissions" },
-  { title: "Work management", text: "Organise tasks, projects and responsibilities across people and agents.", href: "/product/work-management" },
-  { title: "Small teams", text: "Explore how small teams can work effectively with their agents.", href: "/solutions/small-teams" },
-];
+const related = relatedCards(["/product/shared-context", "/product/identity-and-permissions", "/product/work-management", "/solutions/small-teams"]);
 ---
 <Base
   title="Multiplayer · Ambulando"

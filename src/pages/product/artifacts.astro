@@ -29,7 +29,7 @@
 //   access to #retainer; retrieval is the runtime's, see Shared context).
 // - From artifact to application: Retainers is an app Lara built from the model and Andy installed (napplets are
 //   published and installed; no conversion feature). Its "Clients records" are org data the studio keeps.
-// - Related: copy from the brief.
+// - Related: the cards come from src/data/related.ts, one description per page, shared across the site.
 // - Invented for the scenario: the retainer offer, its segments, prices, hours, costs and margins, the delivery
 //   comparison, the Retainers app and its rows, Kestrel and Fernhill's interest.
 import Base from "../../layouts/Base.astro";
@@ -50,6 +50,7 @@ import TraitRight from "../../components/artifacts/TraitRight.astro";
 import TraitSurfaces from "../../components/artifacts/TraitSurfaces.astro";
 import TraitApp from "../../components/artifacts/TraitApp.astro";
 import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
 
 const r = route("/product/artifacts");
 const roles = [
@@ -57,12 +58,7 @@ const roles = [
   { title: "Create and refine", text: "Develop documents, reports and other outputs with your agents. Review the work, discuss changes and refine it as your understanding develops." },
   { title: "Revisit and build on", text: "Keep the artifacts behind your work accessible within their relevant working environment. Return to an earlier whiteboard, document or model and build on it in a new conversation.", link: { label: "Explore shared context", href: "/product/shared-context" } },
 ];
-const related = [
-  { title: "Malleable software", text: "Create software and interfaces that adapt to the way you work.", href: "/product/malleable-software" },
-  { title: "Custom apps", text: "Develop functional applications around your specific requirements.", href: "/product/custom-apps" },
-  { title: "Shared context", text: "Keep the knowledge, decisions and outputs behind your work accessible to people and agents.", href: "/product/shared-context" },
-  { title: "Work management", text: "Organise your work as it develops, from initial exploration through to delivery.", href: "/product/work-management" },
-];
+const related = relatedCards(["/product/malleable-software", "/product/custom-apps", "/product/shared-context", "/product/work-management"]);
 ---
 <Base
   title="Artifacts — AI Documents, Whiteboards and Working Surfaces | Ambulando"

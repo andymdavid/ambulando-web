@@ -24,7 +24,7 @@
 // - No outreach is automated: Lara drafts approaches; Andy decides who to pursue and contacts them himself.
 // - "A review task for Andy" uses the app's task states (Review) and Deck's Needs you; the Loop creating that task
 //   is unverified. Lara changing the Loop and the profile when Andy asks assumes she can edit their definitions.
-// - Related: "Work management", "Agent management" and "Skills" use the wording already on other pages.
+// - Related: the cards come from src/data/related.ts, one description per page, shared across the site.
 // - Invented for the scenario: the firms (Halden & Moore, Oakrow Legal, Teague Engineering, Brackley Surveyors,
 //   Ashby Partners, Linfield Tax), their sizes, the profile's criteria, the weekly counts.
 import Base from "../../layouts/Base.astro";
@@ -45,6 +45,7 @@ import TraitInputs from "../../components/loops/TraitInputs.astro";
 import TraitRefine from "../../components/loops/TraitRefine.astro";
 import TraitOutputs from "../../components/loops/TraitOutputs.astro";
 import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
 
 const r = route("/product/loops");
 const tools = [
@@ -52,12 +53,7 @@ const tools = [
   { title: "Agents for judgement", text: "Some work requires interpretation, research or an understanding of context. Use agents for the parts of a process where the right approach depends on the information available." },
   { title: "People for decisions", text: "Keep people involved where their experience, judgement or authority matters. Review important outputs, resolve exceptions and decide when something is ready." },
 ];
-const related = [
-  { title: "Work management", text: "Organise tasks, projects and responsibilities across people and agents.", href: "/product/work-management" },
-  { title: "Agent management", text: "Keep track of your agents, their work and what needs your attention.", href: "/product/agent-management" },
-  { title: "Skills", text: "Extend what your agents can do and shape how they approach the work you give them.", href: "/product/skills" },
-  { title: "Custom apps", text: "Build software around the processes and information your work depends on.", href: "/product/custom-apps" },
-];
+const related = relatedCards(["/product/work-management", "/product/agent-management", "/product/skills", "/product/custom-apps"]);
 ---
 <Base
   title="Loops — AI Workflows and Automation | Ambulando"

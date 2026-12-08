@@ -41,8 +41,9 @@ of `src/pages/product/agent-management.astro`. Each page brief arrives with copy
    weighted panels (`items`, art in slots `art-0`…`art-2`) between How it works and Key characteristics, and the
    later sections renumber. Arts stand on `product/Plate` (a tilted dot-grid plate that scales itself to its
    panel); lay content out in plate coordinates.
-4. **Related**: `product/Related` with `n="04"`, a header line, and four square cards. Keep the four
-   descriptions roughly equal in length.
+4. **Related**: `product/Related` with `n="04"`, a header line, and four square cards:
+   `items={relatedCards([...paths])}`. Descriptions live once, in `src/data/related.ts` (60–75 characters each),
+   so a page reads the same wherever it's linked from; a brief's Related copy updates that file, not the page.
 5. **Closing CTA**: `Start`.
 
 Page-specific pieces go in `src/components/<page>/`. Shared app styles are in `src/styles/twin.css` (prefix
