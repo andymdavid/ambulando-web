@@ -1,0 +1,42 @@
+---
+// Improve through experience: Research method's changes, each made when Andy asked after a piece of work. Nothing
+// changes on its own.
+import { icons } from "../twin/icons";
+const andy = "/people/andy-profile-128.webp";
+const changes = [
+  { v: "12 Jan", t: "Date every source", why: "After the Fernhill report", hi: true },
+  { v: "4 Nov", t: "Set out the case against", why: "After the first report" },
+  { v: "4 Nov", t: "Written with Andy", why: "Four steps, three resources" },
+];
+---
+<div class="wrap">
+  <div class="card">
+    <div class="hd"><span class="ic"><Fragment set:html={icons.skill} /></span><b>Research method</b><span>Changes</span></div>
+    {changes.map((c) => (
+      <div class={`r${c.hi ? " hi" : ""}`}>
+        <span class="t">{c.t}<small>{c.why}</small></span>
+        <span class="d">{c.v}</span>
+      </div>
+    ))}
+  </div>
+  <div class="note"><img src={andy} alt="" /><span>Each change made when <b>Andy</b> asked for it</span></div>
+</div>
+
+<style>
+  .wrap { width: min(300px, calc(100% - 32px)); display: grid; gap: 8px; font-size: 12.5px; }
+  .card { border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); padding: 12px 14px 4px; }
+  .hd { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .hd b { font-weight: 600; }
+  .hd > span:last-child { margin-left: auto; font-size: 11.5px; color: var(--ink-3); }
+  .ic { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 12px; height: 12px; color: var(--accent-soft-ink); }
+  .r { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .r:last-child { border-bottom: 0; }
+  .r.hi { margin: 0 -8px; padding-inline: 8px; border-radius: 8px; background: var(--accent-soft); border-bottom-color: transparent; }
+  .t { flex: 1; font-weight: 500; color: var(--ink); }
+  .t small { display: block; font-size: 11px; font-weight: 400; color: var(--ink-3); }
+  .d { font-size: 11.5px; color: var(--ink-3); }
+  .note { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border); color: var(--ink-2); font-size: 11.5px; }
+  .note img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; flex: none; }
+  .note b { color: var(--ink); font-weight: 600; }
+</style>

@@ -1,0 +1,54 @@
+---
+// Capabilities: a Charts skill (instructions and a chart template) guiding Lara from structured records to a
+// chart. The records go in on the left, the skill sits above Lara in the middle, the chart comes out on the right.
+// A capability she can reuse, not a connection to another service.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const lara = "/people/lara-agent-128.png";
+// Records: x 40–150, y 100–200. Skill: x 156–324 (centre 240), y 40–104. Lara at x 240, y 150. Chart: x 330–440, y 100–200.
+const bars = [40, 62, 54, 80, 70];
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none">
+    <path class="ln" d="M150 150 H226" /><path class="ln out" d="M254 150 H330" /><path class="sk" d="M240 104 V136" />
+  </svg>
+  <div class="recs">
+    <span class="hd">Hours by client</span>
+    <span class="r"><i></i><b>42</b></span><span class="r"><i></i><b>61</b></span><span class="r"><i></i><b>55</b></span><span class="r"><i></i><b>78</b></span>
+  </div>
+  <div class="skill">
+    <span class="hd"><Fragment set:html={icons.skill} />Charts<em>Skill</em></span>
+    <span class="res"><i>Instructions</i><i>Chart template</i></span>
+  </div>
+  <span class="me"><img src={lara} alt="" /><small>Lara</small></span>
+  <div class="chart">
+    <span class="hd">By client</span>
+    <span class="bars">{bars.map((h, i) => <i style={`--h:${h}%; --d:${i}`}></i>)}</span>
+  </div>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .ln { stroke: var(--ink-4); stroke-width: 1.5; }
+  .ln.out { stroke: var(--accent); stroke-dasharray: 3 3; }
+  .sk { stroke: var(--accent); stroke-width: 1.5; }
+  .recs, .chart, .skill { position: absolute; transform: translateZ(14px); box-sizing: border-box; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); }
+  .recs { left: 40px; top: 100px; width: 110px; height: 100px; padding: 10px; display: grid; align-content: start; gap: 5px; }
+  .hd { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: var(--ink); }
+  .hd :global(svg) { width: 12px; height: 12px; color: var(--accent); }
+  .hd em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 10px; color: var(--ink-3); }
+  .r { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--ink-2); }
+  .r i { flex: 1; height: 4px; border-radius: 2px; background: var(--muted); }
+  .r b { font-weight: 500; font-variant-numeric: tabular-nums; }
+  .skill { left: 156px; top: 40px; width: 168px; height: 64px; padding: 10px; display: grid; align-content: start; gap: 8px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .res { display: flex; gap: 4px; }
+  .res i { padding: 2px 6px; border-radius: 4px; box-shadow: 0 0 0 1px var(--border-strong); font-style: normal; font-size: 9.5px; color: var(--ink-2); white-space: nowrap; }
+  .me { position: absolute; left: 240px; top: 150px; transform: translate(-50%, -50%) translateZ(14px); display: grid; justify-items: center; }
+  .me img { width: 28px; height: 28px; border-radius: 7px; image-rendering: pixelated; }
+  .me small { position: absolute; top: 32px; font-size: 11px; font-weight: 500; color: var(--ink-2); }
+  .chart { left: 330px; top: 100px; width: 110px; height: 100px; padding: 10px; display: grid; grid-template-rows: auto 1fr; gap: 8px; }
+  .bars { display: flex; align-items: flex-end; gap: 5px; border-bottom: 1px solid var(--border-strong); }
+  .bars i { flex: 1; height: var(--h); border-radius: 2px 2px 0 0; background: var(--accent); transform-origin: bottom; animation: grow 8s infinite; animation-delay: calc(var(--d) * .12s); }
+  @keyframes grow { 0%, 30% { scale: 1 0; } 42%, 92% { scale: 1 1; } 98%, 100% { scale: 1 0; } }
+  @media (prefers-reduced-motion: reduce) { .bars i { animation: none; } }
+</style>

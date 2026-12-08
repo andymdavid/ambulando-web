@@ -1,0 +1,55 @@
+---
+// Ways of working: Andy's own way of keeping on top of things, written as a skill Lara follows as his chief of
+// staff. Four steps on the left; on the right, what she does with this morning's loose ends: one captured, given a
+// next step, filed, and surfaced in Friday's review. The method is Andy's, not the software's.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const lara = "/people/lara-agent-128.png";
+// Skill: x 40–196, y 40–220, steps at y 84 / 118 / 152 / 186. Lara at x 240, y 130. Work: x 284–440, y 40–220.
+const stepsList = ["Capture everything", "Give it a next step", "File it where it lives", "Review on Fridays"];
+const work = [
+  { t: "Call Kestrel about renewal", s: "Captured" },
+  { t: "Draft the renewal email", s: "Next step" },
+  { t: "Task in #kestrel · Pebble", s: "Filed" },
+  { t: "On Friday's review", s: "Review" },
+];
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none"><path class="ln" d="M196 130 H226" /><path class="ln out" d="M254 130 H284" /></svg>
+  <div class="skill">
+    <span class="hd"><Fragment set:html={icons.skill} />How I work<em>Skill</em></span>
+    {stepsList.map((s, i) => <span class="st" style={`--i:${i}`}><b>{i + 1}</b>{s}</span>)}
+  </div>
+  <span class="me"><img src={lara} alt="" /><small>Lara</small></span>
+  <div class="work">
+    <span class="hd"><Fragment set:html={icons.chat} />Andy · Solo</span>
+    {work.map((w, i) => <span class="w" style={`--i:${i}`}><i>{w.s}</i>{w.t}</span>)}
+  </div>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .ln { stroke: var(--ink-4); stroke-width: 1.5; }
+  .ln.out { stroke: var(--accent); stroke-dasharray: 3 3; }
+  .skill, .work { position: absolute; top: 40px; width: 156px; height: 180px; transform: translateZ(14px); box-sizing: border-box; border-radius: 10px; background: var(--raised); display: grid; align-content: start; gap: 6px; padding: 10px; }
+  .skill { left: 40px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .work { left: 284px; box-shadow: 0 0 0 1px var(--border-strong); }
+  .hd { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+  .hd :global(svg) { width: 12px; height: 12px; color: var(--accent); }
+  .hd em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 10px; color: var(--ink-3); }
+  /* Each step lights in turn, and the matching piece of work appears beside it. */
+  .st { display: flex; gap: 7px; align-items: center; height: 28px; padding: 0 8px; border-radius: 6px; background: var(--muted); font-size: 10.5px; color: var(--ink); animation: st 10s infinite; animation-delay: calc(var(--i) * 2s); }
+  .st b { color: var(--accent-soft-ink); }
+  @keyframes st { 0%, 4%, 18%, 100% { box-shadow: none; } 6%, 16% { box-shadow: 0 0 0 1px var(--accent); } }
+  .me { position: absolute; left: 240px; top: 130px; transform: translate(-50%, -50%) translateZ(14px); display: grid; justify-items: center; }
+  .me img { width: 28px; height: 28px; border-radius: 7px; image-rendering: pixelated; }
+  .me small { position: absolute; top: 32px; font-size: 11px; font-weight: 500; color: var(--ink-2); }
+  .w { display: grid; gap: 1px; height: 28px; align-content: center; padding: 0 8px; border-radius: 6px; box-shadow: 0 0 0 1px var(--border); font-size: 10px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; animation: 10s infinite; }
+  .w:nth-of-type(2) { animation-name: w0; } .w:nth-of-type(3) { animation-name: w1; } .w:nth-of-type(4) { animation-name: w2; } .w:nth-of-type(5) { animation-name: w3; }
+  .w i { font-style: normal; font-size: 8.5px; font-weight: 600; color: var(--accent-soft-ink); }
+  @keyframes w0 { 0%, 6% { opacity: 0; } 10%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @keyframes w1 { 0%, 26% { opacity: 0; } 30%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @keyframes w2 { 0%, 46% { opacity: 0; } 50%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @keyframes w3 { 0%, 66% { opacity: 0; } 70%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .st, .w { animation: none; } .w { opacity: 1; } }
+</style>

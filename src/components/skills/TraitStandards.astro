@@ -1,0 +1,35 @@
+---
+// Develop your own standards: the skill's quality criteria, applied to Lara's draft before it reaches Andy. Two
+// met, one not yet, so the draft goes back for that fix first.
+import { icons } from "../twin/icons";
+const lara = "/people/lara-agent-128.png";
+const crit = [
+  { t: "Every source named and dated", ok: true },
+  { t: "Evidence and claims marked", ok: true },
+  { t: "The case against set out", ok: false },
+];
+---
+<div class="wrap">
+  <div class="card">
+    <span class="hd"><Fragment set:html={icons.doc} /><b>Trade e-commerce</b><em>Draft · Lara</em></span>
+    <span class="sub">Checked against Research method</span>
+    {crit.map((c) => <span class={`c${c.ok ? "" : " no"}`}><i>{c.ok ? "✓" : "!"}</i>{c.t}</span>)}
+  </div>
+  <div class="note"><img src={lara} alt="" /><span><b>Lara</b> adds the case against before sending</span></div>
+</div>
+
+<style>
+  .wrap { width: min(300px, calc(100% - 32px)); display: grid; gap: 8px; font-size: 12px; }
+  .card { box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; gap: 7px; }
+  .hd { display: flex; align-items: center; gap: 7px; }
+  .hd :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .hd b { font-weight: 600; color: var(--ink); }
+  .hd em { margin-left: auto; font-style: normal; font-size: 11.5px; color: var(--ink-3); }
+  .sub { padding-bottom: 8px; border-bottom: 1px solid var(--border); font-size: 11.5px; color: var(--accent-soft-ink); }
+  .c { display: flex; align-items: center; gap: 9px; color: var(--ink); }
+  .c i { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: color-mix(in srgb, #34D399 18%, transparent); color: #2FB585; font-style: normal; font-size: 11px; font-weight: 700; flex: none; }
+  .c.no i { background: color-mix(in srgb, #FB923C 18%, transparent); color: #EA8A3C; }
+  .note { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border); color: var(--ink-2); font-size: 11.5px; }
+  .note img { width: 18px; height: 18px; border-radius: 5px; image-rendering: pixelated; flex: none; }
+  .note b { color: var(--ink); font-weight: 600; }
+</style>
