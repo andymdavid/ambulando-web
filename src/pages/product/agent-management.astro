@@ -22,14 +22,10 @@ import TraitNeedsYou from "../../components/management/TraitNeedsYou.astro";
 import TraitProgress from "../../components/management/TraitProgress.astro";
 import TraitResume from "../../components/management/TraitResume.astro";
 import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
 
 const r = route("/product/agent-management");
-const related = [
-  { title: "AI agents", text: "Work with your own agents, independently or alongside other people and their agents.", href: "/product/agents" },
-  { title: "AI chief of staff", text: "Use agents to help you stay on top of your priorities and commitments.", href: "/product/chief-of-staff" },
-  { title: "Work management", text: "Organise tasks, projects and responsibilities across people and agents.", href: "/product/work-management" },
-  { title: "Shared context", text: "Keep the knowledge and history behind your work accessible to the people and agents who need it.", href: "/product/shared-context" },
-];
+const related = relatedCards(["/product/agents", "/product/chief-of-staff", "/product/work-management", "/product/shared-context"]);
 ---
 <Base
   title="Agent management · Ambulando"

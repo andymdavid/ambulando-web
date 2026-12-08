@@ -1,0 +1,51 @@
+---
+// Expertise: a Design review skill and what's in it (a method, reference examples, quality criteria), applied by
+// Lara to a homepage draft. Her review notes each cite the criterion behind them: expertise applied, not retrieved.
+// On a 40px margin: the skill on the left, Lara in the middle, her review on the right.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const lara = "/people/lara-agent-128.png";
+// Skill: x 40–196, y 40–220. Lara at x 240, y 130. Review: x 284–440, y 50–210.
+const parts = [
+  { t: "Method", s: "Read as the client would" },
+  { t: "Examples", s: "Three reviewed pages" },
+  { t: "Criteria", s: "Clear offer, one action" },
+];
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none"><path class="ln" d="M196 130 H226" /><path class="ln out" d="M254 130 H284" /></svg>
+  <div class="skill">
+    <span class="hd"><Fragment set:html={icons.skill} />Design review<em>Skill</em></span>
+    {parts.map((p, i) => <span class="part" style={`--i:${i}`}><b>{p.t}</b>{p.s}</span>)}
+  </div>
+  <span class="me"><img src={lara} alt="" /><small>Lara</small></span>
+  <div class="review">
+    <span class="hd"><Fragment set:html={icons.doc} />Homepage<em>Review</em></span>
+    <span class="note n0"><i>Criteria</i>Two buttons compete. Keep "Start a reorder".</span>
+    <span class="note n1"><i>Method</i>A trade buyer won't know "SKU sets".</span>
+  </div>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .ln { stroke: var(--ink-4); stroke-width: 1.5; }
+  .ln.out { stroke: var(--accent); stroke-dasharray: 3 3; }
+  .skill, .review { position: absolute; transform: translateZ(14px); box-sizing: border-box; border-radius: 10px; background: var(--raised); display: grid; align-content: start; gap: 7px; padding: 10px; }
+  .skill { left: 40px; top: 40px; width: 156px; height: 180px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .review { left: 284px; top: 50px; width: 156px; height: 160px; box-shadow: 0 0 0 1px var(--border-strong); }
+  .hd { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+  .hd :global(svg) { width: 12px; height: 12px; color: var(--accent); }
+  .hd em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 10px; color: var(--ink-3); }
+  .part { display: grid; gap: 1px; padding: 6px 8px; border-radius: 6px; background: var(--muted); font-size: 9.5px; color: var(--ink-3); animation: part 9s infinite; animation-delay: calc(var(--i) * 1s); }
+  .part b { font-size: 10.5px; font-weight: 600; color: var(--ink); }
+  @keyframes part { 0%, 20%, 34%, 100% { box-shadow: none; } 24%, 30% { box-shadow: 0 0 0 1px var(--accent); } }
+  .me { position: absolute; left: 240px; top: 130px; transform: translate(-50%, -50%) translateZ(14px); display: grid; justify-items: center; }
+  .me img { width: 28px; height: 28px; border-radius: 7px; image-rendering: pixelated; }
+  .me small { position: absolute; top: 32px; font-size: 11px; font-weight: 500; color: var(--ink-2); }
+  .note { display: grid; gap: 3px; padding: 7px 8px; border-radius: 6px; box-shadow: 0 0 0 1px var(--border); font-size: 10px; line-height: 1.35; color: var(--ink); opacity: 0; animation: 9s infinite; }
+  .note i { font-style: normal; font-size: 9px; font-weight: 600; color: var(--accent-soft-ink); }
+  .n0 { animation-name: n0; } .n1 { animation-name: n1; }
+  @keyframes n0 { 0%, 40% { opacity: 0; } 46%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+  @keyframes n1 { 0%, 52% { opacity: 0; } 58%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .part, .note { animation: none; } .note { opacity: 1; } }
+</style>

@@ -22,14 +22,10 @@ import TraitContext from "../../components/agents/TraitContext.astro";
 import TraitIdentity from "../../components/agents/TraitIdentity.astro";
 import TraitIndependence from "../../components/agents/TraitIndependence.astro";
 import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
 
 const r = route("/product/agents");
-const related = [
-  { title: "Agent management", text: "Keep track of your agents, their work and what needs your attention.", href: "/product/agent-management" },
-  { title: "Shared context", text: "Build a body of knowledge that people and agents can work from and contribute to.", href: "/product/shared-context" },
-  { title: "Skills", text: "Extend what your agents can do and shape how they approach the work you give them.", href: "/product/skills" },
-  { title: "Independence", text: "Avoid tying your working environment to a single AI provider.", href: "/infrastructure/independence" },
-];
+const related = relatedCards(["/product/agent-management", "/product/shared-context", "/product/skills", "/infrastructure/independence"]);
 ---
 <Base
   title="AI agents · Ambulando"

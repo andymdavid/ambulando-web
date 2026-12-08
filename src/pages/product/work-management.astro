@@ -15,8 +15,7 @@
 // - Review: Andy comments and moves the task back to In progress himself; the app has comments and the state
 //   menu. Lara replying to a doc comment assumes she's notified of comments on her doc.
 // - Characteristic 3 shows one person and one agent (cast rule: one pair per page), not a wider team.
-// - Related: "AI chief of staff" uses the Agent management page's wording; "Multiplayer" is lengthened from
-//   the brief's so the four read evenly.
+// - Related: the cards come from src/data/related.ts, one description per page, shared across the site.
 // - Invented for the scenario: Kestrel (a new client), the pilot and its details, the Clients scope and its
 //   #kestrel and #fernhill channels.
 import Base from "../../layouts/Base.astro";
@@ -36,18 +35,14 @@ import TraitOutcome from "../../components/work/TraitOutcome.astro";
 import TraitConnected from "../../components/work/TraitConnected.astro";
 import TraitResponsible from "../../components/work/TraitResponsible.astro";
 import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
 
 const r = route("/product/work-management");
 const types = [
   { title: "Exploratory work", text: "You know what you want to achieve, but you're still figuring out how to get there. Explore ideas with your agents, test assumptions and develop a plan as your understanding of the problem improves." },
   { title: "Operational work", text: "You know what needs to happen. Establish the steps, define responsibilities and work with your agents to execute the process consistently.", link: { label: "Explore Loops", href: "/product/loops" } },
 ];
-const related = [
-  { title: "AI chief of staff", text: "Use agents to help you stay on top of your priorities and commitments.", href: "/product/chief-of-staff" },
-  { title: "Multiplayer", text: "Work alongside other people and their agents in shared conversations, documents and tasks.", href: "/product/multiplayer" },
-  { title: "Loops", text: "Turn repeatable work into processes your agents can help execute.", href: "/product/loops" },
-  { title: "Artifacts", text: "Develop documents, whiteboards, reports and other working surfaces with your agents.", href: "/product/artifacts" },
-];
+const related = relatedCards(["/product/chief-of-staff", "/product/multiplayer", "/product/loops", "/product/artifacts"]);
 ---
 <Base
   title="Work management · Ambulando"

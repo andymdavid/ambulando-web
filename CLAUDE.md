@@ -20,7 +20,7 @@ Built so far: `/product/agents` (Pete + Rick), `/product/agent-management` (Andy
 (Pete + Rick), `/product/work-management` (Andy + Lara), `/product/multiplayer` (both pairs: the one page whose
 subject is two people with their own agents; each person only ever directs their own), `/product/shared-context`
 (Pete + Rick), `/product/identity-and-permissions` (both pairs: Andy and Lara bring Pete and Rick into a project), `/product/loops`
-(Andy + Lara), `/product/malleable-software` (Pete + Rick), `/product/artifacts` (Andy + Lara), `/product/custom-apps` (Pete + Rick). Money on the site is in US dollars. Alternate the pair page to page. Loops is the product name for what was "Workflows and automation"
+(Andy + Lara), `/product/malleable-software` (Pete + Rick), `/product/artifacts` (Andy + Lara), `/product/custom-apps` (Pete + Rick), `/product/skills` (Andy + Lara). Money on the site is in US dollars. Alternate the pair page to page. Loops is the product name for what was "Workflows and automation"
 (`/product/workflows` redirects); its card treatment is `loops/LoopCard`. Copy the structure
 of `src/pages/product/agent-management.astro`. Each page brief arrives with copy; use it verbatim.
 
@@ -41,8 +41,9 @@ of `src/pages/product/agent-management.astro`. Each page brief arrives with copy
    weighted panels (`items`, art in slots `art-0`…`art-2`) between How it works and Key characteristics, and the
    later sections renumber. Arts stand on `product/Plate` (a tilted dot-grid plate that scales itself to its
    panel); lay content out in plate coordinates.
-4. **Related**: `product/Related` with `n="04"`, a header line, and four square cards. Keep the four
-   descriptions roughly equal in length.
+4. **Related**: `product/Related` with `n="04"`, a header line, and four square cards:
+   `items={relatedCards([...paths])}`. Descriptions live once, in `src/data/related.ts` (60–75 characters each),
+   so a page reads the same wherever it's linked from; a brief's Related copy updates that file, not the page.
 5. **Closing CTA**: `Start`.
 
 Page-specific pieces go in `src/components/<page>/`. Shared app styles are in `src/styles/twin.css` (prefix

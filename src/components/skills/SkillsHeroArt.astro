@@ -1,0 +1,78 @@
+---
+// Skills hero: an agent's skills, what one contains, and the work it shapes. The app lies flat on Andy's Solo chat
+// with Lara; above it three cards step up: Lara's skills (lowest), Research method opened, its method and
+// resources (middle, lit), and the report it produced, done that way (highest). Guidance and resources the agent
+// follows, not a retrained model. Same camera and simplified window as the other product heroes, with Andy and Lara.
+import MiniWindow from "../twin/MiniWindow.astro";
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const lara = "/people/lara-agent-128.png";
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <MiniWindow place="Chat" scope="Clients" agent={{ name: "Lara", img: lara }} channels={["kestrel", "fernhill"]} selected="Lara">
+      <div class="th"><b>Lara</b><span>Solo</span></div>
+    </MiniWindow>
+
+    <div class="float card f-list">
+      <span class="col"><img class="a" src={lara} alt="" />Lara's skills<em>4</em></span>
+      <span class="chips"><i class="on">Research</i><i>Editing</i><i>Charts</i><i>Planning</i></span>
+    </div>
+    <div class="float card f-skill">
+      <span class="col"><Fragment set:html={icons.skill} />Research method<em>Skill</em></span>
+      <span class="step"><b>1</b>Mark evidence and claims</span>
+      <span class="res"><i>Checklist</i><i>Template</i><i>Example</i></span>
+    </div>
+    <div class="float card f-work">
+      <span class="col"><Fragment set:html={icons.doc} />Trade e-commerce<em>Report</em></span>
+      <span class="tags"><i class="ev">Evidence</i><i class="cl">Claim</i><small>Following Research method</small></span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .iso {
+    position: relative;
+    width: 540px;
+    height: 380px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
+    transform-style: preserve-3d;
+  }
+  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+
+  .th { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .th b { font-weight: 600; }
+  .th span { color: var(--ink-3); }
+
+  /* Three cards stepping up: the skills, one skill, the work. */
+  .float { position: absolute; left: 226px; transform: translateZ(var(--z)); }
+  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 7px; }
+  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .col img { width: 18px; height: 18px; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
+  .chips, .res, .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chips i, .res i { padding: 3px 6px; border-radius: 5px; background: var(--muted); font-style: normal; font-size: 10.5px; color: var(--ink-2); }
+  .chips i.on { background: var(--accent-soft); color: var(--accent-soft-ink); }
+  .res i { box-shadow: 0 0 0 1px var(--border-strong); background: transparent; }
+  .step { display: flex; gap: 7px; font-size: 11.5px; color: var(--ink-2); }
+  .step b { color: var(--accent-soft-ink); font-weight: 600; }
+  .tags { align-items: center; }
+  .tags i { padding: 1px 6px; border-radius: 4px; font-style: normal; font-size: 10.5px; font-weight: 600; }
+  .tags .ev { background: color-mix(in srgb, #34D399 16%, transparent); color: #2FB585; }
+  .tags .cl { background: color-mix(in srgb, #FB923C 16%, transparent); color: #EA8A3C; }
+  .tags small { margin-left: auto; font-size: 10.5px; color: var(--ink-3); }
+  .f-list { top: 275px; --z: 18px; }
+  .f-skill { top: 150px; --z: 38px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .f-work { top: 34px; --z: 58px; animation: bob 6s ease-in-out infinite; }
+
+  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+
+  @media (max-width: 1280px) { .iso { --k: .86; } }
+  @media (max-width: 960px) { .iso { --k: .8; } }
+  @media (max-width: 560px) { .iso { --k: .56; } }
+  @media (prefers-reduced-motion: reduce) { .f-work { animation: none; } }
+</style>

@@ -1,4 +1,105 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Skills: reusable guidance and resources that shape how agents work. Same structure as the other Editorial pages;
+// the three panels are capabilities, expertise and ways of working. Andy and Lara throughout: in his Solo chat with
+// her, the way he wants research done becomes a skill she uses again. Copy and SEO from the page brief (Dec 2026).
+//
+// What's real (Dec 2026): skills are folders with a SKILL.md (a name, a description of when to use it, and
+// instructions) plus reference files, read by the agent's runtime when relevant (the Agent Skills convention used by
+// Claude Code and Codex). Wingman installs skills into its agents (NStack's own repo relies on installed Wingman
+// skills, and ships one: .agents/skills/building-with-nstack). An agent's home can hold its "skill notes" alongside
+// its operating instructions and memory (NStack docs/tower_managed_docs, a design document).
+//
+// Claims review (to confirm before publishing):
+// - The app has no skills screen, and nothing in the lab app or NStack creates, lists, installs or edits skills.
+//   So the demo draws a skill as a document (name, when to use it, method, resources) with an Edit button; where
+//   a skill lives and how it's edited in Ambulando is Wingman's and unverified.
+// - Lara writing and changing her own skill when Andy asks assumes Wingman lets an agent edit its skills.
+// - "Following Research method" in Lara's activity strip assumes the runtime reports which skill it used.
+// - Skills granting no access: true of the format (it's text and files the agent reads); the page says so once.
+// - Docs in Andy's Solo chat with Lara: Solo chats are DM channels; docs in a DM channel are unverified (as on
+//   the AI chief of staff page).
+// - Ways of working: "How I work" is Andy's own method written as a skill; no methodology engine is implied.
+//   /learn/ways-of-working isn't built yet.
+// - Related: the cards come from src/data/related.ts, one description per page, shared across the site.
+// - Invented for the scenario: the research subjects, findings, figures and sources, Lara's other skills
+//   (Editorial review, Charts, Weekly review, Design review, How I work), the homepage review notes.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Start from "../../components/Start.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import SectionHead from "../../components/product/SectionHead.astro";
+import Characteristic from "../../components/product/Characteristic.astro";
+import Editorial from "../../components/product/Editorial.astro";
+import Related from "../../components/product/Related.astro";
+import SkillsHeroArt from "../../components/skills/SkillsHeroArt.astro";
+import SkillsDemo from "../../components/skills/SkillsDemo.astro";
+import FoundCapability from "../../components/skills/FoundCapability.astro";
+import FoundExpertise from "../../components/skills/FoundExpertise.astro";
+import FoundWays from "../../components/skills/FoundWays.astro";
+import TraitCapture from "../../components/skills/TraitCapture.astro";
+import TraitStandards from "../../components/skills/TraitStandards.astro";
+import TraitRevise from "../../components/skills/TraitRevise.astro";
+import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
+
+const r = route("/product/skills");
+const kinds = [
+  { title: "Capabilities", text: "Teach your agents how to undertake specific tasks, work with tools and produce useful outputs. From analysing data to creating visualisations, extend what your agents can do." },
+  { title: "Expertise", text: "Capture the methods, knowledge and standards that inform good work. Give your agents guidance on how to conduct research, assess information, review designs or write for a particular audience." },
+  { title: "Ways of working", text: "Teach your agents how you like to organise work, manage commitments and review progress. Develop working practices that suit you, rather than adapting to a methodology prescribed by the software.", link: { label: "Explore ways of working", href: "/learn/ways-of-working" } },
+];
+const related = relatedCards(["/product/agents", "/product/chief-of-staff", "/product/loops", "/learn/ways-of-working"]);
 ---
-<Shell path="/product/skills" />
+<Base
+  title="Skills — Extend Your AI Agents | Ambulando"
+  description="Teach your AI agents new capabilities, specialised methods and ways of working. Create reusable skills that reflect your expertise and standards in Ambulando."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Skills"
+      heading="Teach your agents how to work."
+      text="Give your agents new capabilities, specialised knowledge and guidance on how to approach different types of work. Develop reusable skills that reflect your methods, preferences and standards."
+    >
+      <SkillsHeroArt />
+    </ProductHero>
+
+    <SkillsDemo />
+
+    <Editorial n="03" id="kinds-title" items={kinds}>
+      <b>Shape what your agents do and how they do it.</b>
+      <FoundCapability slot="art-0" />
+      <FoundExpertise slot="art-1" />
+      <FoundWays slot="art-2" />
+    </Editorial>
+
+    <section class="traits-wrap panel inset head-panel" aria-labelledby="traits-title">
+      <SectionHead n="04" id="traits-title"><b>Build on what you've learned.</b></SectionHead>
+    </section>
+    <div class="traits">
+      <Characteristic i={0} title="Capture what works" text="Turn useful instructions, feedback and established methods into reusable skills, rather than explaining the same requirements every time.">
+        <TraitCapture />
+      </Characteristic>
+      <Characteristic i={1} title="Develop your own standards" text="Give your agents guidance that reflects what you consider good work, from the methods they follow to the quality of what they produce.">
+        <TraitStandards />
+      </Characteristic>
+      <Characteristic i={2} title="Improve through experience" text="Refine your skills as you discover better approaches, capture new knowledge and learn from the work your agents undertake.">
+        <TraitRevise />
+      </Characteristic>
+    </div>
+
+    <Related n="05" items={related}><b>Related capabilities.</b> More on working with agents, and the work around them, in Ambulando.</Related>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  .traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  @media (max-width: 960px) { .traits { grid-template-columns: 1fr; } }
+</style>

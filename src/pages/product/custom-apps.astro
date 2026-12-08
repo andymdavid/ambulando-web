@@ -29,7 +29,7 @@
 // - Loops contributing opportunities (characteristic 2) is conceptual: Loops aren't in the lab app or NStack.
 // - The opportunities board and record view, the "Going cold" view and the report by source are the studio's own
 //   app, drawn for the page; none of it is built into Ambulando.
-// - Related: copy from the brief.
+// - Related: the cards come from src/data/related.ts, one description per page, shared across the site.
 // - Invented for the scenario: Pipeline and its records, the firms, contacts, values, sources, counts and dates,
 //   Cash flow, Projects and Stock.
 import Base from "../../layouts/Base.astro";
@@ -50,6 +50,7 @@ import TraitNeed from "../../components/apps/TraitNeed.astro";
 import TraitLoop from "../../components/apps/TraitLoop.astro";
 import TraitEvolve from "../../components/apps/TraitEvolve.astro";
 import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
 
 const r = route("/product/custom-apps");
 const foundation = [
@@ -57,12 +58,7 @@ const foundation = [
   { title: "Built for people and agents", text: "Use an application through its interface or work with the underlying information through your agent. Both can contribute to the same records, within their respective permissions." },
   { title: "Existing identities and permissions", text: "Build applications within the relevant areas of your working environment. People and agents can work with them using the identities and access boundaries already established.", link: { label: "Explore identity and permissions", href: "/product/identity-and-permissions" } },
 ];
-const related = [
-  { title: "Malleable software", text: "Create software and interfaces that adapt to the way you work.", href: "/product/malleable-software" },
-  { title: "Artifacts", text: "Explore ideas and develop working surfaces that can inform the creation of applications.", href: "/product/artifacts" },
-  { title: "Loops", text: "Develop repeatable workflows that support your business operations.", href: "/product/loops" },
-  { title: "Infrastructure", text: "Explore the NStack foundation that connects your applications, agents and data.", href: "/infrastructure" },
-];
+const related = relatedCards(["/product/malleable-software", "/product/artifacts", "/product/loops", "/infrastructure"]);
 ---
 <Base
   title="Custom Apps — Build Business Software with AI | Ambulando"

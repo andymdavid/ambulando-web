@@ -1,0 +1,235 @@
+---
+// Skills, 02 How it works: Andy and Lara, in his Solo chat with her, turn the way he wants research done into a
+// skill. Six beats over four steps: Work together (Andy asks for research; Lara's first report), Establish your
+// standards (Andy's comments on it; then the revised report), Capture it as a skill (Research method: when to use
+// it, the method, its resources), Apply and refine (a new subject, researched the same way; then Andy adds a step).
+// Threads, the activity strip and docs with comments are the app's. The skill is drawn as a document: skills are
+// SKILL.md folders in the agent's runtime (instructions plus resource files), and the app has no skills screen
+// (see the page's claims review).
+import StepDemo from "../product/StepDemo.astro";
+import AppWindow from "../twin/AppWindow.astro";
+import { icons } from "../twin/icons";
+
+const steps = [
+  { title: "Work together", text: "Ask your agent to research a subject, gather evidence and develop an assessment." },
+  { title: "Establish your standards", text: "Review the research and explain what matters: reliable sources, distinguishing evidence from assumptions, considering alternative perspectives and making conclusions traceable." },
+  { title: "Capture it as a skill", text: "Work with your agent to turn the agreed research method, instructions and quality standards into a reusable skill." },
+  { title: "Apply and refine", text: "Use the skill when undertaking subsequent research. Review the results and continue refining the guidance as you learn." },
+];
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+const composer = `<div class="tw-composer"><span class="tw-ph">Reply</span><span class="tw-c-acts">${icons.image}${icons.clip}${icons.at}<span class="tw-send">${icons.send}</span></span></div>`;
+const method = [
+  "Prefer primary sources. Say who published each one, and flag vendors.",
+  "Mark every finding Evidence or Claim.",
+  "Set out the strongest case against.",
+  "Cite the sources behind each conclusion.",
+];
+---
+<StepDemo n="02" id="skills-demo-title" steps={steps} beats={[4200, 4400, 4400, 4800, 4600, 4600]} rail={[0, 1, 1, 2, 3, 3]} still={3}>
+  <b>Teach it once. Put it to work again.</b> When you discover a better way to do something, capture it as a skill.
+  <p slot="more">Give your agent reusable guidance on how to approach similar work, and refine it as you learn what produces better results.</p>
+
+  <div slot="app">
+    <AppWindow
+      title="Chat"
+      workspace={{ initials: "OS", name: "Other Stuff" }}
+      user={{ name: "Andy David", img: andy }}
+      activity={1}
+      solo={[{ name: "Lara", img: lara, agent: true }, { name: "Notes to self", icon: "note" }]}
+      scopes={[
+        { name: "Clients", open: true, channels: [{ name: "kestrel" }, { name: "fernhill" }] },
+        { name: "Studio" },
+      ]}
+    >
+      <Fragment slot="title"><span class="t-chat">Chat</span><span class="t-doc">Docs</span><span class="t-skill">Skill</span></Fragment>
+
+      <div class="tw-views">
+        <!-- Work together: the first ask. -->
+        <div class="tw-view v-ask">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>AI in client reporting</b><span class="tw-sub">Lara</span>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>3 November</span></div>
+            <div class="tw-m">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">9:00 am</span><p>Can you look into how mid-sized accounting firms are using AI for client reporting? I want to know whether it's a market for us.</p></div>
+            </div>
+            <div class="tw-m arrive">
+              <img class="agent" src={lara} alt="" />
+              <div><span class="tw-n">Lara</span><span class="tw-tm">9:41 am</span><p>Adoption is growing fast, reporting is the most common first use, and firms say they'd pay for help setting it up. The details are in the report.</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.doc} />AI in client reporting</span></div></div>
+            </div>
+          </div>
+          <Fragment set:html={composer} />
+        </div>
+
+        <!-- Establish your standards: Andy's comments, then the revision. -->
+        <div class="tw-view v-doc">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>AI in client reporting</b><span class="tw-sub">Docs</span>
+            <span class="tw-v-acts"><span class="tw-faces"><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="doc-body">
+            <div class="tw-page">
+              <h4>AI in client reporting</h4>
+              <span class="tw-by"><img class="agent" src={lara} alt="" />Lara · 3 November<em class="v2">· revised 4 November</em></span>
+              <h5>Findings</h5>
+              <ul class="finds">
+                <li><span class="tag ev">Evidence</span>Two in five firms of 20–150 staff use AI for some client reporting.<sup>1</sup></li>
+                <li><span class="tag cl">Claim</span>Firms would pay for help setting it up.<sup>2</sup><small>Vendor survey</small></li>
+                <li><span class="tag ev">Evidence</span>Reporting is the most common first use.<sup>1, 3</sup></li>
+              </ul>
+              <h5 class="v2b">The case against</h5>
+              <p class="v2b against">Most firms buy this from their accounting software, not from consultants.<sup>4</sup></p>
+            </div>
+            <aside class="comment">
+              <div class="cm c1"><img src={andy} alt="" /><div><b>Andy</b><span>10:20 am</span><p>Two of these sources are vendor surveys. Which findings are evidence and which are claims?</p></div></div>
+              <div class="cm c2"><img src={andy} alt="" /><div><b>Andy</b><span>10:22 am</span><p>What's the case against? And show me which source backs each point.</p></div></div>
+              <div class="cm c3"><img class="agent" src={lara} alt="" /><div><b>Lara</b><span>10:51 am</span><p>Revised: each finding is marked, sourced, and the case against is in.</p></div></div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Capture it as a skill: Research method. -->
+        <div class="tw-view v-skill">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><span class="sk"><Fragment set:html={icons.skill} /></span><b>Research method</b><span class="tw-sub">Skill · Lara</span>
+            <span class="tw-v-acts"><span class="tw-btn">Edit</span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="skill">
+            <div class="tw-page">
+              <h4>Research method</h4>
+              <span class="tw-by"><img class="agent" src={lara} alt="" />Written with Andy · 4 November</span>
+              <h5>Use when</h5>
+              <p>Andy asks for research, a market assessment or a recommendation that rests on evidence.</p>
+              <h5>Method</h5>
+              <ol class="method">{method.map((m) => <li>{m}</li>)}<li class="s5">Date every source; market figures go stale fast.</li></ol>
+            </div>
+            <aside class="res">
+              <span class="rh">Resources</span>
+              <span class="tw-link"><Fragment set:html={icons.doc} />Source checklist</span>
+              <span class="tw-link"><Fragment set:html={icons.doc} />Report template</span>
+              <span class="tw-link"><Fragment set:html={icons.doc} />Example: AI in client reporting</span>
+              <p class="limit">Guidance only: a skill doesn't give Lara access to anything she couldn't already reach.</p>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Apply and refine: a new subject, the same method; then a new step. -->
+        <div class="tw-view v-again">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Trade e-commerce for Fernhill</b><span class="tw-sub">Lara</span>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /><img class="agent" src={lara} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>12 January</span></div>
+            <div class="tw-m">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">9:00 am</span><p>Is trade e-commerce worth it for firms like Fernhill? Same as before, please.</p></div>
+            </div>
+            <div class="tw-act reading">
+              <div class="tw-a-top"><span class="tw-spin"></span><b>Lara</b><span>Working…</span></div>
+              <ol><li><span>Following Research method</span><time>9:01</time></li><li><span>Reading 9 sources; 2 are vendors</span><time>9:04</time></li><li><span>Setting out the case against</span><time>9:12</time></li></ol>
+            </div>
+            <div class="tw-m arrive">
+              <img class="agent" src={lara} alt="" />
+              <div><span class="tw-n">Lara</span><span class="tw-tm">9:30 am</span><p>Done, the same way: evidence and claims marked, the case against, each conclusion sourced.</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.doc} />Trade e-commerce for Fernhill</span></div></div>
+            </div>
+            <div class="tw-m later">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">10:05 am</span><p>Good. Add one thing to the method: date every source. Market figures go stale fast.</p></div>
+            </div>
+            <div class="tw-m later2">
+              <img class="agent" src={lara} alt="" />
+              <div><span class="tw-n">Lara</span><span class="tw-tm">10:06 am</span><p>Added to Research method as step 5.</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.skill} />Research method</span></div></div>
+            </div>
+          </div>
+          <Fragment set:html={composer} />
+        </div>
+      </div>
+    </AppWindow>
+  </div>
+</StepDemo>
+
+<style>
+  /* Which view and title are current at each beat; Lara's Solo chat stays selected. */
+  :global(.demo[data-step="0"]) .v-ask, :global(.demo[data-step="1"]) .v-doc, :global(.demo[data-step="2"]) .v-doc,
+  :global(.demo[data-step="3"]) .v-skill, :global(.demo[data-step="4"]) .v-again, :global(.demo[data-step="5"]) .v-again { opacity: 1; translate: 0 0; pointer-events: auto; }
+  :global(.demo [data-solo="Lara"]) { background: var(--selected); font-weight: 600; }
+  .t-doc, .t-skill { display: none; }
+  :global(.demo[data-step="1"]) .t-doc, :global(.demo[data-step="2"]) .t-doc, :global(.demo[data-step="3"]) .t-skill { display: inline; }
+  :global(.demo[data-step="1"]) .t-chat, :global(.demo[data-step="2"]) .t-chat, :global(.demo[data-step="3"]) .t-chat { display: none; }
+
+  .thread { justify-content: flex-end; }
+  .tw-m img.agent { border-radius: 9px; image-rendering: pixelated; }
+  @keyframes arrive { from { opacity: 0; translate: 0 10px; } }
+  @keyframes show { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+  :global(.demo[data-step="0"]) .v-ask .arrive { animation: arrive .5s 1.4s var(--ease-out) both; }
+
+  /* The report: v1 at beat 1 with Andy's comments; v2 at beat 2, findings marked and sourced, the case against added. */
+  .doc-body { flex: 1; display: grid; grid-template-columns: 1fr 280px; min-height: 0; }
+  .doc-body .tw-page { width: auto; margin: 0; padding: 30px 40px 30px 80px; }
+  .tw-by em { font-style: normal; display: none; }
+  .finds { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .finds li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; color: var(--ink); }
+  .finds sup, .against sup { font-size: 10px; color: var(--accent-soft-ink); display: none; }
+  .finds small { font-size: 11.5px; color: var(--ink-3); display: none; }
+  .tag { display: none; padding: 1px 7px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+  .tag.ev { background: color-mix(in srgb, #34D399 16%, transparent); color: #2FB585; }
+  .tag.cl { background: color-mix(in srgb, #FB923C 16%, transparent); color: #EA8A3C; }
+  .v2b { display: none; }
+  :global(.demo[data-step="2"]) .tag, :global(.demo[data-step="2"]) .finds sup, :global(.demo[data-step="2"]) .against sup { display: inline-block; }
+  :global(.demo[data-step="2"]) .finds small, :global(.demo[data-step="2"]) .tw-by em { display: inline; }
+  :global(.demo[data-step="2"]) .v2b { display: block; }
+  :global(.demo[data-step="2"]) .finds, :global(.demo[data-step="2"]) .v2b { animation: show .5s .4s var(--ease-out) both; }
+  .comment { border-left: 1px solid var(--border); background: var(--chrome); padding: 90px 14px 14px; display: grid; align-content: start; gap: 10px; }
+  .cm { display: flex; gap: 8px; padding: 10px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--border); font-size: 12.5px; line-height: 1.45; }
+  .cm img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; }
+  .cm img.agent { border-radius: 5px; image-rendering: pixelated; }
+  .cm b { font-weight: 600; margin-right: 6px; }
+  .cm span { font-size: 11px; color: var(--ink-4); }
+  .cm p { margin: 2px 0 0; color: var(--ink-2); }
+  :global(.demo[data-step="1"]) .c1 { animation: arrive .5s .8s var(--ease-out) both; }
+  :global(.demo[data-step="1"]) .c2 { animation: arrive .5s 1.8s var(--ease-out) both; }
+  .c3 { display: none; }
+  :global(.demo[data-step="2"]) .c3 { display: flex; animation: arrive .5s 1s var(--ease-out) both; }
+
+  /* The skill: a document of guidance, with its resources alongside. */
+  .sk { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--accent-soft); }
+  .sk :global(svg) { width: 13px; height: 13px; color: var(--accent-soft-ink); }
+  .skill { flex: 1; display: grid; grid-template-columns: 1fr 280px; min-height: 0; }
+  .skill .tw-page { width: auto; margin: 0; padding: 30px 40px 30px 80px; }
+  .method { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--ink); }
+  .method li::marker { color: var(--accent-soft-ink); font-weight: 600; }
+  .s5 { display: none; }
+  :global(.demo[data-step="3"]) .method li { animation: show .4s var(--ease-out) both; }
+  :global(.demo[data-step="3"]) .method li:nth-child(1) { animation-delay: .5s; } :global(.demo[data-step="3"]) .method li:nth-child(2) { animation-delay: .8s; }
+  :global(.demo[data-step="3"]) .method li:nth-child(3) { animation-delay: 1.1s; } :global(.demo[data-step="3"]) .method li:nth-child(4) { animation-delay: 1.4s; }
+  .res { border-left: 1px solid var(--border); background: var(--chrome); padding: 30px 16px; display: grid; align-content: start; justify-items: start; gap: 10px; }
+  .rh { font-size: 12px; font-weight: 600; color: var(--ink-3); }
+  .res .tw-link { font-size: 12.5px; }
+  .limit { margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; box-shadow: 0 0 0 1px var(--border); font-size: 12px; line-height: 1.45; color: var(--ink-3); }
+
+  /* Apply and refine. */
+  .reading li { opacity: 0; }
+  :global(.demo[data-step="4"]) .reading li { animation: show .4s var(--ease-out) both; }
+  :global(.demo[data-step="4"]) .reading li:nth-child(1) { animation-delay: .6s; }
+  :global(.demo[data-step="4"]) .reading li:nth-child(2) { animation-delay: 1.2s; }
+  :global(.demo[data-step="4"]) .reading li:nth-child(3) { animation-delay: 1.8s; }
+  :global(.demo[data-step="5"]) .reading li { opacity: 1; }
+  :global(.demo[data-step="4"]) .v-again .arrive { animation: arrive .5s 2.6s var(--ease-out) both; }
+  .later, .later2 { display: none; }
+  :global(.demo[data-step="5"]) .later, :global(.demo[data-step="5"]) .later2 { display: flex; animation: arrive .5s var(--ease-out) both; }
+  :global(.demo[data-step="5"]) .later2 { animation-delay: 1.4s; }
+  :global(.demo[data-step="5"]) .v-again .tw-day, :global(.demo[data-step="5"]) .reading { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrive, .cm, .finds, .v2b, .method li, .reading li, .later, .later2 { animation: none !important; }
+    .reading li { opacity: 1; }
+  }
+</style>
