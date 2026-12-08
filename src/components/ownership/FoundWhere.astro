@@ -1,0 +1,32 @@
+---
+// Choose where it lives: the same knowledge (identical chips) on two kinds of infrastructure, side by side: hosted
+// for you, and your own server or cloud. The information is drawn the same in both; only what it sits on differs.
+// No arrow between them: moving is an operator task (see the page's claims review), not a button.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+// Two stacks 180 wide at x 40 and x 260: knowledge card y 60–140 above an infrastructure slab y 150–200.
+const sides = [{ x: 40, t: "Hosted for you", on: false }, { x: 260, t: "Your server or cloud", on: true }];
+---
+<Plate w={480} h={260}>
+  {sides.map((sd) => (
+    <Fragment>
+      <div class="know" style={`left:${sd.x}px`}>
+        <span class="hd"><Fragment set:html={icons.folder} />Pete's knowledge</span>
+        <span class="chips"><i>Docs</i><i>Records</i><i>Files</i></span>
+      </div>
+      <div class={`slab${sd.on ? " on" : ""}`} style={`left:${sd.x}px`}><span>NStack</span><em>{sd.t}</em></div>
+    </Fragment>
+  ))}
+</Plate>
+
+<style>
+  .know { position: absolute; top: 60px; width: 180px; height: 76px; transform: translateZ(22px); box-sizing: border-box; padding: 10px 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); display: grid; gap: 8px; }
+  .hd { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--ink); }
+  .hd :global(svg) { width: 12px; height: 12px; color: var(--accent); }
+  .chips { display: flex; gap: 4px; }
+  .chips i { padding: 3px 7px; border-radius: 5px; background: var(--muted); font-style: normal; font-size: 10px; color: var(--ink-2); }
+  .slab { position: absolute; top: 150px; width: 180px; height: 50px; transform: translateZ(10px); box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1.3px dashed var(--ink-4); background: color-mix(in srgb, var(--raised) 60%, transparent); display: grid; align-content: center; gap: 3px; }
+  .slab.on { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+  .slab span { font: 600 11px/1 var(--font-mono); color: var(--ink-2); }
+  .slab em { font-style: normal; font-size: 10.5px; color: var(--ink-3); }
+</style>

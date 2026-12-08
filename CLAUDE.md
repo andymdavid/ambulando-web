@@ -42,7 +42,7 @@ of `src/pages/product/agent-management.astro`. Each page brief arrives with copy
    later sections renumber. Arts stand on `product/Plate` (a tilted dot-grid plate that scales itself to its
    panel); lay content out in plate coordinates.
 4. **Related**: `product/Related` with `n="04"`, a header line, and four square cards:
-   `items={relatedCards([...paths])}`. Descriptions live once, in `src/data/related.ts` (60–75 characters each),
+   `items={relatedCards([...paths])}`. Descriptions live once, in `src/data/related.ts` (title + description 75–86 characters),
    so a page reads the same wherever it's linked from; a brief's Related copy updates that file, not the page.
 5. **Closing CTA**: `Start`.
 
@@ -57,7 +57,7 @@ link) with a layered plate stack, not the product heroes' app window (`infra/Inf
 Foundation stack), 2 the mechanism (StepDemo rail with a large illustration instead of the app; `infra/InfraArch`:
 parts laid flat, fine rounded connection lines, the active route carrying a flowing dash), 3 why it matters (Editorial, three panels),
 4 practical choices (Editorial, two panels), 5 related principles (Related, five across), 6 Start. More explanatory
-than product pages, never technical documentation. NStack: MIT, github.com/humansinstitute/nostr-stack. Also built: `/infrastructure/privacy` (both pairs, as on Identity and permissions; no encryption claims, since workspace encryption is still a pilot).
+than product pages, never technical documentation. NStack: MIT, github.com/humansinstitute/nostr-stack. Also built: `/infrastructure/privacy` (both pairs, as on Identity and permissions; no encryption claims, since workspace encryption is still a pilot), `/infrastructure/data-ownership` (Pete + Rick). Infrastructure-page heroes use the product heroes' camera on a plain base (no app window), per Andy.
 
 ## Fidelity and accuracy
 

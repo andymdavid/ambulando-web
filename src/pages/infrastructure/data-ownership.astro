@@ -1,4 +1,92 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Data ownership: the knowledge built up by working with AI, kept as a working foundation rather than an archive.
+// Infrastructure and principles template: hero (the product heroes' camera on a base of Pete's knowledge), 02 four
+// years of it accumulating while the tools change (StepDemo rail), 03 what ownership means (Editorial, three), 04
+// hosted or run yourself (Editorial, two), 05 related principles, 06 Start. Pete and Rick. Copy and SEO from the
+// page brief (Dec 2026); the four step titles and texts in 02 are ours (the brief gives the heading and the list).
+//
+// What's verified (NStack, Dec 2026):
+// - Backups: an operator tool backs up NStack's databases and file storage together, encrypted with a key held off
+//   the host, with verify and restore (docs/backup-and-restore). It's for whoever runs the installation.
+// - Export: a member can export what they can currently read (records, content, history, files), paged and
+//   checked for completeness. It exists for the read-only window of a hosted workspace that has stopped paying; it
+//   is "not an owner-wide dump, an offline recovery copy or a restore path" (workspace-migration-export-v1).
+//   "An owner exports what the owner can read": exports follow access, which fits "not exclusive" ownership.
+// - Moving: an operator tool copies a workspace into a new workspace, optionally in a different NStack database
+//   (workspace-copy-v1). There's no user-facing migration button.
+//
+// Claims review (to confirm before publishing):
+// - Hosted offering and its ownership terms: unconfirmed (see Infrastructure). The page makes no legal or IP claim.
+// - The page avoids "export", "migrate" and "portability" promises; "Choose where it lives" shows no arrow between
+//   hosts. If a supported move between hosted and self-hosted exists, this can say more.
+// - "Owner: Pete's studio": the workspace owner; collaborators' contributions in shared areas aren't claimed as his.
+// - Rick moving from Claude to Gemini (02): model choice per agent is Wingman's and unverified; only what's in the
+//   foundation carries over (model-specific memory isn't shown moving).
+// - Related: the cards come from src/data/related.ts, one description per page, shared across the site.
+// - Invented for the scenario: the counts, the years, the research agent.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Start from "../../components/Start.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import Editorial from "../../components/product/Editorial.astro";
+import Related from "../../components/product/Related.astro";
+import OwnHeroArt from "../../components/ownership/OwnHeroArt.astro";
+import OwnYears from "../../components/ownership/OwnYears.astro";
+import FoundOwn from "../../components/ownership/FoundOwn.astro";
+import FoundWhere from "../../components/ownership/FoundWhere.astro";
+import FoundUseful from "../../components/ownership/FoundUseful.astro";
+import RunArt from "../../components/ownership/RunArt.astro";
+import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
+
+const r = route("/infrastructure/data-ownership");
+const means = [
+  { title: "Own what you accumulate", text: "The research, decisions, documents and data generated through your work should remain yours. The value you create by working with AI shouldn't depend on your continued relationship with a particular software provider." },
+  { title: "Choose where it lives", text: "Retain control over where your information resides. Use hosted infrastructure for convenience or run NStack on infrastructure you control.", link: { label: "Explore self-hosting", href: "/infrastructure/self-hosting" } },
+  { title: "Keep your knowledge useful", text: "Ownership should mean more than having a copy of your files. Your agents and applications should be able to continue working with the knowledge and structured data you've accumulated.", link: { label: "Explore shared context", href: "/product/shared-context" } },
+];
+const run = [
+  { title: "Hosted for you", text: "Get started without having to install and maintain your own infrastructure. Focus on working with your agents rather than managing servers.", link: { label: "Explore pricing", href: "/pricing" } },
+  { title: "Run your own infrastructure", text: "Operate NStack on your own hardware or cloud infrastructure. Take direct responsibility for where your information resides and how the environment is maintained.", link: { label: "Explore self-hosting", href: "/infrastructure/self-hosting" } },
+];
+const related = relatedCards(["/infrastructure", "/infrastructure/privacy", "/infrastructure/independence", "/infrastructure/open-source"]);
 ---
-<Shell path="/infrastructure/data-ownership" />
+<Base
+  title="Data Ownership — Own Your AI Knowledge and Data | Ambulando"
+  description="Retain control over the knowledge and data you accumulate through working with AI. Explore Ambulando's approach to data ownership, hosted infrastructure and self-hosting."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Data ownership"
+      heading="Retain ownership of your data."
+      text="The knowledge, decisions and data you accumulate through working with AI are valuable. Ambulando is built around the principle that they should belong to you."
+    >
+      <OwnHeroArt />
+    </ProductHero>
+
+    <OwnYears />
+
+    <Editorial n="03" id="means-title" items={means}>
+      <b>What it means to own your data.</b>
+      <FoundOwn slot="art-0" />
+      <FoundWhere slot="art-1" />
+      <FoundUseful slot="art-2" />
+    </Editorial>
+
+    <Editorial n="04" id="run-title" items={run}>
+      <b>You shouldn't need to run a server to own your data.</b> We believe data ownership should be accessible to everyone. Whether you'd prefer someone else to manage your infrastructure or want to operate it yourself, you should be able to retain control over the information behind your work.
+      <RunArt slot="art-0" mode="hosted" />
+      <RunArt slot="art-1" mode="self" />
+    </Editorial>
+
+    <Related n="05" items={related}><b>Related principles.</b></Related>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
