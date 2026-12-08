@@ -1,0 +1,32 @@
+---
+// Infrastructure: model choice on the left, where NStack runs on the right, every pairing connected: any model
+// with either hosting arrangement. Picking a model provider doesn't pick where the data lives. No migration arrow.
+import Plate from "../product/Plate.astro";
+import claude from "../../assets/models/claude.svg?raw";
+import gemini from "../../assets/models/gemini.svg?raw";
+// Models x 40–170 at y 66–114 and 146–194 (centres 90, 170). NStack x 310–440 at the same rows.
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none">
+    <path d="M170 90 H310" /><path d="M170 170 H310" /><path d="M170 90 C 240 90, 240 170, 310 170" /><path d="M170 170 C 240 170, 240 90, 310 90" />
+  </svg>
+  <span class="lbl l">Your model</span><span class="lbl r">Where your data lives</span>
+  <span class="m" style="top:66px"><span class="mk" set:html={claude} />Claude</span>
+  <span class="m" style="top:146px"><span class="mk" set:html={gemini} />Gemini</span>
+  <span class="ns" style="top:66px"><b>NStack</b><small>Hosted for you</small></span>
+  <span class="ns on" style="top:146px"><b>NStack</b><small>Your server</small></span>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(12px); }
+  .lines path { stroke: var(--border-strong); stroke-width: 1.4; }
+  .lbl { position: absolute; top: 40px; transform: translateZ(14px); font: 500 10px/1 var(--font-mono); color: var(--ink-3); }
+  .l { left: 40px; } .r { left: 310px; }
+  .m, .ns { position: absolute; width: 130px; height: 48px; transform: translateZ(14px); box-sizing: border-box; padding: 0 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--ink); }
+  .m { left: 40px; }
+  .mk { line-height: 0; } .mk :global(svg) { width: 15px; height: 15px; }
+  .ns { left: 310px; display: grid; align-content: center; gap: 2px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
+  .ns b { font: 600 11.5px/1 var(--font-mono); }
+  .ns small { font-size: 10.5px; font-weight: 400; color: var(--ink-3); }
+  .ns.on small { color: var(--accent-soft-ink); }
+</style>

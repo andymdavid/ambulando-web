@@ -1,4 +1,94 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Independence: change the AI tools without starting over. Infrastructure and principles template: hero (product
+// heroes' camera on a plain base), 02 before and after a new agent (StepDemo rail), 03 where you have a choice
+// (Editorial, three), 04 in practice (Editorial, two), 05 related principles, 06 Start. Andy and Lara. Copy and SEO
+// from the page brief (Dec 2026); the three step titles and texts in 02 are ours (the brief gives Before and After).
+//
+// What's verified (Dec 2026):
+// - Agents are workspace members with their own Nostr keys, added by an admin, with their own grants; an agent's
+//   access is never its owner's (lab workspace-management, channel-access; NStack). So a new agent gets exactly
+//   what it's granted.
+// - Knowledge, records and files live in NStack, separate from any agent; NStack's hosted agents call models
+//   through an upstream provider by "vendor/model" name (OpenRouter in its tests).
+// - Apps are versioned bundles on the workspace's records; a new version is published and installed
+//   (installed-napplets, org-data-v1).
+// - Moving between NStack installations is an operator tool (workspace-copy-v1); no user-facing migration.
+//
+// Claims review (to confirm before publishing):
+// - Model families (Claude, GPT, Gemini, Mistral, Qwen) and per-agent model choice: unverified against Wingman's
+//   runtimes, as on Integrations. No automatic routing or switching is shown; each choice is a person's.
+// - Bringing your own agent from another runtime: agents join by key, verified; which runtimes Wingman supports
+//   is not.
+// - Agent memory: drawn as each agent's own and not transferred, which is the honest default; how runtimes keep
+//   memory is Wingman's.
+// - Loops using different models: not shown (Loops aren't in the lab app or NStack).
+// - The new agent extending Pipeline assumes it holds napplet.publish and org_data access; Andy installs v3.
+// - Infrastructure card: no migration between hosts is drawn.
+// - Related: the cards come from src/data/related.ts, one description per page, shared across the site.
+// - Invented for the scenario: the new agent, Triage, the tasks and their model pairings.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Start from "../../components/Start.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import Editorial from "../../components/product/Editorial.astro";
+import Related from "../../components/product/Related.astro";
+import IndHeroArt from "../../components/independence/IndHeroArt.astro";
+import IndSwap from "../../components/independence/IndSwap.astro";
+import FoundModels from "../../components/independence/FoundModels.astro";
+import FoundAgents from "../../components/independence/FoundAgents.astro";
+import FoundInfra from "../../components/independence/FoundInfra.astro";
+import PracticeArt from "../../components/independence/PracticeArt.astro";
+import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
+
+const r = route("/infrastructure/independence");
+const choice = [
+  { title: "AI models", text: "Use different models for different types of work. Choose based on their capabilities, cost, speed or privacy characteristics rather than committing to a single provider." },
+  { title: "Agents", text: "Work with your existing agents or introduce new ones as your needs change. Give them access to the relevant knowledge, files and data you've already accumulated.", link: { label: "Explore integrations", href: "/product/integrations" } },
+  { title: "Infrastructure", text: "Use hosted NStack infrastructure or operate it yourself. Your choice of AI provider doesn't have to determine where your data resides.", link: { label: "Explore self-hosting", href: "/infrastructure/self-hosting" } },
+];
+const practice = [
+  { title: "Work with multiple models", text: "Use a more capable model for complex analysis and a less expensive model for routine work, while drawing on the same underlying information." },
+  { title: "Keep using the software you've built", text: "Applications built on NStack can continue to work with the same structured data, even as you change the agents you use to maintain and develop them.", link: { label: "Explore custom apps", href: "/product/custom-apps" } },
+];
+const related = relatedCards(["/infrastructure/data-ownership", "/product/integrations", "/infrastructure/self-hosting", "/infrastructure/open-source"]);
 ---
-<Shell path="/infrastructure/independence" />
+<Base
+  title="Independence — Work with AI Without Vendor Lock-in | Ambulando"
+  description="Work with different AI agents and models without rebuilding your knowledge and data. Explore how Ambulando reduces dependence on individual AI and infrastructure providers."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Independence"
+      heading="Change your AI tools without starting over."
+      text="Your knowledge, documents and data live independently of the AI models you use. Work with different agents and models as better technology becomes available."
+    >
+      <IndHeroArt />
+    </ProductHero>
+
+    <IndSwap />
+
+    <Editorial n="03" id="choice-title" items={choice}>
+      <b>Choose the technology you work with.</b>
+      <FoundModels slot="art-0" />
+      <FoundAgents slot="art-1" />
+      <FoundInfra slot="art-2" />
+    </Editorial>
+
+    <Editorial n="04" id="practice-title" items={practice}>
+      <b>Keep what works. Change what doesn't.</b> A better model might improve your research or reduce the cost of running a Loop. You shouldn't have to replace the rest of your working environment to take advantage of it.
+      <PracticeArt slot="art-0" mode="models" />
+      <PracticeArt slot="art-1" mode="apps" />
+    </Editorial>
+
+    <Related n="05" items={related}><b>Related principles.</b></Related>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>

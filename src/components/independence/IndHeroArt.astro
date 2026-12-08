@@ -1,0 +1,85 @@
+---
+// Independence hero: the product heroes' camera on a plain base: Andy's workspace in NStack (his knowledge, left
+// half), constant. Three cards step up on the right: the knowledge that stays (lowest, lit), Lara with her model
+// changing (Claude, then Gemini, then Qwen, as a choice), and a new agent joining with its own key and access to
+// one channel (highest). The technology changes above; the base doesn't.
+import { icons } from "../twin/icons";
+import claude from "../../assets/models/claude.svg?raw";
+import gemini from "../../assets/models/gemini.svg?raw";
+import qwen from "../../assets/models/qwen.svg?raw";
+import { pixelFace } from "../infra/pixelFaces";
+const lara = "/people/lara-agent-128.png";
+const kinds = [["chat", "Conversations"], ["doc", "Documents"], ["search", "Research"], ["apps", "Records"], ["skill", "Methods"], ["folder", "Files"]] as const;
+const models = [{ n: "Claude", svg: claude }, { n: "Gemini", svg: gemini }, { n: "Qwen", svg: qwen }];
+const newFace = pixelFace(3);
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <div class="base">
+      <span class="bh"><Fragment set:html={icons.folder} />Andy's workspace<em>NStack</em></span>
+      <span class="kinds">{kinds.map(([i, t]) => <i><Fragment set:html={icons[i]} />{t}</i>)}</span>
+    </div>
+
+    <div class="float card f-stay">
+      <span class="col"><Fragment set:html={icons.folder} />Your knowledge<em>Stays</em></span>
+      <span class="where"><span class="dot"></span>Same records, whichever tools</span>
+    </div>
+    <div class="float card f-lara">
+      <span class="col"><img class="a" src={lara} alt="" />Lara<em>Model</em></span>
+      <span class="ms">{models.map((m, i) => <span class={`m m${i}`}><span class="mk" set:html={m.svg} />{m.n}</span>)}</span>
+    </div>
+    <div class="float card f-new">
+      <span class="col"><span class="pf" set:html={newFace} />New agent<em>Own key</em></span>
+      <span class="where"><span class="dot"></span>Given access to # kestrel</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .iso {
+    position: relative;
+    width: 540px;
+    height: 380px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
+    transform-style: preserve-3d;
+  }
+  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+
+  .base { position: absolute; inset: 0; box-sizing: border-box; padding: 18px 20px; border-radius: 12px; background: var(--chrome); box-shadow: 0 0 0 1px var(--border-strong); display: grid; align-content: start; gap: 14px; font-size: 12px; color: var(--ink); }
+  .bh { display: flex; align-items: center; gap: 7px; width: 230px; font-weight: 600; font-size: 13px; }
+  .bh :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .bh em { margin-left: auto; font: 500 11px/1 var(--font-mono); font-style: normal; color: var(--accent-soft-ink); }
+  .kinds { display: grid; grid-template-columns: repeat(2, 110px); gap: 10px; }
+  .kinds i { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 9px; background: var(--card); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); font-style: normal; font-size: 11px; color: var(--ink-2); }
+  .kinds i :global(svg) { color: var(--accent); }
+
+  .float { position: absolute; left: 266px; transform: translateZ(var(--z)); }
+  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
+  .col { display: flex; align-items: center; gap: 7px; font-weight: 600; color: var(--ink); }
+  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
+  .col img, .pf { width: 18px; height: 18px; flex: none; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .pf { border-radius: 5px; overflow: hidden; display: block; }
+  .pf :global(svg) { width: 18px !important; height: 18px !important; display: block; }
+  .where { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink-2); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+  .ms { display: grid; }
+  .m { grid-area: 1 / 1; display: flex; align-items: center; gap: 6px; justify-self: start; padding: 4px 9px; border-radius: 7px; background: var(--accent-soft); font-size: 11.5px; font-weight: 600; color: var(--accent-soft-ink); opacity: 0; animation: 9s infinite; }
+  .mk { line-height: 0; color: var(--ink); } .mk :global(svg) { width: 12px; height: 12px; }
+  .m0 { animation-name: m0; } .m1 { animation-name: m1; } .m2 { animation-name: m2; }
+  @keyframes m0 { 0%, 30% { opacity: 1; } 34%, 96% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes m1 { 0%, 30% { opacity: 0; } 34%, 63% { opacity: 1; } 67%, 100% { opacity: 0; } }
+  @keyframes m2 { 0%, 63% { opacity: 0; } 67%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  .f-stay { top: 257px; --z: 18px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .f-lara { top: 143px; --z: 38px; }
+  .f-new { top: 37px; --z: 58px; animation: bob 6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+
+  @media (max-width: 1280px) { .iso { --k: .86; } }
+  @media (max-width: 960px) { .iso { --k: .8; } }
+  @media (max-width: 560px) { .iso { --k: .56; } }
+  @media (prefers-reduced-motion: reduce) { .f-new, .m { animation: none; } .m0 { opacity: 1; } }
+</style>

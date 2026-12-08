@@ -1,0 +1,37 @@
+---
+// AI models: three kinds of work, each with the model family picked for it (research, software, routine), all on the
+// same knowledge underneath. Chosen by the person, per piece of work; no automatic routing.
+import Plate from "../product/Plate.astro";
+import claude from "../../assets/models/claude.svg?raw";
+import openai from "../../assets/models/openai.svg?raw";
+import mistral from "../../assets/models/mistral.svg?raw";
+// Three cards 120 wide, 20 apart, from x 40 (centres 100 / 240 / 380), y 50–150. Knowledge x 40–440, y 180–220.
+const work = [
+  { t: "Research", m: "Claude", svg: claude, why: "Careful analysis" },
+  { t: "Software", m: "GPT", svg: openai, why: "Coding" },
+  { t: "Routine", m: "Mistral", svg: mistral, why: "Fast, low cost" },
+];
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none">{work.map((_, i) => <path d={`M${100 + i * 140} 150 V180`} />)}</svg>
+  {work.map((w, i) => (
+    <div class="w" style={`left:${40 + i * 140}px`}>
+      <span class="t">{w.t}</span>
+      <span class="m"><span class="mk" set:html={w.svg} />{w.m}</span>
+      <small>{w.why}</small>
+    </div>
+  ))}
+  <div class="k">Andy's knowledge<em>The same for all three</em></div>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .lines path { stroke: var(--ink-4); stroke-width: 1.5; }
+  .w { position: absolute; top: 50px; width: 120px; height: 100px; transform: translateZ(14px); box-sizing: border-box; padding: 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; align-content: start; gap: 9px; color: var(--ink); }
+  .t { font-size: 12px; font-weight: 600; }
+  .m { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 4px 9px; border-radius: 7px; background: var(--accent-soft); font-size: 11.5px; font-weight: 600; color: var(--accent-soft-ink); }
+  .mk { line-height: 0; color: var(--ink); } .mk :global(svg) { width: 13px; height: 13px; }
+  .w small { font-size: 10.5px; color: var(--ink-3); }
+  .k { position: absolute; left: 40px; top: 180px; width: 400px; height: 40px; transform: translateZ(14px); box-sizing: border-box; padding: 0 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--ink); }
+  .k em { font-style: normal; font-weight: 400; font-size: 10.5px; color: var(--accent-soft-ink); }
+</style>

@@ -1,0 +1,68 @@
+---
+// Independence in practice. `mode="models"`: Lara on Claude doing the quarterly analysis and a triage agent on
+// Mistral sorting the inbox, both reading the same knowledge (model choice is per agent; access is to the shared
+// records). `mode="apps"`: Pipeline on NStack's records; a different agent, given access, reads its records, its
+// current version and the notes on it, and publishes v3 for Andy to install.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+import claude from "../../assets/models/claude.svg?raw";
+import mistral from "../../assets/models/mistral.svg?raw";
+import { pixelFace } from "../infra/pixelFaces";
+interface Props { mode: "models" | "apps" }
+const { mode } = Astro.props;
+const lara = "/people/lara-agent-128.png";
+const triage = pixelFace(5);
+const dev = pixelFace(3);
+---
+<Plate w={480} h={260}>
+  {mode === "models" ? (
+    <Fragment>
+      <svg class="lines" viewBox="0 0 480 260" fill="none"><path d="M140 136 V170" /><path d="M340 136 V170" /></svg>
+      <div class="ag" style="left:40px"><span class="hd"><img class="a" src={lara} alt="" /><b>Lara</b><span class="m"><span class="mk" set:html={claude} />Claude</span></span><small>Q4 margin analysis</small></div>
+      <div class="ag" style="left:260px"><span class="hd"><span class="pf" set:html={triage} /><b>Triage</b><span class="m"><span class="mk" set:html={mistral} />Mistral</span></span><small>Sorting this week's inbox</small></div>
+      <div class="k">Andy's knowledge<em>Shared by both</em></div>
+    </Fragment>
+  ) : (
+    <Fragment>
+      <svg class="lines" viewBox="0 0 480 260" fill="none"><path class="on" d="M170 110 H230" /><path d="M335 136 V170" /></svg>
+      <div class="dev"><span class="pf" set:html={dev} /><b>New agent</b><small>Extending Pipeline</small></div>
+      <div class="app">
+        <span class="hd"><span class="ic"><Fragment set:html={icons.apps} /></span><b>Pipeline</b><span class="v"><em class="x">v2</em><em class="y">v3</em></span></span>
+        <span class="reads"><i>Records</i><i>App code</i><i>Notes</i></span>
+      </div>
+      <div class="k">Opportunities records<em>Unchanged</em></div>
+    </Fragment>
+  )}
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .lines path { stroke: var(--ink-4); stroke-width: 1.5; }
+  .lines .on { stroke: var(--accent); stroke-dasharray: 5 6; animation: flow 1.1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -11; } }
+  .ag, .app, .dev { position: absolute; top: 46px; transform: translateZ(14px); box-sizing: border-box; padding: 12px; border-radius: 11px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; align-content: start; gap: 10px; color: var(--ink); }
+  .ag { width: 200px; height: 90px; }
+  .hd { display: flex; align-items: center; gap: 7px; font-size: 12px; }
+  .hd b { font-weight: 600; }
+  img.a, .pf { width: 22px; height: 22px; border-radius: 6px; flex: none; }
+  img.a { image-rendering: pixelated; }
+  .pf { overflow: hidden; display: block; } .pf :global(svg) { width: 100%; height: 100%; display: block; }
+  .m { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border-radius: 6px; background: var(--accent-soft); font-size: 10.5px; font-weight: 600; color: var(--accent-soft-ink); }
+  .mk { line-height: 0; color: var(--ink); } .mk :global(svg) { width: 11px; height: 11px; }
+  .ag small { font-size: 11px; color: var(--ink-2); }
+  .k { position: absolute; left: 40px; top: 170px; width: 400px; height: 44px; transform: translateZ(14px); box-sizing: border-box; padding: 0 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--ink); }
+  .k em { font-style: normal; font-weight: 400; font-size: 10.5px; color: var(--accent-soft-ink); }
+  .dev { left: 40px; width: 130px; height: 90px; justify-items: center; align-content: center; gap: 5px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .dev .pf { width: 28px; height: 28px; }
+  .dev b { font-size: 12px; font-weight: 600; } .dev small { font-size: 10.5px; color: var(--accent-soft-ink); }
+  .app { left: 230px; width: 210px; height: 90px; }
+  .ic { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 12px; height: 12px; color: var(--accent-soft-ink); }
+  .v { margin-left: auto; display: grid; font: 600 11px/1 var(--font-mono); color: var(--accent-soft-ink); }
+  .v em { grid-area: 1 / 1; font-style: normal; } .v .x { animation: x 8s infinite; } .v .y { opacity: 0; animation: y 8s infinite; }
+  @keyframes x { 0%, 50% { opacity: 1; } 55%, 95% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes y { 0%, 50% { opacity: 0; } 55%, 95% { opacity: 1; } 100% { opacity: 0; } }
+  .reads { display: flex; gap: 5px; }
+  .reads i { padding: 3px 7px; border-radius: 5px; background: var(--muted); font-style: normal; font-size: 10px; color: var(--ink-2); }
+  @media (prefers-reduced-motion: reduce) { .lines .on, .v em { animation: none; } .v .x { opacity: 0; } .v .y { opacity: 1; } }
+</style>
