@@ -1,0 +1,126 @@
+---
+// Privacy, 02 The principle: the regular How it works layout (StepDemo rail), with the journey of one request in
+// place of the app. Andy asks Lara to analyse Q4 margins in #finance. Left, inside a dashed boundary, his workspace:
+// Ambulando and NStack (with records Lara can read lit, and others she can't, marked). Right, outside it: Lara's
+// execution environment and the model. Four steps: the ask; Lara reads only what she's permitted to; only the figures
+// needed go to the model for processing; the result comes back and is saved in the workspace. A dashed second model
+// row ("a model you run, where supported") shows inference can be arranged differently; it isn't the default.
+import StepDemo from "../product/StepDemo.astro";
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+const steps = [
+  { title: "You ask", text: "Andy asks his agent to analyse the studio's Q4 margins. The request starts in his workspace." },
+  { title: "Your agent reads what it may", text: "Lara reads the finance records she's been given access to. Other areas of the workspace stay out of reach." },
+  { title: "The model processes", text: "Only what the task needs, the Q4 figures and the question, is sent to the model. Where it runs, and how that provider handles it, matters." },
+  { title: "The result stays with you", text: "Lara's analysis comes back and is saved in the workspace, alongside the records it came from." },
+];
+// Plate 660 × 520, 30px margins. Boundary x 30–390, y 30–490 ("Your workspace"). Inside: Ambulando x 60–360,
+// y 70–190; NStack x 60–360, y 280–470. Outside: Runtime x 430–630, y 70–190; Model x 430–630, y 280–470.
+// Lines: Ambulando ↔ Runtime at y 130; Runtime ↔ NStack via (470,190) V 240 H 210 V 290; Runtime ↕ Model at x 590.
+---
+<StepDemo n="02" id="journey-title" steps={steps} beats={[4600, 5000, 5400, 5000]} rail={[0, 1, 2, 3]} still={2}>
+  <b>Privacy goes beyond where you store your data.</b> When you work with an AI agent, information can move between your workspace, the agent, the model it uses and external services.
+  <p slot="more">Each part of that process matters. Keeping your data on infrastructure you control is only one part of working privately with AI.</p>
+
+  <div slot="app" class="stage">
+    <Plate w={660} h={520}>
+      <div class="bound"><span class="bl">Your workspace · stays here</span></div>
+      <span class="out-l">Sent for processing</span>
+      <svg class="lines" viewBox="0 0 660 520" fill="none">
+        <path class="ln l-ask" d="M360 130 H430" />
+        <path class="ln l-read" d="M470 190 V225 Q470 235 460 235 H220 Q210 235 210 245 V280" />
+        <path class="ln l-model" d="M590 190 V280" />
+      </svg>
+
+      <div class="z amb">
+        <span class="zt">Ambulando<em># finance</em></span>
+        <span class="m"><img class="p" src={andy} alt="" /><span>@Lara how did our Q4 margins compare by client?</span></span>
+        <span class="m res"><img class="a" src={lara} alt="" /><span>Kestrel was strongest at 41%. Analysis saved in Docs.</span></span>
+      </div>
+
+      <div class="z ns">
+        <span class="zt">NStack<em>Records and files</em></span>
+        <span class="recs">
+          <i class="ok">Q4 invoices</i><i class="ok">Q4 costs</i>
+          <i class="no">Salaries<small>No access</small></i><i class="no">Andy's notes<small>Private</small></i>
+          <i class="new">Q4 margin analysis<small>New</small></i>
+        </span>
+      </div>
+
+      <div class="z rt">
+        <span class="zt">Execution environment</span>
+        <span class="who"><img class="a" src={lara} alt="" /><b>Lara</b><small>Your server</small></span>
+        <span class="act">Reading 2 records in # finance</span>
+      </div>
+
+      <div class="z mdl">
+        <span class="zt">Model</span>
+        <span class="opt on"><b>Model provider</b><small>Hosted by the provider</small></span>
+        <span class="opt alt"><b>A model you run</b><small>Where supported</small></span>
+        <span class="sent"><Fragment set:html={icons.doc} />Q4 figures + the question</span>
+      </div>
+    </Plate>
+  </div>
+</StepDemo>
+
+<style>
+  .stage { position: relative; height: clamp(260px, 46vw, 620px); }
+  @media (max-width: 1100px) { .stage { margin-top: clamp(16px, 4vw, 40px); } }
+
+  .bound { position: absolute; left: 30px; top: 30px; width: 360px; height: 460px; box-sizing: border-box; border-radius: 16px; border: 1.3px dashed color-mix(in srgb, var(--accent) 50%, transparent); background: color-mix(in srgb, var(--accent) 4%, transparent); transform: translateZ(4px); }
+  .bl { position: absolute; left: 30px; top: 12px; font: 500 11px/1 var(--font-mono); color: var(--accent-soft-ink); }
+  .out-l { position: absolute; left: 430px; top: 42px; font: 500 11px/1 var(--font-mono); color: var(--ink-3); transform: translateZ(4px); }
+
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .ln { stroke: var(--border-strong); stroke-width: 1.5; stroke-linecap: round; transition: stroke .5s; }
+  @keyframes flow { to { stroke-dashoffset: -11; } }
+  :global(.demo[data-step="0"]) .l-ask, :global(.demo[data-step="1"]) .l-read, :global(.demo[data-step="2"]) .l-model,
+  :global(.demo[data-step="3"]) .l-ask, :global(.demo[data-step="3"]) .l-read { stroke: var(--accent); stroke-dasharray: 5 6; animation: flow 1.1s linear infinite; }
+  :global(.demo[data-step="1"]) .l-read, :global(.demo[data-step="3"]) .l-ask { animation-direction: reverse; }
+
+  .z { position: absolute; transform: translateZ(14px); box-sizing: border-box; padding: 14px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; align-content: start; gap: 9px; font-size: 12px; color: var(--ink); transition: box-shadow .5s; }
+  .zt { display: flex; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 600; }
+  .zt em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11px; color: var(--ink-3); }
+  .amb { left: 60px; top: 70px; width: 300px; height: 120px; }
+  .ns { left: 60px; top: 280px; width: 300px; height: 190px; }
+  .rt { left: 430px; top: 70px; width: 200px; height: 120px; }
+  .mdl { left: 430px; top: 280px; width: 200px; height: 190px; }
+  :global(.demo[data-step="0"]) .amb, :global(.demo[data-step="1"]) .ns, :global(.demo[data-step="1"]) .rt,
+  :global(.demo[data-step="2"]) .mdl, :global(.demo[data-step="3"]) .amb { box-shadow: 0 0 0 1.5px var(--accent), 0 0 30px -8px color-mix(in srgb, var(--accent) 55%, transparent); }
+
+  img.p, img.a { width: 22px; height: 22px; flex: none; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 6px; image-rendering: pixelated; }
+  .m { display: flex; gap: 8px; align-items: flex-start; font-size: 11.5px; line-height: 1.4; }
+  .m > span { padding: 6px 9px; border-radius: 2px 9px 9px 9px; background: var(--muted); }
+  .res { display: none; }
+  :global(.demo[data-step="3"]) .res { display: flex; animation: in .5s 1.2s var(--ease-out) both; }
+  :global(.demo[data-step="3"]) .amb .m:not(.res) { display: none; }
+  @keyframes in { from { opacity: 0; translate: 0 6px; } }
+
+  .recs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .recs i { display: grid; gap: 1px; padding: 6px 8px; border-radius: 7px; background: var(--muted); font-style: normal; font-size: 11.5px; color: var(--ink); transition: box-shadow .4s, opacity .4s; }
+  .recs small { font-size: 10px; color: var(--ink-3); }
+  .recs .no { opacity: .5; background: transparent; box-shadow: inset 0 0 0 1px var(--border); }
+  .recs .new { grid-column: 1 / -1; display: none; background: var(--accent-soft); color: var(--accent-soft-ink); }
+  .recs .new small { color: var(--accent-soft-ink); }
+  :global(.demo[data-step="1"]) .recs .ok { box-shadow: 0 0 0 1.5px var(--accent); }
+  :global(.demo[data-step="3"]) .recs .new { display: grid; animation: in .5s .4s var(--ease-out) both; }
+
+  .who { display: flex; align-items: center; gap: 8px; }
+  .who b { font-weight: 600; } .who small { margin-left: auto; font-size: 10.5px; color: var(--ink-3); }
+  .act { font-size: 11px; color: var(--accent-soft-ink); opacity: 0; transition: opacity .4s; }
+  :global(.demo[data-step="1"]) .act { opacity: 1; transition-delay: .8s; }
+
+  .opt { display: grid; gap: 2px; padding: 7px 9px; border-radius: 8px; font-size: 11.5px; }
+  .opt b { font-weight: 600; } .opt small { font-size: 10.5px; color: var(--ink-3); }
+  .opt.on { background: var(--muted); }
+  .opt.alt { box-shadow: inset 0 0 0 1.2px var(--ink-4); background: transparent; color: var(--ink-2); border: 0; outline: 1px dashed transparent; }
+  .sent { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 7px; background: var(--accent-soft); color: var(--accent-soft-ink); font-size: 11px; opacity: 0; transition: opacity .4s; }
+  .sent :global(svg) { width: 12px; height: 12px; }
+  :global(.demo[data-step="2"]) .sent { opacity: 1; transition-delay: .8s; }
+
+  @media (prefers-reduced-motion: reduce) { .ln { animation: none !important; } .res, .recs .new { animation: none !important; } }
+</style>

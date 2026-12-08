@@ -1,4 +1,117 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Privacy: storage, access and processing kept distinct. Infrastructure and principles template: hero (a plate of
+// areas with different people in them, not an app window), 02 the journey of one request (StepDemo rail), 03 three
+// dimensions (Editorial), 04 in practice (Editorial, two panels), 05 related principles plus a separate link to the
+// Privacy Policy, 06 Start. Both pairs, as on Identity and permissions: Andy (a consultant) with Lara, Pete (an
+// outside specialist) with Rick, on the Kestrel project. Copy and SEO from the page brief (Dec 2026).
+//
+// What's verified (Dec 2026):
+// - People and agents have their own Nostr keys; an agent's grants are its own, not its owner's (lab
+//   channel-access, NStack).
+// - Direct messages contain exactly the participants chosen, enforced by the server: a DM between Andy and Pete
+//   doesn't include their agents (lab direct-messages).
+// - Channels carry per-person, per-agent and per-group access (View, Contribute, Manage).
+// - NStack stores conversations, files and records; it can be self-hosted (documented setup).
+// - Agents run in their own runtimes, separate from NStack; models are called by the runtime.
+//
+// Claims review (to confirm before publishing):
+// - Encryption: NStack's workspace content encryption (workspace-encryption-e1) is a freeze-candidate contract
+//   with a first pilot scope (new web + local-agent workspaces). It is not generally available, so this page makes
+//   NO encryption claim. In today's standard workspaces, whoever operates NStack (a host, or you) can access
+//   stored content. (The homepage's Foundation copy mentions "encrypted sync"; worth checking against this.)
+// - Hosted operators: the "hosting provider" option is unconfirmed (see Infrastructure); no claims about operator
+//   access are made beyond the above.
+// - Models: "A model you run, where supported" rests only on NStack's encryption-isolation test harness running an
+//   agent against a local Qwen model; whether users can choose a local model is Wingman's and unverified. Private
+//   inference, trusted execution environments and confidential computing are not shown: nothing verifies them.
+// - The hero names Claude (Anthropic) as the model provider, with its mark: support is unverified (as on
+//   Integrations), and nothing is said about Anthropic's data handling.
+// - Provider data handling and retention: not claimed; the page says how a provider handles data "matters".
+// - "Only what the task needs is sent to the model": how much context a runtime sends is the runtime's and the
+//   model's; drawn as the intent, unverified as a guarantee.
+// - Revoking access doesn't erase what an agent already processed; the page doesn't suggest it does.
+// - /privacy-policy isn't built.
+// - Related: the cards come from src/data/related.ts, one description per page, shared across the site.
+// - Invented for the scenario: the Q4 figures, the margin analysis, Andy's notes and personal finances doc,
+//   salaries, Pete's other clients.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Start from "../../components/Start.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import Editorial from "../../components/product/Editorial.astro";
+import Related from "../../components/product/Related.astro";
+import PrivHeroArt from "../../components/privacy/PrivHeroArt.astro";
+import PrivJourney from "../../components/privacy/PrivJourney.astro";
+import FoundLives from "../../components/privacy/FoundLives.astro";
+import FoundAccess from "../../components/privacy/FoundAccess.astro";
+import FoundProcessed from "../../components/privacy/FoundProcessed.astro";
+import PracticeArt from "../../components/privacy/PracticeArt.astro";
+import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
+
+const r = route("/infrastructure/privacy");
+const dims = [
+  { title: "Where your information lives", text: "Choose how the infrastructure behind your work is operated. Use a hosted environment or run NStack on infrastructure you control.", link: { label: "Explore self-hosting", href: "/infrastructure/self-hosting" } },
+  { title: "Who can access it", text: "People and agents have their own identities and permissions. Share the information relevant to a piece of work without exposing everything else.", link: { label: "Explore identity and permissions", href: "/product/identity-and-permissions" } },
+  { title: "Where it's processed", text: "The models and services your agents use also matter. Choose supported technologies with privacy characteristics that suit the sensitivity of your work." },
+];
+const practice = [
+  { title: "Personal information stays personal", text: "Keep private conversations, notes and documents separate from the areas of your working environment that your agents or collaborators can access." },
+  { title: "Collaborate without exposing unrelated work", text: "Work with clients, colleagues or external specialists within a shared project, without necessarily giving them access to your other projects, internal information or personal work." },
+];
+const related = relatedCards(["/infrastructure", "/infrastructure/data-ownership", "/product/identity-and-permissions", "/infrastructure/self-hosting"]);
 ---
-<Shell path="/infrastructure/privacy" />
+<Base
+  title="Privacy — Working Privately with AI Agents | Ambulando"
+  description="Explore Ambulando's approach to AI privacy, from data storage and individual permissions to the models and services your agents use."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Privacy"
+      heading="Working with AI shouldn't cost you your privacy."
+      text="Ambulando is built around giving you control over your information, who can access it and the technology you use to work with it."
+    >
+      <PrivHeroArt />
+    </ProductHero>
+
+    <PrivJourney />
+
+    <Editorial n="03" id="dims-title" items={dims}>
+      <b>Privacy throughout your working environment.</b>
+      <FoundLives slot="art-0" />
+      <FoundAccess slot="art-1" />
+      <FoundProcessed slot="art-2" />
+    </Editorial>
+
+    <Editorial n="04" id="practice-title" items={practice}>
+      <b>Not everything needs to be shared.</b> Working with agents doesn't mean involving them in every conversation or giving them access to every document. Give people and agents the information relevant to their work, while keeping other areas private.
+      <PracticeArt slot="art-0" mode="personal" />
+      <PracticeArt slot="art-1" mode="collab" />
+    </Editorial>
+
+    <Related n="05" items={related}><b>Related principles.</b></Related>
+
+    <a class="policy panel inset" href="/privacy-policy">
+      <span class="k">Privacy Policy</span>
+      <span class="d">This page explains how Ambulando is built. The Privacy Policy describes how we handle personal information.</span>
+      <span class="go" aria-hidden="true">Read the Privacy Policy →</span>
+    </a>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  .policy { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(16px, 3vw, 40px); padding-block: clamp(22px, 3vw, 32px); text-decoration: none; color: inherit; transition: background-color .2s; }
+  .policy:hover { background: color-mix(in srgb, var(--ink) 1.5%, var(--page)); }
+  .k { font: 500 12px/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
+  .d { font-size: 15px; line-height: 1.45; color: var(--ink-2); max-width: 62ch; }
+  .go { font: 500 13px/1.4 var(--font-mono); color: var(--ink); white-space: nowrap; }
+  @media (max-width: 760px) { .policy { grid-template-columns: 1fr; gap: 10px; } }
+</style>

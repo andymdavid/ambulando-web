@@ -1,0 +1,33 @@
+---
+// Where your information lives: one NStack with the workspace's conversations, documents, files and records, shown
+// inside a boundary that alternates between "Hosted for you" and "Run by you". The data and Ambulando
+// on top don't change; who operates it does. Choice of residency, not a privacy guarantee on its own.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+// Ambulando x 140–340, y 34–80. Boundary x 40–440, y 112–226; NStack x 70–410, y 146–212.
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none"><path d="M240 80 V142" /></svg>
+  <span class="amb"><Fragment set:html={icons.chat} />Ambulando</span>
+  <div class="bound"><span class="bl"><span class="h">Hosted for you</span><span class="s">Run by you</span></span></div>
+  <div class="ns"><b>NStack</b><span class="chips"><i>Conversations</i><i>Docs</i><i>Files</i><i>Records</i></span></div>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .lines path { stroke: var(--ink-4); stroke-width: 1.5; }
+  .amb { position: absolute; left: 140px; top: 34px; width: 200px; height: 46px; transform: translateZ(14px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 12px; font-weight: 600; color: var(--ink); }
+  .amb :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .bound { position: absolute; left: 40px; top: 104px; width: 400px; height: 122px; transform: translateZ(8px); box-sizing: border-box; border-radius: 12px; border: 1.3px dashed var(--ink-4); animation: bd 10s infinite; }
+  @keyframes bd { 0%, 45% { border-color: var(--ink-4); } 50%, 95% { border-color: color-mix(in srgb, var(--accent) 60%, transparent); } 100% { border-color: var(--ink-4); } }
+  .bl { position: absolute; right: 14px; top: 10px; display: grid; justify-items: end; font: 500 10.5px/1 var(--font-mono); color: var(--ink-3); }
+  .bl span { grid-area: 1 / 1; animation: 10s infinite; }
+  .h { animation-name: h; } .s { opacity: 0; animation-name: s; color: var(--accent-soft-ink); }
+  @keyframes h { 0%, 45% { opacity: 1; } 50%, 95% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes s { 0%, 45% { opacity: 0; } 50%, 95% { opacity: 1; } 100% { opacity: 0; } }
+  .ns { position: absolute; left: 70px; top: 142px; width: 340px; height: 66px; transform: translateZ(14px); box-sizing: border-box; padding: 0 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--ink); }
+  .ns b { font-weight: 600; }
+  .chips { display: flex; gap: 4px; }
+  .chips i { padding: 3px 6px; border-radius: 5px; background: var(--muted); font-style: normal; font-size: 10px; color: var(--ink-2); }
+  @media (prefers-reduced-motion: reduce) { .bound, .bl span { animation: none; } }
+</style>
