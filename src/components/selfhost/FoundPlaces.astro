@@ -1,0 +1,27 @@
+---
+// Choose where your data resides: the same NStack in three places Pete could run it: at home, on his organisation's
+// infrastructure, or with a cloud provider he picks. Each a small boundary with the same NStack block inside; one
+// lit at a time, as a choice.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+// Three boundaries 120 wide, 20 apart, from x 40, y 60–200.
+const places = [{ i: "home", t: "At home" }, { i: "people", t: "Your company" }, { i: "globe", t: "Your cloud" }] as const;
+---
+<Plate w={480} h={260}>
+  {places.map((p, i) => (
+    <div class={`pl p${i}`} style={`left:${40 + i * 140}px`}>
+      <span class="t"><Fragment set:html={icons[p.i]} />{p.t}</span>
+      <span class="ns">NStack</span>
+    </div>
+  ))}
+</Plate>
+
+<style>
+  .pl { position: absolute; top: 60px; width: 120px; height: 140px; transform: translateZ(10px); box-sizing: border-box; padding: 12px; border-radius: 12px; border: 1.3px dashed var(--ink-4); background: color-mix(in srgb, var(--raised) 50%, transparent); display: grid; align-content: space-between; animation: pick 9s infinite; }
+  .p1 { animation-delay: 3s; } .p2 { animation-delay: 6s; }
+  @keyframes pick { 0%, 30%, 100% { border-color: var(--ink-4); border-style: dashed; } 3%, 30% { border-color: var(--accent); border-style: solid; } 33% { border-color: var(--ink-4); } }
+  .t { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .t :global(svg) { width: 13px; height: 13px; color: var(--accent); }
+  .ns { display: grid; place-items: center; height: 54px; border-radius: 9px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); font: 600 11.5px/1 var(--font-mono); color: var(--ink); transform: translateZ(6px); }
+  @media (prefers-reduced-motion: reduce) { .pl { animation: none; } }
+</style>

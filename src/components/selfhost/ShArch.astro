@@ -1,0 +1,72 @@
+---
+// Self-hosting, 02 The architecture: the regular How it works layout (StepDemo rail), with a configuration board in
+// place of the app. Ambulando across the top; below, three components in columns (data infrastructure, agent
+// execution, model inference), each with two options: hosted, or run by you. Steps: 1 self-host the data (NStack
+// yours, the rest hosted); 2 the agent runtime can be hosted or yours; 3 models can be external or, where supported,
+// local. The selection moves per step, so self-hosting reads as a choice per component, not all or nothing.
+import StepDemo from "../product/StepDemo.astro";
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const steps = [
+  { title: "Data infrastructure", text: "Run NStack on infrastructure you control, providing the foundation for your conversations, files, knowledge and structured data." },
+  { title: "Agent execution", text: "Choose a supported hosted or self-managed execution environment for your agents." },
+  { title: "Model inference", text: "Work with supported external AI models or locally operated models, depending on your requirements and available hardware." },
+];
+// Plate 660 × 500, 30px margins. Ambulando x 30–630, y 30–100. Three columns 184 wide, 24 apart, from x 30
+// (centres 122 / 330 / 538), header y 150, options y 186–262 and 282–358. A summary strip y 400–470.
+const cols = [
+  { t: "Data", s: "NStack", a: "Hosted for you", b: "Your server" },
+  { t: "Agents", s: "Execution environment", a: "Hosted runtime", b: "Your machine" },
+  { t: "Models", s: "Inference", a: "Model provider", b: "Local model" },
+];
+---
+<StepDemo n="02" id="arch-title" steps={steps} beats={[5000, 5000, 5400]} rail={[0, 1, 2]} still={2}>
+  <b>Self-host your data, your agents or both.</b> The infrastructure behind your work is separate from the environment your agents run in and the models they use.
+  <p slot="more">Self-hosting NStack doesn't mean you have to run AI models locally.</p>
+
+  <div slot="app" class="stage">
+    <Plate w={660} h={500}>
+      <div class="amb"><span><Fragment set:html={icons.chat} />Ambulando</span><small>Where Pete works, whichever way each part is run</small></div>
+      <svg class="lines" viewBox="0 0 660 500" fill="none">{[122, 330, 538].map((x) => <path d={`M${x} 100 V140`} />)}</svg>
+      {cols.map((c, i) => (
+        <div class={`col c${i}`} style={`left:${30 + i * 208}px`}>
+          <span class="ch"><b>{c.t}</b><small>{c.s}</small></span>
+          <span class="opt a">{c.a}</span>
+          <span class="opt b">{c.b}{i === 2 && <em>Where supported</em>}</span>
+        </div>
+      ))}
+      <div class="sum">
+        <span class="s s0">Your data on your server; agents and models hosted</span>
+        <span class="s s1">Agents can run on your machine too</span>
+        <span class="s s2">Models stay external unless you run your own</span>
+      </div>
+    </Plate>
+  </div>
+</StepDemo>
+
+<style>
+  .stage { position: relative; height: clamp(260px, 44vw, 600px); }
+  @media (max-width: 1100px) { .stage { margin-top: clamp(16px, 4vw, 40px); } }
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .lines path { stroke: var(--border-strong); stroke-width: 1.5; }
+
+  .amb { position: absolute; left: 30px; top: 30px; width: 600px; height: 70px; transform: translateZ(14px); box-sizing: border-box; padding: 0 20px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: flex; align-items: center; justify-content: space-between; color: var(--ink); }
+  .amb span { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+  .amb :global(svg) { width: 16px; height: 16px; color: var(--accent); }
+  .amb small { font-size: 12px; color: var(--ink-3); }
+
+  .col { position: absolute; top: 140px; width: 184px; height: 230px; transform: translateZ(14px); box-sizing: border-box; padding: 14px; border-radius: 12px; border: 1.3px dashed var(--ink-4); background: color-mix(in srgb, var(--raised) 60%, transparent); display: grid; align-content: start; gap: 12px; transition: border-color .5s; }
+  .ch { display: grid; gap: 3px; } .ch b { font-size: 14px; font-weight: 600; color: var(--ink); } .ch small { font-size: 11px; color: var(--ink-3); }
+  .opt { display: grid; gap: 3px; align-content: center; height: 64px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border); font-size: 12.5px; font-weight: 600; color: var(--ink-3); transition: box-shadow .5s, color .5s, background-color .5s; }
+  .opt em { font-style: normal; font-weight: 400; font-size: 10.5px; color: var(--ink-4); }
+  /* The selection per step (data / agents / models). */
+  :global(.demo:is([data-step="0"], [data-step="1"], [data-step="2"])) .c0 .b,
+  :global(.demo:is([data-step="0"], [data-step="1"])) .c1 .a, :global(.demo[data-step="2"]) .c1 .b,
+  :global(.demo:is([data-step="0"], [data-step="1"], [data-step="2"])) .c2 .a { background: var(--accent-soft); color: var(--accent-soft-ink); box-shadow: 0 0 0 1.5px var(--accent); }
+  :global(.demo[data-step="0"]) .c0, :global(.demo[data-step="1"]) .c1, :global(.demo[data-step="2"]) .c2 { border-color: var(--accent); border-style: solid; }
+
+  .sum { position: absolute; left: 30px; top: 400px; width: 600px; height: 56px; transform: translateZ(14px); box-sizing: border-box; padding: 0 20px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--border); display: grid; align-items: center; }
+  .s { grid-area: 1 / 1; font-size: 13px; font-weight: 500; color: var(--ink-2); opacity: 0; transition: opacity .4s; }
+  :global(.demo[data-step="0"]) .s0, :global(.demo[data-step="1"]) .s1, :global(.demo[data-step="2"]) .s2 { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .opt, .col, .s { transition: none; } }
+</style>
