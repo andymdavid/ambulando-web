@@ -1,0 +1,47 @@
+---
+// Existing identities and permissions: two areas of the workspace, each with its app and records. #finance holds
+// Cash flow and the invoices; #new-business holds Pipeline and the opportunities. Pete has both; Rick, whose
+// access is his own, has only #new-business, so his line stops there. No separate app accounts.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+// Areas: x 40–210 and x 270–440, y 40–170. People: Pete x 160, Rick x 380, y 210.
+const areas = [
+  { x: 40, ch: "finance", app: "Cash flow", rec: "Invoices" },
+  { x: 270, ch: "new-business", app: "Pipeline", rec: "Opportunities" },
+];
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none">
+    <path class="pl" d="M146 210 H125 V170" /><path class="pl" d="M174 210 H330 V170" /><path class="rl" d="M380 196 V170" />
+  </svg>
+  {areas.map((a) => (
+    <div class="area" style={`left:${a.x}px`}>
+      <span class="ah"><span class="hash">#</span>{a.ch}</span>
+      <span class="app"><span class="ic"><Fragment set:html={icons.apps} /></span>{a.app}</span>
+      <span class="rec">{a.rec}</span>
+    </div>
+  ))}
+  <span class="who w-p"><img class="p" src={pete} alt="" /><small>Pete</small></span>
+  <span class="who w-r"><img class="a" src={rick} alt="" /><small>Rick</small></span>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .pl { stroke: var(--ink-4); stroke-width: 1.5; }
+  .rl { stroke: var(--accent); stroke-width: 1.5; }
+  .area { position: absolute; top: 40px; width: 170px; height: 130px; transform: translateZ(14px); box-sizing: border-box; padding: 10px; border-radius: 10px; border: 1.2px dashed var(--ink-4); background: color-mix(in srgb, var(--raised) 60%, transparent); display: grid; align-content: start; gap: 8px; }
+  .ah { font-size: 11.5px; font-weight: 600; color: var(--ink); }
+  .hash { color: var(--ink-3); margin-right: 2px; }
+  .app { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 9px; border-radius: 8px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 11px; font-weight: 600; color: var(--ink); }
+  .ic { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 10px; height: 10px; color: var(--accent-soft-ink); }
+  .rec { display: grid; place-items: center; height: 26px; border-radius: 6px; background: var(--muted); font-size: 10.5px; color: var(--ink-2); }
+  .who { position: absolute; top: 210px; transform: translate(-50%, -50%) translateZ(14px); display: grid; justify-items: center; }
+  .w-p { left: 160px; } .w-r { left: 380px; }
+  .who img { width: 28px; height: 28px; }
+  .who small { position: absolute; top: 32px; font-size: 11px; font-weight: 500; color: var(--ink-2); }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 7px; image-rendering: pixelated; }
+</style>

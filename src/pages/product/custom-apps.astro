@@ -1,4 +1,118 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Custom apps: functional applications built with agents, on the workspace's own records. Same structure as the
+// other Editorial pages; the three panels are the foundation, people and agents on the same records, and access.
+// Pete and Rick throughout: the studio builds Pipeline, its own CRM, in #new-business. Copy and SEO from the page
+// brief (Dec 2026).
+//
+// What's real (lab app and NStack, Dec 2026):
+// - Workspace apps (napplets): an immutable, versioned HTML bundle, published, then installed by someone allowed to
+//   (with a trusted-code acknowledgement); installed apps open from Toolbox and Deck Apps and read and save typed
+//   records through a bridge (lab installed-napplets; NStack org-data-v1). A new version is published and installed.
+// - Records: workspace-scoped typed records with defined fields (text, number, date, references to other records
+//   and people), revisions and history. Humans and agents use the same routes. Adding fields validates existing
+//   records; removing or changing fields is rejected; a new required field fails if existing records lack it.
+// - Access: an app reads and writes with the viewer's own grants and never gains permissions. Org data access is
+//   granted per workspace (read, write, schema, publish, install) and per record type (members or admins). Agents
+//   get no org-data access by default.
+//
+// Claims review (to confirm before publishing):
+// - Rick defining record types and publishing Pipeline assumes he holds org_data.schema and napplet.publish; Pete
+//   installs each version. The catalogue screen and the install row are drawn for the page.
+// - Files: apps storing files beside their rows is in NStack's v5 app installation contract, which is a source
+//   stage, "not a completed Ambulando migration or native-client delivery". Napplets on org data have records
+//   only. The page says "records and files" once, on the foundation card.
+// - Existing identities and permissions (editorial 3): areas of the workspace (#finance, #new-business) each with
+//   their own app and records, Rick with access to only one. Org data v1 doesn't scope records to channels or
+//   scopes, and per-type access is only members or admins; per-resource actor and group grants, with explicit
+//   inheritance between resources, are in the v5 source stage. So the mechanism behind "inherited access
+//   boundaries" is unverified; the page shows the outcome, not settings.
+// - Loops contributing opportunities (characteristic 2) is conceptual: Loops aren't in the lab app or NStack.
+// - The opportunities board and record view, the "Going cold" view and the report by source are the studio's own
+//   app, drawn for the page; none of it is built into Ambulando.
+// - Related: copy from the brief.
+// - Invented for the scenario: Pipeline and its records, the firms, contacts, values, sources, counts and dates,
+//   Cash flow, Projects and Stock.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Start from "../../components/Start.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import SectionHead from "../../components/product/SectionHead.astro";
+import Characteristic from "../../components/product/Characteristic.astro";
+import Editorial from "../../components/product/Editorial.astro";
+import Related from "../../components/product/Related.astro";
+import AppsHeroArt from "../../components/apps/AppsHeroArt.astro";
+import AppsDemo from "../../components/apps/AppsDemo.astro";
+import FoundBase from "../../components/apps/FoundBase.astro";
+import FoundBoth from "../../components/apps/FoundBoth.astro";
+import FoundAccess from "../../components/apps/FoundAccess.astro";
+import TraitNeed from "../../components/apps/TraitNeed.astro";
+import TraitLoop from "../../components/apps/TraitLoop.astro";
+import TraitEvolve from "../../components/apps/TraitEvolve.astro";
+import { route } from "../../data/routes";
+
+const r = route("/product/custom-apps");
+const foundation = [
+  { title: "Build on an existing foundation", text: "Your applications can use NStack for structured data and file storage, drawing on the information already available in your working environment rather than requiring a separate backend for every new tool." },
+  { title: "Built for people and agents", text: "Use an application through its interface or work with the underlying information through your agent. Both can contribute to the same records, within their respective permissions." },
+  { title: "Existing identities and permissions", text: "Build applications within the relevant areas of your working environment. People and agents can work with them using the identities and access boundaries already established.", link: { label: "Explore identity and permissions", href: "/product/identity-and-permissions" } },
+];
+const related = [
+  { title: "Malleable software", text: "Create software and interfaces that adapt to the way you work.", href: "/product/malleable-software" },
+  { title: "Artifacts", text: "Explore ideas and develop working surfaces that can inform the creation of applications.", href: "/product/artifacts" },
+  { title: "Loops", text: "Develop repeatable workflows that support your business operations.", href: "/product/loops" },
+  { title: "Infrastructure", text: "Explore the NStack foundation that connects your applications, agents and data.", href: "/infrastructure" },
+];
 ---
-<Shell path="/product/custom-apps" />
+<Base
+  title="Custom Apps — Build Business Software with AI | Ambulando"
+  description="Build custom business applications with your AI agents in Ambulando. Create CRMs, dashboards and internal tools using your existing data and NStack infrastructure."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Custom apps"
+      heading="Build your own apps."
+      text="Create applications with your agents that become part of your Ambulando workspace, using the same underlying data, identities and permissions."
+    >
+      <AppsHeroArt />
+    </ProductHero>
+
+    <AppsDemo />
+
+    <Editorial n="03" id="found-title" items={foundation}>
+      <b>More than another standalone app.</b>
+      <FoundBase slot="art-0" />
+      <FoundBoth slot="art-1" />
+      <FoundAccess slot="art-2" />
+    </Editorial>
+
+    <section class="traits-wrap panel inset head-panel" aria-labelledby="traits-title">
+      <SectionHead n="04" id="traits-title"><b>Software that fits the way you work.</b></SectionHead>
+    </section>
+    <div class="traits">
+      <Characteristic i={0} title="Build what you actually need" text="Create applications around your specific requirements, rather than paying for functionality you don't use or adapting your processes to someone else's software.">
+        <TraitNeed />
+      </Characteristic>
+      <Characteristic i={1} title="Connect software and automation" text="Use applications alongside Loops and agents to support recurring business processes, working with the same underlying information." link={{ label: "Explore Loops", href: "/product/loops" }}>
+        <TraitLoop />
+      </Characteristic>
+      <Characteristic i={2} title="Keep evolving" text="Work with your agent to refine your applications as your business changes. Introduce new functionality and working interfaces as you discover what you need.">
+        <TraitEvolve />
+      </Characteristic>
+    </div>
+
+    <Related n="05" items={related}><b>Related capabilities.</b> More on working with agents, and the work around them, in Ambulando.</Related>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  .traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  @media (max-width: 960px) { .traits { grid-template-columns: 1fr; } }
+</style>

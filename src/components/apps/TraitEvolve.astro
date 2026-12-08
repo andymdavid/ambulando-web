@@ -1,0 +1,34 @@
+---
+// Keep evolving: Pipeline's opportunities after v2. The new Source column is added beside the records already
+// there; nothing was migrated or lost (adding an optional field keeps existing records valid in NStack). Pete
+// asked; Rick made the change; Pete installed it.
+import { icons } from "../twin/icons";
+const rows = [["Kestrel", "Won", "Referral"], ["Halden & Moore", "Qualified", "Event"], ["Oakrow Legal", "Proposal", "Event"]];
+---
+<div class="wrap">
+  <div class="card">
+    <div class="hd"><span class="ic"><Fragment set:html={icons.apps} /></span><b>Pipeline</b><span>v2 · 38 opportunities</span></div>
+    <table>
+      <thead><tr><th>Firm</th><th>Stage</th><th class="new">Source</th></tr></thead>
+      <tbody>{rows.map(([f, s, src]) => <tr><td>{f}</td><td>{s}</td><td class="new">{src}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <div class="note"><span class="dot"></span>Source added in v2 · every existing record kept</div>
+</div>
+
+<style>
+  .wrap { width: min(300px, calc(100% - 32px)); display: grid; gap: 8px; font-size: 12px; }
+  .card { border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); padding: 12px 14px 6px; }
+  .hd { display: flex; align-items: center; gap: 8px; padding-bottom: 9px; }
+  .hd b { font-weight: 600; }
+  .hd > span:last-child { margin-left: auto; font-size: 11.5px; color: var(--ink-3); }
+  .ic { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 12px; height: 12px; color: var(--accent-soft-ink); }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 600; font-size: 11.5px; color: var(--ink-3); padding: 7px 6px; border-bottom: 1px solid var(--border-strong); }
+  td { padding: 8px 6px; border-bottom: 1px solid var(--border); color: var(--ink); }
+  tr:last-child td { border-bottom: 0; }
+  .new { background: var(--accent-soft); color: var(--accent-soft-ink); }
+  .note { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border); color: var(--ink-2); font-size: 11.5px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #34D399; flex: none; }
+</style>

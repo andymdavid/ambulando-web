@@ -1,0 +1,44 @@
+---
+// Build on an existing foundation: three apps on one NStack base, each tied to its own records, not to everything.
+// A fourth app (Stock) arrives and connects to the same base: no new backend. On a 40px margin: apps in a row
+// along the top, the base along the bottom, a line from each app to its records.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+// Apps: 88 wide, centred over their chips at x 96 / 192 / 288 / 384, y 40–90. Base: x 40–440, y 150–220; record chips under each app.
+const apps = [
+  { t: "Pipeline", x: 96, r: "Opportunities" },
+  { t: "Cash flow", x: 192, r: "Invoices" },
+  { t: "Projects", x: 288, r: "Projects" },
+  { t: "Stock", x: 384, r: "Stock", fresh: true },
+];
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none">
+    {apps.map((a) => <path class={a.fresh ? "fresh" : ""} d={`M${a.x} 90 V168`} />)}
+  </svg>
+  {apps.map((a) => <span class={`app${a.fresh ? " fresh" : ""}`} style={`left:${a.x}px`}><span class="ic"><Fragment set:html={icons.apps} /></span>{a.t}</span>)}
+  <div class="base">
+    <span class="bh"><b>Workspace records and files</b><small>NStack</small></span>
+    <span class="recs">{apps.map((a) => <i class={a.fresh ? "fresh" : ""}>{a.r}</i>)}</span>
+  </div>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .lines path { stroke: var(--ink-4); stroke-width: 1.5; }
+  .lines .fresh { stroke: var(--accent); stroke-dasharray: 3 3; animation: fresh 8s infinite; }
+  .app { position: absolute; top: 65px; width: 88px; height: 50px; transform: translate(-50%, -50%) translateZ(14px); box-sizing: border-box; display: grid; justify-items: center; align-content: center; gap: 5px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 11px; font-weight: 600; color: var(--ink); }
+  .app.fresh { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); animation: fresh 8s infinite; }
+  .ic { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 11px; height: 11px; color: var(--accent-soft-ink); }
+  .base { position: absolute; left: 40px; top: 150px; width: 400px; height: 70px; transform: translateZ(14px); box-sizing: border-box; padding: 9px 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; gap: 8px; }
+  .bh { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; }
+  .bh b { font-weight: 600; color: var(--ink); }
+  .bh small { font: 500 10.5px/1 var(--font-mono); color: var(--accent-soft-ink); }
+  /* One chip under each app: 88 wide, 8 apart, from x 52 (the base's 12px padding), so centres at 96 / 192 / 288 / 384. */
+  .recs { display: grid; grid-template-columns: repeat(4, 88px); gap: 8px; }
+  .recs i { display: grid; place-items: center; height: 24px; border-radius: 6px; background: var(--muted); font-style: normal; font-size: 10.5px; color: var(--ink-2); }
+  .recs i.fresh { background: var(--accent-soft); color: var(--accent-soft-ink); animation: fresh 8s infinite; }
+  @keyframes fresh { 0%, 30% { opacity: 0; } 38%, 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .fresh, .lines .fresh, .recs i.fresh { animation: none; } }
+</style>
