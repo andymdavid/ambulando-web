@@ -1,0 +1,65 @@
+---
+// Software for the business: Projects, an app the studio keeps, standing on its typed records in NStack. Pete
+// works in the app (the line from him runs to it); Rick works on the same records directly. When Rick updates a record the app's row follows: one
+// set of data, a person and an agent, the app on top. On a 40px margin: Pete left, the app above the records in the
+// middle, Rick right.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+// App: x 140–340 (centre 240), y 40–132. Records: x 150–330, centre y 186. Pete at x 54, Rick at x 426, y 186.
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none">
+    <path class="rl" d="M330 186 H412" /><path class="al" d="M240 132 V162" />
+    <path class="pa" d="M54 172 V82 H140" />
+  </svg>
+  <span class="who w-p"><img class="p" src={pete} alt="" /><small>Pete</small></span>
+  <span class="who w-r"><img class="a" src={rick} alt="" /><small>Rick</small></span>
+  <div class="app">
+    <span class="hd"><span class="ic"><Fragment set:html={icons.apps} /></span>Projects<em>App</em></span>
+    <span class="r"><span>Brightwater</span><b>Active</b></span>
+    <span class="r hi"><span>Kestrel</span><b class="sw"><em class="x">Proposal</em><em class="y">Won</em></b></span>
+  </div>
+  <div class="recs">
+    <span class="layer"></span><span class="layer"></span>
+    <span class="top"><b>Projects records</b><small>NStack</small></span>
+  </div>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .pa, .al { stroke: var(--ink-4); stroke-width: 1.5; }
+  .rl { stroke: var(--ink-4); stroke-width: 1.5; animation: rl 8s infinite; }
+  @keyframes rl { 0%, 24%, 52%, 100% { stroke: var(--ink-4); } 28%, 48% { stroke: var(--accent); } }
+  .al { animation: al 8s infinite; }
+  @keyframes al { 0%, 36%, 60%, 100% { stroke: var(--ink-4); } 40%, 56% { stroke: var(--accent); } }
+  .who { position: absolute; top: 186px; transform: translate(-50%, -50%) translateZ(14px); display: grid; justify-items: center; }
+  .w-p { left: 54px; } .w-r { left: 426px; }
+  .who img { width: 28px; height: 28px; }
+  .who small { position: absolute; top: 32px; font-size: 11px; font-weight: 500; color: var(--ink-2); }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 7px; image-rendering: pixelated; }
+  .app { position: absolute; left: 140px; top: 40px; width: 200px; height: 92px; box-sizing: border-box; padding: 10px 12px; transform: translateZ(14px); border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); display: grid; gap: 5px; }
+  .hd { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+  .hd em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 10.5px; color: var(--ink-3); }
+  .ic { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 11px; height: 11px; color: var(--accent-soft-ink); }
+  .r { display: flex; justify-content: space-between; padding: 3px 8px; border-radius: 6px; background: var(--muted); font-size: 11px; color: var(--ink); }
+  .r b { font-weight: 500; color: var(--ink-3); }
+  .r.hi { animation: hi 8s infinite; }
+  @keyframes hi { 0%, 40%, 92%, 100% { box-shadow: none; } 44%, 88% { box-shadow: 0 0 0 1px var(--accent); } }
+  .sw { display: grid; justify-items: end; }
+  .sw em { grid-area: 1 / 1; font-style: normal; }
+  .sw .x { animation: x 8s infinite; } .sw .y { opacity: 0; color: #2FB585; animation: y 8s infinite; }
+  @keyframes x { 0%, 40%, 94%, 100% { opacity: 1; } 44%, 90% { opacity: 0; } }
+  @keyframes y { 0%, 40%, 94%, 100% { opacity: 0; } 44%, 90% { opacity: 1; } }
+  /* The records: a small stack standing for typed records in the workspace. */
+  .recs { position: absolute; left: 150px; top: 186px; width: 180px; height: 48px; transform: translateY(-50%) translateZ(14px); transform-style: preserve-3d; }
+  .layer, .top { position: absolute; inset: 0; border-radius: 9px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); }
+  .layer:nth-child(1) { transform: translateZ(-8px); } .layer:nth-child(2) { transform: translateZ(-4px); }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 11.5px; }
+  .top b { font-weight: 600; color: var(--ink); }
+  .top small { font: 500 10.5px/1 var(--font-mono); color: var(--accent-soft-ink); }
+  @media (prefers-reduced-motion: reduce) { .rl, .al, .r.hi, .sw .x, .sw .y { animation: none; } .sw .x { opacity: 0; } .sw .y { opacity: 1; } }
+</style>

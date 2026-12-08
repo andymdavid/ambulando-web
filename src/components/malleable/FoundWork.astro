@@ -1,0 +1,74 @@
+---
+// Software for the work: one piece of work (Pete and Rick on Brightwater's wholesale plan) and the surfaces that
+// grow alongside it. The conversation on the left; on the right a whiteboard gaining boxes, a document being
+// revised, a report re-drawing with the latest figures, each lighting in turn as the work moves on. On a 40px
+// margin: conversation, then the three surfaces in a column with equal gaps.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+// Conversation: x 40–168 (centre 104), y 130. Surfaces: x 224–440, 48 tall, centred at y 64 / 130 / 196.
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none">
+    <path class="l l0" d="M168 130 L224 64" /><path class="l l1" d="M168 130 H224" /><path class="l l2" d="M168 130 L224 196" />
+  </svg>
+  <div class="conv">
+    <span class="hd"><Fragment set:html={icons.chat} />Brightwater</span>
+    <span class="faces"><img class="p" src={pete} alt="" /><img class="a" src={rick} alt="" /></span>
+  </div>
+  <div class="s s0" style="top:64px">
+    <span class="t">Whiteboard</span>
+    <span class="board"><i class="k0"></i><i class="k1"></i><i class="k2"></i><i class="k3"></i></span>
+  </div>
+  <div class="s s1" style="top:130px">
+    <span class="t">Plan<small>v3</small></span>
+    <span class="doc"><i></i><i class="rev"></i><i></i></span>
+  </div>
+  <div class="s s2" style="top:196px">
+    <span class="t">Margins</span>
+    <span class="rep"><i style="--a:40%;--b:62%"></i><i style="--a:70%;--b:55%"></i><i style="--a:52%;--b:80%"></i><i style="--a:30%;--b:45%"></i></span>
+  </div>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .l { stroke: var(--ink-4); stroke-width: 1.5; animation: 9s infinite; }
+  .l0 { animation-name: ln-0; } .l1 { animation-name: ln-1; } .l2 { animation-name: ln-2; }
+  @keyframes ln-0 { 0%, 4%, 30%, 100% { stroke: var(--ink-4); } 8%, 26% { stroke: var(--accent); } }
+  @keyframes ln-1 { 0%, 34%, 60%, 100% { stroke: var(--ink-4); } 38%, 56% { stroke: var(--accent); } }
+  @keyframes ln-2 { 0%, 64%, 90%, 100% { stroke: var(--ink-4); } 68%, 86% { stroke: var(--accent); } }
+  .conv { position: absolute; left: 104px; top: 130px; width: 128px; transform: translate(-50%, -50%) translateZ(14px); box-sizing: border-box; padding: 10px 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; gap: 8px; }
+  .hd { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink); }
+  .hd :global(svg) { width: 13px; height: 13px; color: var(--accent); }
+  .faces { display: flex; }
+  .faces img { width: 20px; height: 20px; box-shadow: 0 0 0 2px var(--raised); }
+  .faces img + img { margin-left: -4px; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .s { position: absolute; left: 224px; width: 216px; height: 48px; transform: translateY(-50%) translateZ(14px); box-sizing: border-box; padding: 0 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: flex; align-items: center; justify-content: space-between; gap: 10px; animation: 9s infinite; }
+  .s0 { animation-name: sf-0; } .s1 { animation-name: sf-1; } .s2 { animation-name: sf-2; }
+  @keyframes sf-0 { 0%, 4%, 30%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 8%, 26% { box-shadow: 0 0 0 1px var(--accent); } }
+  @keyframes sf-1 { 0%, 34%, 60%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 38%, 56% { box-shadow: 0 0 0 1px var(--accent); } }
+  @keyframes sf-2 { 0%, 64%, 90%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 68%, 86% { box-shadow: 0 0 0 1px var(--accent); } }
+  .t { font-size: 11.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .t small { margin-left: 6px; font-weight: 500; color: var(--accent-soft-ink); }
+  /* The whiteboard gains boxes; the plan's revised line is marked; the report's bars re-draw. */
+  .board { position: relative; width: 96px; height: 30px; }
+  .board i { position: absolute; width: 22px; height: 12px; border-radius: 3px; border: 1.2px solid var(--ink-3); }
+  .k0 { left: 0; top: 2px; } .k1 { left: 36px; top: 16px; } .k2 { left: 72px; top: 2px; } .k3 { left: 36px; top: 0; width: 14px !important; height: 8px !important; border-color: var(--accent) !important; }
+  .k1, .k2, .k3 { opacity: 0; animation: 9s infinite; }
+  .k1 { animation-name: add-1; } .k2 { animation-name: add-2; } .k3 { animation-name: add-3; }
+  @keyframes add-1 { 0%, 10%, 98%, 100% { opacity: 0; } 14%, 94% { opacity: 1; } }
+  @keyframes add-2 { 0%, 17%, 98%, 100% { opacity: 0; } 21%, 94% { opacity: 1; } }
+  @keyframes add-3 { 0%, 24%, 98%, 100% { opacity: 0; } 28%, 94% { opacity: 1; } }
+  .doc { display: grid; gap: 4px; width: 96px; }
+  .doc i { display: block; height: 4px; border-radius: 2px; background: var(--muted); }
+  .doc i:nth-child(3) { width: 70%; }
+  .doc .rev { animation: rev 9s infinite; }
+  @keyframes rev { 0%, 40%, 98%, 100% { background: var(--muted); } 46%, 94% { background: color-mix(in srgb, var(--accent) 70%, transparent); } }
+  .rep { display: flex; align-items: flex-end; gap: 5px; width: 96px; height: 28px; border-bottom: 1px solid var(--border-strong); }
+  .rep i { flex: 1; height: var(--a); border-radius: 2px 2px 0 0; background: color-mix(in srgb, var(--accent) 55%, transparent); animation: rep 9s infinite; }
+  @keyframes rep { 0%, 68%, 98%, 100% { height: var(--a); } 74%, 94% { height: var(--b); } }
+  @media (prefers-reduced-motion: reduce) { .l, .s, .k1, .k2, .k3, .doc .rev, .rep i { animation: none; } .k1, .k2, .k3 { opacity: 1; } }
+</style>

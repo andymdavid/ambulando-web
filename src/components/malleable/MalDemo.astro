@@ -1,0 +1,297 @@
+---
+// Malleable software, 02 How it works: Pete's studio looks at its cash position with Rick. Six beats over four
+// steps: Ask a question (Rick reads the Invoices records and answers in #finance), See the information differently
+// (Rick makes an HTML artifact: twelve weeks of cash, open beside the thread), Develop the interface (two
+// scenario switches, then the figures Pete wants to keep an eye on), Make it part of your business (Cash flow, an
+// app reading the Invoices records directly; then in January Rick publishes a new version for a new need and Pete
+// installs it). Thread and tabs are the app's; the HTML artifact view and the installed app are drawn from the lab's
+// sandboxed HTML artefacts and installed napplets (see the page's claims review).
+import StepDemo from "../product/StepDemo.astro";
+import AppWindow from "../twin/AppWindow.astro";
+import { icons } from "../twin/icons";
+
+const steps = [
+  { title: "Ask a question", text: "Ask your agent which client invoices are outstanding and what that means for your cash flow." },
+  { title: "See the information differently", text: "Have your agent present the information visually, making outstanding invoices, payment dates and cash flow easier to understand." },
+  { title: "Develop the interface", text: "Work with your agent to refine the visualisation, explore different scenarios and identify the information you want to keep track of." },
+  { title: "Make it part of your business", text: "Turn the useful interface into a persistent financial application connected to the underlying records." },
+];
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const composer = `<div class="tw-composer"><span class="tw-ph">Reply</span><span class="tw-c-acts">${icons.image}${icons.clip}${icons.at}<span class="tw-send">${icons.send}</span></span></div>`;
+// Cash at the end of each of the next twelve weeks ($k): as things stand, then with Brightwater a month late and a
+// hire from February.
+const base = [31, 28, 34, 30, 26, 22, 19, 24, 27, 25, 29, 32];
+const what = [31, 28, 22, 18, 14, 10, 6.2, 17, 20, 17, 20, 22];
+const invoices = [
+  { c: "Brightwater", n: "#1042", a: "$9,600", due: "2 Nov", exp: "8 Jan", late: true },
+  { c: "Brightwater", n: "#1047", a: "$5,000", due: "20 Nov", exp: "8 Jan", late: true },
+  { c: "Kestrel", n: "#1051", a: "$12,000", due: "15 Jan", exp: "15 Jan" },
+  { c: "Fernhill", n: "#1053", a: "$11,800", due: "29 Jan", exp: "29 Jan" },
+];
+---
+<StepDemo n="02" id="mal-demo-title" steps={steps} beats={[4200, 4200, 4800, 4600, 4600, 4600]} rail={[0, 1, 2, 2, 3, 3]} still={4}>
+  <b>Talk the software you need into existence.</b> Start by discussing a problem with your agent.
+  <p slot="more">Create something that helps you work through it, refine it together and, when it makes sense, turn it into a tool you can keep using.</p>
+
+  <div slot="app">
+    <AppWindow
+      title="Chat"
+      workspace={{ initials: "OS", name: "Other Stuff" }}
+      user={{ name: "Pete Winn", img: pete }}
+      activity={1}
+      solo={[{ name: "Rick", img: rick, agent: true }, { name: "Notes to self", icon: "note" }]}
+      scopes={[
+        { name: "Clients" },
+        { name: "Studio", open: true, channels: [{ name: "general" }, { name: "finance", sel: true }] },
+      ]}
+    >
+      <Fragment slot="title"><span class="t-chat">Chat</span><span class="t-app">Cash flow</span></Fragment>
+
+      <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb">Studio <i>/</i> <b># finance</b></span><Fragment set:html={icons.refresh} /></div>
+      <div class="tw-tabs"><span>Deck</span><span class="tw-tab chat">Chat</span><span>Tasks</span><span>Docs</span><span>Files</span></div>
+
+      <div class="tw-views">
+        <!-- Ask a question: Rick reads the Invoices records. -->
+        <div class="tw-view v-ask">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Cash this quarter</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={pete} alt="" /><img class="agent" src={rick} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>7 December</span></div>
+            <div class="tw-m">
+              <img src={pete} alt="" />
+              <div><span class="tw-n">Pete</span><span class="tw-tm">9:00 am</span><p><span class="tw-at">@Rick</span> which client invoices are still outstanding, and what does that mean for our cash over the next few months?</p></div>
+            </div>
+            <div class="tw-act reading">
+              <div class="tw-a-top"><span class="tw-spin"></span><b>Rick</b><span>Working…</span></div>
+              <ol><li><span>Reading Invoices records</span><time>9:01</time></li><li><span>Reading Expenses records</span><time>9:01</time></li></ol>
+            </div>
+            <div class="tw-m arrive">
+              <img class="agent" src={rick} alt="" />
+              <div><span class="tw-n">Rick</span><span class="tw-tm">9:03 am</span><p>Four are outstanding, $38,400 in all. Brightwater's two are overdue, one by over a month. If they pay in January we stay above $19k; if they pay a month later, cash gets tight in late January.</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.apps} />Invoices · 4 outstanding</span></div></div>
+            </div>
+          </div>
+          <Fragment set:html={composer} />
+        </div>
+
+        <!-- See it differently, then develop it: the thread beside the artifact it produced. -->
+        <div class="tw-view v-split">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Cash this quarter</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={pete} alt="" /><img class="agent" src={rick} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="split">
+            <div class="side-thread">
+              <div class="tw-m m1">
+                <img src={pete} alt="" />
+                <div><span class="tw-n">Pete</span><span class="tw-tm">9:05 am</span><p>Can you show me that?</p></div>
+              </div>
+              <div class="tw-m m1">
+                <img class="agent" src={rick} alt="" />
+                <div><span class="tw-n">Rick</span><span class="tw-tm">9:07 am</span><p>Cash at the end of each of the next twelve weeks, with each invoice on its due date.</p>
+                  <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.code} />Cash flow, next 12 weeks</span></div></div>
+              </div>
+              <div class="tw-m m2">
+                <img src={pete} alt="" />
+                <div><span class="tw-n">Pete</span><span class="tw-tm">9:12 am</span><p>What if Brightwater pay a month late, and we hire in February?</p></div>
+              </div>
+              <div class="tw-m m2b">
+                <img class="agent" src={rick} alt="" />
+                <div><span class="tw-n">Rick</span><span class="tw-tm">9:14 am</span><p>Added both as switches. With both on, week 7 drops to $6,200.</p></div>
+              </div>
+              <div class="tw-m m3">
+                <img src={pete} alt="" />
+                <div><span class="tw-n">Pete</span><span class="tw-tm">9:20 am</span><p>Keep the overdue total and the lowest week at the top. I'll want this every Monday.</p></div>
+              </div>
+              <div class="tw-m m3b">
+                <img class="agent" src={rick} alt="" />
+                <div><span class="tw-n">Rick</span><span class="tw-tm">9:26 am</span><p>Then it should read the Invoices records directly, not a copy. I've published it as an app, Cash flow, for you to install.</p>
+                  <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.apps} />Cash flow · v1<span class="inst">Install</span></span></div></div>
+              </div>
+            </div>
+
+            <div class="artifact">
+              <div class="a-head"><Fragment set:html={icons.code} /><b>Cash flow, next 12 weeks</b><span class="kind">HTML</span></div>
+              <div class="tiles">
+                <span><small>Overdue</small><b>$14,600</b></span>
+                <span><small>Lowest week</small><b>$6,200</b></span>
+                <span><small>Due in 60 days</small><b>$23,800</b></span>
+              </div>
+              <div class="chart big"><span class="floor"><em>$10k</em></span>{base.map((b, i) => <i class={i === 6 ? "low" : ""} style={`--a:${b};--b:${what[i]}`}></i>)}</div>
+              <div class="wk">{base.map((_, i) => <span>{i + 1}</span>)}</div>
+              <div class="switches">
+                <span class="sw s1"><i></i>Brightwater pay a month late</span>
+                <span class="sw s2"><i></i>Hire from February</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Make it part of the business: Cash flow, installed, reading the records. -->
+        <div class="tw-view v-app">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><span class="appic"><Fragment set:html={icons.apps} /></span><b>Cash flow</b><span class="tw-sub">App · v1</span>
+            <span class="tw-v-acts"><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="app-page">
+            <div class="tiles">
+              <span><small>Outstanding</small><b>$38,400</b></span>
+              <span><small>Overdue</small><b>$14,600</b></span>
+              <span><small>Lowest week</small><b>$19,000</b></span>
+              <span class="on"><small>Lowest, late + hire</small><b>$6,200</b></span>
+            </div>
+            <div class="app-grid">
+              <table class="recs">
+                <thead><tr><th>Client</th><th>Amount</th><th>Due</th><th>Expected</th></tr></thead>
+                <tbody>
+                  {invoices.map((v, i) => (
+                    <tr style={`--i:${i}`}>
+                      <td><b>{v.c}</b><small>{v.n}</small></td>
+                      <td>{v.a}</td>
+                      <td class={v.late ? "late" : ""}>{v.due}</td>
+                      <td>{v.exp}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div class="mini"><div class="chart small"><span class="floor"><em>$10k</em></span>{base.map((b, i) => <i class={i === 6 ? "low" : ""} style={`--a:${b};--b:${what[i]}`}></i>)}</div>
+              <div class="wk">{base.map((_, i) => <span>{i + 1}</span>)}</div></div>
+            </div>
+            <p class="src"><Fragment set:html={icons.apps} />Reads the Invoices records with your access · updated 9:41 am</p>
+          </div>
+        </div>
+
+        <!-- January: a new need, a new version, installed by Pete. -->
+        <div class="tw-view v-later">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Cash this quarter</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={pete} alt="" /><img class="agent" src={rick} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>11 January</span></div>
+            <div class="tw-m">
+              <img src={pete} alt="" />
+              <div><span class="tw-n">Pete</span><span class="tw-tm">9:00 am</span><p>Fernhill are moving to a quarterly retainer. <span class="tw-at">@Rick</span> can Cash flow show retainers separately from project invoices?</p></div>
+            </div>
+            <div class="tw-m arrive">
+              <img class="agent" src={rick} alt="" />
+              <div><span class="tw-n">Rick</span><span class="tw-tm">9:12 am</span><p>Yes. I've added a Type field to Invoices and a Retainers row to the app. Version 2 is ready for you to install.</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.apps} />Cash flow · v2<span class="inst">Install</span></span></div></div>
+            </div>
+            <div class="tw-m later">
+              <img src={pete} alt="" />
+              <div><span class="tw-n">Pete</span><span class="tw-tm">9:20 am</span><p>Installed. That's what I needed.</p></div>
+            </div>
+          </div>
+          <Fragment set:html={composer} />
+        </div>
+      </div>
+    </AppWindow>
+  </div>
+</StepDemo>
+
+<style>
+  /* Which view, tab and title are current at each beat. */
+  :global(.demo[data-step="0"]) .v-ask, :global(.demo[data-step="1"]) .v-split, :global(.demo[data-step="2"]) .v-split,
+  :global(.demo[data-step="3"]) .v-split, :global(.demo[data-step="4"]) .v-app, :global(.demo[data-step="5"]) .v-later { opacity: 1; translate: 0 0; pointer-events: auto; }
+  :global(.demo:not([data-step="4"])) .tw-tab.chat { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .t-app { display: none; }
+  :global(.demo[data-step="4"]) .t-app { display: inline; }
+  :global(.demo[data-step="4"]) .t-chat { display: none; }
+
+  .thread { justify-content: flex-end; }
+  .tw-m img.agent { border-radius: 9px; image-rendering: pixelated; }
+  @keyframes arrive { from { opacity: 0; translate: 0 10px; } }
+  @keyframes show { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+  .reading li { opacity: 0; }
+  :global(.demo[data-step="0"]) .reading li { animation: show .4s var(--ease-out) both; }
+  :global(.demo[data-step="0"]) .reading li:nth-child(1) { animation-delay: .6s; }
+  :global(.demo[data-step="0"]) .reading li:nth-child(2) { animation-delay: 1s; }
+  :global(.demo[data-step="0"]) .v-ask .arrive, :global(.demo[data-step="5"]) .v-later .arrive { animation: arrive .5s 1.6s var(--ease-out) both; }
+  .tw-link .inst { margin-left: 6px; padding: 2px 8px; border-radius: 6px; background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 600; }
+
+  /* The split: a narrow thread beside the artifact. Later messages push earlier ones up. */
+  .split { flex: 1; min-height: 0; display: grid; grid-template-columns: 380px 1fr; }
+  .side-thread { min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 18px; padding: 16px 22px 22px; border-right: 1px solid var(--border); }
+  .side-thread .tw-m p { font-size: 14px; }
+  .m2, .m2b, .m3, .m3b { display: none; }
+  /* By the third exchange the first has scrolled away. */
+  :global(.demo[data-step="3"]) .m1 { display: none; }
+  :global(.demo[data-step="2"]) .m2, :global(.demo[data-step="2"]) .m2b, :global(.demo[data-step="3"]) .m2, :global(.demo[data-step="3"]) .m2b,
+  :global(.demo[data-step="3"]) .m3, :global(.demo[data-step="3"]) .m3b { display: flex; }
+  :global(.demo[data-step="2"]) .m2, :global(.demo[data-step="3"]) .m3 { animation: arrive .5s var(--ease-out) both; }
+  :global(.demo[data-step="2"]) .m2b, :global(.demo[data-step="3"]) .m3b { animation: arrive .5s 1.4s var(--ease-out) both; }
+
+  /* The artifact: a self-contained HTML page, opened beside the conversation. */
+  .artifact { min-width: 0; padding: 22px 28px; display: flex; flex-direction: column; gap: 16px; background: var(--chrome); }
+  .a-head { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .a-head :global(svg) { width: 15px; height: 15px; color: var(--accent); }
+  .a-head b { font-weight: 600; color: var(--ink); }
+  .kind { margin-left: auto; padding: 2px 7px; border-radius: 5px; box-shadow: 0 0 0 1px var(--border-strong); font: 500 11px/1.4 var(--font-mono); color: var(--ink-3); }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .tiles > span { display: grid; gap: 3px; padding: 10px 12px; border-radius: 9px; background: var(--card); box-shadow: 0 0 0 1px var(--border); }
+  .tiles small { font-size: 11.5px; color: var(--ink-3); }
+  .tiles b { font-size: 18px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .artifact .tiles { display: none; }
+  :global(.demo[data-step="3"]) .artifact .tiles { display: grid; animation: arrive .5s 2.2s var(--ease-out) both; }
+  .lw { display: grid; } .lw em { grid-area: 1 / 1; font-style: normal; } .lw .x { opacity: 0; }
+
+  /* Twelve weeks of cash: bars at --a; with the switches on, --b. */
+  .chart { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; gap: 8px; height: var(--h); padding: 0 2px; border-bottom: 1px solid var(--border-strong); }
+  .chart.big { --h: 190px; }
+  .chart.small { --h: 120px; gap: 5px; }
+  .chart i { display: block; height: calc(var(--a) / 40 * var(--h)); border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--accent) 55%, transparent); transition: height .9s var(--ease-out), background-color .9s; }
+  .chart i.low { background: color-mix(in srgb, var(--accent) 80%, transparent); }
+  .floor { position: absolute; left: 0; right: 0; bottom: calc(10 / 40 * var(--h)); border-top: 1px dashed var(--ink-4); }
+  .floor em { position: absolute; right: 0; top: -9px; padding: 1px 5px; border-radius: 4px; background: var(--chrome); box-shadow: 0 0 0 1px var(--border); font-style: normal; font-size: 10.5px; line-height: 1.4; color: var(--ink-3); }
+  .wk { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; padding: 0 2px; margin-top: -10px; font-size: 10.5px; color: var(--ink-4); text-align: center; }
+  .switches { display: flex; gap: 10px; flex-wrap: wrap; }
+  .switches { visibility: hidden; }
+  :global(.demo[data-step="2"]) .switches, :global(.demo[data-step="3"]) .switches { visibility: visible; }
+  :global(.demo[data-step="2"]) .switches { animation: arrive .5s 1.6s var(--ease-out) both; }
+  .sw { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 8px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--border-strong); font-size: 12.5px; color: var(--ink); }
+  .sw i { position: relative; width: 26px; height: 15px; border-radius: 999px; background: var(--muted); box-shadow: inset 0 0 0 1px var(--border-strong); transition: background-color .3s; }
+  .sw i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: var(--ink-3); transition: translate .3s var(--ease-out), background-color .3s; }
+  /* Rick's reply lands, then the switches go on and the weeks re-draw. */
+  :global(.demo[data-step="2"]) .sw i { animation: sw-on .01s 2.6s both; }
+  :global(.demo[data-step="2"]) .sw.s2 i { animation-delay: 3s; }
+  :global(.demo[data-step="2"]) .sw i::after { animation: knob .3s 2.6s both; }
+  :global(.demo[data-step="2"]) .sw.s2 i::after { animation-delay: 3s; }
+  :global(.demo[data-step="3"]) .sw i { background: var(--accent); }
+  :global(.demo[data-step="3"]) .sw i::after { translate: 11px 0; background: #fff; }
+  @keyframes sw-on { to { background: var(--accent); } }
+  @keyframes knob { to { translate: 11px 0; background: #fff; } }
+  :global(.demo[data-step="2"]) .big i { animation: to-b .9s 3s var(--ease-out) both; }
+  :global(.demo[data-step="3"]) .big i { height: calc(var(--b) / 40 * var(--h)); }
+  @keyframes to-b { to { height: calc(var(--b) / 40 * var(--h)); } }
+
+  /* Cash flow, the app: the same view, now on the records themselves. */
+  .appic { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--accent-soft); }
+  .appic :global(svg) { width: 13px; height: 13px; color: var(--accent-soft-ink); }
+  .app-page { flex: 1; min-height: 0; padding: 22px 32px; display: flex; flex-direction: column; gap: 18px; }
+  .app-page .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .app-page .tiles .on { background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
+  .app-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .recs { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .recs th { text-align: left; font-weight: 600; color: var(--ink-3); padding: 8px 10px; border-bottom: 1px solid var(--border-strong); }
+  .recs td { padding: 10px; border-bottom: 1px solid var(--border); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .recs td b { display: block; font-weight: 600; color: var(--ink); }
+  .recs td small { font-size: 11.5px; color: var(--ink-3); }
+  .recs td.late { color: var(--urgent); }
+  :global(.demo[data-step="4"]) .recs tbody tr { animation: arrive .45s var(--ease-out) both; animation-delay: calc(.4s + var(--i) * .25s); }
+  .mini { padding: 14px 14px 10px; border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px var(--border); display: grid; gap: 14px; }
+  .mini .wk { gap: 5px; }
+  .src { margin: auto 0 0; display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-3); }
+  .src :global(svg) { width: 13px; height: 13px; }
+
+  .later { display: none; }
+  :global(.demo[data-step="5"]) .later { display: flex; animation: arrive .5s 3s var(--ease-out) both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrive, .later, .m2, .m2b, .m3, .m3b, .reading li, .switches, .artifact .tiles, .recs tbody tr, .sw i, .sw i::after, .big i { animation: none !important; }
+    .reading li { opacity: 1; }
+  }
+</style>

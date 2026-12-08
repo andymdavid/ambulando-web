@@ -1,0 +1,42 @@
+---
+// Build on what you already have: three interfaces on one set of records. The Cash flow app, the Projects app
+// (which links each project to its invoices) and Rick in #finance all work from the studio's Invoices records,
+// each with the access of whoever is using it.
+import { icons } from "../twin/icons";
+const rick = "/people/rick-agent-128.png";
+---
+<div class="wrap">
+  <div class="ifs">
+    <span class="if"><span class="ic"><Fragment set:html={icons.apps} /></span>Cash flow</span>
+    <span class="if"><span class="ic"><Fragment set:html={icons.apps} /></span>Projects</span>
+    <span class="if"><img src={rick} alt="" />Rick</span>
+  </div>
+  <svg class="lines" viewBox="0 0 300 30" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <path d="M50 0 L150 30 M150 0 V30 M250 0 L150 30" vector-effect="non-scaling-stroke" />
+  </svg>
+  <div class="recs">
+    <span class="t"><b>Invoices</b><small>NStack records</small></span>
+    <span class="rows"><span>Brightwater #1042<b>$9,600</b></span><span>Kestrel #1051<b>$12,000</b></span><span>Fernhill #1053<b>$11,800</b></span></span>
+    <span class="acc"><Fragment set:html={icons.key} />Used with each viewer's own access</span>
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(300px, calc(100% - 32px)); display: grid; font-size: 12px; }
+  .ifs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .if { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 30px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--border-strong); color: var(--ink); font-weight: 500; white-space: nowrap; }
+  .if img { width: 16px; height: 16px; border-radius: 4px; image-rendering: pixelated; }
+  .ic { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 10px; height: 10px; color: var(--accent-soft-ink); }
+  .lines { width: 100%; height: 26px; }
+  .lines path { stroke: color-mix(in srgb, var(--accent) 60%, transparent); stroke-width: 1.5; }
+  .recs { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 16px 40px -24px rgba(0, 0, 0, .35); }
+  .t { display: flex; align-items: baseline; justify-content: space-between; }
+  .t b { font-weight: 600; color: var(--ink); }
+  .t small { font: 500 10.5px/1 var(--font-mono); color: var(--accent-soft-ink); }
+  .rows { display: grid; gap: 4px; }
+  .rows span { display: flex; justify-content: space-between; padding: 4px 8px; border-radius: 6px; background: var(--muted); color: var(--ink); font-size: 11.5px; }
+  .rows b { font-weight: 500; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .acc { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ink-3); }
+  .acc :global(svg) { width: 12px; height: 12px; flex: none; }
+</style>
