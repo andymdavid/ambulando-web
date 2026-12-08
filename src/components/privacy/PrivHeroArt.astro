@@ -2,8 +2,10 @@
 // Privacy hero: one sensitive document and the page's three questions about it. The product heroes' camera, but the
 // base is NStack (the studio's records, the Q4 finance one lit), not an app window. Three cards step up: where the
 // document is stored (lowest), who can access it (Andy and Lara yes, Pete and Rick no; middle, lit), and what's sent
-// for processing (only the figures, to the model; highest). Storage, access, processing: the page's structure.
+// for processing (only the figures, to Claude; highest). Naming Claude makes it concrete; it claims nothing about
+// Anthropic's data handling, and support is unverified (see the page's claims review). Storage, access, processing: the page's structure.
 import { icons } from "../twin/icons";
+import claude from "../../assets/models/claude.svg?raw";
 const andy = "/people/andy-profile-128.webp";
 const lara = "/people/lara-agent-128.png";
 const pete = "/people/pete-profile-128.webp";
@@ -32,7 +34,7 @@ const records = ["Kestrel brief", "Pilot report", "Q4 finance", "Fernhill site",
       {access.map((a) => <span class={`row${a.ok ? "" : " no"}`}><img class={a.ag ? "a" : "p"} src={a.img} alt="" /><b>{a.n}</b><small>{a.ok ? "✓ " : ""}{a.s}</small></span>)}
     </div>
     <div class="float card f-proc">
-      <span class="col"><Fragment set:html={icons.code} />Processed<em>Model provider</em></span>
+      <span class="col"><span class="mk" set:html={claude} />Processed<em>Claude · Anthropic</em></span>
       <span class="sent">Sent: Q4 figures and the question</span>
     </div>
   </div>
@@ -75,6 +77,8 @@ const records = ["Kestrel brief", "Pilot report", "Q4 finance", "Fernhill site",
   .row.no { color: var(--ink-4); } .row.no img { opacity: .45; } .row.no small { color: var(--ink-4); }
   img.p { border-radius: 50%; object-fit: cover; }
   img.a { border-radius: 5px; image-rendering: pixelated; }
+  .mk { display: block; line-height: 0; color: var(--ink); }
+  .mk :global(svg) { width: 14px; height: 14px; }
   .sent { padding: 5px 8px; border-radius: 6px; background: var(--accent-soft); font-size: 11px; color: var(--accent-soft-ink); }
   .f-doc { top: 290px; --z: 18px; }
   .f-access { top: 123px; --z: 38px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); }
