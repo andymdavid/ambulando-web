@@ -223,9 +223,9 @@
 
 @media (prefers-reduced-motion: reduce) { .tw-working::before { animation: none; } }
 
-/* Canvas: a board of live naplets (conversations, docs, whiteboards, HTML artefacts) over a dot grid, as the
+/* Canvas: a board of live naplets (conversations, docs, whiteboards, HTML artefacts), plain like the app (the dot grid is for the site's card art, not app UI), as the
    app's Canvas shows them (lab parity matrix, "Canvas and naplets", build 17). */
-.tw-board { flex: 1; min-height: 0; position: relative; background: radial-gradient(circle, color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1.2px) 0 0 / 22px 22px, var(--chrome); }
+.tw-board { flex: 1; min-height: 0; position: relative; background: var(--chrome); }
 .tw-nap { position: absolute; display: flex; flex-direction: column; border-radius: 10px; background: var(--page); box-shadow: 0 0 0 1px var(--border-strong), 0 14px 30px -18px rgba(0, 0, 0, .4); overflow: hidden; }
 .tw-nap.sel { box-shadow: 0 0 0 1.5px var(--accent), 0 14px 30px -18px rgba(0, 0, 0, .4); }
 .tw-nap-t { flex: none; display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--ink); }

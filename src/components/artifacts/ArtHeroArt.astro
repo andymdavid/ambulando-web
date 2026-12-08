@@ -13,7 +13,6 @@ const lara = "/people/lara-agent-128.png";
   <div class="iso">
     <MiniWindow place="Canvas" scope="Studio" agent={{ name: "Lara", img: lara }} channels={["general", "retainer"]} selected="retainer">
       <div class="th"><b>Retainer offer</b><span>Canvas</span></div>
-      <div class="grid"></div>
     </MiniWindow>
 
     <div class="float card f-wb">
@@ -47,7 +46,6 @@ const lara = "/people/lara-agent-128.png";
   .th { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
   .th b { font-weight: 600; }
   .th span { color: var(--ink-3); }
-  .grid { position: absolute; inset: 34px 0 0; background: radial-gradient(circle, color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 1.2px) 0 0 / 16px 16px; }
 
   /* Three cards stepping up: the whiteboard, the conversation, the model. */
   .float { position: absolute; left: 226px; transform: translateZ(var(--z)); }
