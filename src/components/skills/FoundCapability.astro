@@ -40,9 +40,9 @@ const rows = [["Kestrel", 42], ["Fernhill", 61], ["Brightwater", 55], ["Marta", 
   .skill { left: 170px; top: 50px; width: 140px; height: 58px; display: grid; align-content: start; gap: 8px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); }
   .res { display: flex; gap: 4px; }
   .res i { padding: 2px 6px; border-radius: 4px; box-shadow: 0 0 0 1px var(--border-strong); font-style: normal; font-size: 9.5px; color: var(--ink-2); white-space: nowrap; }
-  .recs { left: 40px; top: 112px; width: 120px; height: 100px; display: grid; align-content: start; gap: 4px; }
-  .recs .hd { margin-bottom: 2px; }
-  .r { display: flex; justify-content: space-between; font-size: 10px; line-height: 15px; color: var(--ink-2); }
+  /* Heading plus four 13.5px rows, 2px apart, ending inside the card's 10px bottom padding. */
+  .recs { left: 40px; top: 112px; width: 120px; height: 100px; display: grid; align-content: start; gap: 2px; }
+  .r { display: flex; justify-content: space-between; font-size: 10px; line-height: 13.5px; color: var(--ink-2); }
   .r b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
   .me { position: absolute; left: 240px; top: 162px; transform: translate(-50%, -50%) translateZ(14px); display: grid; justify-items: center; }
   .me img { width: 28px; height: 28px; border-radius: 7px; image-rendering: pixelated; }
