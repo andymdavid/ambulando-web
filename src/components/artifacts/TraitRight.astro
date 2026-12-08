@@ -1,0 +1,42 @@
+---
+// The right interface for the task: a request that's easier to answer as a table than a paragraph, and the small
+// comparison Lara made for it.
+import { icons } from "../twin/icons";
+const andy = "/people/andy-profile-128.webp";
+const rows = [
+  { k: "Steady income", v: ["Partly", "Yes", "No"] },
+  { k: "Easy to sell", v: ["Yes", "Yes", "Partly"] },
+  { k: "Caps our hours", v: ["Yes", "With a cap", "No"] },
+];
+---
+<div class="wrap">
+  <div class="ask"><img src={andy} alt="" /><span>"Compare the three ways to deliver it."</span></div>
+  <span class="arrow" aria-hidden="true"></span>
+  <div class="card">
+    <span class="hd"><Fragment set:html={icons.code} /><b>Delivery options</b><em>HTML</em></span>
+    <table>
+      <thead><tr><th></th><th>Hours</th><th class="pick">Monthly</th><th>Outcome</th></tr></thead>
+      <tbody>{rows.map((r) => <tr><td>{r.k}</td>{r.v.map((v, i) => <td class={i === 1 ? "pick" : ""}>{v}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(300px, calc(100% - 32px)); display: grid; justify-items: center; gap: 6px; font-size: 12px; }
+  .ask { display: flex; align-items: center; gap: 9px; width: 100%; box-sizing: border-box; padding: 9px 12px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border); color: var(--ink-2); font-size: 12px; line-height: 1.4; }
+  .ask img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; }
+  .arrow { width: 1.5px; height: 18px; background: linear-gradient(color-mix(in srgb, var(--accent) 60%, transparent), color-mix(in srgb, var(--accent) 60%, transparent)) top / 100% calc(100% - 5.5px) no-repeat; position: relative; }
+  /* The line stops at the arrowhead's base so no stroke shows beside the tip (as on Loops). */
+  .arrow::after { content: ""; position: absolute; left: -3.25px; bottom: 0; border-style: solid; border-width: 6px 4px 0 4px; border-color: color-mix(in srgb, var(--accent) 85%, transparent) transparent transparent transparent; }
+  .card { width: 100%; box-sizing: border-box; padding: 12px 12px 6px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; gap: 6px; }
+  .hd { display: flex; align-items: center; gap: 7px; padding: 0 2px; }
+  .hd :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .hd b { font-weight: 600; color: var(--ink); }
+  .hd em { margin-left: auto; font: 500 10.5px/1.4 var(--font-mono); font-style: normal; color: var(--ink-3); }
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  th { text-align: left; font-weight: 600; color: var(--ink-3); padding: 6px 4px; border-bottom: 1px solid var(--border-strong); }
+  td { padding: 6px 4px; border-bottom: 1px solid var(--border); color: var(--ink-2); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { color: var(--ink); }
+  .pick { background: var(--accent-soft); color: var(--accent-soft-ink); }
+</style>

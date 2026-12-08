@@ -1,0 +1,84 @@
+---
+// Artifacts hero: the Retainer offer canvas in #retainer, the conversation at its centre. The app lies flat on the
+// canvas; above it three cards step up: the whiteboard Lara drew (lowest), the conversation it all comes from
+// (middle, lit), and the pricing model (highest). Each card names the canvas it sits on, so they read as one piece
+// of work rather than separate apps. Same camera and simplified window as the other product heroes, with Andy and Lara.
+import MiniWindow from "../twin/MiniWindow.astro";
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <MiniWindow place="Canvas" scope="Studio" agent={{ name: "Lara", img: lara }} channels={["general", "retainer"]} selected="retainer">
+      <div class="th"><b>Retainer offer</b><span>Canvas</span></div>
+      <div class="grid"></div>
+    </MiniWindow>
+
+    <div class="float card f-wb">
+      <span class="col"><Fragment set:html={icons.board} />Who it's for<em>Whiteboard</em></span>
+      <span class="notes"><i class="on">After a pilot</i><i>Ops teams</i><i class="off">Agencies</i></span>
+    </div>
+    <div class="float card f-conv">
+      <span class="col"><Fragment set:html={icons.chat} />Retainer offer<em>Conversation</em></span>
+      <span class="pair"><img class="p" src={andy} alt="" /><img class="a" src={lara} alt="" />"At $5,000 we'd cap the hours."</span>
+    </div>
+    <div class="float card f-mdl">
+      <span class="col"><Fragment set:html={icons.code} />Retainer model<em>HTML</em></span>
+      <span class="slider"><small>$5,000 a month</small><span class="track"><i></i></span></span>
+      <span class="mg">Margin<b>60%</b></span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .iso {
+    position: relative;
+    width: 540px;
+    height: 380px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
+    transform-style: preserve-3d;
+  }
+  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+
+  .th { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .th b { font-weight: 600; }
+  .th span { color: var(--ink-3); }
+  .grid { position: absolute; inset: 34px 0 0; background: radial-gradient(circle, color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 1.2px) 0 0 / 16px 16px; }
+
+  /* Three cards stepping up: the whiteboard, the conversation, the model. */
+  .float { position: absolute; left: 226px; transform: translateZ(var(--z)); }
+  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
+  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
+  .notes { display: flex; gap: 5px; }
+  .notes i { flex: 1; padding: 4px 6px; border-radius: 4px; border: 1.2px solid var(--ink-4); font-style: normal; font-size: 10.5px; color: var(--ink-2); white-space: nowrap; text-align: center; }
+  .notes .on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-soft-ink); }
+  .notes .off { border-style: dashed; color: var(--ink-4); text-decoration: line-through; }
+  .pair { display: flex; align-items: center; font-size: 11.5px; color: var(--ink-2); }
+  .pair img { width: 18px; height: 18px; box-shadow: 0 0 0 2px var(--raised); }
+  .pair img + img { margin-left: -4px; margin-right: 8px; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .slider { display: grid; gap: 6px; }
+  .slider small { font-size: 11.5px; color: var(--ink-2); }
+  .track { position: relative; height: 4px; border-radius: 2px; background: var(--muted); }
+  .track::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 60%; border-radius: 2px; background: var(--accent); }
+  .track i { position: absolute; left: 60%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--raised); box-shadow: 0 0 0 1.5px var(--accent); }
+  .mg { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-3); }
+  .mg b { font-weight: 600; color: var(--ink); }
+  .f-wb { top: 266px; --z: 18px; }
+  .f-conv { top: 168px; --z: 38px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .f-mdl { top: 36px; --z: 58px; animation: bob 6s ease-in-out infinite; }
+
+  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+
+  @media (max-width: 1280px) { .iso { --k: .86; } }
+  @media (max-width: 960px) { .iso { --k: .8; } }
+  @media (max-width: 560px) { .iso { --k: .56; } }
+  @media (prefers-reduced-motion: reduce) { .f-mdl { animation: none; } }
+</style>
