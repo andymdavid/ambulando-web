@@ -1,0 +1,84 @@
+---
+// Malleable software hero: one working environment, three kinds of interface. The app lies flat on #finance;
+// above it three cards step up: Rick's answer in the conversation (lowest), the cash-flow chart he made for it, an
+// HTML artifact with a scenario switch, and Cash flow, the app it became (highest, lit). Each says it works from the
+// same Invoices records. Same camera and simplified window as the other product heroes, with Pete and Rick.
+import MiniWindow from "../twin/MiniWindow.astro";
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const bars = [31, 28, 22, 18, 14, 10, 6, 17, 20, 22];
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <MiniWindow place="Chat" scope="Studio" agent={{ name: "Rick", img: rick }} channels={["general", "finance"]} selected="finance">
+      <div class="th"><b># finance</b></div>
+    </MiniWindow>
+
+    <div class="float card f-chat">
+      <span class="col"><Fragment set:html={icons.chat} />Cash this quarter<em>Conversation</em></span>
+      <span class="pair"><img class="p" src={pete} alt="" /><img class="a" src={rick} alt="" />4 invoices outstanding</span>
+    </div>
+    <div class="float card f-chart">
+      <span class="col"><Fragment set:html={icons.code} />Cash flow, 12 weeks<em>Artifact</em></span>
+      <span class="bars">{bars.map((b, i) => <i class={i === 6 ? "lo" : ""} style={`--v:${b}`}></i>)}</span>
+      <span class="sw"><i></i>Brightwater pay late</span>
+    </div>
+    <div class="float card f-app">
+      <span class="col"><Fragment set:html={icons.apps} />Cash flow<em>App · v2</em></span>
+      <span class="rows"><span>Brightwater #1042<b class="late">Overdue</b></span></span>
+      <span class="data"><span class="dot"></span>Reads the Invoices records</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .iso {
+    position: relative;
+    width: 540px;
+    height: 380px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
+    transform-style: preserve-3d;
+  }
+  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+
+  .th { display: flex; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .th b { font-weight: 600; }
+
+  /* Three cards stepping up: the conversation, the artifact, the app. */
+  .float { position: absolute; left: 226px; transform: translateZ(var(--z)); }
+  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
+  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
+  .pair { display: flex; align-items: center; font-size: 11.5px; color: var(--ink-3); }
+  .pair img { width: 18px; height: 18px; box-shadow: 0 0 0 2px var(--raised); }
+  .pair img + img { margin-left: -4px; margin-right: 8px; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .bars { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); align-items: end; gap: 4px; height: 30px; border-bottom: 1px solid var(--border-strong); }
+  .bars i { height: calc(var(--v) / 32 * 100%); border-radius: 2px 2px 0 0; background: color-mix(in srgb, var(--accent) 50%, transparent); }
+  .bars i.lo { background: var(--accent); }
+  .sw { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink-2); }
+  .sw i { position: relative; width: 22px; height: 13px; border-radius: 999px; background: var(--accent); }
+  .sw i::after { content: ""; position: absolute; right: 2px; top: 2px; width: 9px; height: 9px; border-radius: 50%; background: #fff; }
+  .rows { display: grid; gap: 4px; }
+  .rows span { display: flex; justify-content: space-between; padding: 4px 8px; border-radius: 6px; background: var(--muted); font-size: 11.5px; color: var(--ink); }
+  .rows b { font-weight: 500; color: var(--ink-3); }
+  .rows b.late { color: var(--urgent); }
+  .data { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink-3); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #34D399; box-shadow: 0 0 0 3px color-mix(in srgb, #34D399 22%, transparent); }
+  .f-chat { top: 283px; --z: 18px; }
+  .f-chart { top: 152px; --z: 38px; }
+  .f-app { top: 26px; --z: 58px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
+
+  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+
+  @media (max-width: 1280px) { .iso { --k: .86; } }
+  @media (max-width: 960px) { .iso { --k: .8; } }
+  @media (max-width: 560px) { .iso { --k: .56; } }
+  @media (prefers-reduced-motion: reduce) { .f-app { animation: none; } }
+</style>

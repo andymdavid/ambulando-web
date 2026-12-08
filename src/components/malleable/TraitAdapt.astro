@@ -1,0 +1,44 @@
+---
+// Keep adapting: Cash flow's versions, each from something the studio needed. The latest came from Fernhill's move
+// to a retainer: Pete asked, Rick published it, Pete installed it. Nothing changes without someone asking.
+import { icons } from "../twin/icons";
+const pete = "/people/pete-profile-128.webp";
+const versions = [
+  { v: "v2", t: "Retainers shown separately", d: "11 Jan", hi: true },
+  { v: "v1", t: "Invoices and scenarios", d: "7 Dec" },
+];
+---
+<div class="wrap">
+  <div class="card">
+    <div class="hd"><span class="ic"><Fragment set:html={icons.apps} /></span><b>Cash flow</b><span>Versions</span></div>
+    {versions.map((r) => (
+      <div class={`r${r.hi ? " hi" : ""}`}>
+        <span class="v">{r.v}</span>
+        <span class="t">{r.t}<small>{r.d}</small></span>
+        {r.hi ? <span class="st">Installed</span> : <span class="st old">Replaced</span>}
+      </div>
+    ))}
+  </div>
+  <div class="note"><img src={pete} alt="" /><span><b>Pete</b> asked for it, Rick published it, Pete installed it</span></div>
+</div>
+
+<style>
+  .wrap { width: min(300px, calc(100% - 32px)); display: grid; gap: 8px; font-size: 12.5px; }
+  .card { border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); padding: 12px 14px 4px; }
+  .hd { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .hd b { font-weight: 600; }
+  .hd > span:last-child { margin-left: auto; font-size: 11.5px; color: var(--ink-3); }
+  .ic { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 12px; height: 12px; color: var(--accent-soft-ink); }
+  .r { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .r:last-child { border-bottom: 0; }
+  .r.hi { margin: 0 -8px; padding-inline: 8px; border-radius: 8px; background: var(--accent-soft); border-bottom-color: transparent; }
+  .v { font: 600 11.5px/1 var(--font-mono); color: var(--accent-soft-ink); width: 20px; }
+  .t { flex: 1; min-width: 0; font-weight: 500; color: var(--ink); }
+  .t small { display: block; font-size: 11px; font-weight: 400; color: var(--ink-3); }
+  .st { font-size: 11.5px; color: #2FB585; }
+  .st.old { color: var(--ink-3); }
+  .note { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border); color: var(--ink-2); font-size: 11.5px; line-height: 1.4; }
+  .note img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; flex: none; }
+  .note b { color: var(--ink); font-weight: 600; }
+</style>

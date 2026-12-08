@@ -1,4 +1,118 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Malleable software: interfaces made with agents, from a chart for one question to an app the business keeps.
+// Same structure as the other Editorial pages; the three panels are software for the moment, for the work and for
+// the business. Pete and Rick throughout, on the studio's own finances in #finance. Copy from the page brief (Dec
+// 2026); the SEO title and description aren't in the brief (the description is the hero text).
+//
+// What's real (lab app and NStack, Dec 2026):
+// - HTML artifacts: self-contained HTML shown in a labelled, sandboxed view with no signing; canvases hold them
+//   beside documents, tasks, conversations and whiteboards (Excalidraw boards), and show them live.
+// - Napplets (workspace apps): an immutable, versioned single HTML file (inline scripts, up to 512 KiB) that is
+//   published, then installed by someone allowed to, who acknowledges it as trusted code. Installed apps open from
+//   Toolbox and Deck Apps and read and save typed records through a bridge (lab installed-napplets; NStack
+//   org-data-v1). Upgrading is publishing a new version and installing it.
+// - Same data for people, agents and apps: "Humans and agents use the same typed routes" for org data, and apps get
+//   a projection of it through the host (org-data-v1).
+// - Access: an app's declared capabilities only narrow what it can do; it reads and writes with the viewer's own
+//   grants and never gains permissions (installed-napplets, org-data-v1). Agents get no org-data access by default.
+//
+// Claims review (to confirm before publishing):
+// - An agent making an HTML artifact in a conversation and it opening beside the thread: artifacts and their
+//   sandboxed view are real; the side-by-side layout is drawn for the page.
+// - The artifact's interactivity (switches re-drawing the chart) assumes sandboxed artifacts run scripts (napplets
+//   do; "allow-scripts"). Artifacts have no data bridge, so the demo's artifact works from figures Rick put in it,
+//   and only the app reads the records live. That distinction is deliberate.
+// - Rick publishing a napplet, and adding a field to Invoices, assumes he holds napplet.publish and org_data.schema;
+//   Pete installs each version himself. Nothing changes the app without being asked.
+// - Invoices and Expenses are record types the studio set up in its workspace (org data); there's no accounting
+//   integration and no built-in finance app. How the records got there isn't shown.
+// - "Applications can inherit the access boundaries of their working environment" (brief): org data is permissioned
+//   per workspace and per record type (members or admins), not per channel. The page says apps read "with your
+//   access", which is verified; it doesn't claim channel-level boundaries for apps.
+// - Related: copy from the brief.
+// - Invented for the scenario: the invoices, amounts, dates and cash figures, the hire, Fernhill's retainer, the
+//   pricing calculator, the whiteboard and report in "Software for the work", and the Projects app.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Start from "../../components/Start.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import SectionHead from "../../components/product/SectionHead.astro";
+import Characteristic from "../../components/product/Characteristic.astro";
+import Editorial from "../../components/product/Editorial.astro";
+import Related from "../../components/product/Related.astro";
+import MalHeroArt from "../../components/malleable/MalHeroArt.astro";
+import MalDemo from "../../components/malleable/MalDemo.astro";
+import FoundMoment from "../../components/malleable/FoundMoment.astro";
+import FoundWork from "../../components/malleable/FoundWork.astro";
+import FoundBusiness from "../../components/malleable/FoundBusiness.astro";
+import TraitNeed from "../../components/malleable/TraitNeed.astro";
+import TraitShared from "../../components/malleable/TraitShared.astro";
+import TraitAdapt from "../../components/malleable/TraitAdapt.astro";
+import { route } from "../../data/routes";
+
+const r = route("/product/malleable-software");
+const kinds = [
+  { title: "Software for the moment", text: "Sometimes you just need a better way to understand something. Create a visualisation, comparison or interactive calculator to explore a question with your agent." },
+  { title: "Software for the work", text: "Develop working surfaces that evolve alongside a piece of work. Use documents, whiteboards, reports and dashboards to explore ideas, make decisions and capture what you've learned.", link: { label: "Explore artifacts", href: "/product/artifacts" } },
+  { title: "Software for the business", text: "Create applications around the way your business operates. Build interfaces for managing information, undertaking recurring work and giving people access to the data they need.", link: { label: "Explore custom apps", href: "/product/custom-apps" } },
+];
+const related = [
+  { title: "Artifacts", text: "Create documents, whiteboards, visualisations and other working surfaces with your agents.", href: "/product/artifacts" },
+  { title: "Custom apps", text: "Build persistent applications around the way you work.", href: "/product/custom-apps" },
+  { title: "Shared context", text: "Give people, agents and applications a common foundation of knowledge and data.", href: "/product/shared-context" },
+  { title: "Loops", text: "Develop repeatable workflows with your agents to automate recurring work.", href: "/product/loops" },
+];
 ---
-<Shell path="/product/malleable-software" />
+<Base
+  title="Malleable Software | Ambulando"
+  description="Create the interfaces, tools and applications you need by working with your agents. Adapt them as your requirements change, using the knowledge and data you've already accumulated in Ambulando."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Malleable software"
+      heading="Software that adapts to the way you work."
+      text="Create the interfaces, tools and applications you need by working with your agents. Adapt them as your requirements change, using the knowledge and data you've already accumulated in Ambulando."
+    >
+      <MalHeroArt />
+    </ProductHero>
+
+    <MalDemo />
+
+    <Editorial n="03" id="kinds-title" items={kinds}>
+      <b>Not everything needs to be an app.</b>
+      <FoundMoment slot="art-0" />
+      <FoundWork slot="art-1" />
+      <FoundBusiness slot="art-2" />
+    </Editorial>
+
+    <section class="traits-wrap panel inset head-panel" aria-labelledby="traits-title">
+      <SectionHead n="04" id="traits-title"><b>Build around the work you actually do.</b></SectionHead>
+    </section>
+    <div class="traits">
+      <Characteristic i={0} title="Start with what you need" text="Create software around a specific problem or requirement, rather than adapting your work to the features of an existing application.">
+        <TraitNeed />
+      </Characteristic>
+      <Characteristic i={1} title="Build on what you already have" text="Use the knowledge, data and access boundaries of your existing working environment as the foundation for new tools and applications.">
+        <TraitShared />
+      </Characteristic>
+      <Characteristic i={2} title="Keep adapting" text="As your requirements change, work with your agent to refine the interfaces, functionality and processes that support your work.">
+        <TraitAdapt />
+      </Characteristic>
+    </div>
+
+    <Related n="05" items={related}><b>Related capabilities.</b> More on working with agents, and the work around them, in Ambulando.</Related>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  .traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  @media (max-width: 960px) { .traits { grid-template-columns: 1fr; } }
+</style>
