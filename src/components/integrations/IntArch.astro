@@ -1,0 +1,120 @@
+---
+// Integrations, 02: the regular How it works layout (StepDemo: heading, numbered rail with the progress bar), with
+// the architecture illustration in place of the app. Four steps, one per zone, each lighting its zone as one
+// request moves through: Ambulando (Pete asks in #kestrel), Agents and models (Rick takes it, on his runtime and
+// model), Tools and services (Rick calls the hours API with his own credentials; the answer comes back), NStack
+// (Rick saves the result to the records, and his reply lands in Ambulando).
+import StepDemo from "../product/StepDemo.astro";
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const steps = [
+  { title: "Ambulando", text: "The working environment where people interact with agents, organise work and review outcomes." },
+  { title: "Agents and models", text: "The agents undertaking the work, using supported AI models and execution environments." },
+  { title: "Tools and services", text: "External capabilities that agents can access through supported APIs, MCP servers, command-line tools and other interfaces." },
+  { title: "NStack", text: "The underlying foundation for knowledge, structured data, files and identity-based access." },
+];
+// Plate 640 × 520, 40px margins. Ambulando x 40–300, y 40–200; Agent x 340–600, y 40–200; Tools x 340–600,
+// y 240–360; NStack x 40–600, y 400–480 (custom app inside it). Connectors: Ambulando↔Agent at y 120,
+// Agent↕Tools at x 470, Ambulando↕NStack at x 170, Agent... ↕NStack via x 470 continuing below Tools is avoided:
+// Rick's save to NStack runs from the agent's left edge down the gutter at x 320.
+---
+<StepDemo n="02" id="arch-title" steps={steps} beats={[4400, 4400, 4800, 4800]} rail={[0, 1, 2, 3]} still={3}>
+  <b>Extend what your agents can do.</b> Your agents can work with tools and services beyond Ambulando itself.
+  <p slot="more">Connect them to the information and capabilities your work depends on, while keeping your conversations, knowledge and outputs within your working environment.</p>
+
+  <div slot="app" class="stage">
+    <Plate w={640} h={520}>
+      <svg class="lines" viewBox="0 0 640 520" fill="none">
+        <path class="l l-req" d="M300 120 H340" />
+        <path class="l l-tool" d="M470 200 V240" />
+        <path class="l l-amb" d="M170 200 V400" />
+        <path class="l l-save" d="M340 170 H320 V400" />
+      </svg>
+
+      <div class="zone amb">
+        <span class="zt">Ambulando<em># kestrel</em></span>
+        <span class="m"><img class="p" src={pete} alt="" /><span>@Rick add this month's hours to the Kestrel report.</span></span>
+        <span class="m reply"><img class="a" src={rick} alt="" /><span>Done: 142 hours, report updated.</span></span>
+      </div>
+
+      <div class="zone agent">
+        <span class="zt">Agent and model</span>
+        <span class="who"><img class="a" src={rick} alt="" /><b>Rick</b><small>Pete's agent</small></span>
+        <span class="kv"><i>Runtime</i>Your server</span>
+        <span class="kv"><i>Model</i>Chosen per agent</span>
+        <span class="kv"><i>Skills</i>Timesheet API, Reports</span>
+      </div>
+
+      <div class="zone tools">
+        <span class="zt">Tools and services<em class="cred"><Fragment set:html={icons.key} />Rick's credentials</em></span>
+        <span class="tool api"><b>API</b><code>GET /v1/hours?client=kestrel</code></span>
+        <span class="tool"><b>MCP</b><code>server · search, fetch</code></span>
+      </div>
+
+      <div class="zone base">
+        <span class="zt">NStack</span>
+        <span class="chips"><i>Knowledge</i><i class="rec">Records</i><i>Files</i><i>Identity</i></span>
+        <span class="app"><span class="ic"><Fragment set:html={icons.apps} /></span>Projects<small>App</small></span>
+      </div>
+
+      <span class="pk p-req"></span><span class="pk p-out"></span><span class="pk p-back"></span><span class="pk p-save"></span>
+    </Plate>
+  </div>
+</StepDemo>
+
+<style>
+  .stage { position: relative; height: clamp(220px, 44vw, 600px); }
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .l { stroke: var(--ink-4); stroke-width: 1.5; transition: stroke .4s; }
+  .zone { position: absolute; transform: translateZ(14px); box-sizing: border-box; padding: 14px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; align-content: start; gap: 9px; font-size: 12px; color: var(--ink); transition: box-shadow .4s; }
+  .zt { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+  .zt em { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-style: normal; font-weight: 400; font-size: 11px; color: var(--ink-3); }
+  .zt em :global(svg) { width: 12px; height: 12px; }
+  .amb { left: 40px; top: 40px; width: 260px; height: 160px; }
+  .agent { left: 340px; top: 40px; width: 260px; height: 160px; }
+  .tools { left: 340px; top: 240px; width: 260px; height: 120px; }
+  .base { left: 40px; top: 400px; width: 560px; height: 80px; grid-template-columns: auto 1fr auto; align-items: center; align-content: center; gap: 18px; }
+
+  /* The active step's zone is lit. */
+  :global(.demo[data-step="0"]) .amb, :global(.demo[data-step="1"]) .agent, :global(.demo[data-step="2"]) .tools, :global(.demo[data-step="3"]) .base {
+    box-shadow: 0 0 0 1.5px var(--accent), 0 0 30px -8px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  :global(.demo[data-step="1"]) .l-req, :global(.demo[data-step="2"]) .l-tool, :global(.demo[data-step="3"]) .l-save { stroke: var(--accent); }
+
+  img.p, img.a { width: 22px; height: 22px; flex: none; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 6px; image-rendering: pixelated; }
+  .m { display: flex; gap: 8px; align-items: flex-start; font-size: 11.5px; line-height: 1.4; }
+  .m > span { padding: 6px 9px; border-radius: 2px 9px 9px 9px; background: var(--muted); }
+  .reply { opacity: 0; transition: opacity .4s; }
+  :global(.demo[data-step="3"]) .reply { opacity: 1; transition-delay: 2.4s; }
+  .who { display: flex; align-items: center; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .who b { font-weight: 600; } .who small { margin-left: auto; font-size: 11px; color: var(--ink-3); }
+  .kv { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-2); }
+  .kv i { font-style: normal; color: var(--ink-3); }
+  .tool { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 9px; border-radius: 7px; box-shadow: 0 0 0 1px var(--border-strong); background: var(--page); transition: box-shadow .4s; }
+  .tool b { width: 30px; font: 600 10.5px/1 var(--font-mono); color: var(--accent-soft-ink); }
+  .tool code { font: 400 10.5px/1 var(--font-mono); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  :global(.demo[data-step="2"]) .api { box-shadow: 0 0 0 1.5px var(--accent); transition-delay: 1.2s; }
+  .chips { display: flex; gap: 8px; }
+  .chips i { padding: 6px 12px; border-radius: 7px; background: var(--muted); font-style: normal; font-size: 11.5px; color: var(--ink-2); transition: background-color .4s, color .4s; }
+  :global(.demo[data-step="3"]) .rec { background: var(--accent); color: #fff; transition-delay: 1.4s; }
+  .app { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 9px; background: var(--page); box-shadow: 0 0 0 1px var(--border-strong); font-size: 12px; font-weight: 600; }
+  .app small { font-weight: 400; font-size: 11px; color: var(--ink-3); }
+  .ic { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 11px; height: 11px; color: var(--accent-soft-ink); }
+
+  /* The request: one packet per hop, played once per step. */
+  .pk { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); opacity: 0; transform: translateZ(16px); }
+  @keyframes req { 0% { left: 300px; top: 120px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: 340px; top: 120px; opacity: 0; } }
+  @keyframes out { 0% { left: 470px; top: 200px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: 470px; top: 240px; opacity: 0; } }
+  @keyframes back { 0% { left: 470px; top: 240px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: 470px; top: 200px; opacity: 0; } }
+  @keyframes save { 0% { left: 340px; top: 170px; opacity: 0; } 10% { opacity: 1; } 25% { left: 320px; top: 170px; } 90% { opacity: 1; } 100% { left: 320px; top: 400px; opacity: 0; } }
+  :global(.demo[data-step="1"]) .p-req { animation: req 1s .6s ease-in-out both; }
+  :global(.demo[data-step="2"]) .p-out { animation: out .8s .3s ease-in-out both; }
+  :global(.demo[data-step="2"]) .p-back { animation: back .8s 2s ease-in-out both; }
+  :global(.demo[data-step="3"]) .p-save { animation: save 1.2s .3s ease-in-out both; }
+  @media (prefers-reduced-motion: reduce) { .pk { display: none; } .reply { opacity: 1; } }
+</style>

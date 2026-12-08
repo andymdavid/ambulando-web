@@ -1,0 +1,50 @@
+---
+// Data and services: information moving when Rick is asked, not synchronised on its own. An external service on the
+// left, reached with the token Pete gave Rick; Rick in the middle; the workspace's records on the right. A batch
+// comes in, and the result goes to NStack.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const rick = "/people/rick-agent-128.png";
+// Service: x 40–190, y 80–180. Rick at x 240, y 130. NStack: x 290–440, y 80–180.
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none"><path class="l" d="M190 130 H226" /><path class="l" d="M254 130 H290" /></svg>
+  <div class="svc">
+    <span class="hd"><span class="ext">External</span>Timesheet service</span>
+    <span class="r"><i></i><i></i></span><span class="r"><i></i><i></i></span>
+    <span class="key"><Fragment set:html={icons.key} />Rick's token, from Pete</span>
+  </div>
+  <span class="me"><img src={rick} alt="" /><small>Rick · when asked</small></span>
+  <div class="ns">
+    <span class="hd">NStack<small>Records</small></span>
+    <span class="row">Kestrel · hours<b>142</b></span>
+    <span class="row new">Fernhill · hours<b>96</b></span>
+  </div>
+  <span class="pk a"></span><span class="pk b"></span>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .l { stroke: var(--ink-4); stroke-width: 1.5; }
+  .svc, .ns { position: absolute; top: 80px; width: 150px; height: 100px; transform: translateZ(14px); box-sizing: border-box; padding: 10px; border-radius: 10px; background: var(--raised); display: grid; align-content: start; gap: 6px; font-size: 10.5px; color: var(--ink); }
+  .svc { left: 40px; box-shadow: 0 0 0 1px var(--border-strong); border: 1.2px dashed transparent; }
+  .ns { left: 290px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .hd { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; }
+  .hd small { margin-left: auto; font-size: 10px; font-weight: 400; color: var(--ink-3); }
+  .ext { padding: 1px 5px; border-radius: 4px; box-shadow: 0 0 0 1px var(--border-strong); font: 500 9px/1.4 var(--font-mono); color: var(--ink-3); }
+  .r { display: flex; gap: 5px; } .r i { height: 6px; border-radius: 3px; background: var(--muted); flex: 1; } .r i + i { flex: .5; }
+  .key { display: flex; align-items: center; gap: 5px; margin-top: 2px; font-size: 9.5px; color: var(--ink-3); }
+  .key :global(svg) { width: 11px; height: 11px; }
+  .row { display: flex; justify-content: space-between; padding: 4px 7px; border-radius: 5px; background: var(--muted); }
+  .row b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .row.new { animation: lit 8s infinite; }
+  @keyframes lit { 0%, 56%, 94%, 100% { background: var(--muted); } 60%, 90% { background: var(--accent-soft); color: var(--accent-soft-ink); } }
+  .me { position: absolute; left: 240px; top: 130px; transform: translate(-50%, -50%) translateZ(14px); display: grid; justify-items: center; }
+  .me img { width: 28px; height: 28px; border-radius: 7px; image-rendering: pixelated; }
+  .me small { position: absolute; top: 32px; font-size: 10.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+  .pk { position: absolute; top: 130px; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 2px; background: var(--accent); opacity: 0; transform: translateZ(15px); animation: 8s linear infinite; }
+  .a { animation-name: pa; } .b { animation-name: pb; }
+  @keyframes pa { 0%, 10% { left: 190px; opacity: 0; } 12% { opacity: 1; } 26% { left: 226px; opacity: 1; } 28%, 100% { left: 226px; opacity: 0; } }
+  @keyframes pb { 0%, 40% { left: 254px; opacity: 0; } 42% { opacity: 1; } 56% { left: 290px; opacity: 1; } 58%, 100% { left: 290px; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pk { display: none; } .row.new { animation: none; } }
+</style>

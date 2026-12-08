@@ -1,0 +1,55 @@
+---
+// Integrations, 03 lead: the Models panel, wider and first. Each family's own mark (single-colour, so it takes the
+// ink colour in both themes; source and licence in src/assets/models/README.md), its maker, and an "Open weights"
+// tag where it applies, without making frontier and open-weight exclusive. The last tile says the list isn't
+// exhaustive. UNVERIFIED: which families Wingman's runtimes support isn't checkable here (see the page's claims
+// review); Mistral and Kimi are additions to the brief's six. Edit `families` when it's confirmed.
+import claude from "../../assets/models/claude.svg?raw";
+import openai from "../../assets/models/openai.svg?raw";
+import gemini from "../../assets/models/gemini.svg?raw";
+import deepseek from "../../assets/models/deepseek.svg?raw";
+import meta from "../../assets/models/meta.svg?raw";
+import qwen from "../../assets/models/qwen.svg?raw";
+import mistral from "../../assets/models/mistral.svg?raw";
+import kimi from "../../assets/models/kimi.svg?raw";
+const families = [
+  { n: "Claude", by: "Anthropic", svg: claude },
+  { n: "GPT", by: "OpenAI", svg: openai },
+  { n: "Gemini", by: "Google", svg: gemini },
+  { n: "DeepSeek", by: "DeepSeek", svg: deepseek, open: true },
+  { n: "Llama", by: "Meta", svg: meta, open: true },
+  { n: "Qwen", by: "Alibaba", svg: qwen, open: true },
+  { n: "Mistral", by: "Mistral AI", svg: mistral, open: true },
+  { n: "Kimi", by: "Moonshot AI", svg: kimi, open: true },
+];
+---
+<div class="models panel" data-reveal>
+  <p class="two-tone small cap"><b>Models.</b> Work with supported frontier and open-weight AI models, choosing the capabilities that suit the work you're undertaking.</p>
+  <ul class="list">
+    {families.map((f) => (
+      <li>
+        <span class="mark" set:html={f.svg} />
+        <span class="tx"><b>{f.n}</b><small>{f.by}{f.open && <em>Open weights</em>}</small></span>
+      </li>
+    ))}
+    <li class="more"><span class="tx"><b>And more</b><small>Other models your agents' runtimes support</small></span></li>
+  </ul>
+</div>
+
+<style>
+  .models { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(28px, 3.4vw, 48px) clamp(20px, 2.4vw, 36px); }
+  .cap { margin: 0; font-size: 17px; max-width: 40ch; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px var(--border); }
+  /* Mark above, then the name and maker. */
+  .list li { display: grid; align-content: start; gap: 12px; padding: 20px 22px; background: var(--card); }
+  .mark { display: block; color: var(--ink); line-height: 0; }
+  .mark :global(svg) { width: 24px; height: 24px; }
+  .tx { display: grid; gap: 4px; min-width: 0; }
+  .tx b { font-size: clamp(18px, 1.6vw, 22px); font-weight: 600; letter-spacing: -.015em; color: var(--ink); }
+  .tx small { display: grid; justify-items: start; gap: 8px; font-size: 12.5px; color: var(--ink-3); }
+  .tx em { padding: 0 7px; border-radius: 999px; box-shadow: 0 0 0 1px var(--border-strong); font: 500 10.5px/1.6 var(--font-mono); font-style: normal; color: var(--ink-3); }
+  .more { align-content: center !important; background: color-mix(in srgb, var(--card) 60%, transparent) !important; }
+  .more b { color: var(--ink-2); }
+  @media (max-width: 960px) { .models { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .list li { padding: 16px; } }
+</style>

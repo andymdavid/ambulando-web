@@ -1,0 +1,34 @@
+---
+// Go beyond built-in functionality: Rick's capabilities, with one just added: the timesheet service, through an MCP
+// server Pete connected and a token Pete gave him. Not a native Ambulando feature, and only with that token.
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const caps = [
+  { t: "Docs, tasks and messages", s: "In Ambulando" },
+  { t: "Reports", s: "Skill" },
+  { t: "Timesheet service", s: "MCP server · new", hi: true },
+];
+---
+<div class="wrap">
+  <div class="card">
+    <div class="hd"><img src={rick} alt="" /><b>Rick can work with</b></div>
+    {caps.map((c) => <div class={`r${c.hi ? " hi" : ""}`}><span>{c.t}</span><small>{c.s}</small></div>)}
+  </div>
+  <div class="note"><img src={pete} alt="" /><span><b>Pete</b> connected it and gave Rick a token</span></div>
+</div>
+
+<style>
+  .wrap { width: min(300px, calc(100% - 32px)); display: grid; gap: 8px; font-size: 12px; }
+  .card { border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); padding: 12px 14px 4px; }
+  .hd { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .hd img { width: 20px; height: 20px; border-radius: 5px; image-rendering: pixelated; }
+  .hd b { font-weight: 600; color: var(--ink); }
+  .r { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--border); color: var(--ink); font-weight: 500; }
+  .r:last-child { border-bottom: 0; }
+  .r small { font-size: 11px; font-weight: 400; color: var(--ink-3); }
+  .r.hi { margin: 0 -8px; padding-inline: 8px; border-radius: 8px; background: var(--accent-soft); }
+  .r.hi small { color: var(--accent-soft-ink); }
+  .note { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border); color: var(--ink-2); font-size: 11.5px; }
+  .note img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; flex: none; }
+  .note b { color: var(--ink); font-weight: 600; }
+</style>

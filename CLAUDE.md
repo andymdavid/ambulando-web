@@ -20,7 +20,7 @@ Built so far: `/product/agents` (Pete + Rick), `/product/agent-management` (Andy
 (Pete + Rick), `/product/work-management` (Andy + Lara), `/product/multiplayer` (both pairs: the one page whose
 subject is two people with their own agents; each person only ever directs their own), `/product/shared-context`
 (Pete + Rick), `/product/identity-and-permissions` (both pairs: Andy and Lara bring Pete and Rick into a project), `/product/loops`
-(Andy + Lara), `/product/malleable-software` (Pete + Rick), `/product/artifacts` (Andy + Lara), `/product/custom-apps` (Pete + Rick), `/product/skills` (Andy + Lara). Money on the site is in US dollars. Alternate the pair page to page. Loops is the product name for what was "Workflows and automation"
+(Andy + Lara), `/product/malleable-software` (Pete + Rick), `/product/artifacts` (Andy + Lara), `/product/custom-apps` (Pete + Rick), `/product/skills` (Andy + Lara), `/product/integrations` (Pete + Rick; How it works shows an architecture illustration instead of the app, and Editorial's `lead` slot holds Models above a two-by-two). Money on the site is in US dollars. Alternate the pair page to page. Loops is the product name for what was "Workflows and automation"
 (`/product/workflows` redirects); its card treatment is `loops/LoopCard`. Copy the structure
 of `src/pages/product/agent-management.astro`. Each page brief arrives with copy; use it verbatim.
 
