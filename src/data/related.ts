@@ -15,9 +15,11 @@ const cards: Record<string, { title: string; text: string }> = {
   "/product/custom-apps": { title: "Custom apps", text: "Build software around the processes and information your work depends on." },
   "/product/skills": { title: "Skills", text: "Extend what your agents can do and shape how they approach your work." },
   "/infrastructure": { title: "Infrastructure", text: "Explore the NStack foundation behind your apps, agents and data." },
-  "/infrastructure/privacy": { title: "Privacy", text: "Understand how Ambulando approaches the privacy of your work." },
+  "/infrastructure/privacy": { title: "Privacy", text: "Working with AI shouldn't come at the expense of your privacy." },
   "/infrastructure/data-ownership": { title: "Data ownership", text: "Retain control over the data and knowledge your work builds up." },
-  "/infrastructure/independence": { title: "Independence", text: "Avoid tying your working environment to a single AI provider." },
+  "/infrastructure/independence": { title: "Independence", text: "Retain the freedom to change agents, models and infrastructure providers." },
+  "/infrastructure/self-hosting": { title: "Self-hosting", text: "Run NStack on infrastructure you control, wherever you choose." },
+  "/infrastructure/open-source": { title: "Open source", text: "Explore the open-source infrastructure and software behind Ambulando." },
   "/solutions/small-teams": { title: "Small teams", text: "Explore how small teams can work effectively with their agents." },
   "/learn/ways-of-working": { title: "Ways of working", text: "Explore different approaches to working effectively with agents." },
 };

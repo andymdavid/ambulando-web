@@ -1,0 +1,39 @@
+---
+// Keep your options open: the agent and model on top change (Claude, then Gemini, then Qwen, one at a time, as
+// a choice someone makes); the foundation of knowledge and data underneath stays put. Continuity, not a promise of
+// frictionless migration.
+import Plate from "../product/Plate.astro";
+import claude from "../../assets/models/claude.svg?raw";
+import gemini from "../../assets/models/gemini.svg?raw";
+import qwen from "../../assets/models/qwen.svg?raw";
+const lara = "/people/lara-agent-128.png";
+// Agent slot x 140–340 (centre 240), y 40–110. Foundation x 40–440, y 160–220.
+const models = [{ n: "Claude", svg: claude }, { n: "Gemini", svg: gemini }, { n: "Qwen", svg: qwen }];
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none"><path d="M240 110 V160" /></svg>
+  <div class="slot">
+    <img src={lara} alt="" /><span class="who"><b>Lara</b><small>Model</small></span>
+    <span class="ms">{models.map((m, i) => <span class={`m m${i}`}><span class="mk" set:html={m.svg} />{m.n}</span>)}</span>
+  </div>
+  <div class="base"><b>Your knowledge and data</b><small>Stays as models change</small></div>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .lines path { stroke: var(--accent); stroke-width: 1.5; }
+  .slot { position: absolute; left: 140px; top: 40px; width: 200px; height: 70px; transform: translateZ(14px); box-sizing: border-box; padding: 0 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: flex; align-items: center; gap: 9px; }
+  .slot img { width: 28px; height: 28px; border-radius: 7px; image-rendering: pixelated; }
+  .who { display: grid; gap: 2px; font-size: 11.5px; color: var(--ink); }
+  .who b { font-weight: 600; } .who small { font-size: 10px; color: var(--ink-3); }
+  .ms { margin-left: auto; display: grid; }
+  .m { grid-area: 1 / 1; display: flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 7px; background: var(--accent-soft); font-size: 11px; font-weight: 600; color: var(--accent-soft-ink); opacity: 0; animation: 9s infinite; }
+  .mk { line-height: 0; color: var(--ink); } .mk :global(svg) { width: 13px; height: 13px; }
+  .m0 { animation-name: m0; } .m1 { animation-name: m1; } .m2 { animation-name: m2; }
+  @keyframes m0 { 0%, 30% { opacity: 1; } 34%, 96% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes m1 { 0%, 30% { opacity: 0; } 34%, 63% { opacity: 1; } 67%, 100% { opacity: 0; } }
+  @keyframes m2 { 0%, 63% { opacity: 0; } 67%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  .base { position: absolute; left: 40px; top: 160px; width: 400px; height: 60px; transform: translateZ(14px); box-sizing: border-box; padding: 0 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--ink); }
+  .base b { font-weight: 600; } .base small { font-size: 10.5px; color: var(--ink-3); }
+  @media (prefers-reduced-motion: reduce) { .m { animation: none; } .m0 { opacity: 1; } }
+</style>

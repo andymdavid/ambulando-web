@@ -50,6 +50,14 @@ Page-specific pieces go in `src/components/<page>/`. Shared app styles are in `s
 `tw-`): thread, activity strip, composer, doc page, Deck columns, task rows, status marks, message menu.
 Add new shared pieces there rather than per page.
 
+## Infrastructure and principles pages (`/infrastructure/*`)
+
+Built so far: `/infrastructure` (Andy + Lara), which sets the template: 1 hero (ProductHero, optional `secondary`
+link), 2 the mechanism (StepDemo rail with a large illustration instead of the app; `infra/InfraArch` is an
+exploded view: Ambulando and agents lifted above NStack on pillars), 3 why it matters (Editorial, three panels),
+4 practical choices (Editorial, two panels), 5 related principles (Related, five across), 6 Start. More explanatory
+than product pages, never technical documentation. NStack: MIT, github.com/humansinstitute/nostr-stack.
+
 ## Fidelity and accuracy
 
 - The twin copies the lab app (`~/Coding/Ambulando-UX-Lab`, read only). Reference captures and capture tools

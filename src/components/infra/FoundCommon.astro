@@ -1,0 +1,36 @@
+---
+// A common foundation for your work: four working surfaces (a conversation, a doc, a task, an app) along the top,
+// each drawing on and adding to the one foundation below. A dot runs down from one and up into another: what one
+// surface adds, another can use.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+// Surfaces: 88 wide, 8 apart, centres x 96 / 192 / 288 / 384, y 40–96. Foundation: x 40–440, y 160–220.
+const surfaces = [
+  { i: "chat", t: "Conversation", x: 96 },
+  { i: "doc", t: "Proposal", x: 192 },
+  { i: "task", t: "Task", x: 288 },
+  { i: "apps", t: "Projects app", x: 384 },
+] as const;
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none">{surfaces.map((s) => <path d={`M${s.x} 96 V160`} />)}</svg>
+  {surfaces.map((s) => <span class="sf" style={`left:${s.x}px`}><Fragment set:html={icons[s.i]} />{s.t}</span>)}
+  <div class="base"><b>Your knowledge and data</b><span class="chips"><i>Messages</i><i>Docs</i><i>Records</i><i>Files</i></span></div>
+  <span class="pk down"></span><span class="pk up"></span>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .lines path { stroke: var(--ink-4); stroke-width: 1.5; }
+  .sf { position: absolute; top: 68px; width: 88px; height: 56px; transform: translate(-50%, -50%) translateZ(14px); box-sizing: border-box; display: grid; justify-items: center; align-content: center; gap: 6px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 10.5px; font-weight: 600; color: var(--ink); }
+  .sf :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .base { position: absolute; left: 40px; top: 160px; width: 400px; height: 60px; transform: translateZ(14px); box-sizing: border-box; padding: 0 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--ink); }
+  .base b { font-weight: 600; }
+  .chips { display: flex; gap: 4px; }
+  .chips i { padding: 3px 7px; border-radius: 5px; background: var(--muted); font-style: normal; font-size: 10px; color: var(--ink-2); }
+  .pk { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent); opacity: 0; transform: translateZ(15px); animation: 6s ease-in-out infinite; }
+  .down { left: 96px; animation-name: down; } .up { left: 288px; animation-name: up; }
+  @keyframes down { 0%, 10% { top: 96px; opacity: 0; } 14% { opacity: 1; } 34% { top: 160px; opacity: 1; } 36%, 100% { top: 160px; opacity: 0; } }
+  @keyframes up { 0%, 44% { top: 160px; opacity: 0; } 48% { opacity: 1; } 68% { top: 96px; opacity: 1; } 70%, 100% { top: 96px; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pk { display: none; } }
+</style>

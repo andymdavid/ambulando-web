@@ -1,0 +1,37 @@
+---
+// Build without starting from scratch: a new app (Renewals) arrives beside two existing ones and plugs into what
+// the foundation already provides: identity, records, files and access. Each piece ticks as it connects; nothing
+// new is stood up underneath.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+// Existing apps x 40–140 and 40–140 at y 40–86 and 100–146; new app x 340–440, y 60–126. Foundation x 40–440,
+// y 170–220, four parts 92 wide from x 52, 8 apart (centres 98 / 198 / 298 / 398).
+const parts = ["Identity", "Records", "Files", "Access"];
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none">
+    <path d="M90 146 V170" />
+    <path class="new" d="M390 126 V148 H98 V170 M198 148 V170 M298 148 V170 M398 148 V170" />
+  </svg>
+  <span class="app" style="top:40px"><span class="ic"><Fragment set:html={icons.apps} /></span>Pipeline</span>
+  <span class="app" style="top:100px"><span class="ic"><Fragment set:html={icons.apps} /></span>Cash flow</span>
+  <span class="app fresh"><span class="ic"><Fragment set:html={icons.apps} /></span>Renewals<small>New</small></span>
+  <div class="base">{parts.map((p, i) => <span class="part" style={`--i:${i}`}><i>✓</i>{p}</span>)}</div>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .lines path { stroke: var(--ink-4); stroke-width: 1.5; }
+  .lines .new { stroke: var(--accent); stroke-dasharray: 3 3; }
+  .app { position: absolute; left: 40px; width: 100px; height: 46px; transform: translateZ(14px); box-sizing: border-box; padding: 0 10px; display: flex; align-items: center; gap: 7px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 11px; font-weight: 600; color: var(--ink); }
+  .app.fresh { left: 340px; top: 60px; height: 66px; display: grid; justify-items: start; align-content: center; gap: 5px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .app small { font-size: 9.5px; font-weight: 600; color: var(--accent-soft-ink); }
+  .ic { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 11px; height: 11px; color: var(--accent-soft-ink); }
+  .base { position: absolute; left: 40px; top: 170px; width: 400px; height: 50px; transform: translateZ(14px); box-sizing: border-box; padding: 0 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; grid-template-columns: repeat(4, 92px); gap: 8px; align-items: center; }
+  .part { display: flex; align-items: center; justify-content: center; gap: 5px; height: 28px; border-radius: 6px; background: var(--muted); font-size: 10.5px; color: var(--ink-2); animation: tick 8s infinite; animation-delay: calc(var(--i) * .5s); }
+  .part i { font-style: normal; font-weight: 700; color: var(--accent); opacity: 0; animation: mark 8s infinite; animation-delay: inherit; }
+  @keyframes tick { 0%, 30%, 92%, 100% { background: var(--muted); } 36%, 86% { background: var(--accent-soft); } }
+  @keyframes mark { 0%, 30%, 92%, 100% { opacity: 0; } 36%, 86% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .part, .part i { animation: none; } .part i { opacity: 1; } }
+</style>
