@@ -1,12 +1,12 @@
 ---
 // Independence in practice. `mode="models"`: Lara on Claude doing the quarterly analysis and a triage agent on
-// Mistral sorting the inbox, both reading the same knowledge (model choice is per agent; access is to the shared
+// Gemini sorting the inbox, both reading the same knowledge (model choice is per agent; access is to the shared
 // records). `mode="apps"`: Pipeline on NStack's records; a different agent, given access, reads its records, its
 // current version and the notes on it, and publishes v3 for Andy to install.
 import Plate from "../product/Plate.astro";
 import { icons } from "../twin/icons";
 import claude from "../../assets/models/claude.svg?raw";
-import mistral from "../../assets/models/mistral.svg?raw";
+import gemini from "../../assets/models/gemini.svg?raw";
 import { pixelFace } from "../infra/pixelFaces";
 interface Props { mode: "models" | "apps" }
 const { mode } = Astro.props;
@@ -19,7 +19,7 @@ const dev = pixelFace(3);
     <Fragment>
       <svg class="lines" viewBox="0 0 480 260" fill="none"><path d="M140 136 V170" /><path d="M340 136 V170" /></svg>
       <div class="ag" style="left:40px"><span class="hd"><img class="a" src={lara} alt="" /><b>Lara</b><span class="m"><span class="mk" set:html={claude} />Claude</span></span><small>Q4 margin analysis</small></div>
-      <div class="ag" style="left:260px"><span class="hd"><span class="pf" set:html={triage} /><b>Triage</b><span class="m"><span class="mk" set:html={mistral} />Mistral</span></span><small>Sorting this week's inbox</small></div>
+      <div class="ag" style="left:260px"><span class="hd"><span class="pf" set:html={triage} /><b>Triage</b><span class="m"><span class="mk" set:html={gemini} />Gemini</span></span><small>Sorting this week's inbox</small></div>
       <div class="k">Andy's knowledge<em>Shared by both</em></div>
     </Fragment>
   ) : (

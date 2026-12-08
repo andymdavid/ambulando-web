@@ -4,12 +4,12 @@
 import Plate from "../product/Plate.astro";
 import claude from "../../assets/models/claude.svg?raw";
 import openai from "../../assets/models/openai.svg?raw";
-import mistral from "../../assets/models/mistral.svg?raw";
+import gemini from "../../assets/models/gemini.svg?raw";
 // Three cards 120 wide, 20 apart, from x 40 (centres 100 / 240 / 380), y 50–150. Knowledge x 40–440, y 180–220.
 const work = [
   { t: "Research", m: "Claude", svg: claude, why: "Careful analysis" },
   { t: "Software", m: "GPT", svg: openai, why: "Coding" },
-  { t: "Routine", m: "Mistral", svg: mistral, why: "Fast, low cost" },
+  { t: "Routine", m: "Gemini", svg: gemini, why: "Fast, low cost" },
 ];
 ---
 <Plate w={480} h={260}>

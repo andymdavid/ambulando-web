@@ -8,16 +8,14 @@ import claude from "../../assets/models/claude.svg?raw";
 import openai from "../../assets/models/openai.svg?raw";
 import gemini from "../../assets/models/gemini.svg?raw";
 import qwen from "../../assets/models/qwen.svg?raw";
-import mistral from "../../assets/models/mistral.svg?raw";
 const lara = "/people/lara-agent-128.png";
 const models = [
   { n: "Claude", by: "Anthropic", svg: claude },
   { n: "GPT", by: "OpenAI", svg: openai },
   { n: "Gemini", by: "Google", svg: gemini },
   { n: "Qwen", by: "Alibaba", svg: qwen },
-  { n: "Mistral", by: "Mistral AI", svg: mistral },
 ];
-// The rail holds the five twice so it can loop without a jump.
+// The rail holds the four twice so it can loop without a jump.
 const rail = [...models, ...models];
 const work = [["people", "Kestrel history"], ["search", "Research"], ["doc", "Proposals"], ["apps", "Records"], ["skill", "Methods"], ["folder", "Files"]] as const;
 ---
@@ -51,7 +49,7 @@ const work = [["people", "Kestrel history"], ["search", "Research"], ["doc", "Pr
   }
 
   /* The work: a wide slab on the ground, lit, never moving. */
-  .work { position: absolute; left: 0; top: 170px; width: 540px; height: 210px; box-sizing: border-box; padding: 18px 20px; border-radius: 14px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 40px -10px color-mix(in srgb, var(--accent) 55%, transparent); display: grid; align-content: start; gap: 12px; font-size: 12px; color: var(--ink); }
+  .work { position: absolute; left: 0; top: 120px; width: 540px; height: 260px; box-sizing: border-box; padding: 64px 20px 18px; border-radius: 14px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 40px -10px color-mix(in srgb, var(--accent) 55%, transparent); display: grid; align-content: start; gap: 12px; font-size: 12px; color: var(--ink); }
   .wh { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
   .wh :global(svg) { width: 14px; height: 14px; color: var(--accent); }
   .wh em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--accent-soft-ink); }
@@ -64,25 +62,26 @@ const work = [["people", "Kestrel history"], ["search", "Research"], ["doc", "Pr
   .ic :global(svg) { width: 11px; height: 11px; color: var(--accent-soft-ink); }
 
   /* The link from the slot down to the work: a standing strip, with a pulse each time a new provider arrives. */
-  .beam { position: absolute; left: 269px; top: 150px; width: 2px; height: 66px; background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 30%, transparent)); transform-origin: top; transform: translateZ(66px) rotateX(-90deg); animation: pulse 3s ease-in-out infinite; }
+  .beam { position: absolute; left: 269px; top: 134px; width: 2px; height: 66px; background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 30%, transparent)); transform-origin: top; transform: translateZ(66px) rotateX(-90deg); animation: pulse 3s ease-in-out infinite; }
   @keyframes pulse { 0%, 30% { opacity: .35; } 45%, 90% { opacity: 1; } 100% { opacity: .35; } }
 
   /* The rail: providers on a belt that steps one place every 3s. Tiles are 116 wide, 14 apart (a step of 130). */
-  .track { position: absolute; left: 0; top: 10px; width: 540px; height: 140px; transform: translateZ(66px); box-sizing: border-box; border-radius: 14px; border: 1.3px dashed var(--ink-4); background: color-mix(in srgb, var(--chrome) 85%, transparent); }
+  .track { position: absolute; left: 0; top: 0; width: 540px; height: 150px; transform: translateZ(66px); box-sizing: border-box; border-radius: 14px; border: 1.3px dashed var(--ink-4); background: color-mix(in srgb, var(--chrome) 85%, transparent); }
   .tl { position: absolute; left: 16px; top: 12px; font: 500 10.5px/1 var(--font-mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
-  .win { position: absolute; left: 0; right: 0; top: 36px; height: 76px; overflow: hidden; }
+  /* A window exactly three tiles wide (x 70–470): the neighbours slide in and out under soft edges, never half-cut. */
+  .win { position: absolute; left: 70px; right: 70px; top: 36px; height: 76px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
   /* Starts two tiles early so providers sit either side of the slot. */
-  .belt { position: absolute; left: -48px; top: 6px; display: flex; gap: 14px; animation: step 15s infinite; }
+  .belt { position: absolute; left: -118px; top: 6px; display: flex; gap: 14px; animation: step 12s infinite; }
   @keyframes step {
-    0%, 16% { translate: 0 0; } 20%, 36% { translate: -130px 0; } 40%, 56% { translate: -260px 0; }
-    60%, 76% { translate: -390px 0; } 80%, 96% { translate: -520px 0; } 100% { translate: -650px 0; }
+    0%, 20% { translate: 0 0; } 25%, 45% { translate: -130px 0; } 50%, 70% { translate: -260px 0; }
+    75%, 95% { translate: -390px 0; } 100% { translate: -520px 0; }
   }
   .m { flex: none; width: 116px; height: 64px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 9px; align-content: center; color: var(--ink); }
   .mk { grid-row: 1 / 3; align-self: center; line-height: 0; } .mk :global(svg) { width: 20px; height: 20px; }
   .m b { font-size: 13px; font-weight: 600; } .m small { font-size: 10.5px; color: var(--ink-3); }
   /* The slot: a fixed frame in the middle of the rail; whatever is in it is in use. */
-  .slot { position: absolute; left: 204px; top: 36px; width: 132px; height: 84px; box-sizing: border-box; border-radius: 13px; box-shadow: 0 0 0 1.5px var(--accent), 0 0 30px -6px color-mix(in srgb, var(--accent) 60%, transparent); pointer-events: none; }
-  .who { position: absolute; left: 50%; bottom: -24px; translate: -50% 0; display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 11px; font-weight: 600; color: var(--accent-soft-ink); }
+  .slot { position: absolute; left: 204px; top: 34px; width: 132px; height: 80px; box-sizing: border-box; border-radius: 13px; box-shadow: 0 0 0 1.5px var(--accent), 0 0 30px -6px color-mix(in srgb, var(--accent) 60%, transparent); pointer-events: none; }
+  .who { position: absolute; left: 50%; bottom: -22px; translate: -50% 0; display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 11px; font-weight: 600; color: var(--accent-soft-ink); }
   .who img { width: 16px; height: 16px; border-radius: 4px; image-rendering: pixelated; }
 
   @media (max-width: 1280px) { .iso { --k: .86; } }
