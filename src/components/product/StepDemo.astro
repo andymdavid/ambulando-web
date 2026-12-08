@@ -29,6 +29,7 @@ const first = steps.map((_, i) => rail.indexOf(i));
       <Fragment slot="more"><slot name="more" /></Fragment>
     </SectionHead>
 
+    <div class="rail-box" data-rail-box>
     <ol class="rail">
       {steps.map((s, i) => (
         <li data-n={i} data-on={i === 0 ? "" : undefined}>
@@ -39,6 +40,7 @@ const first = steps.map((_, i) => rail.indexOf(i));
         </li>
       ))}
     </ol>
+    </div>
   </div>
 
   <div class="stage" data-stage aria-hidden="true">
@@ -59,6 +61,16 @@ const first = steps.map((_, i) => rail.indexOf(i));
       if (total < MIN_STEP) dur[idx[idx.length - 1]] += MIN_STEP - total;
     });
     const items = [...root.querySelectorAll<HTMLElement>(".rail li")];
+    // Reserve the rail's tallest height (every title, plus the longest description open), so opening a step with a
+    // longer or shorter description never moves the heading or the app.
+    const box = root.querySelector<HTMLElement>("[data-rail-box]")!;
+    const reserve = () => {
+      const titles = items.reduce((h, li) => h + li.querySelector("button")!.offsetHeight - (li.querySelector<HTMLElement>(".d")!.offsetHeight + (li.hasAttribute("data-on") ? 4 : 0)), 0);
+      const longest = Math.max(...items.map((li) => li.querySelector<HTMLElement>(".d")!.scrollHeight));
+      box.style.minHeight = `${Math.ceil(titles + (items.length - 1) * 2 + longest + 4) + 2}px`;
+    };
+    new ResizeObserver(reserve).observe(box);
+    document.fonts?.ready.then(reserve);
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let beat = 0, timer = 0, visible = false, left = dur[0], since = 0;
     // The bar runs from the start of a step to its end: restart it with the time left in the step.
@@ -113,6 +125,7 @@ const first = steps.map((_, i) => rail.indexOf(i));
 
   /* The rail: numbered steps you can click, the current one in ink and expanded, with a violet bar that fills over
      the step's length (--dur, set by the script) and stops while the demo is paused off screen. */
+  .rail-box { display: grid; align-content: start; }
   .rail { list-style: none; margin: 0; padding: 0 0 0 16px; display: grid; gap: 2px; position: relative; }
   .rail::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; border-radius: 1px; background: var(--border); }
   .rail li { position: relative; }
