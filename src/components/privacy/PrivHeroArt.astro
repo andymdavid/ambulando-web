@@ -1,0 +1,67 @@
+---
+// Privacy hero: not an app window. One plate (Andy's workspace) holding areas with different people in them, each a
+// raised tile with a dashed edge and its occupants: Andy's private notes (Andy alone), his Solo chat with Lara (Andy
+// and Lara), and the Kestrel project (Andy, Lara, Pete and Rick). Off the plate's corner, separate from it, Lara's
+// execution environment; her face appears only in the two areas she's part of. Boundaries, not padlocks.
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const areas = [
+  { cls: "a-notes", t: "Andy's notes", s: "Only Andy", who: [[andy, 0]] },
+  { cls: "a-solo", t: "Andy · Lara", s: "Solo", who: [[andy, 0], [lara, 1]] },
+  { cls: "a-proj", t: "# kestrel", s: "Client project", who: [[andy, 0], [lara, 1], [pete, 0], [rick, 1]] },
+] as const;
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <div class="plate"><span class="pn">Your workspace</span></div>
+    {areas.map((a) => (
+      <div class={`area ${a.cls}`}>
+        <span class="t">{a.t}<em>{a.s}</em></span>
+        <span class="who">{a.who.map(([img, ag]) => <img class={ag ? "a" : "p"} src={img} alt="" />)}</span>
+      </div>
+    ))}
+    <div class="runtime"><img class="a" src={lara} alt="" /><span>Lara's runtime<em>Execution environment</em></span></div>
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .iso {
+    --s: calc(340px * var(--k, 1));
+    position: relative;
+    width: var(--s);
+    height: var(--s);
+    transform: rotateX(58deg) rotateZ(-45deg);
+    transform-style: preserve-3d;
+    font-size: calc(11px * var(--k, 1));
+  }
+  .plate { position: absolute; inset: 0; border-radius: 18px; background: var(--card); border: 1px solid var(--border-strong); box-shadow: -10px 10px 0 -1px color-mix(in srgb, var(--ink) 6%, transparent); }
+  .pn { position: absolute; right: 6%; bottom: 4%; font: 500 1.3em/1 var(--font-mono); color: var(--ink-3); }
+
+  /* Areas: raised tiles with a dashed edge, each showing who's inside. Plate coordinates in % of the plate. */
+  .area { position: absolute; box-sizing: border-box; padding: 4%; border-radius: 12px; border: 1.3px dashed var(--ink-4); background: color-mix(in srgb, var(--raised) 85%, transparent); display: grid; align-content: space-between; transform: translateZ(10px); }
+  .t { display: grid; gap: .3em; font-weight: 600; font-size: 1.15em; color: var(--ink); }
+  .t em { font-style: normal; font-weight: 400; font-size: .85em; color: var(--ink-3); }
+  .who { display: flex; }
+  .who img { width: 2.2em; height: 2.2em; box-shadow: 0 0 0 2px var(--raised); }
+  .who img + img { margin-left: -.5em; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 26%; image-rendering: pixelated; }
+  .a-notes { left: 8%; top: 8%; width: 40%; height: 36%; }
+  .a-solo { left: 52%; top: 8%; width: 40%; height: 36%; border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+  .a-proj { left: 8%; top: 50%; width: 84%; height: 38%; border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+
+  /* Lara's runtime: off the plate's corner, outside the workspace; her face in two areas shows where she has access. */
+  .runtime { position: absolute; left: 70%; top: -24%; width: 48%; transform: translateZ(70px); box-sizing: border-box; padding: 4% 5%; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 30px -8px color-mix(in srgb, var(--accent) 55%, transparent), 0 30px 40px -30px rgba(0, 0, 0, .5); display: flex; align-items: center; gap: 6%; font-size: 1.05em; font-weight: 600; color: var(--ink); animation: bob 6s ease-in-out infinite; }
+  .runtime img { width: 2.4em; height: 2.4em; flex: none; }
+  .runtime span { display: grid; gap: .25em; }
+  .runtime em { font-style: normal; font-weight: 400; font-size: .85em; color: var(--ink-3); }
+  @keyframes bob { 50% { transform: translateZ(80px); } }
+
+  @media (max-width: 1280px) { .iso { --k: .95; } }
+  @media (max-width: 960px) { .iso { --k: .9; } }
+  @media (max-width: 560px) { .iso { --k: .75; } }
+  @media (prefers-reduced-motion: reduce) { .runtime { animation: none; } }
+</style>

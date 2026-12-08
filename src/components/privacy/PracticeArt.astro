@@ -1,0 +1,62 @@
+---
+// Privacy in practice. `mode="personal"`: Andy's private area (notes, a personal doc) beside the area he uses with
+// Lara; Lara sits only in the second, her line stopping at its edge. `mode="collab"`: the Kestrel project in the
+// middle with Andy, Lara, Pete and Rick; each consultant's other work (Andy's studio, Pete's other clients) sits to
+// either side, dimmed and out of the others' reach.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+interface Props { mode: "personal" | "collab" }
+const { mode } = Astro.props;
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+---
+<Plate w={480} h={260}>
+  {mode === "personal" ? (
+    <Fragment>
+      <div class="area private">
+        <span class="t"><img class="p" src={andy} alt="" />Only Andy</span>
+        <span class="row"><Fragment set:html={icons.note} />Notes to self</span>
+        <span class="row"><Fragment set:html={icons.doc} />Personal finances</span>
+      </div>
+      <div class="area shared">
+        <span class="t"><span class="who"><img class="p" src={andy} alt="" /><img class="a" src={lara} alt="" /></span>Andy and Lara</span>
+        <span class="row"><Fragment set:html={icons.chat} />Solo · this week</span>
+        <span class="row"><Fragment set:html={icons.doc} />Proposal drafts</span>
+      </div>
+    </Fragment>
+  ) : (
+    <Fragment>
+      <div class="area side l"><span class="t"><img class="p" src={andy} alt="" />Andy's studio</span><span class="row dim"># finance</span><span class="row dim"># fernhill</span></div>
+      <div class="area mid">
+        <span class="t"><span class="hash">#</span>kestrel</span>
+        <span class="who big"><img class="p" src={andy} alt="" /><img class="a" src={lara} alt="" /><img class="p" src={pete} alt="" /><img class="a" src={rick} alt="" /></span>
+        <span class="row on">Shared project</span>
+      </div>
+      <div class="area side r"><span class="t"><img class="p" src={pete} alt="" />Pete's work</span><span class="row dim">Other clients</span><span class="row dim">Notes</span></div>
+    </Fragment>
+  )}
+</Plate>
+
+<style>
+  .area { position: absolute; top: 50px; height: 160px; transform: translateZ(14px); box-sizing: border-box; padding: 14px; border-radius: 12px; border: 1.3px dashed var(--ink-4); background: color-mix(in srgb, var(--raised) 80%, transparent); display: grid; align-content: start; gap: 10px; color: var(--ink); }
+  .private { left: 40px; width: 180px; }
+  .shared { left: 260px; width: 180px; border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+  .side { width: 116px; opacity: .7; }
+  .side.l { left: 40px; } .side.r { left: 324px; }
+  .mid { left: 172px; width: 136px; border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: 0 0 22px -8px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .t { display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 600; }
+  .hash { color: var(--ink-3); }
+  .who { display: flex; }
+  .who img + img { margin-left: -5px; }
+  .who img { box-shadow: 0 0 0 2px var(--raised); }
+  .who.big img { width: 24px; height: 24px; }
+  img { width: 20px; height: 20px; flex: none; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .row { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 7px; background: var(--muted); font-size: 10.5px; color: var(--ink-2); }
+  .row :global(svg) { width: 12px; height: 12px; color: var(--ink-3); }
+  .row.dim { background: transparent; box-shadow: inset 0 0 0 1px var(--border); color: var(--ink-3); }
+  .row.on { background: var(--accent-soft); color: var(--accent-soft-ink); }
+</style>
