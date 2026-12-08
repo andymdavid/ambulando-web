@@ -1,16 +1,25 @@
 ---
-// Choose the tools that suit the work: three pieces of Pete's work, each done with a different setup. Described by
-// what they're good at, not by vendor, so nothing here claims a specific model is supported.
+// Choose the tools that suit the work: three pieces of Pete's work, each matched to a model family known for that
+// strength (long context, speed and cost, coding), with the family's mark from the Models panel. Families only, no
+// versions. Illustrative pairings; which families the runtimes support is unverified (see the claims review).
+import claude from "../../assets/models/claude.svg?raw";
+import gemini from "../../assets/models/gemini.svg?raw";
+import mistral from "../../assets/models/mistral.svg?raw";
 const rows = [
-  { w: "Review a 90-page contract", t: "Long-context model" },
-  { w: "Triage this week's inbox", t: "Fast, low-cost model" },
-  { w: "Fix the Projects app", t: "Coding runtime" },
+  { w: "Review a 90-page contract", m: "Gemini", svg: gemini, why: "Long context" },
+  { w: "Triage this week's inbox", m: "Mistral", svg: mistral, why: "Fast, low cost" },
+  { w: "Fix the Projects app", m: "Claude", svg: claude, why: "In a coding runtime" },
 ];
 ---
 <div class="wrap">
   <div class="card">
     <div class="hd"><b>This week's work</b><span>Set up for it</span></div>
-    {rows.map((r, i) => <div class="r" style={`--i:${i}`}><span class="w">{r.w}</span><span class="t">{r.t}</span></div>)}
+    {rows.map((r) => (
+      <div class="r">
+        <span class="w">{r.w}</span>
+        <span class="m"><span class="mark" set:html={r.svg} /><b>{r.m}</b><small>{r.why}</small></span>
+      </div>
+    ))}
   </div>
 </div>
 
@@ -20,8 +29,12 @@ const rows = [
   .hd { display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
   .hd b { font-weight: 600; color: var(--ink); }
   .hd span { font-size: 11.5px; color: var(--ink-3); }
-  .r { display: grid; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .r { display: grid; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--border); }
   .r:last-child { border-bottom: 0; }
   .w { font-weight: 500; color: var(--ink); }
-  .t { justify-self: start; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-soft-ink); font-size: 11.5px; }
+  .m { display: flex; align-items: center; gap: 7px; justify-self: start; padding: 3px 9px 3px 7px; border-radius: 7px; background: var(--accent-soft); color: var(--accent-soft-ink); }
+  .mark { display: block; line-height: 0; color: var(--ink); }
+  .mark :global(svg) { width: 14px; height: 14px; }
+  .m b { font-weight: 600; }
+  .m small { font-size: 11px; opacity: .8; }
 </style>
