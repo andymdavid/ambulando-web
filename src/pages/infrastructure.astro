@@ -1,4 +1,95 @@
 ---
-import Shell from "../components/Shell.astro";
+// Infrastructure: the template for the Infrastructure and principles pages. 1 Hero, 2 the architecture (StepDemo
+// rail with an exploded illustration instead of the app), 3 why it matters (three Editorial panels), 4 practical
+// choices (two Editorial panels: hosted and self-hosted), 5 related principles (Related, five across), 6 Start.
+// Andy and Lara. Copy and SEO from the page brief (Dec 2026).
+//
+// What's verified (NStack repository, Dec 2026): NStack is "a standalone Nostr-authenticated backend for people,
+// agents and apps to share workspace data", MIT licensed (github.com/humansinstitute/nostr-stack, the Explore
+// NStack link). It provides Nostr authentication, workspace ownership, groups and explicit access control, record
+// sync, app-owned data namespaces, and private file storage; structured data is in PostgreSQL and files in
+// S3-compatible storage (SeaweedFS bundled, external S3 supported). Self-hosting is the documented setup (Docker,
+// Bun, one command). Ambulando (Flight Deck) is a separate client; NStack runs without it. Agents are run by their
+// own runtimes (Wingman), separately from NStack.
+//
+// Claims review (to confirm before publishing):
+// - Hosted NStack: billing for hosted workspaces exists in source but is "prepared source, disabled by default"
+//   (hosting-metering-v1). Whether a managed hosted offering is available now, and from whom, is unconfirmed.
+//   The page says "a hosting provider" and makes no promises about it. /pricing isn't built.
+// - "Scope-based access" (brief): NStack has groups and explicit grants; scopes and channels are Ambulando's
+//   organisation of them. The page says "Groups and grants".
+// - "Knowledge" as a component: NStack has an optional graph module; the page lists knowledge under messages,
+//   docs, records and files rather than claiming a graph.
+// - Lara reading "Kestrel pilot notes" and "Projects · Kestrel" assumes she has access to both (her own grants).
+// - Runtimes: "Your server" and "Hosted runtime" for agents are where Wingman can run them (homepage copy);
+//   unverified here.
+// - No encryption, security, portability or migration guarantees are made on this page.
+// - Related: the cards come from src/data/related.ts, one description per page, shared across the site.
+// - Invented for the scenario: the Kestrel renewal proposal, the Renewals app, the research agent.
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import Start from "../components/Start.astro";
+import ProductHero from "../components/product/ProductHero.astro";
+import Editorial from "../components/product/Editorial.astro";
+import Related from "../components/product/Related.astro";
+import InfraHeroArt from "../components/infra/InfraHeroArt.astro";
+import InfraArch from "../components/infra/InfraArch.astro";
+import FoundCommon from "../components/infra/FoundCommon.astro";
+import FoundBuild from "../components/infra/FoundBuild.astro";
+import FoundOptions from "../components/infra/FoundOptions.astro";
+import HostArt from "../components/infra/HostArt.astro";
+import { route } from "../data/routes";
+import { relatedCards } from "../data/related";
+
+const r = route("/infrastructure");
+const why = [
+  { title: "A common foundation for your work", text: "Your conversations, documents, records and applications can exist within the same working environment. People and agents can build on the information you've already accumulated.", link: { label: "Explore shared context", href: "/product/shared-context" } },
+  { title: "Build without starting from scratch", text: "Create new applications using the data, storage, identities and permissions already established in your infrastructure, rather than setting up a separate backend for every tool.", link: { label: "Explore custom apps", href: "/product/custom-apps" } },
+  { title: "Keep your options open", text: "Your knowledge and working history shouldn't depend on a particular AI model, agent or service provider. Separating these from your underlying infrastructure gives you more flexibility as technology changes.", link: { label: "Explore independence", href: "/infrastructure/independence" } },
+];
+const hosting = [
+  { title: "Hosted for you", text: "Get started without setting up and maintaining your own infrastructure. Spend your time working with your agents rather than managing servers.", link: { label: "Explore pricing", href: "/pricing" } },
+  { title: "Self-hosted by you", text: "Run NStack on your own infrastructure. Choose where your data resides and take responsibility for operating the environment yourself.", link: { label: "Explore self-hosting", href: "/infrastructure/self-hosting" } },
+];
+const related = relatedCards(["/infrastructure/privacy", "/infrastructure/data-ownership", "/infrastructure/independence", "/infrastructure/self-hosting", "/infrastructure/open-source"]);
 ---
-<Shell path="/infrastructure" />
+<Base
+  title="Infrastructure — Powered by NStack | Ambulando"
+  description="Explore the open-source infrastructure behind Ambulando. Connect people, AI agents, applications and data through NStack, with hosted and self-hosted options."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Infrastructure"
+      heading="One foundation for your agents, apps and data."
+      text="Ambulando is built on NStack, open-source infrastructure that connects your agents, applications and the knowledge behind your work. Build on a foundation you can control."
+      secondary={{ label: "Explore NStack", href: "https://github.com/humansinstitute/nostr-stack" }}
+    >
+      <InfraHeroArt />
+    </ProductHero>
+
+    <InfraArch />
+
+    <Editorial n="03" id="why-title" items={why}>
+      <b>More than infrastructure.</b>
+      <FoundCommon slot="art-0" />
+      <FoundBuild slot="art-1" />
+      <FoundOptions slot="art-2" />
+    </Editorial>
+
+    <Editorial n="04" id="host-title" items={hosting}>
+      <b>Own your data without having to run a server.</b> You shouldn't need technical expertise to have control over your data and infrastructure. Get started with a hosted environment, or run NStack on infrastructure you control.
+      <HostArt slot="art-0" mode="hosted" />
+      <HostArt slot="art-1" mode="self" />
+    </Editorial>
+
+    <Related n="05" items={related}><b>Built around a different set of principles.</b></Related>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../scripts/site.js"></script>

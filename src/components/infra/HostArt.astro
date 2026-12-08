@@ -1,0 +1,36 @@
+---
+// The two hosting choices, drawn identically so the architecture reads as the same: Ambulando on top, NStack below
+// inside a dashed boundary that says who runs it. `mode="hosted"`: a hosting provider runs it. `mode="self"`: Andy
+// runs it on a server he controls (his avatar on the boundary).
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+interface Props { mode: "hosted" | "self" }
+const { mode } = Astro.props;
+const andy = "/people/andy-profile-128.webp";
+const self = mode === "self";
+// Ambulando x 140–340, y 40–90. Boundary x 40–440, y 130–226; NStack x 80–400, y 160–206 inside it.
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none"><path d="M240 90 V160" /></svg>
+  <span class="amb"><Fragment set:html={icons.chat} />Ambulando</span>
+  <div class={`bound${self ? " self" : ""}`}>
+    <span class="bl">{self ? <Fragment><img src={andy} alt="" />Your server or cloud · run by you</Fragment> : <Fragment><Fragment set:html={icons.globe} />Hosting provider · run for you</Fragment>}</span>
+  </div>
+  <div class="ns"><b>NStack</b><span class="chips"><i>Identity</i><i>Records</i><i>Files</i><i>Access</i></span></div>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .lines path { stroke: var(--ink-4); stroke-width: 1.5; }
+  .amb { position: absolute; left: 140px; top: 40px; width: 200px; height: 50px; transform: translateZ(14px); box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 12px; font-weight: 600; color: var(--ink); }
+  .amb :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .bound { position: absolute; left: 40px; top: 120px; width: 400px; height: 106px; transform: translateZ(8px); box-sizing: border-box; border-radius: 12px; border: 1.2px dashed var(--ink-4); background: color-mix(in srgb, var(--raised) 40%, transparent); }
+  .bound.self { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+  .bl { position: absolute; left: 12px; top: 9px; display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 500; color: var(--ink-3); }
+  .bl :global(svg) { width: 12px; height: 12px; }
+  .bl img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
+  .ns { position: absolute; left: 80px; top: 160px; width: 320px; height: 50px; transform: translateZ(14px); box-sizing: border-box; padding: 0 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--ink); }
+  .ns b { font-weight: 600; }
+  .chips { display: flex; gap: 4px; }
+  .chips i { padding: 3px 7px; border-radius: 5px; background: var(--muted); font-style: normal; font-size: 10px; color: var(--ink-2); }
+</style>

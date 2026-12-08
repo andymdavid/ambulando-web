@@ -6,16 +6,17 @@ interface Props {
   heading: string;
   text: string;
   cta?: { label: string; href: string };
+  secondary?: { label: string; href: string };
   kicker?: string;
 }
-const { heading, text, cta = { label: "Get started", href: "/learn/getting-started" }, kicker } = Astro.props;
+const { heading, text, cta = { label: "Get started", href: "/learn/getting-started" }, secondary, kicker } = Astro.props;
 ---
 <section class="p-hero panel" aria-labelledby="p-hero-title">
   <div class="copy inset">
     {kicker && <span class="kicker rise" style="--i:0">{kicker}</span>}
     <h1 id="p-hero-title" class="rise" style="--i:1">{heading}</h1>
     <p class="text rise" style="--i:2">{text}</p>
-    <span class="rise" style="--i:3"><a class="btn primary" href={cta.href}>{cta.label}</a></span>
+    <span class="acts rise" style="--i:3"><a class="btn primary" href={cta.href}>{cta.label}</a>{secondary && <a class="btn" href={secondary.href}>{secondary.label}</a>}</span>
   </div>
   <div class="visual">
     <slot />
@@ -51,6 +52,7 @@ const { heading, text, cta = { label: "Get started", href: "/learn/getting-start
 </script>
 
 <style>
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; }
   .p-hero {
     display: grid;
     grid-template-columns: minmax(320px, 5fr) 7fr;
@@ -75,6 +77,9 @@ const { heading, text, cta = { label: "Get started", href: "/learn/getting-start
   .btn { display: inline-block; }
   .btn:hover { filter: brightness(1.08); }
   .btn:active { translate: 0 1px; }
+  /* The secondary link: the Start section's quiet button. */
+  .btn:not(.primary) { background: var(--muted); color: var(--ink); box-shadow: inset 0 0 0 1px var(--border); }
+  .btn:not(.primary):hover { filter: none; background: var(--selected); }
   .visual { position: relative; align-self: stretch; min-height: 480px; overflow: hidden; }
 
   @media (max-width: 960px) {
