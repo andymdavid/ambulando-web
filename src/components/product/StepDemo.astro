@@ -4,6 +4,9 @@
 // beat to its step, so one step can span several beats. The root carries data-step (the beat) for the page's own
 // styles to key off: `:global(.demo[data-step="2"]) .thing`. Clicking a step jumps to its first beat.
 // Reduced motion holds on `still` without autoplay.
+// Pace: every beat plays at PACE times its given length, and each step lasts at least MIN_STEP ms, the extra going
+// to the step's last beat (so in-beat animations keep their timing and the end state holds while you read). The
+// current step's violet bar fills over the step's whole length, as a progress bar, and pauses off screen.
 import SectionHead from "./SectionHead.astro";
 
 interface Step { title: string; text: string; }
@@ -18,7 +21,7 @@ interface Props {
 const { n, id, steps, beats, rail, still = beats.length - 1 } = Astro.props;
 const first = steps.map((_, i) => rail.indexOf(i));
 ---
-<section class="demo panel inset" aria-labelledby={id} data-step="0" data-demo
+<section class="demo panel inset" aria-labelledby={id} data-step="0" data-demo data-paused
   data-beats={beats.join(",")} data-rail={rail.join(",")} data-still={still}>
   <div class="side">
     <SectionHead n={n} id={id}>
@@ -44,24 +47,54 @@ const first = steps.map((_, i) => rail.indexOf(i));
 </section>
 
 <script>
+  const PACE = 1.4;
+  const MIN_STEP = 12000;
   document.querySelectorAll<HTMLElement>("[data-demo]").forEach((root) => {
-    const beats = root.dataset.beats!.split(",").map(Number);
     const rail = root.dataset.rail!.split(",").map(Number);
+    const dur = root.dataset.beats!.split(",").map((b) => Number(b) * PACE);
+    // Stretch each step to at least MIN_STEP, adding the difference to its last beat.
+    new Set(rail).forEach((st) => {
+      const idx = rail.flatMap((r, i) => (r === st ? [i] : []));
+      const total = idx.reduce((t, i) => t + dur[i], 0);
+      if (total < MIN_STEP) dur[idx[idx.length - 1]] += MIN_STEP - total;
+    });
     const items = [...root.querySelectorAll<HTMLElement>(".rail li")];
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let beat = 0, timer = 0, visible = false;
-    const set = (b: number) => {
+    let beat = 0, timer = 0, visible = false, left = dur[0], since = 0;
+    // The bar runs from the start of a step to its end: restart it with the time left in the step.
+    const fill = (b: number) => {
+      const li = items[rail[b]];
+      let ms = 0;
+      for (let i = b; i < rail.length && rail[i] === rail[b]; i++) ms += dur[i];
+      li.removeAttribute("data-on");
+      void li.offsetWidth;
+      li.style.setProperty("--dur", `${ms}ms`);
+      li.setAttribute("data-on", "");
+    };
+    const set = (b: number, jump = false) => {
+      const newStep = rail[b] !== rail[beat] || jump;
       beat = b;
+      left = dur[b];
       root.dataset.step = String(b);
-      items.forEach((li, i) => li.toggleAttribute("data-on", i === rail[b]));
+      items.forEach((li, i) => { if (i !== rail[b]) li.removeAttribute("data-on"); });
+      if (newStep) fill(b);
     };
-    const schedule = () => {
+    const play = () => {
       clearTimeout(timer);
-      if (visible && !reduce) timer = window.setTimeout(() => { set((beat + 1) % beats.length); schedule(); }, beats[beat]);
+      const run = visible && !reduce;
+      root.toggleAttribute("data-paused", !run);
+      if (!run) return;
+      since = performance.now();
+      timer = window.setTimeout(() => { set((beat + 1) % rail.length); play(); }, left);
     };
-    root.querySelectorAll<HTMLButtonElement>("[data-go]").forEach((b) => b.addEventListener("click", () => { set(Number(b.dataset.go)); schedule(); }));
-    if (reduce) set(Number(root.dataset.still));
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, { threshold: .35 }).observe(root.querySelector("[data-stage]")!);
+    const pause = () => { if (!root.hasAttribute("data-paused")) left = Math.max(0, left - (performance.now() - since)); play(); };
+    root.querySelectorAll<HTMLButtonElement>("[data-go]").forEach((b) => b.addEventListener("click", () => { set(Number(b.dataset.go), true); play(); }));
+    if (reduce) set(Number(root.dataset.still), true);
+    else fill(0);
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting === visible) return;
+      if (!e.isIntersecting) { visible = false; pause(); } else { visible = true; play(); }
+    }, { threshold: .35 }).observe(root.querySelector("[data-stage]")!);
   });
 </script>
 
@@ -78,12 +111,15 @@ const first = steps.map((_, i) => rail.indexOf(i));
   .side :global(.two-tone) { font-size: clamp(20px, 1.5vw, 22px); }
   .side :global(.more) { font-size: 15px; }
 
-  /* The rail: numbered steps you can click, the current one in ink and expanded, with a violet bar. */
+  /* The rail: numbered steps you can click, the current one in ink and expanded, with a violet bar that fills over
+     the step's length (--dur, set by the script) and stops while the demo is paused off screen. */
   .rail { list-style: none; margin: 0; padding: 0 0 0 16px; display: grid; gap: 2px; position: relative; }
   .rail::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; border-radius: 1px; background: var(--border); }
   .rail li { position: relative; }
-  .rail li::before { content: ""; position: absolute; left: -16px; top: 8px; bottom: 8px; width: 2px; border-radius: 1px; background: var(--accent); transform-origin: top; scale: 1 0; transition: scale .5s var(--ease-out); }
-  .rail li[data-on]::before { scale: 1 1; }
+  .rail li::before { content: ""; position: absolute; left: -16px; top: 8px; bottom: 8px; width: 2px; border-radius: 1px; background: var(--accent); transform-origin: top; scale: 1 0; }
+  .rail li[data-on]::before { animation: fill var(--dur, 12s) linear forwards; }
+  .demo[data-paused] .rail li[data-on]::before { animation-play-state: paused; }
+  @keyframes fill { from { scale: 1 0; } to { scale: 1 1; } }
   .rail button {
     all: unset; box-sizing: border-box; width: 100%; cursor: pointer;
     display: grid; grid-template-columns: 32px 1fr; padding: 8px 0;
@@ -105,5 +141,8 @@ const first = steps.map((_, i) => rail.indexOf(i));
   }
   @media (max-width: 700px) { .side { grid-template-columns: 1fr; } }
   @media (max-width: 640px) { .side :global(.s-head) { grid-template-columns: 1fr; } }
-  @media (prefers-reduced-motion: reduce) { .rail li::before, .d { transition: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .d { transition: none; }
+    .rail li[data-on]::before { animation: none; scale: 1 1; }
+  }
 </style>
