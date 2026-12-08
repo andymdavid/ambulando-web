@@ -1,10 +1,15 @@
 ---
 // Infrastructure hero: not an app window. The homepage's layered stack, developed: four plates in space at the
 // homepage's camera. NStack is the base, larger and lit, its four parts laid out on it (identity, records, files,
-// access); above it apps, then agents (Lara and an agent on another runtime), then Ambulando, each a smaller plate
+// access); above it apps, then agents (a grid of identities: Rick, Lara and made-up faces), then Ambulando, each a smaller plate
 // with a hint of what lives on it. The stack breathes gently apart and back. One foundation under everything;
 // section 02 explains how the parts relate.
 const lara = "/people/lara-agent-128.png";
+const rick = "/people/rick-agent-128.png";
+import { pixelFace } from "./pixelFaces";
+// Eight agents in two rows along the plate's visible front edge (the plate above hides the back): Rick and Lara in
+// the front row among six made-up faces in the same pixel style.
+const crowd: ({ img: string } | { svg: string })[] = [{ svg: pixelFace(0) }, { svg: pixelFace(1) }, { svg: pixelFace(2) }, { svg: pixelFace(3) }, { img: rick }, { img: lara }, { svg: pixelFace(4) }, { svg: pixelFace(5) }];
 const parts = ["Identity", "Records", "Files", "Access"];
 ---
 <div class="scene" aria-hidden="true">
@@ -18,7 +23,7 @@ const parts = ["Identity", "Records", "Files", "Access"];
       <span class="name">Apps</span>
     </div>
     <div class="plate up l2">
-      <span class="agents"><img src={lara} alt="" /><i class="ph"></i></span>
+      <span class="agents">{crowd.map((a) => "img" in a ? <img src={a.img} alt="" /> : <span class="pf" set:html={a.svg} />)}</span>
       <span class="name">Agents</span>
     </div>
     <div class="plate up l3">
@@ -31,8 +36,8 @@ const parts = ["Identity", "Records", "Files", "Access"];
 <style>
   .scene { position: absolute; inset: 0; display: grid; place-items: center; }
   .iso {
-    --size: calc(270px * var(--k, 1));
-    --gap: calc(var(--size) * .32);
+    --size: calc(250px * var(--k, 1));
+    --gap: calc(var(--size) * .42);
     position: relative;
     width: var(--size);
     height: var(--size);
@@ -57,10 +62,11 @@ const parts = ["Identity", "Records", "Files", "Access"];
   .apps { position: absolute; inset: 14% 14% 26%; display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: 8%; }
   .apps i { display: grid; place-items: center; border-radius: 8px; background: color-mix(in srgb, var(--ink) 8%, transparent); font-style: normal; font-size: 1em; color: var(--ink-2); }
   .apps .w { grid-column: 1 / -1; }
-  .agents { position: absolute; inset: 14% 14% 26%; display: flex; align-items: center; justify-content: center; gap: 14%; }
-  .agents img, .agents .ph { width: 26%; aspect-ratio: 1; border-radius: 22%; box-sizing: border-box; }
-  .agents img { image-rendering: pixelated; }
-  .agents .ph { border: 1.5px dashed var(--ink-4); }
+  /* A grid of agents, each its own identity. */
+  .agents { position: absolute; inset: 34% 26% 12% 8%; display: grid; grid-template-columns: repeat(4, 1fr); align-content: end; gap: 7%; }
+  .agents img, .agents .pf { width: 100%; aspect-ratio: 1; border-radius: 22%; overflow: hidden; display: block; }
+  .agents img { image-rendering: pixelated; object-fit: cover; }
+  .agents .pf :global(svg) { width: 100%; height: 100%; display: block; }
   .ws { position: absolute; inset: 14% 14% 26%; display: grid; grid-template-columns: 28% 1fr; gap: 5%; }
   .ws i { border-radius: 8px; background: color-mix(in srgb, var(--ink) 10%, transparent); }
   .ws i + i { background: color-mix(in srgb, var(--ink) 6%, transparent); }
