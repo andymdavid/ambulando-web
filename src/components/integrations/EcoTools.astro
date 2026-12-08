@@ -1,0 +1,48 @@
+---
+// Tools and protocols: Rick reaching three kinds of capability (an API endpoint, an MCP server, a command line),
+// with a skill beside him saying how to use them. Connecting a tool and knowing how to use it are drawn apart:
+// the connections on the right, the instructions on the left. No third-party services named.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const rick = "/people/rick-agent-128.png";
+// Skill: x 40–190, y 70–190. Rick at x 240, y 130. Tools: x 290–440, rows centred at y 76 / 130 / 184.
+const tools = [
+  { k: "API", c: "GET /v1/hours", y: 76 },
+  { k: "MCP", c: "search · fetch", y: 130 },
+  { k: "CLI", c: "$ hours export", y: 184 },
+];
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none">
+    <path class="ins" d="M190 130 H226" />
+    {tools.map((t) => <path class="con" d={`M254 130 C 272 130, 272 ${t.y}, 290 ${t.y}`} />)}
+  </svg>
+  <div class="skill">
+    <span class="hd"><Fragment set:html={icons.skill} />Timesheets<em>Skill</em></span>
+    <span class="sl">Use the API for totals,</span>
+    <span class="sl">the CLI for exports.</span>
+    <span class="sl dim">Round to the hour.</span>
+  </div>
+  <span class="me"><img src={rick} alt="" /><small>Rick</small></span>
+  {tools.map((t, i) => <span class="tool" style={`top:${t.y}px; --i:${i}`}><b>{t.k}</b><code>{t.c}</code></span>)}
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .ins { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .con { stroke: var(--ink-4); stroke-width: 1.5; }
+  .skill { position: absolute; left: 40px; top: 70px; width: 150px; height: 120px; transform: translateZ(14px); box-sizing: border-box; padding: 10px 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); display: grid; align-content: start; gap: 5px; }
+  .hd { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; font-size: 11px; font-weight: 600; color: var(--ink); }
+  .hd :global(svg) { width: 12px; height: 12px; color: var(--accent); }
+  .hd em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 10px; color: var(--ink-3); }
+  .sl { font-size: 10.5px; line-height: 1.35; color: var(--ink-2); }
+  .sl.dim { color: var(--ink-3); }
+  .me { position: absolute; left: 240px; top: 130px; transform: translate(-50%, -50%) translateZ(14px); display: grid; justify-items: center; }
+  .me img { width: 28px; height: 28px; border-radius: 7px; image-rendering: pixelated; }
+  .me small { position: absolute; top: 32px; font-size: 11px; font-weight: 500; color: var(--ink-2); }
+  .tool { position: absolute; left: 290px; width: 150px; height: 36px; transform: translateY(-50%) translateZ(14px); box-sizing: border-box; padding: 0 10px; border-radius: 8px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: flex; align-items: center; gap: 9px; animation: tool 9s infinite; animation-delay: calc(var(--i) * 3s); }
+  .tool b { width: 28px; font: 600 10.5px/1 var(--font-mono); color: var(--accent-soft-ink); }
+  .tool code { font: 400 10.5px/1 var(--font-mono); color: var(--ink-2); white-space: nowrap; }
+  @keyframes tool { 0%, 4%, 26%, 100% { box-shadow: 0 0 0 1px var(--border-strong); } 8%, 22% { box-shadow: 0 0 0 1.5px var(--accent); } }
+  @media (prefers-reduced-motion: reduce) { .tool { animation: none; } }
+</style>

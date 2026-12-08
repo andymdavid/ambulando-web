@@ -2,7 +2,8 @@
 // An optional editorial section for product pages: a numbered header panel, then two or three equally weighted
 // panels, each a larger illustration above a two-tone caption and an optional link. For contrasting two ideas
 // (two ways of working) or setting out a few principles. Illustrations go in the named slots "art-0", "art-1"
-// and "art-2".
+// and "art-2". Four items make a two-by-two grid. An optional "lead" slot puts one wider panel between the header
+// and the grid (Integrations uses it for Models).
 import SectionHead from "./SectionHead.astro";
 interface Item { title: string; text: string; link?: { label: string; href: string } }
 interface Props { n: string; id: string; items: Item[]; }
@@ -13,6 +14,7 @@ const arts = await Promise.all(items.map((_, i) => Astro.slots.render(`art-${i}`
   <div class="head panel inset head-panel">
     <SectionHead n={n} id={id}><slot /></SectionHead>
   </div>
+  {Astro.slots.has("lead") && <slot name="lead" />}
   <div class={`ed n${items.length}`}>
     {items.map((it, i) => (
       <article class="item panel" data-reveal style={`--i:${i}`}>

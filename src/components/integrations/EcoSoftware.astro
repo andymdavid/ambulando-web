@@ -1,0 +1,39 @@
+---
+// Custom software: three of the studio's own apps on NStack, Pete using one, Rick working on the records directly.
+// Extending the environment includes making new software, not only connecting existing software.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+// 40px margins. Apps: 90 wide at x 90 / 195 / 300 (centres 135 / 240 / 345), y 40–90. NStack: x 90–390, y 150–210.
+// Pete at x 54, y 65 (beside the first app); Rick at x 426, y 180 (beside the records).
+const apps = [{ x: 90, t: "Pipeline" }, { x: 195, t: "Cash flow" }, { x: 300, t: "Projects" }];
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none">
+    {apps.map((a) => <path d={`M${a.x + 45} 90 V150`} />)}
+    <path class="pl" d="M68 65 H90" /><path class="rl" d="M390 180 H412" />
+  </svg>
+  {apps.map((a) => <span class="app" style={`left:${a.x}px`}><span class="ic"><Fragment set:html={icons.apps} /></span>{a.t}</span>)}
+  <div class="ns"><b>NStack</b><span class="chips"><i>Records</i><i>Files</i><i>Access</i></span></div>
+  <span class="who w-p"><img class="p" src={pete} alt="" /></span>
+  <span class="who w-r"><img class="a" src={rick} alt="" /></span>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .lines path { stroke: var(--ink-4); stroke-width: 1.5; }
+  .lines .pl, .lines .rl { stroke: var(--accent); }
+  .app { position: absolute; top: 40px; width: 90px; height: 50px; transform: translateZ(14px); box-sizing: border-box; display: grid; justify-items: center; align-content: center; gap: 5px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 11px; font-weight: 600; color: var(--ink); }
+  .ic { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 11px; height: 11px; color: var(--accent-soft-ink); }
+  .ns { position: absolute; left: 90px; top: 150px; width: 300px; height: 60px; transform: translateZ(14px); box-sizing: border-box; padding: 0 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--ink); }
+  .ns b { font-weight: 600; }
+  .chips { display: flex; gap: 5px; }
+  .chips i { padding: 3px 8px; border-radius: 5px; background: var(--muted); font-style: normal; font-size: 10.5px; color: var(--ink-2); }
+  .who { position: absolute; transform: translate(-50%, -50%) translateZ(14px); }
+  .w-p { left: 54px; top: 65px; } .w-r { left: 426px; top: 180px; }
+  .who img { width: 28px; height: 28px; display: block; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 7px; image-rendering: pixelated; }
+</style>

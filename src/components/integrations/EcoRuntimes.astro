@@ -1,0 +1,42 @@
+---
+// Agent runtimes: where agents run is separate from where the work is kept. Three runtimes along the bottom (your
+// machine, your server, hosted), each with an agent in it; Ambulando along the top holds the conversations,
+// knowledge and work. Swap a runtime and the top row stays. Runtimes aren't named (the brief).
+import Plate from "../product/Plate.astro";
+const rick = "/people/rick-agent-128.png";
+// Ambulando: x 40–440, y 40–100. Runtimes: 120 wide at x 40 / 180 / 320, y 150–220; centres 100 / 240 / 380.
+const runtimes = [
+  { x: 40, t: "Your machine", agent: true },
+  { x: 180, t: "Your server" },
+  { x: 320, t: "Hosted" },
+];
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none">{runtimes.map((r) => <path class={r.agent ? "on" : ""} d={`M${r.x + 60} 100 V150`} />)}</svg>
+  <div class="amb">
+    <b>Ambulando</b>
+    <span class="chips"><i>Conversations</i><i>Knowledge</i><i>Work</i></span>
+  </div>
+  {runtimes.map((r) => (
+    <div class={`rt${r.agent ? " on" : ""}`} style={`left:${r.x}px`}>
+      <span class="ag">{r.agent ? <img src={rick} alt="" /> : <i></i>}</span>
+      <span class="t">{r.t}<small>Runtime</small></span>
+    </div>
+  ))}
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .lines path { stroke: var(--ink-4); stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .lines .on { stroke: var(--accent); stroke-dasharray: none; }
+  .amb { position: absolute; left: 40px; top: 40px; width: 400px; height: 60px; transform: translateZ(14px); box-sizing: border-box; padding: 0 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--ink); }
+  .amb b { font-weight: 600; }
+  .chips { display: flex; gap: 5px; }
+  .chips i { padding: 3px 8px; border-radius: 5px; background: var(--muted); font-style: normal; font-size: 10.5px; color: var(--ink-2); }
+  .rt { position: absolute; top: 150px; width: 120px; height: 70px; transform: translateZ(14px); box-sizing: border-box; padding: 10px; border-radius: 10px; border: 1.2px dashed var(--ink-4); background: color-mix(in srgb, var(--raised) 60%, transparent); display: flex; align-items: center; gap: 9px; }
+  .rt.on { border-style: solid; border-color: var(--border-strong); background: var(--raised); }
+  .ag img { width: 28px; height: 28px; border-radius: 7px; image-rendering: pixelated; display: block; }
+  .ag i { display: block; width: 28px; height: 28px; border-radius: 7px; border: 1.2px dashed var(--ink-4); box-sizing: border-box; }
+  .t { display: grid; gap: 2px; font-size: 10.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .t small { font-size: 10px; font-weight: 400; color: var(--ink-3); }
+</style>

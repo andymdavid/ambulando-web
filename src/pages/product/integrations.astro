@@ -1,4 +1,113 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Integrations: an extensible working environment. Departs from the pattern: section 02 is an architectural
+// illustration (integrations/IntArch) instead of the four-step demo, and section 03 is an ecosystem catalogue (the
+// Editorial component with a "lead" Models panel above a two-by-two grid). Pete and Rick throughout. Copy and SEO
+// from the page brief (Dec 2026).
+//
+// What's real (Dec 2026): hosted agents in NStack are metered against an upstream model provider (OpenRouter in
+// its tests) using a "vendor/model" name, so model access isn't tied to one provider; NStack's own tools mention
+// MCP and CLI use (workspace-encryption-e1: "Apps, CLI, and MCP tools"); apps build on NStack's records, files and
+// identity (see Custom apps); skills are SKILL.md guidance the runtime reads (see Skills).
+//
+// Claims review (to confirm before publishing):
+// - Model families (Models panel): Claude, GPT, Gemini, DeepSeek, Llama and Qwen are the brief's candidates, NOT
+//   verified. Wingman's runtimes aren't local, so which families its supported runtimes can use is unconfirmed.
+//   Names are set as plain type; no vendor logos (they need the owners' assets and permission). The list is one
+//   array in integrations/Models.astro.
+// - Runtimes: Claude Code, Codex and Goose are named only in the homepage copy and product notes; this page names
+//   none (as the brief asks) and draws "your machine / your server / hosted" as where they can run.
+// - Tools: agents using APIs, MCP servers and command-line tools depends on the runtime; Ambulando itself has no
+//   integration settings in the lab app. Credentials shown are the agent's own (a token Pete gave Rick); how they're
+//   stored and granted is the runtime's and unverified.
+// - Data and services: no sync is shown; data moves when an agent is asked. "Timesheet service" is a generic
+//   example, not a named product.
+// - "Model: chosen per agent" (hero, architecture) assumes Wingman lets you choose a model per agent.
+// - Choose the tools that suit the work (characteristic 1) describes setups by strength, not vendor.
+// - Related: the cards come from src/data/related.ts, one description per page, shared across the site.
+// - Invented for the scenario: the timesheet service and its endpoints, the hours, the contract, the inbox triage,
+//   the accounting export.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Start from "../../components/Start.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import SectionHead from "../../components/product/SectionHead.astro";
+import Characteristic from "../../components/product/Characteristic.astro";
+import Editorial from "../../components/product/Editorial.astro";
+import Related from "../../components/product/Related.astro";
+import IntHeroArt from "../../components/integrations/IntHeroArt.astro";
+import IntArch from "../../components/integrations/IntArch.astro";
+import Models from "../../components/integrations/Models.astro";
+import EcoRuntimes from "../../components/integrations/EcoRuntimes.astro";
+import EcoTools from "../../components/integrations/EcoTools.astro";
+import EcoData from "../../components/integrations/EcoData.astro";
+import EcoSoftware from "../../components/integrations/EcoSoftware.astro";
+import TraitChoose from "../../components/integrations/TraitChoose.astro";
+import TraitExtend from "../../components/integrations/TraitExtend.astro";
+import TraitConnected from "../../components/integrations/TraitConnected.astro";
+import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
+
+const r = route("/product/integrations");
+const eco = [
+  { title: "Agent runtimes", text: "Work with supported agent execution environments that provide access to models, tools and other capabilities." },
+  { title: "Tools and protocols", text: "Extend your agents through APIs, MCP servers, command-line tools and reusable skills that guide how those capabilities are used." },
+  { title: "Data and services", text: "Work with information from external systems, alongside the structured data, documents and files within your Ambulando working environment." },
+  { title: "Custom software", text: "Build your own applications and interfaces on the same foundation your people and agents work from.", link: { label: "Explore custom apps", href: "/product/custom-apps" } },
+];
+const related = relatedCards(["/product/agents", "/product/skills", "/product/custom-apps", "/infrastructure/independence"]);
 ---
-<Shell path="/product/integrations" />
+<Base
+  title="Integrations — AI Models, Tools and Services | Ambulando"
+  description="Extend your Ambulando workspace with supported AI models, agent runtimes, MCP servers, APIs and custom applications. Work beyond a closed software ecosystem."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Integrations"
+      heading="An extensible working environment."
+      text="Work with different AI models, connect your agents to external tools and services, and build your own applications. Ambulando is designed to extend with your needs rather than confine you to a closed software ecosystem."
+    >
+      <IntHeroArt />
+    </ProductHero>
+
+    <IntArch />
+
+    <Editorial n="03" id="eco-title" items={eco}>
+      <b>An ecosystem you can build on.</b>
+      <Models slot="lead" />
+      <EcoRuntimes slot="art-0" />
+      <EcoTools slot="art-1" />
+      <EcoData slot="art-2" />
+      <EcoSoftware slot="art-3" />
+    </Editorial>
+
+    <section class="traits-wrap panel inset head-panel" aria-labelledby="traits-title">
+      <SectionHead n="04" id="traits-title"><b>Extend your workspace as your needs change.</b></SectionHead>
+    </section>
+    <div class="traits">
+      <Characteristic i={0} title="Choose the tools that suit the work" text="Different models, agents and tools have different strengths. Work with supported technologies that suit what you're trying to achieve.">
+        <TraitChoose />
+      </Characteristic>
+      <Characteristic i={1} title="Go beyond built-in functionality" text="Extend what your agents can do through external tools, reusable skills and custom software, without waiting for every capability to become a native Ambulando feature.">
+        <TraitExtend />
+      </Characteristic>
+      <Characteristic i={2} title="Keep your work connected" text="As you introduce new tools and capabilities, retain the knowledge, decisions and outputs behind your work within your Ambulando environment.">
+        <TraitConnected />
+      </Characteristic>
+    </div>
+
+    <Related n="05" items={related}><b>Related capabilities.</b> More on working with agents, and the work around them, in Ambulando.</Related>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  .traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  @media (max-width: 960px) { .traits { grid-template-columns: 1fr; } }
+</style>

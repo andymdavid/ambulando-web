@@ -1,0 +1,74 @@
+---
+// Integrations hero: Ambulando with what extends it stacked above. The app lies flat on #kestrel; above it three
+// cards step up: NStack with a custom app on it (lowest), Rick with his runtime and model (middle, lit), and the
+// tools and services he reaches with his own credentials (highest). Layers of one working environment rather than
+// a hub of logos. Same camera and simplified window as the other product heroes, with Pete and Rick.
+import MiniWindow from "../twin/MiniWindow.astro";
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <MiniWindow place="Chat" scope="Clients" agent={{ name: "Rick", img: rick }} channels={["kestrel", "fernhill"]} selected="kestrel">
+      <div class="th"><b># kestrel</b></div>
+    </MiniWindow>
+
+    <div class="float card f-base">
+      <span class="col"><Fragment set:html={icons.folder} />NStack<em>Foundation</em></span>
+      <span class="chips"><i>Records</i><i>Files</i><i>Identity</i><i class="app">Projects app</i></span>
+    </div>
+    <div class="float card f-agent">
+      <span class="col"><img class="a" src={rick} alt="" />Rick<em>Pete's agent</em></span>
+      <span class="kv"><i>Runtime</i>Your server</span>
+      <span class="kv"><i>Model</i>Chosen per agent</span>
+    </div>
+    <div class="float card f-tools">
+      <span class="col"><Fragment set:html={icons.code} />Tools and services</span>
+      <span class="chips mono"><i>API</i><i>MCP</i><i>CLI</i><i class="key"><Fragment set:html={icons.key} />Rick's keys</i></span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .iso {
+    position: relative;
+    width: 540px;
+    height: 380px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
+    transform-style: preserve-3d;
+  }
+  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+
+  .th { display: flex; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .th b { font-weight: 600; }
+
+  /* Three cards stepping up: the foundation, the agent, what the agent reaches. */
+  .float { position: absolute; left: 226px; transform: translateZ(var(--z)); }
+  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
+  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .col img { width: 18px; height: 18px; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chips i { display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; border-radius: 5px; background: var(--muted); font-style: normal; font-size: 10.5px; color: var(--ink-2); }
+  .chips .app { background: var(--accent-soft); color: var(--accent-soft-ink); }
+  .mono i:not(.key) { font-family: var(--font-mono); font-weight: 600; color: var(--accent-soft-ink); background: transparent; box-shadow: 0 0 0 1px var(--border-strong); }
+  .chips .key :global(svg) { width: 10px; height: 10px; }
+  .kv { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-2); }
+  .kv i { font-style: normal; color: var(--ink-3); }
+  .f-base { top: 248px; --z: 18px; }
+  .f-agent { top: 130px; --z: 38px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .f-tools { top: 33px; --z: 58px; animation: bob 6s ease-in-out infinite; }
+
+  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+
+  @media (max-width: 1280px) { .iso { --k: .86; } }
+  @media (max-width: 960px) { .iso { --k: .8; } }
+  @media (max-width: 560px) { .iso { --k: .56; } }
+  @media (prefers-reduced-motion: reduce) { .f-tools { animation: none; } }
+</style>

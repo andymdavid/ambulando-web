@@ -1,0 +1,27 @@
+---
+// Choose the tools that suit the work: three pieces of Pete's work, each done with a different setup. Described by
+// what they're good at, not by vendor, so nothing here claims a specific model is supported.
+const rows = [
+  { w: "Review a 90-page contract", t: "Long-context model" },
+  { w: "Triage this week's inbox", t: "Fast, low-cost model" },
+  { w: "Fix the Projects app", t: "Coding runtime" },
+];
+---
+<div class="wrap">
+  <div class="card">
+    <div class="hd"><b>This week's work</b><span>Set up for it</span></div>
+    {rows.map((r, i) => <div class="r" style={`--i:${i}`}><span class="w">{r.w}</span><span class="t">{r.t}</span></div>)}
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(300px, calc(100% - 32px)); font-size: 12px; }
+  .card { border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); padding: 12px 14px 4px; }
+  .hd { display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .hd b { font-weight: 600; color: var(--ink); }
+  .hd span { font-size: 11.5px; color: var(--ink-3); }
+  .r { display: grid; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .r:last-child { border-bottom: 0; }
+  .w { font-weight: 500; color: var(--ink); }
+  .t { justify-self: start; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-soft-ink); font-size: 11.5px; }
+</style>
