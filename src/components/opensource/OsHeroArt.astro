@@ -1,30 +1,63 @@
 ---
-// Open source hero: what you use, what runs it, and the source underneath, in three aligned layers. On the ground,
-// the repository (humansinstitute/nostr-stack, MIT) with its real source folders; directly above each folder, the
-// part of NStack it holds (Records, Files, Graph, Console), joined to it by a post; above those, Ambulando and your
-// own app. Each part lights with its folder in turn: you can trace what you use down to its code.
+// Open source hero: the source itself, and what it lets you do. Lying flat, the NStack repository open on a real file
+// (humansinstitute/nostr-stack, MIT; the tree and the first lines of src/auth.ts are as published, Dec 2026). Above
+// it, three cards step up, one for each thing the hero copy says you can do with it: inspect it (the licence that
+// lets you), run it (your own copy, on your server) and build on it (your app, lit). Same camera as the other heroes.
 import { icons } from "../twin/icons";
-// Real folders in the repository's src/ (Dec 2026), each with the part it holds.
-const parts = [
-  { t: "Records", f: "app-data" },
-  { t: "Files", f: "managed-storage" },
-  { t: "Graph", f: "graph" },
-  { t: "Console", f: "console" },
+const andy = "/people/andy-profile-128.webp";
+// Repository tree: folders end in "/", `in` indents a row under src/.
+const tree = [
+  { n: "src/" }, { n: "app-data/", in: true }, { n: "console/", in: true }, { n: "graph/", in: true },
+  { n: "auth.ts", in: true, sel: true }, { n: "config.ts", in: true }, { n: "tests/" }, { n: "LICENSE" }, { n: "README.md" },
 ];
-// Columns 116 wide, 12 apart, from x 22 (centres 80 / 208 / 336 / 464).
+// src/auth.ts, lines 1–12 as published.
+const code: [number, string][] = [
+  [1, "import { createHash } from 'crypto';"],
+  [2, "import { nip19, verifyEvent } from 'nostr-tools';"],
+  [3, "import type { Context } from 'hono';"],
+  [4, "import { resolveWsKeyNpub } from './services/user-workspace-keys';"],
+  [5, ""],
+  [6, "const NIP98_KIND = 27235;"],
+  [7, "const MAX_EVENT_AGE_SECONDS = 300;"],
+  [8, "const STRICT_MUTATION_MAX_EVENT_AGE_SECONDS = 60;"],
+  [9, ""],
+  [10, "function firstHeaderValue(value: string | null): string | null {"],
+  [11, "  if (!value) return null;"],
+  [12, "  return value.split(',')[0]?.trim() || null;"],
+];
+const kw = /\b(import|from|type|const|function|if|return)\b/g;
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const paint = (s: string) => esc(s).split(/('[^']*')/).map((p, i) => i % 2 ? `<s>${p}</s>` : p.replace(kw, "<b>$1</b>")).join("");
 ---
 <div class="scene" aria-hidden="true">
   <div class="iso">
     <div class="repo">
-      <span class="rh"><Fragment set:html={icons.code} />humansinstitute/nostr-stack<em>MIT</em></span>
-      <span class="files"><i>docs/</i><i>deploy/</i><i>tests/</i><i>LICENSE</i></span>
+      <div class="bar">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span class="name"><Fragment set:html={icons.code} />humansinstitute / <b>nostr-stack</b></span>
+        <em>MIT</em>
+      </div>
+      <nav class="tree">
+        {tree.map((t) => <span class:list={["row", { in: t.in, sel: t.sel, dir: t.n.endsWith("/") }]}>{t.n.endsWith("/") && <Fragment set:html={icons.folder} />}{t.n}</span>)}
+      </nav>
+      <div class="file">
+        <span class="path">src/<b>auth.ts</b></span>
+        <pre>{code.map(([n, s]) => <span class="cl"><i>{n}</i><Fragment set:html={paint(s)} /></span>)}</pre>
+      </div>
     </div>
-    {parts.map((p, i) => <span class={`fold c${i}`} style={`left:${22 + i * 128}px`}>src/{p.f}/</span>)}
-    {parts.map((_, i) => <span class="post" style={`left:${79 + i * 128}px`}></span>)}
-    <span class="nsl"><Fragment set:html={icons.folder} />NStack</span>
-    {parts.map((p, i) => <span class={`part c${i}`} style={`left:${22 + i * 128}px`}>{p.t}</span>)}
-    <span class="app a1"><Fragment set:html={icons.chat} />Ambulando</span>
-    <span class="app a2"><span class="ic"><Fragment set:html={icons.apps} /></span>Your app</span>
+
+    <div class="float card f-lic">
+      <span class="col mono">LICENSE<em>MIT</em></span>
+      <span class="chips"><i>Use</i><i>Change</i><i>Share</i></span>
+    </div>
+    <div class="float card f-run">
+      <span class="col"><Fragment set:html={icons.folder} />NStack<span class="dot"></span></span>
+      <span class="data"><img src={andy} alt="" />On Andy's server</span>
+    </div>
+    <div class="float card f-app">
+      <span class="col"><span class="ic"><Fragment set:html={icons.apps} /></span>Your app</span>
+      <span class="data">Built on NStack</span>
+    </div>
   </div>
 </div>
 
@@ -38,38 +71,56 @@ const parts = [
     transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
     transform-style: preserve-3d;
   }
+  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
 
-  /* Ground: the repository; its name and files along the front, its source folders under the parts. */
-  .repo { position: absolute; left: 0; top: 140px; width: 540px; height: 240px; box-sizing: border-box; padding: 18px 22px; border-radius: 14px; border: 1.3px dashed var(--ink-4); background: color-mix(in srgb, var(--chrome) 85%, transparent); display: grid; align-content: end; gap: 12px; font-family: var(--font-mono); }
-  .rh { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink); }
-  .rh :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .rh em { margin-left: auto; padding: 2px 9px; border-radius: 999px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); font-style: normal; font-size: 11.5px; color: var(--accent-soft-ink); }
-  .files { display: flex; gap: 8px; }
-  .files i { padding: 5px 10px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--border); font-style: normal; font-size: 11px; color: var(--ink-3); }
-  .fold { position: absolute; top: 190px; width: 116px; height: 46px; box-sizing: border-box; display: grid; place-items: center; border-radius: 9px; background: var(--muted); font: 500 10.5px/1 var(--font-mono); color: var(--ink-2); white-space: nowrap; }
+  /* The repository, open on src/auth.ts. */
+  .repo { position: absolute; inset: 0; display: grid; grid-template-columns: 150px 1fr; grid-template-rows: 34px 1fr; background: var(--chrome); border-radius: 12px; box-shadow: 0 0 0 1px var(--border-strong); overflow: hidden; font-size: 11.5px; color: var(--ink); }
+  .bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 0 12px; border-bottom: 1px solid var(--border); }
+  .lights { display: flex; gap: 5px; }
+  .lights i { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); }
+  .name { display: flex; align-items: center; gap: 7px; font: 500 11.5px/1 var(--font-mono); color: var(--ink-3); }
+  .name b { font-weight: 600; color: var(--ink); }
+  .name :global(svg) { color: var(--accent); }
+  .bar em { margin-left: auto; padding: 2px 8px; border-radius: 999px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); font: 500 10.5px/1.4 var(--font-mono); font-style: normal; color: var(--accent-soft-ink); }
+  .tree { display: grid; align-content: start; gap: 2px; padding: 10px 8px; border-right: 1px solid var(--border); font: 400 10.5px/1 var(--font-mono); }
+  .row { display: flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 6px; color: var(--ink-2); }
+  .row :global(svg) { width: 11px; height: 11px; color: var(--ink-3); }
+  .row.in { padding-left: 22px; }
+  .row:not(.dir) { padding-left: 25px; }
+  .row.in:not(.dir) { padding-left: 39px; }
+  .row.sel { background: var(--accent-soft); color: var(--accent-soft-ink); font-weight: 600; }
+  .file { display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+  .path { padding: 10px 16px; border-bottom: 1px solid var(--border); font: 400 10.5px/1 var(--font-mono); color: var(--ink-3); }
+  .path b { font-weight: 600; color: var(--ink); }
+  pre { margin: 0; padding: 8px 0; font: 400 10.5px/19px var(--font-mono); color: var(--ink-2); white-space: pre; overflow: hidden; }
+  .cl { display: block; }
+  .cl i { display: inline-block; width: 26px; margin-right: 12px; text-align: right; font-style: normal; color: var(--ink-4); }
+  pre :global(b) { font-weight: 500; color: var(--accent); }
+  pre :global(s) { text-decoration: none; color: var(--ink-3); }
 
-  /* Posts: each part stands directly over its folder. */
-  .post { position: absolute; top: 213px; width: 2px; height: 70px; background: color-mix(in srgb, var(--accent) 45%, transparent); transform-origin: top; transform: translateZ(70px) rotateX(-90deg); }
-
-  /* Middle: NStack's parts. */
-  .nsl { position: absolute; left: 22px; top: 158px; transform: translateZ(70px); display: flex; align-items: center; gap: 7px; font: 600 14px/1 var(--font-mono); color: var(--ink); }
-  .nsl :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .part { position: absolute; top: 190px; width: 116px; height: 46px; box-sizing: border-box; display: grid; place-items: center; border-radius: 9px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 20px 26px -22px rgba(0, 0, 0, .5); font-size: 12.5px; font-weight: 600; color: var(--ink); transform: translateZ(70px); }
-
-  /* Part and folder light together, in turn. */
-  .c0, .c1, .c2, .c3 { animation: on 8s infinite; }
-  .c1 { animation-delay: 2s; } .c2 { animation-delay: 4s; } .c3 { animation-delay: 6s; }
-  @keyframes on { 0%, 2%, 24%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); } 5%, 21% { box-shadow: 0 0 0 1.5px var(--accent), 0 0 20px -6px var(--accent); color: var(--accent-soft-ink); } }
-
-  /* Top: what's built on it. */
-  .app { position: absolute; top: 120px; width: 244px; height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 11px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 26px 30px -24px rgba(0, 0, 0, .5); display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 600; color: var(--ink); transform: translateZ(140px); }
-  .app :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .a1 { left: 22px; } .a2 { left: 278px; }
-  .ic { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--accent-soft); }
+  /* Three cards stepping up: what the licence lets you do, your own copy running, your app on it. */
+  .float { position: absolute; transform: translateZ(var(--z)); }
+  .card { width: 160px; height: 74px; align-content: center; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 26px 30px -24px rgba(0, 0, 0, .5); font-size: 13px; display: grid; gap: 9px; }
+  .col { display: flex; align-items: center; gap: 7px; font-weight: 600; color: var(--ink); }
+  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
+  .col.mono { font-family: var(--font-mono); font-size: 12px; }
+  .chips { display: flex; gap: 5px; }
+  .chips i { padding: 4px 8px; border-radius: 6px; background: var(--muted); font-style: normal; font-size: 11px; color: var(--ink-2); }
+  .data { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink-2); }
+  .data img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+  .col .dot { margin-left: auto; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #34D399; box-shadow: 0 0 0 3px color-mix(in srgb, #34D399 22%, transparent); }
+  .ic { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--accent-soft); }
   .ic :global(svg) { width: 12px; height: 12px; color: var(--accent-soft-ink); }
+  .f-lic { left: 16px; top: 292px; --z: 20px; }
+  .f-run { left: 190px; top: 292px; --z: 44px; }
+  .f-app { left: 364px; top: 292px; --z: 68px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
+
+  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
 
   @media (max-width: 1280px) { .iso { --k: .86; } }
   @media (max-width: 960px) { .iso { --k: .8; } }
   @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .c0, .c1, .c2, .c3 { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .f-app { animation: none; } }
 </style>
