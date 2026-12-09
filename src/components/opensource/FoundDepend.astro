@@ -1,0 +1,30 @@
+---
+// Reduce dependence on us: one piece of open-source software (the repository, top) and three independently run
+// instances of it below: our hosted service, Andy's own server, and another provider. The software is separate from
+// any one service that runs it.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const andy = "/people/andy-profile-128.webp";
+// Source x 150–330, y 36–84. Instances 120 wide, 20 apart, from x 40, y 150–214 (centres 100 / 240 / 380).
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none"><path d="M240 84 V118 M100 118 H380 M100 118 V150 M240 118 V150 M380 118 V150" /></svg>
+  <span class="src"><Fragment set:html={icons.code} /><b>nostr-stack</b><em>MIT</em></span>
+  <span class="inst" style="left:40px"><b>NStack</b><small>Our hosted service</small></span>
+  <span class="inst on" style="left:180px"><b>NStack</b><small><img src={andy} alt="" />Andy's server</small></span>
+  <span class="inst" style="left:320px"><b>NStack</b><small>Another provider</small></span>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(12px); }
+  .lines path { stroke: var(--ink-4); stroke-width: 1.5; fill: none; }
+  .src { position: absolute; left: 150px; top: 36px; width: 180px; height: 48px; transform: translateZ(14px); box-sizing: border-box; padding: 0 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); display: flex; align-items: center; gap: 7px; font: 600 12px/1 var(--font-mono); color: var(--ink); }
+  .src :global(svg) { width: 13px; height: 13px; color: var(--accent); }
+  .src em { margin-left: auto; font-style: normal; font-weight: 500; font-size: 10.5px; color: var(--accent-soft-ink); }
+  .inst { position: absolute; top: 150px; width: 120px; height: 64px; transform: translateZ(14px); box-sizing: border-box; padding: 0 12px; border-radius: 10px; border: 1.3px dashed var(--ink-4); background: color-mix(in srgb, var(--raised) 60%, transparent); display: grid; align-content: center; gap: 5px; color: var(--ink); }
+  .inst b { font: 600 11.5px/1 var(--font-mono); }
+  .inst small { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--ink-3); }
+  .inst img { width: 14px; height: 14px; border-radius: 50%; object-fit: cover; }
+  .inst.on { border-style: solid; border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: var(--raised); }
+  .inst.on small { color: var(--accent-soft-ink); }
+</style>

@@ -1,0 +1,43 @@
+---
+// Build on what we've built: the original project's history as a line of commits along the top; a branch leaves it
+// for Andy's change and is proposed back (open, under review, not merged); below, a separate app Andy built on
+// NStack. Extending the project and building on it, both drawn as distinct from the original.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const andy = "/people/andy-profile-128.webp";
+// Main line y 70 from x 40 to 440, commits at x 70 / 160 / 250 / 340 / 420. Branch from 160 down to y 120, commits
+// at 220 / 290, proposed back to 340 (dashed). App x 40–220, y 160–216; label "Proposed" at x 300, y 150.
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none">
+    <path class="main" d="M40 70 H440" />
+    <path class="br" d="M160 70 Q160 110 190 110 H290" />
+    <path class="pr" d="M290 110 Q340 110 340 76" />
+    {[70, 160, 250, 340, 420].map((x) => <circle class="c" cx={x} cy="70" r="5" />)}
+    {[220, 290].map((x) => <circle class="c b" cx={x} cy="110" r="5" />)}
+  </svg>
+  <span class="lbl l-main">humansinstitute/nostr-stack</span>
+  <span class="lbl l-br"><img src={andy} alt="" />Andy's improvement</span>
+  <span class="tag">In review</span>
+  <div class="app"><span class="ic"><Fragment set:html={icons.apps} /></span><span><b>Andy's own app</b><small>Built on NStack</small></span></div>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .main { stroke: var(--ink-3); stroke-width: 2; }
+  .br { stroke: var(--accent); stroke-width: 2; }
+  .pr { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 4; animation: flow 1.2s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -8; } }
+  .c { fill: var(--raised); stroke: var(--ink-3); stroke-width: 2; }
+  .c.b { stroke: var(--accent); }
+  .lbl { position: absolute; transform: translateZ(14px); display: flex; align-items: center; gap: 6px; font: 500 10.5px/1 var(--font-mono); color: var(--ink-3); white-space: nowrap; }
+  .l-main { left: 40px; top: 42px; }
+  .l-br { left: 190px; top: 126px; color: var(--accent-soft-ink); }
+  .l-br img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
+  .tag { position: absolute; left: 350px; top: 90px; transform: translateZ(14px); padding: 3px 8px; border-radius: 999px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); font-size: 10px; font-weight: 600; color: var(--accent-soft-ink); background: var(--raised); }
+  .app { position: absolute; left: 40px; top: 166px; width: 200px; height: 54px; transform: translateZ(14px); box-sizing: border-box; padding: 0 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: flex; align-items: center; gap: 9px; color: var(--ink); }
+  .app span:last-child { display: grid; gap: 2px; } .app b { font-size: 12px; font-weight: 600; } .app small { font-size: 10.5px; color: var(--ink-3); }
+  .ic { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 13px; height: 13px; color: var(--accent-soft-ink); }
+  @media (prefers-reduced-motion: reduce) { .pr { animation: none; } }
+</style>

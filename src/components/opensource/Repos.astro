@@ -1,0 +1,57 @@
+---
+// Open source, 03: repository cards. Only repositories verified as open source (an OSI licence in the repository,
+// Dec 2026) and relevant to the current architecture. No star or contributor counts.
+import SectionHead from "../product/SectionHead.astro";
+import { icons } from "../twin/icons";
+const gh = "https://github.com/humansinstitute";
+const repos = [
+  {
+    name: "NStack", path: "humansinstitute/nostr-stack", licence: "MIT",
+    text: "The infrastructure behind Ambulando: identities and access, structured records, files and sync for people, agents and apps.",
+    links: [
+      { label: "Repository", href: `${gh}/nostr-stack` },
+      { label: "Documentation", href: `${gh}/nostr-stack/blob/main/docs/README.md` },
+      { label: "Contributing", href: `${gh}/nostr-stack/blob/main/CONTRIBUTING.md` },
+    ],
+  },
+  {
+    name: "Ambulando for Android", path: "humansinstitute/ambulando-android", licence: "MIT",
+    text: "The native Android app for Ambulando, working with your own NStack.",
+    links: [
+      { label: "Repository", href: `${gh}/ambulando-android` },
+      { label: "README", href: `${gh}/ambulando-android/blob/main/README.md` },
+    ],
+  },
+];
+---
+<section class="repos-wrap" id="repos" aria-labelledby="repos-title">
+  <div class="head panel inset head-panel">
+    <SectionHead n="03" id="repos-title"><b>Explore the source code.</b> Explore the projects behind Ambulando, from the working environment to the infrastructure that supports it.</SectionHead>
+  </div>
+  <div class="repos">
+    {repos.map((r) => (
+      <article class="repo panel">
+        <span class="top"><span class="ic"><Fragment set:html={icons.code} /></span><span class="nm"><b>{r.name}</b><small>{r.path}</small></span><span class="lic">{r.licence}</span></span>
+        <p>{r.text}</p>
+        <span class="links">{r.links.map((l, i) => <a class={i === 0 ? "primary" : ""} href={l.href}>{l.label}<span aria-hidden="true">→</span></a>)}</span>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .repos-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+  .repos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  .repo { display: grid; align-content: start; gap: 18px; padding: clamp(24px, 3vw, 36px); }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--accent-soft); flex: none; }
+  .ic :global(svg) { width: 17px; height: 17px; color: var(--accent-soft-ink); }
+  .nm { display: grid; gap: 3px; } .nm b { font-size: 18px; font-weight: 600; color: var(--ink); } .nm small { font: 400 12.5px/1.2 var(--font-mono); color: var(--ink-3); }
+  .lic { margin-left: auto; padding: 3px 10px; border-radius: 999px; box-shadow: 0 0 0 1px var(--border-strong); font: 500 12px/1.4 var(--font-mono); color: var(--ink-2); }
+  .repo p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-3); max-width: 52ch; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .links a { display: inline-flex; gap: 7px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; }
+  .links a.primary { color: var(--ink); }
+  .links a:hover { color: var(--ink); }
+  @media (max-width: 960px) { .repos { grid-template-columns: 1fr; } }
+</style>
