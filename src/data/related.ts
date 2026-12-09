@@ -22,7 +22,7 @@ const cards: Record<string, { title: string; text: string }> = {
   "/infrastructure/independence": { title: "Independence", text: "Keep the freedom to change your agents, models and infrastructure." },
   "/infrastructure/self-hosting": { title: "Self-hosting", text: "Run NStack on infrastructure you control, wherever you choose." },
   "/infrastructure/open-source": { title: "Open source", text: "Explore the open-source infrastructure and apps behind Ambulando." },
-  "/solutions/small-teams": { title: "Small teams", text: "Explore how small teams can work effectively with their agents." },
+  "/solutions/teams": { title: "Teams", text: "See how teams work together in Ambulando, each person with their own agents." },
   "/learn/ways-of-working": { title: "Ways of working", text: "Explore different approaches to working effectively with agents." },
 };
 

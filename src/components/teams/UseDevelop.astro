@@ -1,0 +1,57 @@
+---
+// Develop new products and services: a new service tested before anyone commits to it. Market research and the
+// concept on the left, an interactive prototype (a booking screen) and the commercial assessment on the right.
+import { icons } from "../twin/icons";
+const rick = "/people/rick-agent-128.png";
+const lara = "/people/lara-agent-128.png";
+---
+<div class="wrap">
+  <div class="col">
+    <div class="card">
+      <span class="hd"><img class="a" src={rick} alt="" /><b>Market research</b><em>Rick</em></span>
+      <span class="stat"><b>62%</b>of clients asked for a yearly plan</span>
+    </div>
+    <div class="card">
+      <span class="hd"><Fragment set:html={icons.doc} /><b>Concept</b><em>v2</em></span>
+      <p>Annual care plan: two visits a year, priority bookings.</p>
+    </div>
+    <div class="card assess">
+      <span class="hd"><Fragment set:html={icons.task} /><b>Assessment</b><em class="go">Pilot it</em></span>
+      <p>$480 a year covers costs at 40 sign-ups.</p>
+    </div>
+  </div>
+  <div class="card proto">
+    <span class="hd"><img class="a" src={lara} alt="" /><b>Prototype</b><em>Lara</em></span>
+    <div class="screen">
+      <b>Choose your plan</b>
+      <span class="opt"><i></i>Pay per visit</span>
+      <span class="opt on"><i></i>Care plan · $40/mo</span>
+      <span class="btn">Book first visit</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(440px, calc(100% - 32px)); display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 12px; align-items: center; font-size: 12px; }
+  .col { display: grid; gap: 10px; min-width: 0; }
+  .card { box-sizing: border-box; padding: 10px 12px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; gap: 6px; min-width: 0; }
+  .hd { display: flex; align-items: center; gap: 7px; }
+  .hd :global(svg) { width: 14px; height: 14px; color: var(--accent); flex: none; }
+  .hd b { font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .hd em { margin-left: auto; font-style: normal; font-size: 11px; color: var(--ink-3); }
+  .hd em.go { color: #2FB585; font-weight: 600; }
+  img.a { width: 16px; height: 16px; border-radius: 4px; image-rendering: pixelated; }
+  .stat { display: flex; align-items: baseline; gap: 7px; color: var(--ink-2); }
+  .stat b { font-size: 18px; font-weight: 600; color: var(--ink); }
+  .card p { margin: 0; line-height: 1.4; color: var(--ink-2); }
+  .assess { box-shadow: 0 0 0 1px color-mix(in srgb, #2FB585 45%, transparent), 0 16px 40px -24px rgba(0, 0, 0, .35); }
+  .proto { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 24px -8px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .screen { display: grid; gap: 7px; padding: 12px 10px; border-radius: 10px; background: var(--muted); }
+  .screen b { font-size: 12.5px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+  .opt { display: flex; align-items: center; gap: 7px; padding: 7px 8px; border-radius: 7px; background: var(--card); box-shadow: 0 0 0 1px var(--border); color: var(--ink-2); font-size: 11.5px; white-space: nowrap; }
+  .opt i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink-4); flex: none; }
+  .opt.on { box-shadow: 0 0 0 1.5px var(--accent); color: var(--ink); }
+  .opt.on i { box-shadow: inset 0 0 0 3px var(--accent); }
+  @media (max-width: 560px) { .wrap { grid-template-columns: 1fr; } }
+  .btn { margin-top: 3px; padding: 7px; border-radius: 7px; background: var(--accent); color: #fff; text-align: center; font-size: 11.5px; font-weight: 600; }
+</style>

@@ -1,0 +1,125 @@
+---
+// Teams: the second Solutions page, on the template Individuals set. Both pairs plus a third (agreed with Andy,
+// Dec 2026): Pete with Rick, Andy with Lara, and Sam with Ivy, Sam's own agent. Sam and Ivy are shown with initials, not
+// portraits. Each person directs only their own agent. The scenario: the three of them launching Ledger, an
+// invoicing app for freelancers, in a Ledger scope with #research, #product and #launch. Copy and SEO from the
+// page brief (Dec 2026); the How it works step texts are ours.
+//
+// Claims review (to confirm before publishing):
+// - Each person asks only their own agent (@Ivy by Sam). NStack: a mention reaches an agent, but it acts only on an
+//   instructor's request (instructor grants live in Wingman, unverified here).
+// - Ivy reading Pete's proposition and Lara's prototype notes: assumes Ivy has access to #research and #product as
+//   well as #launch. Agents have their own channel grants in NStack; in Why Ambulando, #launch is shown without
+//   Rick or Lara, which is the same model seen from the other side.
+// - Tasks and Docs for a whole scope: the app's context reads cover "a scope's own or its channels' records" (lab
+//   parity matrix). Tasks use the app's columns (Task, Status, Assignee, Size, Updated; lab capture) and Docs the
+//   app's list row (title, then #channel and time; lab DocsViews). Neither shows an author or who it's for.
+// - Loops: unverified, as on /product/loops. The Partner leads Loop, the onboarding Loop's stages and counts, code
+//   steps, and a Loop writing to an app are all unverified.
+// - Apps: workspace apps with records and permissions are real (lab installed-napplets). Opportunities, Clients and
+//   Beta sign-ups are drawn as apps the team built; Rick updating Clients records is unverified.
+// - Channel access: View / Contribute / Manage per person or agent is the app's (channel access docs); the
+//   "#finance · separate" line is ours.
+// - Models: agents switching from Claude to Gemini assumes their runtimes allow it, as on /product/integrations.
+// - Start: the brief asks for its own heading, more weight on workshops and a pricing link; Start stays as on the
+//   homepage, per Andy (identical on every page).
+// - Related: the brief's four descriptions all fall outside the 75–86 character rule in src/data/related.ts, so
+//   the cards keep their current descriptions.
+// - Invented for the scenario: Ledger and its research, decisions and figures, the beta sign-ups, Sam and Ivy, the
+//   Fernhill website project's tasks, the care-plan service and its numbers, the Partner leads firms, the
+//   onboarding clients and exceptions, and the Clients rows.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Start from "../../components/Start.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import SectionHead from "../../components/product/SectionHead.astro";
+import Characteristic from "../../components/product/Characteristic.astro";
+import Editorial from "../../components/product/Editorial.astro";
+import Related from "../../components/product/Related.astro";
+import TeamHeroArt from "../../components/teams/TeamHeroArt.astro";
+import TeamWork from "../../components/teams/TeamWork.astro";
+import TeamExplore from "../../components/teams/TeamExplore.astro";
+import TeamOperate from "../../components/teams/TeamOperate.astro";
+import UseDeliver from "../../components/teams/UseDeliver.astro";
+import UseDevelop from "../../components/teams/UseDevelop.astro";
+import UseAutomate from "../../components/teams/UseAutomate.astro";
+import UseSoftware from "../../components/teams/UseSoftware.astro";
+import WhyShared from "../../components/teams/WhyShared.astro";
+import WhyAccess from "../../components/teams/WhyAccess.astro";
+import WhyTeamData from "../../components/teams/WhyTeamData.astro";
+import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
+
+const r = route("/solutions/teams");
+const types = [
+  { title: "Exploratory work", text: "Work through unfamiliar problems together. Use your agents to investigate possibilities, develop prototypes, test assumptions and build a plan as your understanding develops.", link: { label: "Explore work management", href: "/product/work-management" } },
+  { title: "Operational work", text: "Turn recurring work into Loops. Combine software, agent judgement and human decisions to automate established processes across your team.", link: { label: "Explore Loops", href: "/product/loops" } },
+];
+const uses = [
+  { title: "Deliver projects together", text: "Divide substantial pieces of work between people and their agents. Bring research, analysis, decisions and deliverables together within a shared project." },
+  { title: "Develop new products and services", text: "Explore opportunities, develop prototypes and test ideas with your agents before committing significant time and resources to an initiative." },
+  { title: "Automate recurring business processes", text: "Build Loops for activities such as business development, reporting, client onboarding and information monitoring." },
+  { title: "Build your own internal software", text: "Create applications that reflect how your team actually works, using the data and permissions already established in Ambulando." },
+];
+const related = relatedCards(["/product/agent-management", "/product/multiplayer", "/product/skills", "/product/custom-apps"]);
+---
+<Base
+  title="Ambulando for Teams — Work Together with AI Agents"
+  description="Work with people and AI agents in a shared environment. Deliver projects, automate recurring processes and build custom applications for your team."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Teams"
+      heading="Take on more work with the team you have."
+      text="Work together with your own AI agents, share knowledge and coordinate the work you're doing. Automate recurring processes and build the software your team needs."
+    >
+      <TeamHeroArt />
+    </ProductHero>
+
+    <TeamWork />
+
+    <Editorial n="03" id="types-title" items={types}>
+      <b>Develop new ideas and automate established processes.</b>
+      <TeamExplore slot="art-0" />
+      <TeamOperate slot="art-1" />
+    </Editorial>
+
+    <Editorial n="04" id="uses-title" items={uses} flat>
+      <b>Put AI agents to work across your team.</b>
+      <UseDeliver slot="art-0" />
+      <UseDevelop slot="art-1" />
+      <UseAutomate slot="art-2" />
+      <UseSoftware slot="art-3" />
+    </Editorial>
+
+    <section class="traits-wrap panel inset head-panel" aria-labelledby="why-title">
+      <SectionHead n="05" id="why-title"><b>Make the knowledge your team builds available to everyone who needs it.</b></SectionHead>
+    </section>
+    <div class="traits">
+      <Characteristic i={0} title="Shared knowledge" text="Keep research, decisions and project information accessible to the people and agents working on them." link={{ label: "Explore shared context", href: "/product/shared-context" }}>
+        <WhyShared />
+      </Characteristic>
+      <Characteristic i={1} title="Clear access boundaries" text="Give people and agents access to the areas they need to work in. Keep unrelated projects, internal discussions and sensitive information separate." link={{ label: "Explore identity and permissions", href: "/product/identity-and-permissions" }}>
+        <WhyAccess />
+      </Characteristic>
+      <Characteristic i={2} title="Keep control of your data" text="Retain control over the knowledge and data your team accumulates, independently of the AI models you use." link={{ label: "Explore data ownership", href: "/infrastructure/data-ownership" }}>
+        <WhyTeamData />
+      </Characteristic>
+    </div>
+
+    <Related n="06" items={related}><b>Related capabilities.</b> More on working together with people and agents in Ambulando.</Related>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  .traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  @media (max-width: 960px) { .traits { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,35 @@
+---
+// Shared knowledge: what the Ledger team has built up (research, decisions, the proposition, beta sign-ups), and
+// who works from it: the three people and their own agents, all with access to the Ledger scope.
+import { icons } from "../twin/icons";
+const people = ["/people/pete-profile-128.webp", "/people/andy-profile-128.webp", "/people/sam-initials.svg"];
+const agents = ["/people/rick-agent-128.png", "/people/lara-agent-128.png", "/people/ivy-agent.svg"];
+const items = [
+  { t: "Freelancer research", i: "doc", m: "#research" },
+  { t: "Pricing decisions", i: "doc", m: "3 decided" },
+  { t: "Ledger proposition", i: "doc", m: "#research" },
+  { t: "Beta sign-ups", i: "apps", m: "214 records" },
+] as const;
+---
+<div class="card">
+  <span class="hd"><Fragment set:html={icons.scope} /><b>Ledger</b><em>Scope</em></span>
+  {items.map((it) => <span class="r"><Fragment set:html={icons[it.i]} />{it.t}<em>{it.m}</em></span>)}
+  <span class="who">Working from it<span class="faces">{people.map((p) => <img class="p" src={p} alt="" />)}{agents.map((a) => <img class="a" src={a} alt="" />)}</span></span>
+</div>
+
+<style>
+  .card { width: min(300px, calc(100% - 32px)); box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; gap: 6px; font-size: 12px; }
+  .hd { display: flex; align-items: center; gap: 7px; padding-bottom: 8px; margin-bottom: 2px; border-bottom: 1px solid var(--border); }
+  .hd :global(svg) { width: 14px; height: 14px; color: var(--accent); flex: none; }
+  .hd b { font-weight: 600; color: var(--ink); }
+  .hd em { margin-left: auto; font-style: normal; font-size: 11.5px; color: var(--ink-3); }
+  .r { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; background: var(--muted); color: var(--ink); }
+  .r :global(svg) { width: 13px; height: 13px; color: var(--ink-3); flex: none; }
+  .r em { margin-left: auto; font-style: normal; font-size: 11px; color: var(--ink-3); }
+  .who { display: flex; align-items: center; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--ink-3); }
+  .faces { margin-left: auto; display: flex; }
+  .faces img { width: 20px; height: 20px; box-shadow: 0 0 0 2px var(--card); }
+  .faces img + img { margin-left: -5px; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+</style>

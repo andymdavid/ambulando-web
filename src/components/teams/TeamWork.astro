@@ -1,0 +1,205 @@
+---
+// Teams, 02 How it works: Pete, Andy and Sam launch Ledger, each with their own agent, seen from Sam's app. Six
+// beats over four steps: Research shapes the product (#research: Pete shares Rick's research and the decision it
+// led to; Andy picks it up for the build), Progress is visible (Tasks across the Ledger scope, each person's and
+// agent's own), The launch builds on both (#launch: Sam asks Ivy, Sam's own agent, for the launch email; Ivy reads the
+// proposition and Lara's prototype notes; her draft arrives), Everything stays together (Docs for the scope: title,
+// channel and time, as the app lists them). Threads, the activity strip, Tasks and Docs are the app's (lab, Dec 2026).
+import StepDemo from "../product/StepDemo.astro";
+import AppWindow from "../twin/AppWindow.astro";
+import { icons } from "../twin/icons";
+
+const steps = [
+  { title: "Research shapes the product", text: "Pete shares Rick's research and the decision it led to. Andy and Lara build the onboarding around it." },
+  { title: "Progress is visible", text: "Tasks for Ledger show who's doing what: each person, and each person's own agent." },
+  { title: "The launch builds on both", text: "Sam asks Ivy, Sam's own agent, for the launch email. Ivy works from the proposition and the prototype, not a hand-over." },
+  { title: "Everything stays together", text: "Research, decisions and deliverables sit in Ledger's Docs, ready for whoever needs them next." },
+];
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+const sam = "/people/sam-initials.svg";
+const ivy = "/people/ivy-agent.svg";
+const docs = [
+  { t: "Launch email", ch: "launch", at: "11:16 am", hi: true },
+  { t: "Pricing decisions", ch: "launch", at: "10:30 am" },
+  { t: "Onboarding prototype notes", ch: "product", at: "Yesterday" },
+  { t: "Onboarding copy", ch: "product", at: "Yesterday" },
+  { t: "Ledger proposition", ch: "research", at: "Monday" },
+  { t: "Freelancer research", ch: "research", at: "Monday" },
+];
+---
+<StepDemo n="02" id="team-work-title" steps={steps} beats={[3400, 3400, 3800, 3600, 4200, 4400]} rail={[0, 0, 1, 2, 2, 3]} still={4}>
+  <b>Keep everyone and their agents working from the same information.</b> Give people and their agents access to
+  the knowledge, decisions and progress behind a shared project.
+  <Fragment slot="more"><p>Spend less time passing information between people and bringing agents up to speed.</p>
+  <a class="more-link" href="/product/multiplayer">Explore multiplayer<span aria-hidden="true">→</span></a></Fragment>
+
+  <div slot="app">
+    <AppWindow
+      title="#research"
+      workspace={{ initials: "OS", name: "Other Stuff" }}
+      user={{ name: "Sam", img: sam }}
+      activity={3}
+      solo={[{ name: "Ivy", img: ivy, agent: true }, { name: "Notes to self", icon: "note" }]}
+      scopes={[
+        { name: "Ledger", open: true, channels: [{ name: "research", sel: true }, { name: "product" }, { name: "launch" }] },
+        { name: "Ambulando" },
+      ]}
+    >
+      <Fragment slot="title"><span class="t-res">#research</span><span class="t-scope">Ledger</span><span class="t-launch">#launch</span></Fragment>
+
+      <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb"><span class="t-res">Ledger <i>/</i> <b># research</b></span><span class="t-scope"><b>Ledger</b></span><span class="t-launch">Ledger <i>/</i> <b># launch</b></span></span><Fragment set:html={icons.refresh} /></div>
+      <div class="tw-tabs"><span>Deck</span><span class="tw-tab chat">Chat</span><span class="tw-tab tasks">Tasks</span><span class="tw-tab docs">Docs</span><span>Files</span></div>
+
+      <div class="tw-views">
+        <!-- Research shapes the product: Pete shares the research and the decision; Andy takes it into the build. -->
+        <div class="tw-view v-res">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Who Ledger is for</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={pete} alt="" /><img src={andy} alt="" /><img src={sam} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>Monday</span></div>
+            <div class="tw-m">
+              <img src={pete} alt="" />
+              <div>
+                <span class="tw-n">Pete</span><span class="tw-tm">9:40 am</span>
+                <p>Rick's research is in. Most freelancers we spoke to invoice monthly and chase late payments by hand. So we start there: monthly invoices and payment reminders.</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.doc} />Freelancer research</span><span class="tw-link"><Fragment set:html={icons.doc} />Ledger proposition</span></div>
+              </div>
+            </div>
+            <div class="tw-m later">
+              <img src={andy} alt="" />
+              <div><span class="tw-n">Andy</span><span class="tw-tm">9:52 am</span><p>Good. Lara and I will build onboarding around monthly invoicing, and keep the prototype notes in #product.</p></div>
+            </div>
+          </div>
+          <div class="tw-composer"><span class="tw-ph">Reply</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
+        </div>
+
+        <!-- Progress is visible: Tasks across the scope. -->
+        <div class="tw-view v-tasks">
+          <div class="tlist">
+            <div class="thead"><span>Task</span><span>Status</span><span>Assignee</span><span>Size</span><span>Updated</span></div>
+            <div class="tw-tgroup"><span class="tw-si progress"></span>In progress<em>2</em></div>
+            <div class="tw-trow"><span>Prototype onboarding</span><span class="s"><span class="tw-si progress"></span>In progress</span><span class="a"><img src={lara} alt="" />Lara</span><span class="z"><i class="rock"></i>Rock</span><span class="u">Today</span></div>
+            <div class="tw-trow"><span>Build invoice reminders</span><span class="s"><span class="tw-si progress"></span>In progress</span><span class="a"><img class="p" src={andy} alt="" />Andy</span><span class="z"><i></i>Pebble</span><span class="u">Today</span></div>
+            <div class="tw-tgroup"><span class="tw-si ready"></span>Ready<em>2</em></div>
+            <div class="tw-trow"><span>Draft the launch email</span><span class="s"><span class="tw-si ready"></span>Ready</span><span class="a"><img src={ivy} alt="" />Ivy</span><span class="z"><i></i>Pebble</span><span class="u">Today</span></div>
+            <div class="tw-trow"><span>Plan the beta launch</span><span class="s"><span class="tw-si ready"></span>Ready</span><span class="a"><img class="p" src={sam} alt="" />Sam</span><span class="z"><i class="rock"></i>Rock</span><span class="u">Yesterday</span></div>
+            <div class="tw-tgroup"><span class="tw-si done"></span>Done<em>2</em></div>
+            <div class="tw-trow done"><span>Research freelancers' invoicing</span><span class="s"><span class="tw-si done"></span>Done</span><span class="a"><img src={rick} alt="" />Rick</span><span class="z"><i class="rock"></i>Rock</span><span class="u">Monday</span></div>
+            <div class="tw-trow done"><span>Write the proposition</span><span class="s"><span class="tw-si done"></span>Done</span><span class="a"><img class="p" src={pete} alt="" />Pete</span><span class="z"><i></i>Pebble</span><span class="u">Monday</span></div>
+          </div>
+        </div>
+
+        <!-- The launch builds on both: Sam asks Ivy; Ivy reads the proposition and the prototype notes. -->
+        <div class="tw-view v-launch">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Launch email</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={sam} alt="" /><img class="agent" src={ivy} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col thread">
+            <div class="tw-day"><span>Wednesday</span></div>
+            <div class="tw-m">
+              <img src={sam} alt="" />
+              <div><span class="tw-n">Sam</span><span class="tw-tm">11:05 am</span><p><span class="tw-at">@Ivy</span> can you draft the email to the beta list? Work from the proposition and where onboarding has got to.</p></div>
+            </div>
+            <div class="tw-act reading">
+              <div class="tw-a-top"><span class="tw-spin"></span><b>Ivy</b><span>Working…</span></div>
+              <ol>
+                <li style="--d:0"><span>Reading Ledger proposition (Pete)</span><time>11:05</time></li>
+                <li style="--d:1"><span>Reading Onboarding prototype notes (#product)</span><time>11:06</time></li>
+                <li style="--d:2"><span>Drafting the launch email</span><time>11:07</time></li>
+              </ol>
+            </div>
+            <div class="tw-m reply">
+              <img class="agent" src={ivy} alt="" />
+              <div>
+                <span class="tw-n">Ivy</span><span class="tw-tm">11:16 am</span><p>Draft's ready for you. It leads with payment reminders, and the sign-up steps match the current onboarding.</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.doc} />Launch email</span><span class="tw-link"><Fragment set:html={icons.doc} />Onboarding prototype notes</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="tw-composer"><span class="tw-ph">Reply</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
+        </div>
+
+        <!-- Everything stays together: Docs for the Ledger scope. -->
+        <div class="tw-view v-docs">
+          <div class="dlist">
+            {docs.map((d) => (
+              <div class:list={["drow", { hi: d.hi }]}>
+                <Fragment set:html={icons.doc} />
+                <span><b>{d.t}</b><small>#{d.ch} · {d.at}</small></span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </AppWindow>
+  </div>
+</StepDemo>
+
+<style>
+  .more-link { display: inline-flex; gap: 8px; margin-top: 14px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; transition: color .2s; }
+  .more-link span { transition: translate .3s var(--ease-spring); }
+  .more-link:hover { color: var(--ink); }
+  .more-link:hover span { translate: 4px 0; }
+
+  /* Which view, tab, title and sidebar row are current at each beat. */
+  :global(.demo[data-step="0"]) .v-res, :global(.demo[data-step="1"]) .v-res, :global(.demo[data-step="2"]) .v-tasks,
+  :global(.demo[data-step="3"]) .v-launch, :global(.demo[data-step="4"]) .v-launch, :global(.demo[data-step="5"]) .v-docs { opacity: 1; translate: 0 0; pointer-events: auto; }
+  :global(.demo[data-step="0"]) .tw-tab.chat, :global(.demo[data-step="1"]) .tw-tab.chat, :global(.demo[data-step="2"]) .tw-tab.tasks,
+  :global(.demo[data-step="3"]) .tw-tab.chat, :global(.demo[data-step="4"]) .tw-tab.chat, :global(.demo[data-step="5"]) .tw-tab.docs { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .t-scope, .t-launch { display: none; }
+  :global(.demo[data-step="2"]) .t-scope, :global(.demo[data-step="5"]) .t-scope, :global(.demo[data-step="3"]) .t-launch, :global(.demo[data-step="4"]) .t-launch { display: inline; }
+  :global(.demo[data-step="2"]) .t-res, :global(.demo[data-step="3"]) .t-res, :global(.demo[data-step="4"]) .t-res, :global(.demo[data-step="5"]) .t-res { display: none; }
+  :global(.demo[data-step="2"] [data-ch="research"]), :global(.demo[data-step="3"] [data-ch="research"]), :global(.demo[data-step="4"] [data-ch="research"]), :global(.demo[data-step="5"] [data-ch="research"]) { background: transparent; font-weight: 400; }
+  :global(.demo[data-step="2"] [data-scope="Ledger"]), :global(.demo[data-step="5"] [data-scope="Ledger"]), :global(.demo[data-step="3"] [data-ch="launch"]), :global(.demo[data-step="4"] [data-ch="launch"]) { background: var(--selected); font-weight: 600; }
+
+  .thread { justify-content: flex-end; }
+  .tw-m img.agent { border-radius: 9px; image-rendering: pixelated; }
+  @keyframes arrive { from { opacity: 0; translate: 0 10px; } }
+
+  /* Research shapes the product: Andy's reply arrives. */
+  .later { display: none; }
+  :global(.demo[data-step="1"]) .later { display: flex; animation: arrive .5s .3s var(--ease-out) both; }
+
+  /* Progress is visible: every pair's tasks in one list. */
+  .tlist { flex: 1; min-height: 0; overflow: hidden; padding-top: 6px; }
+  .thead, .tlist .tw-trow { grid-template-columns: 1fr 120px 120px 90px 80px; }
+  .tlist .tw-trow { padding-left: 40px; }
+  .thead { padding-left: 40px !important; }
+  .tlist .tw-tgroup { padding-left: 20px; }
+  .z { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); }
+  .z i { width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+  .z i.rock { width: 8px; height: 8px; background: #B4541B; }
+  .u { font-size: 12.5px; color: var(--ink-3); }
+  .thead { display: grid; gap: 12px; height: 34px; align-items: center; padding: 0 16px 0 24px; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--ink-3); }
+  .tlist .a img.p { border-radius: 50%; object-fit: cover; image-rendering: auto; }
+  :global(.demo[data-step="2"]) .tlist .tw-trow { animation: arrive .5s var(--ease-out) both; }
+  :global(.demo[data-step="2"]) .tlist .tw-trow:nth-child(n+6) { animation-delay: .5s; }
+  :global(.demo[data-step="2"]) .tlist .tw-trow:nth-child(n+9) { animation-delay: 1s; }
+
+  /* The launch builds on both: Ivy's activity, line by line, then her reply. */
+  :global(.demo[data-step="3"]) .reading li { animation: arrive .4s var(--ease-out) both; animation-delay: calc(.6s + var(--d) * .9s); }
+  .reading li:nth-child(1) span, .reading li:nth-child(2) span { color: var(--accent-soft-ink); }
+  .reply { display: none; }
+  :global(.demo[data-step="4"]) .reading { display: none; }
+  :global(.demo[data-step="4"]) .reply { display: flex; animation: arrive .5s .2s var(--ease-out) both; }
+
+  /* Everything stays together: the scope's docs as the app lists them (title, then channel and time). */
+  .dlist { flex: 1; min-height: 0; overflow: hidden; padding: 10px 16px; display: grid; align-content: start; gap: 2px; }
+  .drow { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; }
+  .drow > :global(svg) { width: 16px; height: 16px; margin-top: 1px; color: var(--ink-3); flex: none; }
+  .drow b { display: block; font-weight: 600; color: var(--ink); }
+  .drow small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-3); }
+  .drow.hi { background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .drow.hi > :global(svg) { color: var(--accent); }
+  :global(.demo[data-step="5"]) .drow { animation: arrive .5s var(--ease-out) both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tw-trow, .reading li, .reply, .later, .drow { animation: none !important; }
+  }
+</style>

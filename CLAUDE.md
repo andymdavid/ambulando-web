@@ -61,7 +61,9 @@ than product pages, never technical documentation. NStack: MIT, github.com/human
 
 ## Solutions pages (`/solutions/*`)
 
-Built so far: `/solutions/individuals` (Pete + Rick), which sets the template: situations and examples of work ahead of
+Solutions is two pages only (Dec 2026): `/solutions/individuals` and `/solutions/teams` (`/solutions/small-teams`
+redirects). Built: `/solutions/individuals` (Pete + Rick), which sets the template, and `/solutions/teams` (both pairs
+plus Sam and Sam's agent Ivy, initials avatars `sam-initials.svg` / `ivy-agent.svg`). The template: situations and examples of work ahead of
 capabilities. 01 ProductHero with a MiniWindow scene (`more` adds scopes, `selected="Home"` selects Home), 02 How it
 works (StepDemo + AppWindow; Home is Deck across the workspace, `.tw-drawers` for Agents / Apps / Canvases / Pinned),
 03 two types of work (Editorial on Plates, matching Work management and Loops), 04 use cases (Editorial with four
@@ -75,7 +77,7 @@ items and `flat`: flat product surfaces that grow to fit), 05 why Ambulando (thr
   Never touch `~/Coding/Ambulando` (Andy's real app).
 - Product facts: the lab README and docs; NStack source is https://github.com/humansinstitute/nostr-stack.
   Wingman isn't local. Put a "Claims review" list at the top of each page file for anything unverified.
-- Cast: Pete + his agent Rick, or Andy + his agent Lara. One pair per page, never mixed. People round avatars,
+- Cast: Pete + his agent Rick, or Andy + his agent Lara. One pair per page, never mixed (Teams adds Sam + Ivy, per Andy). People round avatars,
   agents square pixel avatars (`public/people/`). Workspace "Other Stuff", scope "Ambulando", channels like
   #pricing, #launch, #design. Scenarios are concrete but plain; no one talks to themselves.
 
