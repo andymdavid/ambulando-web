@@ -1,7 +1,8 @@
 ---
 // Self-hosting hero: a different composition from the other heroes. On the ground, a boundary marked "Run by Pete"
 // holding his NStack (records, files, identity) with its storage and backups beside it. Outside the boundary,
-// floating: Ambulando, where Pete works, and Rick with the model he uses, each linked down into the boundary. Pete's
+// floating directly above his NStack: Ambulando, where Pete works, and Rick with the model he uses, each on a
+// standing link down onto it. NStack's contents sit at its front edge so the cards above don't hide them. Pete's
 // infrastructure is his; what connects to it can live elsewhere.
 import { icons } from "../twin/icons";
 import claude from "../../assets/models/claude.svg?raw";
@@ -44,7 +45,7 @@ const rick = "/people/rick-agent-128.png";
   .yl img { width: 18px; height: 18px; }
   img.p { border-radius: 50%; object-fit: cover; }
   img.a { border-radius: 5px; image-rendering: pixelated; }
-  .ns { position: absolute; left: 20px; top: 20px; width: 320px; height: 180px; box-sizing: border-box; padding: 16px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 34px -10px color-mix(in srgb, var(--accent) 55%, transparent); display: grid; align-content: start; gap: 14px; transform: translateZ(8px); }
+  .ns { position: absolute; left: 20px; top: 20px; width: 320px; height: 180px; box-sizing: border-box; padding: 16px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 34px -10px color-mix(in srgb, var(--accent) 55%, transparent); display: grid; align-content: end; gap: 12px; transform: translateZ(8px); }
   .nh { display: flex; align-items: center; gap: 7px; font: 600 15px/1 var(--font-mono); color: var(--ink); }
   .nh :global(svg) { width: 15px; height: 15px; color: var(--accent); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -53,21 +54,19 @@ const rick = "/people/rick-agent-128.png";
   .a1 { top: 20px; } .a2 { top: 118px; }
   .aux b { font-weight: 600; } .aux small { font-size: 11px; color: var(--ink-3); }
 
-  /* What connects in, floating outside the boundary, each on a standing link down into it. */
-  .post { position: absolute; width: 2px; height: 70px; background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 25%, transparent)); transform-origin: top; transform: translateZ(70px) rotateX(-90deg); }
-  .p1 { left: 110px; top: 180px; } .p2 { left: 270px; top: 180px; }
-  .fl { position: absolute; top: 20px; width: 180px; box-sizing: border-box; padding: 14px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 30px 40px -30px rgba(0, 0, 0, .5); display: grid; gap: 8px; transform: translateZ(70px); font-size: 12px; color: var(--ink); animation: bob 6s ease-in-out infinite; }
-  .f-amb { left: 20px; } .f-rick { left: 220px; animation-delay: -3s; }
+  /* What connects in, floating above NStack, each on a standing link down onto it. */
+  .post { position: absolute; width: 2px; height: 72px; background: var(--accent); transform-origin: top; transform: translateZ(80px) rotateX(-90deg); }
+  .p1 { left: 98px; top: 212px; } .p2 { left: 244px; top: 212px; }
+  .fl { position: absolute; top: 176px; width: 130px; box-sizing: border-box; padding: 14px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 30px 40px -30px rgba(0, 0, 0, .5); display: grid; gap: 8px; transform: translateZ(80px); font-size: 12px; color: var(--ink); }
+  .f-amb { left: 34px; } .f-rick { left: 180px; }
   .h { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; }
   .h :global(svg) { width: 14px; height: 14px; color: var(--accent); }
   .h img { width: 20px; height: 20px; }
   .fl small { font-size: 11px; color: var(--ink-3); }
   .m { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); font-size: 11px; font-weight: 600; color: var(--accent-soft-ink); }
   .mk { line-height: 0; color: var(--ink); } .mk :global(svg) { width: 12px; height: 12px; }
-  @keyframes bob { 50% { transform: translateZ(78px); } }
 
   @media (max-width: 1280px) { .iso { --k: .86; } }
   @media (max-width: 960px) { .iso { --k: .8; } }
   @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .fl { animation: none; } }
 </style>
