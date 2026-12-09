@@ -33,9 +33,7 @@ export const routes: Route[] = [
   { path: "/infrastructure/open-source", title: "Open source", group: "Infrastructure and principles", published: false },
 
   { path: "/solutions/individuals", title: "Individuals", group: "Solutions", published: false },
-  { path: "/solutions/independent-consultants", title: "Independent consultants", group: "Solutions", published: false },
-  { path: "/solutions/small-teams", title: "Small teams", group: "Solutions", published: false },
-  { path: "/solutions/agencies", title: "Agencies and studios", group: "Solutions", published: false },
+  { path: "/solutions/teams", title: "Teams", group: "Solutions", published: false },
 
   { path: "/learn/workshops", title: "Workshops", group: "Learn", published: false },
   { path: "/learn/getting-started", title: "Getting started", group: "Learn", published: false },

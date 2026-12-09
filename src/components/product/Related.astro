@@ -5,7 +5,7 @@ import SectionHead from "./SectionHead.astro";
 interface Item { title: string; text: string; href: string; }
 interface Props { items: Item[]; n: string; }
 const { items, n } = Astro.props;
-const group = (href: string) => (href.startsWith("/infrastructure") ? "Infrastructure" : href.startsWith("/learn") ? "Learn" : "Product");
+const group = (href: string) => (href.startsWith("/infrastructure") ? "Infrastructure" : href.startsWith("/learn") ? "Learn" : href.startsWith("/solutions") ? "Solutions" : "Product");
 ---
 <section class="related-wrap" aria-labelledby="related-title">
   <div class="head panel inset head-panel">
