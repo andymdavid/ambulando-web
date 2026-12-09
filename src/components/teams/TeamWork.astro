@@ -3,8 +3,8 @@
 // beats over four steps: Research shapes the product (#research: Pete shares Rick's research and the decision it
 // led to; Andy picks it up for the build), Progress is visible (Tasks across the Ledger scope, each person's and
 // agent's own), The launch builds on both (#launch: Sam asks Ivy, Sam's own agent, for the launch email; Ivy reads the
-// proposition and Lara's prototype notes; her draft arrives), Everything stays together (Docs for the scope, each
-// output with who made it and for whom). Threads, the activity strip, Tasks and Docs are the app's (lab, Dec 2026).
+// proposition and Lara's prototype notes; her draft arrives), Everything stays together (Docs for the scope: title,
+// channel and time, as the app lists them). Threads, the activity strip, Tasks and Docs are the app's (lab, Dec 2026).
 import StepDemo from "../product/StepDemo.astro";
 import AppWindow from "../twin/AppWindow.astro";
 import { icons } from "../twin/icons";
@@ -22,12 +22,12 @@ const lara = "/people/lara-agent-128.png";
 const sam = "/people/sam-initials.svg";
 const ivy = "/people/ivy-agent.svg";
 const docs = [
-  { t: "Launch email", by: ivy, who: "Ivy, for Sam", ch: "launch", st: "Review", hi: true, agent: true },
-  { t: "Onboarding prototype notes", by: lara, who: "Lara, for Andy", ch: "product", st: "In progress", agent: true },
-  { t: "Pricing decisions", by: sam, who: "Sam", ch: "launch", st: "Updated today" },
-  { t: "Onboarding copy", by: andy, who: "Andy", ch: "product", st: "Draft" },
-  { t: "Ledger proposition", by: pete, who: "Pete", ch: "research", st: "Final" },
-  { t: "Freelancer research", by: rick, who: "Rick, for Pete", ch: "research", st: "Done", agent: true },
+  { t: "Launch email", ch: "launch", at: "11:16 am", hi: true },
+  { t: "Pricing decisions", ch: "launch", at: "10:30 am" },
+  { t: "Onboarding prototype notes", ch: "product", at: "Yesterday" },
+  { t: "Onboarding copy", ch: "product", at: "Yesterday" },
+  { t: "Ledger proposition", ch: "research", at: "Monday" },
+  { t: "Freelancer research", ch: "research", at: "Monday" },
 ];
 ---
 <StepDemo n="02" id="team-work-title" steps={steps} beats={[3400, 3400, 3800, 3600, 4200, 4400]} rail={[0, 0, 1, 2, 2, 3]} still={4}>
@@ -81,13 +81,16 @@ const docs = [
         <!-- Progress is visible: Tasks across the scope. -->
         <div class="tw-view v-tasks">
           <div class="tlist">
-            <div class="thead"><span>Task</span><span>Channel</span><span>Assignee</span><span>Status</span></div>
-            <div class="tw-trow"><span>Research freelancers' invoicing</span><span class="c">#research</span><span class="a"><img src={rick} alt="" />Rick</span><span class="s"><span class="tw-si done"></span>Done</span></div>
-            <div class="tw-trow"><span>Write the proposition</span><span class="c">#research</span><span class="a"><img class="p" src={pete} alt="" />Pete</span><span class="s"><span class="tw-si done"></span>Done</span></div>
-            <div class="tw-trow"><span>Prototype onboarding</span><span class="c">#product</span><span class="a"><img src={lara} alt="" />Lara</span><span class="s"><span class="tw-si progress"></span>In progress</span></div>
-            <div class="tw-trow"><span>Build invoice reminders</span><span class="c">#product</span><span class="a"><img class="p" src={andy} alt="" />Andy</span><span class="s"><span class="tw-si progress"></span>In progress</span></div>
-            <div class="tw-trow"><span>Draft the launch email</span><span class="c">#launch</span><span class="a"><img src={ivy} alt="" />Ivy</span><span class="s"><span class="tw-si ready"></span>Ready</span></div>
-            <div class="tw-trow"><span>Plan the beta launch</span><span class="c">#launch</span><span class="a"><img class="p" src={sam} alt="" />Sam</span><span class="s"><span class="tw-si ready"></span>Ready</span></div>
+            <div class="thead"><span>Task</span><span>Status</span><span>Assignee</span><span>Size</span><span>Updated</span></div>
+            <div class="tw-tgroup"><span class="tw-si progress"></span>In progress<em>2</em></div>
+            <div class="tw-trow"><span>Prototype onboarding</span><span class="s"><span class="tw-si progress"></span>In progress</span><span class="a"><img src={lara} alt="" />Lara</span><span class="z"><i class="rock"></i>Rock</span><span class="u">Today</span></div>
+            <div class="tw-trow"><span>Build invoice reminders</span><span class="s"><span class="tw-si progress"></span>In progress</span><span class="a"><img class="p" src={andy} alt="" />Andy</span><span class="z"><i></i>Pebble</span><span class="u">Today</span></div>
+            <div class="tw-tgroup"><span class="tw-si ready"></span>Ready<em>2</em></div>
+            <div class="tw-trow"><span>Draft the launch email</span><span class="s"><span class="tw-si ready"></span>Ready</span><span class="a"><img src={ivy} alt="" />Ivy</span><span class="z"><i></i>Pebble</span><span class="u">Today</span></div>
+            <div class="tw-trow"><span>Plan the beta launch</span><span class="s"><span class="tw-si ready"></span>Ready</span><span class="a"><img class="p" src={sam} alt="" />Sam</span><span class="z"><i class="rock"></i>Rock</span><span class="u">Yesterday</span></div>
+            <div class="tw-tgroup"><span class="tw-si done"></span>Done<em>2</em></div>
+            <div class="tw-trow done"><span>Research freelancers' invoicing</span><span class="s"><span class="tw-si done"></span>Done</span><span class="a"><img src={rick} alt="" />Rick</span><span class="z"><i class="rock"></i>Rock</span><span class="u">Monday</span></div>
+            <div class="tw-trow done"><span>Write the proposition</span><span class="s"><span class="tw-si done"></span>Done</span><span class="a"><img class="p" src={pete} alt="" />Pete</span><span class="z"><i></i>Pebble</span><span class="u">Monday</span></div>
           </div>
         </div>
 
@@ -125,13 +128,10 @@ const docs = [
         <!-- Everything stays together: Docs for the Ledger scope. -->
         <div class="tw-view v-docs">
           <div class="dlist">
-            <div class="dhead"><span>Doc</span><span>By</span><span>Channel</span><span>Status</span></div>
             {docs.map((d) => (
               <div class:list={["drow", { hi: d.hi }]}>
-                <span class="dt"><Fragment set:html={icons.doc} />{d.t}</span>
-                <span class="a"><img class={d.agent ? "" : "p"} src={d.by} alt="" />{d.who}</span>
-                <span class="c">#{d.ch}</span>
-                <span class="s">{d.st}</span>
+                <Fragment set:html={icons.doc} />
+                <span><b>{d.t}</b><small>#{d.ch} · {d.at}</small></span>
               </div>
             ))}
           </div>
@@ -168,14 +168,19 @@ const docs = [
 
   /* Progress is visible: every pair's tasks in one list. */
   .tlist { flex: 1; min-height: 0; overflow: hidden; padding-top: 6px; }
-  .thead, .tlist .tw-trow { grid-template-columns: 1fr 110px 120px 120px; }
-  .tlist .tw-trow { padding-left: 24px; }
+  .thead, .tlist .tw-trow { grid-template-columns: 1fr 120px 120px 90px 80px; }
+  .tlist .tw-trow { padding-left: 40px; }
+  .thead { padding-left: 40px !important; }
+  .tlist .tw-tgroup { padding-left: 20px; }
+  .z { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); }
+  .z i { width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+  .z i.rock { width: 8px; height: 8px; background: #B4541B; }
+  .u { font-size: 12.5px; color: var(--ink-3); }
   .thead { display: grid; gap: 12px; height: 34px; align-items: center; padding: 0 16px 0 24px; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--ink-3); }
-  .tlist .c, .dlist .c { font-size: 12.5px; color: var(--ink-3); }
   .tlist .a img.p { border-radius: 50%; object-fit: cover; image-rendering: auto; }
   :global(.demo[data-step="2"]) .tlist .tw-trow { animation: arrive .5s var(--ease-out) both; }
-  :global(.demo[data-step="2"]) .tlist .tw-trow:nth-child(4), :global(.demo[data-step="2"]) .tlist .tw-trow:nth-child(5) { animation-delay: .5s; }
-  :global(.demo[data-step="2"]) .tlist .tw-trow:nth-child(6), :global(.demo[data-step="2"]) .tlist .tw-trow:nth-child(7) { animation-delay: 1s; }
+  :global(.demo[data-step="2"]) .tlist .tw-trow:nth-child(n+6) { animation-delay: .5s; }
+  :global(.demo[data-step="2"]) .tlist .tw-trow:nth-child(n+9) { animation-delay: 1s; }
 
   /* The launch builds on both: Ivy's activity, line by line, then her reply. */
   :global(.demo[data-step="3"]) .reading li { animation: arrive .4s var(--ease-out) both; animation-delay: calc(.6s + var(--d) * .9s); }
@@ -184,20 +189,14 @@ const docs = [
   :global(.demo[data-step="4"]) .reading { display: none; }
   :global(.demo[data-step="4"]) .reply { display: flex; animation: arrive .5s .2s var(--ease-out) both; }
 
-  /* Everything stays together: the scope's docs, each with who made it and for whom. */
-  .dlist { flex: 1; min-height: 0; overflow: hidden; padding-top: 6px; }
-  .dhead, .drow { display: grid; grid-template-columns: 1fr 170px 100px 100px; gap: 12px; align-items: center; padding: 0 16px 0 24px; }
-  .dhead { height: 34px; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--ink-3); }
-  .drow { height: 46px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
-  .dt { display: flex; align-items: center; gap: 9px; font-weight: 500; }
-  .dt :global(svg) { width: 15px; height: 15px; color: var(--ink-3); }
-  .dlist .a { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); }
-  .dlist .a img { width: 18px; height: 18px; border-radius: 5px; image-rendering: pixelated; }
-  .dlist .a img.p { border-radius: 50%; object-fit: cover; image-rendering: auto; }
-  .s { font-size: 12.5px; color: var(--ink-2); }
-  .drow.hi { margin: 4px 8px; padding-left: 16px; border-radius: 8px; border-bottom-color: transparent; background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); }
-  .drow.hi .s { font-weight: 600; color: #2FB585; }
-  .drow.hi .dt :global(svg) { color: var(--accent); }
+  /* Everything stays together: the scope's docs as the app lists them (title, then channel and time). */
+  .dlist { flex: 1; min-height: 0; overflow: hidden; padding: 10px 16px; display: grid; align-content: start; gap: 2px; }
+  .drow { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; }
+  .drow > :global(svg) { width: 16px; height: 16px; margin-top: 1px; color: var(--ink-3); flex: none; }
+  .drow b { display: block; font-weight: 600; color: var(--ink); }
+  .drow small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-3); }
+  .drow.hi { background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .drow.hi > :global(svg) { color: var(--accent); }
   :global(.demo[data-step="5"]) .drow { animation: arrive .5s var(--ease-out) both; }
 
   @media (prefers-reduced-motion: reduce) {
