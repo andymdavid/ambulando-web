@@ -1,0 +1,52 @@
+---
+// Operational work, for a team: Sam's weekly Partner leads Loop (loops/LoopCard), five steps that do real work: code
+// finds new firms, Ivy (Sam's agent) assesses each against the team's criteria, code updates Opportunities (an app
+// the team built), Ivy drafts a next step for each, and Sam reviews the ones flagged for Sam's attention. Beside it, the
+// Opportunities app: this week's rows, one flagged for Sam. The Loop runs a pass down its rail.
+import Plate from "../product/Plate.astro";
+import LoopCard from "../loops/LoopCard.astro";
+import { icons } from "../twin/icons";
+const sam = "/people/sam-initials.svg";
+const ivy = "/people/ivy-agent.svg";
+const steps = [
+  { kind: "code" as const, label: "Find new firms" },
+  { kind: "agent" as const, label: "Assess against criteria", img: ivy },
+  { kind: "code" as const, label: "Update Opportunities" },
+  { kind: "agent" as const, label: "Draft next steps", img: ivy },
+  { kind: "person" as const, label: "Review flagged leads", img: sam },
+];
+const rows = [
+  { t: "Oakfield", f: "Strong", n: "Intro call" },
+  { t: "Harbor", f: "Good", n: "Send guide" },
+  { t: "Linden & Co", f: "Unclear", n: "Needs Sam", flag: true },
+];
+---
+<Plate>
+  <svg class="links" viewBox="0 0 540 300" fill="none"><path d="M262 150 H292" /></svg>
+  <div class="loop"><LoopCard name="Partner leads" meta="Each week" steps={steps} run compact width={232} /></div>
+  <div class="app">
+    <span class="h"><Fragment set:html={icons.apps} /><b>Opportunities</b><em>Team app</em></span>
+    <span class="r head"><span>Firm</span><span>Fit</span><span>Next step</span></span>
+    {rows.map((r) => <span class:list={["r", { flag: r.flag }]}><span>{r.t}</span><span>{r.f}</span><span>{r.n}</span></span>)}
+    <span class="foot"><img src={sam} alt="" />1 flagged for Sam</span>
+  </div>
+</Plate>
+
+<style>
+  .links { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .links path { stroke: var(--ink-4); stroke-width: 1.5; stroke-dasharray: 3 4; }
+  .loop { position: absolute; left: 30px; top: 50px; transform: translateZ(14px); }
+  .app { position: absolute; left: 292px; top: 66px; width: 222px; box-sizing: border-box; padding: 11px 12px; border-radius: 11px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); display: grid; gap: 4px; font-size: 11.5px; color: var(--ink); transform: translateZ(14px); }
+  .h { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; font-size: 12px; }
+  .h :global(svg) { width: 14px; height: 14px; color: var(--accent); flex: none; }
+  .h b { font-weight: 600; }
+  .h em { margin-left: auto; font-style: normal; font-size: 11px; color: var(--ink-3); }
+  .r { display: grid; grid-template-columns: 1fr 44px 62px; gap: 6px; padding: 4px 7px; border-radius: 6px; background: var(--muted); white-space: nowrap; }
+  .r span { overflow: hidden; text-overflow: ellipsis; }
+  .r span + span { color: var(--ink-3); font-size: 10.5px; }
+  .r.head { background: none; font-size: 10.5px; color: var(--ink-3); }
+  .r.flag { background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
+  .r.flag span:last-child { color: var(--accent-soft-ink); font-weight: 600; }
+  .foot { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 11px; color: var(--ink-3); }
+  .foot img { width: 14px; height: 14px; border-radius: 50%; }
+</style>

@@ -1,0 +1,42 @@
+---
+// Keep control of your data: what the team has built up stays in its workspace while the model its agents use
+// changes (Claude, then Gemini, in turn). Reduced motion holds on the first.
+import claude from "../../assets/models/claude.svg?raw";
+import gemini from "../../assets/models/gemini.svg?raw";
+const agents = ["/people/rick-agent-128.png", "/people/lara-agent-128.png", "/people/ivy-agent.svg"];
+const kept = [
+  { t: "Conversations", n: "3,140" },
+  { t: "Docs and research", n: "620" },
+  { t: "Apps and records", n: "6 apps" },
+];
+---
+<div class="wrap">
+  <div class="model">
+    <span class="fs">{agents.map((a) => <img src={a} alt="" />)}</span><span>Your agents use</span>
+    <span class="swap"><span class="m m1"><span class="mk" set:html={claude} />Claude</span><span class="m m2"><span class="mk" set:html={gemini} />Gemini</span></span>
+  </div>
+  <div class="card">
+    <span class="hd"><b>Other Stuff workspace</b><em>Stays with you</em></span>
+    {kept.map((k) => <span class="r">{k.t}<em>{k.n}</em></span>)}
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(300px, calc(100% - 32px)); display: grid; gap: 10px; font-size: 12px; }
+  .model { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--muted); box-shadow: 0 0 0 1px var(--border); color: var(--ink-2); }
+  .model img { width: 18px; height: 18px; border-radius: 5px; image-rendering: pixelated; box-shadow: 0 0 0 2px var(--muted); }
+  .fs { display: flex; }
+  .fs img + img { margin-left: -5px; }
+  .swap { position: relative; display: inline-grid; margin-left: auto; }
+  .m { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 6px; background: var(--card); box-shadow: 0 0 0 1px var(--border-strong); font-weight: 600; color: var(--ink); animation: swap 8s infinite; }
+  .m2 { animation-delay: -4s; }
+  .mk { line-height: 0; } .mk :global(svg) { width: 12px; height: 12px; }
+  @keyframes swap { 0%, 42% { opacity: 1; translate: 0 0; } 50%, 92% { opacity: 0; translate: 0 6px; } 100% { opacity: 1; translate: 0 0; } }
+  .card { box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; gap: 6px; }
+  .hd { display: flex; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .hd b { font-weight: 600; color: var(--ink); }
+  .hd em { margin-left: auto; font-style: normal; font-size: 11.5px; color: var(--accent-soft-ink); }
+  .r { display: flex; padding: 5px 8px; border-radius: 6px; background: var(--muted); color: var(--ink); }
+  .r em { margin-left: auto; font-style: normal; color: var(--ink-3); }
+  @media (prefers-reduced-motion: reduce) { .m { animation: none; } .m2 { opacity: 0; } }
+</style>

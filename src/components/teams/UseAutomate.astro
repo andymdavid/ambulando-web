@@ -1,0 +1,44 @@
+---
+// Automate recurring business processes: client onboarding as a Loop this week. Five stages with how many clients
+// each has handled; the two exceptions it couldn't settle wait for a person, with the reason.
+import { icons } from "../twin/icons";
+const andy = "/people/andy-profile-128.webp";
+const stages = [
+  { t: "Collect details", n: 8, k: "code" },
+  { t: "Check the contract", n: 8, k: "agent" },
+  { t: "Set up the workspace", n: 7, k: "code" },
+  { t: "Send the welcome pack", n: 6, k: "agent" },
+];
+---
+<div class="wrap">
+  <div class="card">
+    <span class="hd"><span class="mk"><Fragment set:html={icons.loop} /></span><b>Client onboarding</b><em>This week · 8 clients</em></span>
+    {stages.map((s) => <span class="st"><i class={s.k}>{s.k === "code" ? "{ }" : "Agent"}</i>{s.t}<span class="bar"><span style={`--v:${s.n / 8}`}></span></span><em>{s.n}</em></span>)}
+  </div>
+  <div class="card ex">
+    <span class="hd"><b>2 need a person</b><img src={andy} alt="" /></span>
+    <span class="x">Brightwater · <span>contract term differs from the quote</span></span>
+    <span class="x">Kestrel · <span>no billing contact given</span></span>
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(400px, calc(100% - 32px)); display: grid; gap: 10px; font-size: 12px; }
+  .card { box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; gap: 7px; }
+  .hd { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+  .hd b { font-weight: 600; color: var(--ink); }
+  .hd em { margin-left: auto; font-style: normal; font-size: 11px; color: var(--ink-3); }
+  .mk { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--accent-soft); }
+  .mk :global(svg) { width: 13px; height: 13px; color: var(--accent-soft-ink); }
+  .st { display: grid; grid-template-columns: 46px 1fr 80px 18px; align-items: center; gap: 8px; color: var(--ink); white-space: nowrap; }
+  .st i { justify-self: start; padding: 2px 6px; border-radius: 5px; background: var(--muted); font: 500 10px/1.3 var(--font-mono); font-style: normal; color: var(--ink-3); }
+  .st i.agent { background: var(--accent-soft); color: var(--accent-soft-ink); font-family: var(--font-sans); }
+  .bar { height: 5px; border-radius: 3px; background: var(--muted); overflow: hidden; }
+  .bar span { display: block; height: 100%; width: calc(var(--v) * 100%); background: color-mix(in srgb, var(--accent) 60%, transparent); }
+  .st em { font-style: normal; text-align: right; color: var(--ink-3); }
+  .ex { box-shadow: 0 0 0 1px color-mix(in srgb, var(--urgent) 45%, transparent), 0 16px 40px -24px rgba(0, 0, 0, .35); }
+  .ex .hd b { color: var(--urgent); }
+  .ex img { margin-left: auto; width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+  .x { color: var(--ink); }
+  .x span { color: var(--ink-3); }
+</style>

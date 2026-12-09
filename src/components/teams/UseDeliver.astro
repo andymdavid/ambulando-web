@@ -1,0 +1,45 @@
+---
+// Deliver projects together: a client project divided between three people and their agents. Contributors, the
+// active tasks with whoever holds each, the supporting docs, and one deliverable waiting on review.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+const sam = "/people/sam-initials.svg";
+const ivy = "/people/ivy-agent.svg";
+const tasks = [
+  { t: "Site audit", img: rick, a: true, st: "done", s: "Done" },
+  { t: "New page structure", img: lara, a: true, st: "review", s: "Review", hi: true },
+  { t: "Content plan", img: sam, st: "progress", s: "In progress" },
+  { t: "Migration checklist", img: ivy, a: true, st: "ready", s: "Ready" },
+];
+---
+<div class="card">
+  <span class="hd"><Fragment set:html={icons.scope} /><b>Fernhill website</b>
+    <span class="faces">{[pete, andy, sam].map((p) => <img class="p" src={p} alt="" />)}{[rick, lara, ivy].map((a) => <img class="a" src={a} alt="" />)}</span>
+  </span>
+  {tasks.map((t) => <span class:list={["t", { hi: t.hi }]}><span class={`tw-si ${t.st}`}></span>{t.t}<img class={t.a ? "a" : "p"} src={t.img} alt="" /><em>{t.s}</em></span>)}
+  <span class="docs"><i><Fragment set:html={icons.doc} />Client brief</i><i><Fragment set:html={icons.doc} />Audit findings</i><i><Fragment set:html={icons.board} />Sitemap</i></span>
+</div>
+
+<style>
+  .card { width: min(400px, calc(100% - 32px)); box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; gap: 6px; font-size: 12px; }
+  .hd { display: flex; align-items: center; gap: 7px; padding-bottom: 9px; margin-bottom: 2px; border-bottom: 1px solid var(--border); }
+  .hd :global(svg) { width: 14px; height: 14px; color: var(--accent); flex: none; }
+  .hd b { font-weight: 600; color: var(--ink); }
+  .faces { margin-left: auto; display: flex; }
+  .faces img { width: 20px; height: 20px; box-shadow: 0 0 0 2px var(--card); }
+  .faces img + img { margin-left: -5px; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .t { display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 8px; border-radius: 7px; background: var(--muted); color: var(--ink); }
+  .t img { width: 18px; height: 18px; margin-left: auto; }
+  .t em { width: 70px; font-style: normal; font-size: 11px; color: var(--ink-3); }
+  .t.hi { background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .t.hi em { color: #2FB585; font-weight: 600; }
+  .docs { display: flex; gap: 6px; margin-top: 4px; }
+  .docs i { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--border); font-style: normal; font-size: 11px; color: var(--ink-2); white-space: nowrap; }
+  .docs :global(svg) { width: 12px; height: 12px; color: var(--ink-3); }
+</style>

@@ -1,0 +1,80 @@
+---
+// Exploratory work, for a team: an idea for a new service taking shape. From a conversation between the three people
+// the work branches into Rick's research and a whiteboard Andy and Pete work on; one line of research is dropped;
+// both feed Lara's prototype, which leads to a decision (faint until reached). Same drawing as Individuals' plate,
+// with who contributed at each node. Loops; reduced motion shows the end state.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+const sam = "/people/sam-initials.svg";
+---
+<Plate>
+  <svg class="paths" viewBox="0 0 540 300" fill="none">
+    <path class="p a" pathLength="1" d="M80 150 C140 150 140 84 204 84" />
+    <path class="p b" pathLength="1" d="M80 150 C140 150 140 216 204 216" />
+    <path class="p x" pathLength="1" d="M204 84 C258 84 266 40 318 40" />
+    <path class="p c" pathLength="1" d="M204 84 C270 84 270 150 336 150" />
+    <path class="p d" pathLength="1" d="M204 216 C270 216 270 150 336 150" />
+    <path class="p e" pathLength="1" d="M336 150 L462 150" />
+    <g class="drop"><circle cx="318" cy="40" r="7" /><path d="M315 37l6 6M321 37l-6 6" /></g>
+  </svg>
+  <span class="node start" style="left:80px; top:150px"><span class="fs"><img src={pete} alt="" /><img src={andy} alt="" /><img src={sam} alt="" /></span>Idea</span>
+  <span class="node res" style="left:204px; top:84px"><img class="a" src={rick} alt="" />Research</span>
+  <span class="node wb" style="left:204px; top:216px"><span class="fs"><img src={andy} alt="" /><img src={pete} alt="" /></span>Whiteboard</span>
+  <span class="node pro" style="left:336px; top:150px"><img class="a" src={lara} alt="" />Prototype</span>
+  <span class="node goal" style="left:462px; top:150px"><Fragment set:html={icons.task} />Decision</span>
+</Plate>
+
+<style>
+  /* Lifted to the cards' height so the paths meet each card in its middle. */
+  .paths { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: translateZ(14px); }
+  .p { stroke: var(--ink-3); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: 11s var(--ease-out) infinite; }
+  .a { animation-name: d-a; } .b { animation-name: d-b; } .x { animation-name: d-x; }
+  .c, .d { animation-name: d-cd; }
+  .e { stroke: var(--accent); stroke-width: 2; animation-name: d-e; }
+  .drop { fill: var(--page); stroke: var(--ink-4); stroke-width: 1.2; stroke-linecap: round; opacity: 0; animation: x-on 11s infinite; }
+
+  .node {
+    position: absolute; transform: translate(-50%, -50%) translateZ(14px);
+    display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border-radius: 9px;
+    background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13.5px; font-weight: 500; color: var(--ink); white-space: nowrap;
+    animation: 11s var(--ease-out) infinite;
+  }
+  .node :global(svg) { width: 14px; height: 14px; color: var(--ink-3); flex: none; }
+  .node img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
+  .node img.a { border-radius: 4px; image-rendering: pixelated; }
+  .fs { display: inline-flex; }
+  .fs img { box-shadow: 0 0 0 1.5px var(--raised); }
+  .fs img + img { margin-left: -5px; }
+  .res { animation-name: pop-res; } .wb { animation-name: pop-wb; } .pro { animation-name: pop-pro; }
+  .pro :global(svg) { color: var(--accent); }
+  .goal { background: transparent; border: 1px dashed var(--ink-4); box-shadow: none; color: var(--ink-3); animation-name: reach; }
+  .goal :global(svg) { color: currentColor; }
+
+  /* One 11s cycle: research, then a whiteboard; one line of research stops; both lead to a prototype; then the plan. */
+  @keyframes d-a { 0% { stroke-dashoffset: 1; } 10%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes pop-res { 0%, 9% { opacity: 0; scale: .9; } 13%, 92% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
+  @keyframes d-b { 0%, 14% { stroke-dashoffset: 1; } 24%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes pop-wb { 0%, 23% { opacity: 0; scale: .9; } 27%, 92% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
+  @keyframes d-x { 0%, 28% { stroke-dashoffset: 1; opacity: 1; } 37% { stroke-dashoffset: 0; opacity: 1; } 44%, 92% { stroke-dashoffset: 0; opacity: .3; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes x-on { 0%, 37% { opacity: 0; } 40%, 92% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes d-cd { 0%, 44% { stroke-dashoffset: 1; } 56%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes pop-pro { 0%, 55% { opacity: 0; scale: .9; } 59%, 92% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
+  @keyframes d-e { 0%, 60% { stroke-dashoffset: 1; } 72%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes reach {
+    0%, 71% { color: var(--ink-3); border-color: var(--ink-4); background: transparent; box-shadow: none; }
+    76%, 92% { color: var(--ink); border-color: transparent; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -4px color-mix(in srgb, var(--accent) 50%, transparent); }
+    100% { color: var(--ink-3); border-color: var(--ink-4); background: transparent; box-shadow: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .p, .drop, .node { animation: none; }
+    .p { stroke-dashoffset: 0; }
+    .x { opacity: .3; }
+    .drop { opacity: 1; }
+    .goal { color: var(--ink); border-color: transparent; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+  }
+</style>

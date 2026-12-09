@@ -1,0 +1,35 @@
+---
+// Clear access boundaries: the channel access editor for #launch (View / Contribute / Manage per person or agent,
+// as in the app's channel access docs). Sam manages it, Ivy contributes, Pete and Andy can view; their agents aren't
+// in it, so they don't see it. #finance stays separate from everyone outside it.
+import { icons } from "../twin/icons";
+const rows = [
+  { n: "Sam", img: "/people/sam-initials.svg", p: true, r: "Manage" },
+  { n: "Ivy", img: "/people/ivy-agent.svg", r: "Contribute" },
+  { n: "Pete", img: "/people/pete-profile-128.webp", p: true, r: "View" },
+  { n: "Andy", img: "/people/andy-profile-128.webp", p: true, r: "View" },
+  { n: "Rick, Lara", img: "/people/rick-agent-128.png", r: "No access", off: true },
+];
+---
+<div class="card">
+  <span class="hd"><Fragment set:html={icons.key} /><b># launch</b><em>Access</em></span>
+  {rows.map((r) => <span class:list={["r", { off: r.off }]}><img class={r.p ? "p" : "a"} src={r.img} alt="" />{r.n}<em>{r.r}</em></span>)}
+  <span class="sep"><Fragment set:html={icons.key} /># finance · separate, 2 people</span>
+</div>
+
+<style>
+  .card { width: min(300px, calc(100% - 32px)); box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; gap: 4px; font-size: 12px; }
+  .hd { display: flex; align-items: center; gap: 7px; padding-bottom: 7px; margin-bottom: 1px; border-bottom: 1px solid var(--border); }
+  .hd :global(svg) { width: 14px; height: 14px; color: var(--accent); flex: none; }
+  .hd b { font-weight: 600; color: var(--ink); }
+  .hd em { margin-left: auto; font-style: normal; font-size: 11.5px; color: var(--ink-3); }
+  .r { display: flex; align-items: center; gap: 8px; height: 25px; padding: 0 8px; border-radius: 6px; background: var(--muted); color: var(--ink); }
+  .r img { width: 18px; height: 18px; }
+  .r em { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 500; color: var(--ink-2); }
+  .r.off { background: none; box-shadow: inset 0 0 0 1px var(--border); color: var(--ink-3); }
+  .r.off em { color: var(--ink-4); }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .sep { display: flex; align-items: center; gap: 6px; margin-top: 3px; padding-top: 7px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--ink-3); }
+  .sep :global(svg) { width: 12px; height: 12px; }
+</style>
