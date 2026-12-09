@@ -5,7 +5,7 @@
 const cards: Record<string, { title: string; text: string }> = {
   "/product/agents": { title: "AI agents", text: "Work with your own agents, on your own or alongside other people." },
   "/product/agent-management": { title: "Agent management", text: "Keep track of your agents, their work and what needs your attention." },
-  "/product/chief-of-staff": { title: "AI chief of staff", text: "Use agents to stay on top of your priorities and commitments." },
+  "/product/chief-of-staff": { title: "AI chief of staff", text: "Work with an agent that helps you manage priorities and commitments." },
   "/product/work-management": { title: "Work management", text: "Organise tasks, projects and owners across people and agents." },
   "/product/multiplayer": { title: "Multiplayer", text: "Work alongside other people and their agents in shared conversations." },
   "/product/shared-context": { title: "Shared context", text: "Build up knowledge that people and agents can work from and add to." },

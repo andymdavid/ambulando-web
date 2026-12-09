@@ -1,0 +1,48 @@
+---
+// Operational work, for one person: Pete's weekly Energy watch, drawn as the site's Loop card (loops/LoopCard).
+// Code checks his saved sources, Rick assesses what's new, code updates Energy research (an app Pete built), and Pete
+// reviews the summary. Beside it, what this week's pass produced: three entries in the app and the summary for
+// Pete. The Loop runs a pass down its rail; reduced motion holds it still.
+import Plate from "../product/Plate.astro";
+import LoopCard from "../loops/LoopCard.astro";
+import { icons } from "../twin/icons";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const steps = [
+  { kind: "code" as const, label: "Check saved sources" },
+  { kind: "agent" as const, label: "Assess what's new", img: rick },
+  { kind: "code" as const, label: "Update Energy research" },
+  { kind: "person" as const, label: "Review the summary", img: pete },
+];
+---
+<Plate>
+  <svg class="links" viewBox="0 0 540 300" fill="none"><path d="M262 120 H300 M262 200 H300" /></svg>
+  <div class="loop"><LoopCard name="Energy watch" meta="Each week" steps={steps} run width={232} /></div>
+  <div class="card db">
+    <span class="h"><Fragment set:html={icons.apps} /><b>Energy research</b><em>3 added</em></span>
+    <span class="r"><span>Ohio battery rebate</span><i>New</i></span>
+    <span class="r"><span>Time-of-use rates</span><i>New</i></span>
+    <span class="r"><span>Federal credit guidance</span><i class="u">Updated</i></span>
+  </div>
+  <div class="card sum">
+    <span class="h"><Fragment set:html={icons.doc} /><b>This week</b><em>For Pete</em></span>
+    <p>One new state rebate worth covering; the rest is minor.</p>
+  </div>
+</Plate>
+
+<style>
+  .links { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .links path { stroke: var(--ink-4); stroke-width: 1.5; stroke-dasharray: 3 4; }
+  .loop { position: absolute; left: 30px; top: 56px; transform: translateZ(14px); }
+  .card { position: absolute; left: 300px; width: 212px; box-sizing: border-box; padding: 11px 12px; border-radius: 11px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; gap: 5px; font-size: 12px; color: var(--ink); transform: translateZ(14px); }
+  .db { top: 40px; }
+  .sum { top: 170px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .h { display: flex; align-items: center; gap: 7px; margin-bottom: 2px; }
+  .h :global(svg) { width: 14px; height: 14px; color: var(--accent); flex: none; }
+  .h b { font-weight: 600; }
+  .h em { margin-left: auto; font-style: normal; font-size: 11px; color: var(--ink-3); }
+  .r { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; border-radius: 6px; background: var(--muted); font-size: 11.5px; }
+  .r i { font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--accent-soft-ink); }
+  .r i.u { color: var(--ink-3); }
+  .sum p { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink-2); }
+</style>

@@ -1,0 +1,243 @@
+---
+// Individuals, 02 How it works: one person, several projects, one agent. Seven beats over four steps: Hand it off
+// (in #newsletter, Pete uses Get it done on his request; the task appears, assigned to Rick), Work together (in
+// #renovation, Pete asks Rick for a change to the budget app they're building, and Rick's reply arrives), Check in
+// (Home: Deck across every scope, with the drawers, what needs Pete, what's underway and what's finished), Review
+// (Rick's research, Pete's comment, then the task to Done). Surfaces are the app's (lab captures and MacDeckWork,
+// Dec 2026); the Loop row on Home is not (see the page's claims review).
+import StepDemo from "../product/StepDemo.astro";
+import AppWindow from "../twin/AppWindow.astro";
+import { icons } from "../twin/icons";
+
+const steps = [
+  { title: "Hand it off", text: "Pete asks Rick to research a newsletter idea and turns the request into a task with Get it done." },
+  { title: "Work together", text: "Meanwhile he works with Rick directly on the renovation budget, an app they're building together." },
+  { title: "Check in", text: "Home shows what needs him, what's underway and what's finished, across all of his projects." },
+  { title: "Review", text: "He reads Rick's research, leaves a comment and marks the task done." },
+];
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+---
+<StepDemo n="02" id="ind-work-title" steps={steps} beats={[2600, 2600, 2600, 3400, 3800, 3000, 2800]} rail={[0, 0, 1, 1, 2, 3, 3]} still={4}>
+  <b>Keep track of the work you delegate.</b> Give your agents tasks, move on to something else and return when they
+  have something for you to review.
+  <p slot="more">Keep conversations, decisions and progress connected to the work itself.</p>
+
+  <div slot="app">
+    <AppWindow
+      title="#newsletter"
+      workspace={{ initials: "OS", name: "Other Stuff" }}
+      user={{ name: "Pete", img: pete }}
+      activity={2}
+      bell={1}
+      solo={[{ name: "Rick", img: rick, agent: true }, { name: "Notes to self", icon: "note" }]}
+      scopes={[
+        { name: "Ambulando", open: true, channels: [{ name: "pricing" }, { name: "launch" }] },
+        { name: "Side projects", open: true, channels: [{ name: "newsletter", sel: true }] },
+        { name: "Personal", open: true, channels: [{ name: "renovation" }, { name: "running" }] },
+      ]}
+    >
+      <Fragment slot="title"><span class="t-news">#newsletter</span><span class="t-reno">#renovation</span><span class="t-home">Home</span></Fragment>
+
+      <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb"><span class="t-news">Side projects <i>/</i> <b># newsletter</b></span><span class="t-reno">Personal <i>/</i> <b># renovation</b></span><span class="t-home"><b>Home</b></span></span><Fragment set:html={icons.refresh} /></div>
+      <div class="tw-tabs"><span class="tw-tab deck">Deck</span><span class="tw-tab chat">Chat</span><span>Tasks</span><span class="tw-tab docs">Docs</span><span>Files</span></div>
+
+      <div class="tw-views">
+        <!-- Hand it off: the newsletter thread, Get it done, the task it makes. -->
+        <div class="tw-view v-news">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Newsletter idea</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={pete} alt="" /><img class="agent" src={rick} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col">
+            <div class="tw-day"><span>Today</span></div>
+            <div class="tw-m msg-ask">
+              <img src={pete} alt="" />
+              <div>
+                <span class="tw-n">Pete</span><span class="tw-tm">10:12 am</span>
+                <p><span class="tw-at">@Rick</span> is there room for a paid newsletter on home energy? Look at who's writing about it already and where the gaps are.</p>
+              </div>
+              <div class="tw-menu menu"><span>React</span><span class="hi">Get it done</span><span>Branch from here</span><span>Copy message</span></div>
+            </div>
+            <div class="task-made" data-from="1">
+              <span class="label">Task created from this conversation</span>
+              <div class="tw-task-card">
+                <span class="tw-si ready"></span>
+                <span class="tt">Research the newsletter market<small>Output: Doc · Assigned to Rick</small></span>
+                <span class="tw-st">Ready</span>
+              </div>
+            </div>
+            <div class="tw-act" data-from="1">
+              <div class="tw-a-top"><span class="tw-spin"></span><b>Rick</b><span>Working…</span></div>
+            </div>
+          </div>
+          <div class="tw-composer">
+            <span class="tw-ph">Reply</span>
+            <span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span>
+          </div>
+        </div>
+
+        <!-- Work together: the renovation budget, Pete's request, Rick's reply. -->
+        <div class="tw-view v-reno">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Renovation budget</b>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={pete} alt="" /><img class="agent" src={rick} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-col">
+            <div class="tw-day"><span>Today</span></div>
+            <div class="tw-m">
+              <img src={pete} alt="" />
+              <div>
+                <span class="tw-n">Pete</span><span class="tw-tm">10:20 am</span>
+                <p>Can you add the builders' quotes next to each room, and flag anything over budget?</p>
+              </div>
+            </div>
+            <div class="tw-act wait">
+              <div class="tw-a-top"><span class="tw-spin"></span><b>Rick</b><span>Working…</span></div>
+            </div>
+            <div class="tw-m agent reply">
+              <img class="agent" src={rick} alt="" />
+              <div>
+                <span class="tw-n">Rick</span><span class="tw-tm">10:24 am</span>
+                <p>Done. Quotes sit beside each room now; the bathroom is $750 over.</p>
+                <div class="app-card">
+                  <span class="ah"><Fragment set:html={icons.apps} /><b>Renovation budget</b><em>App · updated</em></span>
+                  <span class="ar head"><span>Room</span><span>Budget</span><span>Quote</span></span>
+                  <span class="ar"><span>Kitchen</span><span>$19,000</span><span>$18,400</span></span>
+                  <span class="ar over"><span>Bathroom</span><span>$9,000</span><span>$9,750</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tw-composer">
+            <span class="tw-ph">Reply</span>
+            <span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span>
+          </div>
+        </div>
+
+        <!-- Check in: Home, Deck across every scope. -->
+        <div class="tw-view v-home">
+          <div class="tw-deck">
+            <h4>Good afternoon, Pete</h4>
+            <div class="sub">Wednesday 9 December · 2 things need you</div>
+            <div class="tw-drawers">
+              <div class="tw-drawer"><span>Agents</span><div><img src={rick} alt="" /><span><b>Rick</b><small>Working on 1 task</small></span></div></div>
+              <div class="tw-drawer"><span>Apps</span><div><span class="ic"><Fragment set:html={icons.apps} /></span><span><b>Renovation budget</b><small>Rooms, quotes, totals</small></span></div></div>
+              <div class="tw-drawer"><span>Canvases</span><div><span class="ic"><Fragment set:html={icons.board} /></span><span><b>Newsletter plan</b><small>Updated yesterday</small></span></div></div>
+              <div class="tw-drawer"><span>Pinned</span><div><span class="ic"><Fragment set:html={icons.doc} /></span><span><b>Pricing page</b><small>Doc</small></span></div></div>
+            </div>
+            <div class="tw-cols">
+              <div class="tw-dcol needs">
+                <h5>Needs you<em>2</em></h5>
+                <div class="tw-di hi"><span class="tw-si review"></span><div><b>Research the newsletter market</b><span>Rick · in Review</span><small><span class="tw-st review">Review</span> · Side projects · #newsletter</small></div></div>
+                <div class="tw-di"><span class="tw-si review"></span><div><b>Pricing page draft</b><span>Rick · in Review</span><small><span class="tw-st review">Review</span> · Ambulando · #pricing</small></div></div>
+              </div>
+              <div class="tw-dcol">
+                <h5>In progress<em>1</em></h5>
+                <div class="tw-di"><span class="tw-si progress"></span><div><b>Add a monthly total to the budget</b><span>Rick</span><small><span class="tw-working">Agent working</span> · Personal · #renovation</small></div></div>
+              </div>
+              <div class="tw-dcol">
+                <h5>Just finished<em>1</em></h5>
+                <div class="tw-di"><Fragment set:html={icons.loop} /><div><b>Energy watch ran</b><span>3 new items in Energy research</span><small>Done · Side projects · #newsletter</small></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review: the research, a comment, then Done. -->
+        <div class="tw-view v-doc">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Newsletter market</b><span class="tw-sub">Docs</span>
+            <span class="tw-v-acts">
+              <span class="task-state"><span class="r"><span class="tw-si review"></span>Review</span><span class="d"><span class="tw-si done"></span>Done</span></span>
+              <span class="tw-faces"><img class="agent" src={rick} alt="" /></span><Fragment set:html={icons.more} />
+            </span>
+          </div>
+          <div class="doc-body">
+            <div class="tw-page">
+              <h4>Newsletter market</h4>
+              <span class="tw-by"><img class="agent" src={rick} alt="" />Rick · 1:48 pm</span>
+              <h5>Who's writing about it</h5>
+              <span class="lns"><span class="ln" style="--w:94%"></span><span class="ln" style="--w:86%"></span><span class="ln" style="--w:70%"></span></span>
+              <h5>Where there's room</h5>
+              <p><mark>No one tracks home-battery rebates state by state.</mark> Most coverage is national news or product reviews.</p>
+              <span class="lns"><span class="ln" style="--w:90%"></span><span class="ln" style="--w:62%"></span></span>
+            </div>
+            <aside class="comment">
+              <div class="cm"><img src={pete} alt="" /><div><b>Pete</b><span>2:05 pm</span><p>That's the angle. Start a list of the state programs next.</p></div></div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </AppWindow>
+  </div>
+</StepDemo>
+
+<style>
+  /* Which view, tab, title and sidebar row are current at each beat. */
+  :global(.demo[data-step="0"]) .v-news, :global(.demo[data-step="1"]) .v-news,
+  :global(.demo[data-step="2"]) .v-reno, :global(.demo[data-step="3"]) .v-reno, :global(.demo[data-step="4"]) .v-home,
+  :global(.demo[data-step="5"]) .v-doc, :global(.demo[data-step="6"]) .v-doc { opacity: 1; translate: 0 0; pointer-events: auto; }
+  :global(.demo[data-step="0"]) .tw-tab.chat, :global(.demo[data-step="1"]) .tw-tab.chat, :global(.demo[data-step="2"]) .tw-tab.chat, :global(.demo[data-step="3"]) .tw-tab.chat,
+  :global(.demo[data-step="4"]) .tw-tab.deck, :global(.demo[data-step="5"]) .tw-tab.docs, :global(.demo[data-step="6"]) .tw-tab.docs { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .t-reno, .t-home { display: none; }
+  :global(.demo[data-step="2"]) .t-reno, :global(.demo[data-step="3"]) .t-reno, :global(.demo[data-step="4"]) .t-home { display: inline; }
+  :global(.demo[data-step="2"]) .t-news, :global(.demo[data-step="3"]) .t-news, :global(.demo[data-step="4"]) .t-news { display: none; }
+  :global(.demo[data-step="2"] [data-ch="newsletter"]), :global(.demo[data-step="3"] [data-ch="newsletter"]), :global(.demo[data-step="4"] [data-ch="newsletter"]) { background: transparent; font-weight: 400; }
+  :global(.demo[data-step="2"] [data-ch="renovation"]), :global(.demo[data-step="3"] [data-ch="renovation"]), :global(.demo[data-step="4"] [data-home]) { background: var(--selected); font-weight: 600; }
+
+  /* Hand it off: the message menu, then the task Get it done makes. */
+  .msg-ask { position: relative; }
+  .menu { right: 24px; top: 64px; opacity: 0; scale: .96; transform-origin: top right; transition: opacity .3s, scale .3s var(--ease-spring); }
+  :global(.demo[data-step="0"]) .menu { opacity: 1; scale: 1; }
+  .task-made { margin-left: 48px; display: grid; gap: 6px; }
+  .label { font-size: 12px; color: var(--ink-3); }
+  .tw-task-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border-strong); background: var(--card); }
+  .tt { flex: 1; font-size: 14px; font-weight: 500; }
+  .tt small { display: block; font-size: 12px; font-weight: 400; color: var(--ink-3); margin-top: 1px; }
+  :global(.demo[data-step="1"]) .tw-task-card { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent); background: var(--accent-soft); }
+  .tw-act { margin-left: 48px; }
+  [data-from] { transition: opacity .5s var(--ease-out), max-height .6s var(--ease-out), margin .6s var(--ease-out); max-height: 160px; }
+  :global(.demo[data-step="0"]) [data-from] { opacity: 0; max-height: 0; margin-top: -20px; overflow: hidden; }
+
+  /* Work together: Rick works on the change, then his reply arrives with the updated app. */
+  .reply, .wait { transition: opacity .5s var(--ease-out), max-height .6s var(--ease-out), margin .6s var(--ease-out); }
+  .reply { max-height: 320px; }
+  .wait { max-height: 60px; }
+  :global(.demo[data-step="2"]) .reply { opacity: 0; max-height: 0; margin-top: -20px; overflow: hidden; }
+  :global(.demo[data-step="3"]) .wait { opacity: 0; max-height: 0; margin-top: -20px; overflow: hidden; }
+  .app-card { margin-top: 8px; width: 360px; display: grid; gap: 4px; padding: 10px 12px; border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px var(--border-strong); font-size: 12.5px; }
+  .ah { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
+  .ah :global(svg) { width: 15px; height: 15px; color: var(--accent); }
+  .ah b { font-weight: 600; }
+  .ah em { margin-left: auto; font-style: normal; font-size: 11.5px; color: var(--ink-3); }
+  .ar { display: grid; grid-template-columns: 1fr 80px 80px; padding: 5px 8px; border-radius: 6px; background: var(--muted); }
+  .ar span + span { text-align: right; }
+  .ar.head { background: none; font-size: 11.5px; color: var(--ink-3); }
+  .ar.over span:last-child { color: var(--urgent); font-weight: 600; }
+
+  /* Check in: the item to review is lit. */
+  .tw-di.hi { margin: 0 -10px; padding-inline: 10px; border-radius: 8px; background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); border-bottom-color: transparent; }
+  .v-home .tw-cols { margin-top: 26px; }
+
+  /* Review: a comment beside the research, then the task's state goes from Review to Done. */
+  .doc-body { flex: 1; display: grid; grid-template-columns: 1fr 260px; min-height: 0; }
+  .doc-body .tw-page { width: auto; margin: 0; padding: 30px 40px 30px 90px; }
+  .tw-page mark { background: color-mix(in srgb, #F5C542 30%, transparent); color: inherit; border-radius: 3px; box-shadow: 0 2px 0 color-mix(in srgb, #E0A800 70%, transparent); }
+  .comment { border-left: 1px solid var(--border); background: var(--chrome); padding: 92px 14px 14px; }
+  .cm { display: flex; gap: 8px; padding: 10px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--border); font-size: 12.5px; line-height: 1.45; opacity: 0; translate: 8px 0; transition: opacity .4s, translate .5s var(--ease-out); }
+  :global(.demo[data-step="5"]) .cm, :global(.demo[data-step="6"]) .cm { opacity: 1; translate: 0 0; }
+  .cm img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; }
+  .cm b { font-weight: 600; margin-right: 6px; }
+  .cm span { font-size: 11px; color: var(--ink-4); }
+  .cm p { margin: 2px 0 0; color: var(--ink-2); }
+  .task-state { position: relative; display: inline-grid; height: 28px; }
+  .task-state > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border-radius: 7px; box-shadow: 0 0 0 1px var(--border-strong); font-size: 12.5px; color: var(--ink); transition: opacity .35s, scale .35s var(--ease-spring); }
+  .task-state .d { opacity: 0; scale: .9; }
+  :global(.demo[data-step="6"]) .task-state .r { opacity: 0; scale: .9; }
+  :global(.demo[data-step="6"]) .task-state .d { opacity: 1; scale: 1; background: color-mix(in srgb, #60A5FA 14%, transparent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu, [data-from], .reply, .wait, .cm, .task-state > span { transition: none !important; }
+  }
+</style>

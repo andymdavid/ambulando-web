@@ -1,4 +1,125 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Individuals: the first Solutions page, and the template for the others. Solutions pages put situations and
+// examples of work ahead of capabilities, so they're shaped differently from product pages: 01 hero (ProductHero,
+// the product heroes' camera), 02 How it works (StepDemo with the app), 03 two types of work (Editorial, two
+// plates), 04 what you can do (Editorial, four use cases two by two, flat product surfaces rather than plates),
+// 05 why Ambulando (three Characteristic cards with links), 06 related (Related), 07 Start (`lead` and
+// `pricing` set for the audience). Pete and Rick throughout: one person with one agent across work (Ambulando:
+// #pricing, #launch), a side project (Side projects: #newsletter) and his personal life (Personal: #renovation,
+// #running). Copy and SEO from the page brief (Dec 2026); the How it works step texts are ours.
+//
+// Claims review (to confirm before publishing):
+// - One agent. The brief describes "an agent… another agent"; the cast rule is one pair per page, so Rick does all
+//   of it. The app does support several personal agents (lab MacDeckWork: "No personal agents yet.").
+// - Home: verified as Deck across the whole workspace (lab docs/mac.md "Home (all workspace activity)"; parity
+//   matrix build 9) with the Agents, Apps, Canvases and Pinned drawers (lab MacDeckWork). Rows labelled
+//   "Scope · #channel" follow the Inbox and Search convention; Deck's own rows may label them differently.
+// - Loops: unverified, as on /product/loops. "Energy watch ran" on Home, the Loop in 03 (code checks saved sources,
+//   code updates an app) and its weekly schedule are all unverified. Nothing in the lab or NStack runs a Loop.
+// - Apps: workspace apps with records are real (lab installed-napplets, Project Register). Rick building or changing
+//   Pete's apps (Renovation budget, Training log, Energy research, the Ride planner prototype) in conversation, and
+//   an app card in a reply, are unverified, as on /product/custom-apps.
+// - Rick reading the public web for research is assumed. The research, budget and briefing are drawn from what Pete
+//   has shared with him; the briefing is shown as something Pete asked for, not pushed.
+// - Skills: "Pete's research method" assumes skills are written by the user, as on /product/skills.
+// - Models: Rick switching from Claude to Gemini assumes the runtime allows a model change, as on /product/integrations.
+// - Related: chief of staff takes the brief's line. The brief's Artifacts line (93 characters with its title) and
+//   Custom apps line (73) fall outside the 75–86 rule, so those keep their current descriptions.
+// - Pricing: /pricing is not yet published.
+// - Invented for the scenario: the newsletter idea and its research, the renovation figures, the training log,
+//   Ride planner, the home-battery collection, the Energy research entries and the week's briefing.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Start from "../../components/Start.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import SectionHead from "../../components/product/SectionHead.astro";
+import Characteristic from "../../components/product/Characteristic.astro";
+import Editorial from "../../components/product/Editorial.astro";
+import Related from "../../components/product/Related.astro";
+import IndHeroArt from "../../components/individuals/IndHeroArt.astro";
+import IndWork from "../../components/individuals/IndWork.astro";
+import IndExplore from "../../components/individuals/IndExplore.astro";
+import IndOperate from "../../components/individuals/IndOperate.astro";
+import UseResearch from "../../components/individuals/UseResearch.astro";
+import UseSide from "../../components/individuals/UseSide.astro";
+import UseBuild from "../../components/individuals/UseBuild.astro";
+import UseCommit from "../../components/individuals/UseCommit.astro";
+import WhyAgents from "../../components/individuals/WhyAgents.astro";
+import WhySkills from "../../components/individuals/WhySkills.astro";
+import WhyData from "../../components/individuals/WhyData.astro";
+import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
+
+const r = route("/solutions/individuals");
+const types = [
+  { title: "Exploratory work", text: "Develop an idea with your agent, investigate different approaches and work towards an outcome when you're still figuring out how to get there.", link: { label: "Explore work management", href: "/product/work-management" } },
+  { title: "Operational work", text: "When you know how something needs to be done, turn it into a repeatable process. Use Loops, agents and custom applications to take care of recurring tasks.", link: { label: "Explore Loops", href: "/product/loops" } },
+];
+const uses = [
+  { title: "Research a subject in depth", text: "Develop your understanding of a topic over time. Work with your agent to gather evidence, explore different perspectives and build a useful body of knowledge." },
+  { title: "Develop a side project", text: "Explore an idea, assess its potential, build a prototype and work through the practical steps involved in getting it off the ground." },
+  { title: "Build your own software", text: "Create a personal dashboard, research database or project tracker with your agents. Develop the functionality you need rather than searching for an application that does exactly what you want." },
+  { title: "Manage your commitments", text: "Give your agent guidance on your priorities, outstanding tasks and responsibilities. Work with it to identify what needs your attention and what you might have overlooked." },
+];
+const related = relatedCards(["/product/chief-of-staff", "/product/artifacts", "/product/custom-apps", "/learn/ways-of-working"]);
 ---
-<Shell path="/solutions/individuals" />
+<Base
+  title="Ambulando for Individuals — Work with Your Own AI Agents"
+  description="Work on projects, research ideas, delegate tasks and build your own applications with AI agents. Ambulando brings your work, agents and knowledge together."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Individuals"
+      heading="Take on more with your own AI agents."
+      text="Work on projects, explore ideas and delegate tasks to your agents. Keep track of what they're doing and build the tools you need along the way."
+    >
+      <IndHeroArt />
+    </ProductHero>
+
+    <IndWork />
+
+    <Editorial n="03" id="types-title" items={types}>
+      <b>Explore new ideas and automate recurring work.</b>
+      <IndExplore slot="art-0" />
+      <IndOperate slot="art-1" />
+    </Editorial>
+
+    <Editorial n="04" id="uses-title" items={uses} flat>
+      <b>Put your agents to work on the things that matter to you.</b>
+      <UseResearch slot="art-0" />
+      <UseSide slot="art-1" />
+      <UseBuild slot="art-2" />
+      <UseCommit slot="art-3" />
+    </Editorial>
+
+    <section class="traits-wrap panel inset head-panel" aria-labelledby="why-title">
+      <SectionHead n="05" id="why-title"><b>A working environment you can make your own.</b></SectionHead>
+    </section>
+    <div class="traits">
+      <Characteristic i={0} title="Work with your own agents" text="Develop working relationships with agents that have access to your knowledge and understand the projects you're working on." link={{ label: "Explore AI agents", href: "/product/agents" }}>
+        <WhyAgents />
+      </Characteristic>
+      <Characteristic i={1} title="Develop your own way of working" text="Teach your agents the methods, preferences and standards that suit you. Build working practices around your needs." link={{ label: "Explore skills", href: "/product/skills" }}>
+        <WhySkills />
+      </Characteristic>
+      <Characteristic i={2} title="Keep your knowledge and data" text="Retain control over the information you accumulate through your work, independently of the AI models you use." link={{ label: "Explore data ownership", href: "/infrastructure/data-ownership" }}>
+        <WhyData />
+      </Characteristic>
+    </div>
+
+    <Related n="06" items={related}><b>Related capabilities.</b> More on what you can do with your agents in Ambulando.</Related>
+
+    <Start lead="own" pricing />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  .traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  @media (max-width: 960px) { .traits { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,43 @@
+---
+// Manage your commitments: Pete asks Rick what needs him this week, and Rick answers with a briefing drawn from
+// Pete's own projects: what's moved, what's outstanding and what's waiting on a decision. Asked for, not pushed.
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const groups = [
+  { h: "Progress", k: "ok", items: ["Newsletter research is done", "Pricing page draft is in review"] },
+  { h: "Outstanding", k: "due", items: ["Send tax documents to the accountant · Fri", "Book the plumber's second visit"] },
+  { h: "Needs a decision", k: "ask", items: ["Accept the bathroom quote of $9,750?"] },
+];
+---
+<div class="wrap">
+  <span class="q"><img class="p" src={pete} alt="" />What needs me this week?</span>
+  <div class="card">
+    <span class="hd"><img class="a" src={rick} alt="" /><b>Your week</b><em>Rick · Monday</em></span>
+    {groups.map((g) => (
+      <div class={`g ${g.k}`}>
+        <span class="gh">{g.h}</span>
+        {g.items.map((t) => <span class="it"><i></i>{t}</span>)}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(380px, calc(100% - 32px)); display: grid; gap: 10px; font-size: 12px; }
+  .q { justify-self: end; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 8px; border-radius: 999px; background: var(--muted); box-shadow: 0 0 0 1px var(--border); color: var(--ink); }
+  img.p { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+  img.a { width: 18px; height: 18px; border-radius: 5px; image-rendering: pixelated; }
+  .card { box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; gap: 10px; }
+  .hd { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .hd b { font-weight: 600; color: var(--ink); }
+  .hd em { margin-left: auto; font-style: normal; font-size: 11.5px; color: var(--ink-3); }
+  .g { display: grid; gap: 4px; }
+  .gh { font-size: 11px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+  .it { display: flex; align-items: center; gap: 8px; color: var(--ink); }
+  .it i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .ok .it i { background: #2FB585; }
+  .due .it i { background: #F59E0B; }
+  .g.ask .it i { background: var(--accent); }
+  .g.ask { margin: 0 -8px; padding: 8px; border-radius: 8px; background: var(--accent-soft); }
+  .g.ask .gh { color: var(--accent-soft-ink); }
+</style>

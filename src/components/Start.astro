@@ -1,5 +1,9 @@
 ---
 // 06 Adoption: something I can start today. Light: two routes side by side, then a quiet close.
+// Solutions pages set `lead` to give one route more room ("own": starting on your own, wider and first; "us":
+// workshops) and `pricing` to add a quiet pricing link to the on-your-own route.
+interface Props { lead?: "own" | "us"; pricing?: boolean }
+const { lead, pricing = false } = Astro.props;
 ---
 <section id="start" class="start" aria-labelledby="start-title">
   <div class="intro panel inset" data-reveal>
@@ -8,7 +12,7 @@
     </p>
   </div>
 
-  <div class="routes">
+  <div class:list={["routes", lead && `lead-${lead}`]}>
     <article class="route panel" data-reveal style="--i:0">
       <span class="kicker">On your own</span>
       <p class="two-tone small">
@@ -18,6 +22,7 @@
       <div class="actions">
         <a class="btn primary" href="/learn/getting-started">Get started</a>
         <a class="btn" href="/download">Download for Mac</a>
+        {pricing && <a class="link" href="/pricing">See pricing<span aria-hidden="true">→</span></a>}
       </div>
     </article>
 
@@ -48,7 +53,14 @@
   }
   .route .two-tone { max-width: 440px; font-size: 17px; }
   .kicker { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-4); }
-  .actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .actions { margin-top: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lead-own { grid-template-columns: 3fr 2fr; }
+  .lead-us { grid-template-columns: 2fr 3fr; }
+  .lead-own .route:first-child .two-tone { max-width: 520px; font-size: 19px; }
+  .link { display: inline-flex; gap: 8px; margin-left: 8px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; transition: color .2s; }
+  .link span { transition: translate .3s var(--ease-spring); }
+  .link:hover { color: var(--ink); }
+  .link:hover span { translate: 4px 0; }
 
   .btn {
     padding: 8px 14px;
@@ -64,5 +76,5 @@
   .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
   .btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
 
-  @media (max-width: 760px) { .routes { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .routes, .lead-own, .lead-us { grid-template-columns: 1fr; } }
 </style>
