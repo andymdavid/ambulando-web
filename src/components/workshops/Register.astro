@@ -1,0 +1,57 @@
+---
+// 07 Join the next cohort: the existing course page's enrol panel, verbatim in substance (Dec 2026): $495 AUD as a
+// one-off card payment, 2 to 23 February 2027, live Tuesdays, online with the Ambulando Cohort Workspace, 20 seats,
+// and what's included. The live seat count isn't shown (a static page would go stale); session times aren't
+// published, so none are given. The button goes to the enrol form on this site.
+import SectionHead from "../product/SectionHead.astro";
+import { cohort } from "../../data/cohort";
+---
+<section class="reg" id="join" aria-labelledby="join-title">
+  <div class="head panel inset head-panel">
+    <SectionHead n="07" id="join-title"><b>Join the next cohort.</b> Four weeks, live on Tuesdays, starting {cohort.starts}.</SectionHead>
+  </div>
+  <div class="grid">
+    <div class="panel facts" data-reveal>
+      <span class="price"><b>{cohort.price}</b><span>{cohort.priceNote}</span></span>
+      <dl>
+        <div><dt>Starts</dt><dd>{cohort.starts}</dd></div>
+        <div><dt>Ends</dt><dd>{cohort.ends}</dd></div>
+        <div><dt>Schedule</dt><dd>{cohort.schedule}</dd></div>
+        <div><dt>Format</dt><dd>{cohort.format}</dd></div>
+        <div><dt>Cohort</dt><dd>{cohort.seats}</dd></div>
+      </dl>
+    </div>
+    <div class="panel incl" data-reveal style="--i:1">
+      <span class="k">What's included</span>
+      <ul>{cohort.includes.map((x) => <li>{x}</li>)}</ul>
+      <div class="cta">
+        {cohort.open ? <a class="btn primary" href="/learn/workshops/enrol">Join the next cohort</a> : <a class="btn primary" href="/contact">Register your interest</a>}
+        <p>{cohort.enrolNote}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .reg { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+  .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gutter); }
+  .facts, .incl { padding: clamp(28px, 3.4vw, 48px) clamp(20px, 4.4vw, 64px); }
+  .price { display: flex; align-items: baseline; gap: 12px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+  .price b { font-size: clamp(40px, 4vw, 56px); font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+  .price span { font-size: 14px; color: var(--ink-3); }
+  dl { margin: 8px 0 0; display: grid; }
+  dl div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+  dl div:last-child { border-bottom: 0; }
+  dt { color: var(--ink-3); }
+  dd { margin: 0; color: var(--ink); }
+  .incl { display: flex; flex-direction: column; gap: 18px; }
+  .k { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-4); }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  li { position: relative; padding-left: 28px; font-size: 17px; line-height: 1.45; color: var(--ink); }
+  li::before { content: "✓"; position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-soft-ink); font-size: 10px; font-weight: 700; }
+  .cta { margin-top: auto; display: grid; justify-items: start; gap: 12px; padding-top: 12px; }
+  .cta p { margin: 0; font-size: 14px; color: var(--ink-3); }
+  .btn { padding: 10px 18px; border-radius: var(--radius-control); font: 500 13px/1.4 var(--font-mono); text-decoration: none; background: var(--accent); color: var(--accent-ink); transition: filter .15s; }
+  .btn:hover { filter: brightness(1.08); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,66 @@
+---
+// 05 The learning environment: one small illustration per card, chosen by `kind`. "live": the week's live session
+// with Pete and Andy, and its recording. "own": a participant's own workspace, agent and Nostr identity (backed up
+// behind their password, as the course page says). "cohort": the Cohort Workspace's #show-and-tell, where
+// participants post what they choose to share.
+import { icons } from "../twin/icons";
+interface Props { kind: "live" | "own" | "cohort" }
+const { kind } = Astro.props;
+const pete = "/people/pete-profile-128.webp";
+const andy = "/people/andy-profile-128.webp";
+const sam = "/people/sam-initials.svg";
+const ivy = "/people/ivy-agent.svg";
+const maya = "/people/maya-initials.svg";
+---
+<div class="card">
+  {kind === "live" && (
+    <Fragment>
+      <span class="hd"><span class="dot"></span><b>Week 1 · Direction</b><em>Live</em></span>
+      <span class="row"><span class="cal"><small>Feb</small>2</span><span><b>Tuesday</b><small>Online, with the cohort</small></span><span class="faces"><img class="p" src={pete} alt="" /><img class="p" src={andy} alt="" /></span></span>
+      <span class="rec"><Fragment set:html={icons.image} />Recording, for the weeks you can't make it</span>
+    </Fragment>
+  )}
+  {kind === "own" && (
+    <Fragment>
+      <span class="hd"><span class="ini">S</span><b>Sam's workspace</b><em>Yours</em></span>
+      <span class="r"><img class="a" src={ivy} alt="" />Ivy<em>Your agent</em></span>
+      <span class="r"><Fragment set:html={icons.key} />Nostr identity<em>Behind your password</em></span>
+      <span class="r"><Fragment set:html={icons.doc} />Your briefs, tasks and docs</span>
+    </Fragment>
+  )}
+  {kind === "cohort" && (
+    <Fragment>
+      <span class="hd"><b># show-and-tell</b><em>Cohort Workspace</em></span>
+      <span class="post"><img class="p" src={maya} alt="" /><span><b>Maya</b>My first brief for Juno, and what I'd change.</span></span>
+      <span class="post"><img class="p" src={sam} alt="" /><span><b>Sam</b>The review step I use for Ivy's emails.</span></span>
+      <span class="foot">Shared by choice · up to 20 in the cohort</span>
+    </Fragment>
+  )}
+</div>
+
+<style>
+  .card { width: min(300px, calc(100% - 32px)); box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; gap: 8px; font-size: 12px; color: var(--ink); }
+  .hd { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .hd b { font-weight: 600; }
+  .hd em { margin-left: auto; font-style: normal; font-size: 11.5px; color: var(--ink-3); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #E5484D; box-shadow: 0 0 0 3px color-mix(in srgb, #E5484D 22%, transparent); }
+  img.p, img.a { width: 20px; height: 20px; flex: none; }
+  img.p { border-radius: 50%; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .row b { display: block; font-weight: 600; }
+  .row small { font-size: 11.5px; color: var(--ink-3); }
+  .cal { display: grid; place-items: center; width: 38px; height: 40px; border-radius: 8px; background: var(--muted); font-size: 16px; font-weight: 600; line-height: 1; }
+  .cal small { font-size: 9.5px; font-weight: 600; color: #E5484D; text-transform: uppercase; }
+  .faces { margin-left: auto; display: flex; }
+  .faces img + img { margin-left: -5px; box-shadow: 0 0 0 2px var(--card); }
+  .rec { display: flex; align-items: center; gap: 7px; padding: 6px 8px; border-radius: 7px; background: var(--muted); color: var(--ink-2); }
+  .rec :global(svg) { width: 13px; height: 13px; color: var(--ink-3); }
+  .ini { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--selected); font-size: 10px; font-weight: 600; color: var(--ink-2); }
+  .r { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 7px; background: var(--muted); }
+  .r :global(svg) { width: 14px; height: 14px; color: var(--accent); flex: none; }
+  .r em { margin-left: auto; font-style: normal; font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+  .post { display: flex; gap: 8px; align-items: flex-start; line-height: 1.4; }
+  .post b { margin-right: 6px; font-weight: 600; }
+  .foot { padding-top: 8px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--ink-3); }
+</style>

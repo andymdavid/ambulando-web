@@ -1,0 +1,110 @@
+---
+// 04 Curriculum: the course's four weeks, each its own editorial block: the week number, its title and the one line
+// the existing course page gives it (verbatim, Dec 2026), beside a small piece of Ambulando showing what that week
+// works on, followed through one participant (Sam, with Sam's own agent, Ivy): a first brief, a task in review, the
+// channels and docs that hold what's been learned, and Deck at the end of a week. The existing page lists no further
+// objectives, activities or outcomes per week, so none are added here.
+import SectionHead from "../product/SectionHead.astro";
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const sam = "/people/sam-initials.svg";
+const ivy = "/people/ivy-agent.svg";
+const weeks = [
+  { n: "01", t: "Direction", d: "Think out loud, define what matters and brief your first agent." },
+  { n: "02", t: "Delegation", d: "Tasks, approvals and the review loop that keeps you in control." },
+  { n: "03", t: "Memory", d: "Documents, channels and the knowledge your team keeps." },
+  { n: "04", t: "Rhythm", d: "Weekly cadence, exceptions and staying sane as the work scales." },
+];
+---
+<section class="cur" id="curriculum" aria-labelledby="cur-title">
+  <div class="head panel inset head-panel">
+    <SectionHead n="04" id="cur-title"><b>What you'll learn over four weeks.</b> One theme a week, practised in your own workspace between sessions.</SectionHead>
+  </div>
+  {weeks.map((w, i) => (
+    <article class="week panel" data-reveal style={`--i:${i}`}>
+      <div class="txt">
+        <span class="k">Week {w.n}</span>
+        <h3>{w.t}</h3>
+        <p>{w.d}</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        {i === 0 && (
+          <div class="ui">
+            <span class="m"><img class="p" src={sam} alt="" /><span><b>Sam</b><span class="tw-at">@Ivy</span> three things matter this month: the client renewals, the new proposal and getting my mornings back.</span></span>
+            <span class="m"><img class="a" src={ivy} alt="" /><span><b>Ivy</b>Got it. I've written them up as a brief so we can both refer back to it.</span></span>
+            <span class="ref"><Fragment set:html={icons.doc} />What matters this month<em>Brief</em></span>
+          </div>
+        )}
+        {i === 1 && (
+          <div class="ui">
+            <span class="task"><span class="tw-si review"></span><span><b>Draft the renewal emails</b><small>Assigned to Ivy · in Review</small></span></span>
+            <span class="flow"><i class="on">Ready</i><i class="on">In progress</i><i class="now">Review</i><i>Done</i></span>
+          </div>
+        )}
+        {i === 2 && (
+          <div class="ui mem">
+            <span class="side"><span class="lbl">Scopes</span><span class="it"><Fragment set:html={icons.scope} />Work</span><span class="ch sel"># clients</span><span class="ch"># proposals</span><span class="ch"># mornings</span></span>
+            <span class="docs"><span class="lbl">Docs in #clients</span><span class="d"><Fragment set:html={icons.doc} />What matters this month</span><span class="d"><Fragment set:html={icons.doc} />Renewal notes</span><span class="d"><Fragment set:html={icons.doc} />How I like emails written</span></span>
+          </div>
+        )}
+        {i === 3 && (
+          <div class="ui deck">
+            <b>Good afternoon, Sam</b>
+            <span class="cols">
+              <span class="c needs"><i>Needs you</i><strong>2</strong></span>
+              <span class="c"><i>In progress</i><strong>3</strong></span>
+              <span class="c"><i>Just finished</i><strong>5</strong></span>
+            </span>
+          </div>
+        )}
+      </div>
+    </article>
+  ))}
+</section>
+
+<style>
+  .cur { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+  .week { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: clamp(28px, 3.4vw, 48px) clamp(20px, 4.4vw, 64px); }
+  .k { font: 500 12px/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--accent-soft-ink); }
+  h3 { margin: 14px 0 10px; font-size: clamp(30px, 3vw, 44px); line-height: 1.05; font-weight: 600; letter-spacing: -.03em; }
+  .txt p { margin: 0; max-width: 34ch; font-size: 17px; line-height: 1.5; color: var(--ink-3); }
+  .art { display: grid; place-items: center; min-height: 220px; padding: 20px; border-radius: 14px; background: radial-gradient(circle, color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1.2px) 0 0 / 20px 20px; }
+
+  .ui { width: min(420px, 100%); box-sizing: border-box; padding: 14px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; gap: 10px; font-size: 12.5px; color: var(--ink); }
+  img.p, img.a { width: 20px; height: 20px; flex: none; }
+  img.p { border-radius: 50%; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .m { display: flex; gap: 9px; align-items: flex-start; line-height: 1.45; }
+  .m b { margin-right: 6px; font-weight: 600; }
+  .ref { display: flex; align-items: center; gap: 7px; margin-left: 29px; padding: 7px 10px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--border-strong); }
+  .ref :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .ref em { margin-left: auto; font-style: normal; font-size: 11px; color: var(--ink-3); }
+
+  .task { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 9px; background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .task b { display: block; font-weight: 600; }
+  .task small { font-size: 11.5px; color: var(--ink-3); }
+  .flow { display: flex; gap: 6px; }
+  .flow i { flex: 1; padding: 5px 0; border-radius: 6px; background: var(--muted); font-style: normal; font-size: 11px; text-align: center; color: var(--ink-4); }
+  .flow i.on { color: var(--ink-3); }
+  .flow i.now { background: color-mix(in srgb, #2FB585 16%, transparent); color: #2FB585; font-weight: 600; }
+
+  .mem { grid-template-columns: 130px minmax(0, 1fr); gap: 14px; }
+  .side, .docs { display: grid; align-content: start; gap: 3px; }
+  .lbl { margin-bottom: 3px; font-size: 11px; color: var(--ink-3); }
+  .it, .ch, .d { display: flex; align-items: center; gap: 7px; height: 26px; padding: 0 8px; border-radius: 6px; white-space: nowrap; }
+  .it :global(svg), .d :global(svg) { width: 13px; height: 13px; color: var(--ink-3); flex: none; }
+  .ch { padding-left: 22px; color: var(--ink-2); }
+  .ch.sel { background: var(--selected); color: var(--ink); font-weight: 600; }
+  .d { background: var(--muted); overflow: hidden; }
+
+  .deck b { font-size: 15px; font-weight: 700; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .c { display: grid; gap: 4px; padding: 0 12px; border-left: 1px solid var(--border); }
+  .c:first-child { padding-left: 0; border-left: 0; }
+  .c i { padding-bottom: 6px; border-bottom: 1px solid var(--border); font-style: normal; font-size: 12px; font-weight: 600; }
+  .c.needs i { color: var(--urgent); }
+  .c strong { font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
+
+  @media (max-width: 860px) { .week { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .mem { grid-template-columns: 1fr; } }
+</style>

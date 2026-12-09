@@ -1,0 +1,33 @@
+---
+// 06 Your facilitators: Pete Winn and Andy David, Ambulando's co-founders (as signed on the homepage letter), with
+// their photographs. The existing course page has no facilitator profiles; the shared line below is ours, kept to
+// what's true of both, for Andy to replace with real biographies.
+import SectionHead from "../product/SectionHead.astro";
+const people = [
+  { name: "Pete Winn", img: "/people/pete-profile-128.webp" },
+  { name: "Andy David", img: "/people/andy-profile-128.webp" },
+];
+---
+<section class="fac" aria-labelledby="fac-title">
+  <div class="head panel inset head-panel">
+    <SectionHead n="06" id="fac-title"><b>Your facilitators.</b> Pete and Andy build Ambulando, and run their own work through it with their agents every day.</SectionHead>
+  </div>
+  <div class="grid">
+    {people.map((p, i) => (
+      <article class="person panel" data-reveal style={`--i:${i}`}>
+        <img src={p.img} alt={p.name} width="128" height="128" loading="lazy" decoding="async" />
+        <div><h3>{p.name}</h3><span>Co-founder, Ambulando</span></div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .fac { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  .person { display: flex; align-items: center; gap: 20px; padding: clamp(24px, 3vw, 40px) clamp(20px, 4.4vw, 64px); }
+  .person img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; flex: none; }
+  h3 { margin: 0 0 4px; font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+  .person span { font-size: 15px; color: var(--ink-3); }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+</style>
