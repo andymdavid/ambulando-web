@@ -1,34 +1,42 @@
 ---
 // Open source, 03: repository cards. Only repositories verified as open source (an OSI licence in the repository,
-// Dec 2026) and relevant to the current architecture: NStack, the Android app and Wingman (the agent layer). No star or contributor counts.
+// Dec 2026) and relevant to the current architecture: the working environment (web and Android), the
+// infrastructure, the agent runtime and the agents' skills. No star or contributor counts.
 import SectionHead from "../product/SectionHead.astro";
 import { icons } from "../twin/icons";
-const gh = "https://github.com/humansinstitute";
+const hi = "https://github.com/humansinstitute";
+const os = "https://github.com/OtherStuffAI";
+// Two GitHub organisations: humansinstitute (NStack, the Android app) and OtherStuffAI (the web app and Wingman).
 const repos = [
   {
-    name: "NStack", path: "humansinstitute/nostr-stack", licence: "MIT",
-    text: "The infrastructure behind Ambulando: identities and access, structured records, files and sync for people, agents and apps.",
-    links: [
-      { label: "Repository", href: `${gh}/nostr-stack` },
-      { label: "Documentation", href: `${gh}/nostr-stack/blob/main/docs/README.md` },
-      { label: "Contributing", href: `${gh}/nostr-stack/blob/main/CONTRIBUTING.md` },
-    ],
+    name: "Ambulando", path: "OtherStuffAI/ambulando", licence: "MIT",
+    text: "The working environment: the browser workspace for coordinating people and AI agents.",
+    links: [{ label: "Repository", href: `${os}/ambulando` }, { label: "README", href: `${os}/ambulando/blob/main/README.md` }],
   },
   {
     name: "Ambulando for Android", path: "humansinstitute/ambulando-android", licence: "MIT",
     text: "The native Android app for Ambulando, working with the NStack you choose.",
-    links: [
-      { label: "Repository", href: `${gh}/ambulando-android` },
-      { label: "README", href: `${gh}/ambulando-android/blob/main/README.md` },
-    ],
+    links: [{ label: "Repository", href: `${hi}/ambulando-android` }, { label: "README", href: `${hi}/ambulando-android/blob/main/README.md` }],
   },
   {
-    name: "Wingman", path: "humansinstitute/wingman", licence: "MIT",
-    text: "Runs and manages your agents' sessions, with persistence, recipes and remote access.",
-    links: [
-      { label: "Repository", href: `${gh}/wingman` },
-      { label: "README", href: `${gh}/wingman/blob/main/README.md` },
-    ],
+    name: "NStack", path: "humansinstitute/nostr-stack", licence: "MIT",
+    text: "The infrastructure: identities and access, records, files and sync for people, agents and apps.",
+    links: [{ label: "Repository", href: `${hi}/nostr-stack` }, { label: "Documentation", href: `${hi}/nostr-stack/blob/main/docs/README.md` }, { label: "Contributing", href: `${hi}/nostr-stack/blob/main/CONTRIBUTING.md` }],
+  },
+  {
+    name: "Wingman Autopilot", path: "OtherStuffAI/wm-autopilot", licence: "MIT",
+    text: "The agent runtime: launches and supervises agent sessions, pipelines and triggers.",
+    links: [{ label: "Repository", href: `${os}/wm-autopilot` }, { label: "README", href: `${os}/wm-autopilot/blob/main/README.md` }],
+  },
+  {
+    name: "Ambulando skills", path: "OtherStuffAI/ambulando-skills", licence: "MIT",
+    text: "A command line and skills that let agents find channels, read chats and look up records.",
+    links: [{ label: "Repository", href: `${os}/ambulando-skills` }, { label: "README", href: `${os}/ambulando-skills/blob/main/README.md` }],
+  },
+  {
+    name: "Wingman skills", path: "OtherStuffAI/wm-skills", licence: "MIT",
+    text: "Portable skills for agents working with Wingman, Ambulando and their pipelines.",
+    links: [{ label: "Repository", href: `${os}/wm-skills` }, { label: "README", href: `${os}/wm-skills/blob/main/README.md` }],
   },
 ];
 ---
@@ -51,7 +59,7 @@ const repos = [
   .repos-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
   .repos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
   /* Tall, roomy cards: name and licence at the top, the description in the middle, links at the foot. */
-  .repo { display: flex; flex-direction: column; gap: 22px; min-height: clamp(280px, 26vw, 340px); padding: clamp(28px, 3vw, 40px); }
+  .repo { display: flex; flex-direction: column; gap: 22px; min-height: clamp(240px, 22vw, 300px); padding: clamp(28px, 3vw, 40px); }
   .top { display: flex; align-items: center; gap: 12px; }
   .ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--accent-soft); flex: none; }
   .ic :global(svg) { width: 17px; height: 17px; color: var(--accent-soft-ink); }
