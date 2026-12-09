@@ -66,7 +66,7 @@ capabilities. 01 ProductHero with a MiniWindow scene (`more` adds scopes, `selec
 works (StepDemo + AppWindow; Home is Deck across the workspace, `.tw-drawers` for Agents / Apps / Canvases / Pinned),
 03 two types of work (Editorial on Plates, matching Work management and Loops), 04 use cases (Editorial with four
 items and `flat`: flat product surfaces that grow to fit), 05 why Ambulando (three Characteristic cards with links),
-06 Related, 07 `Start` with `lead="own"|"us"` and `pricing`.
+06 Related, 07 `Start` exactly as on the homepage (Andy: the same blocks on every page).
 
 ## Fidelity and accuracy
 

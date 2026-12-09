@@ -3,8 +3,8 @@
 // examples of work ahead of capabilities, so they're shaped differently from product pages: 01 hero (ProductHero,
 // the product heroes' camera), 02 How it works (StepDemo with the app), 03 two types of work (Editorial, two
 // plates), 04 what you can do (Editorial, four use cases two by two, flat product surfaces rather than plates),
-// 05 why Ambulando (three Characteristic cards with links), 06 related (Related), 07 Start (`lead` and
-// `pricing` set for the audience). Pete and Rick throughout: one person with one agent across work (Ambulando:
+// 05 why Ambulando (three Characteristic cards with links), 06 related (Related), 07 Start (as on the
+// homepage). Pete and Rick throughout: one person with one agent across work (Ambulando:
 // #pricing, #launch), a side project (Side projects: #newsletter) and his personal life (Personal: #renovation,
 // #running). Copy and SEO from the page brief (Dec 2026); the How it works step texts are ours.
 //
@@ -25,7 +25,7 @@
 // - Models: Rick switching from Claude to Gemini assumes the runtime allows a model change, as on /product/integrations.
 // - Related: chief of staff takes the brief's line. The brief's Artifacts line (93 characters with its title) and
 //   Custom apps line (73) fall outside the 75–86 rule, so those keep their current descriptions.
-// - Pricing: /pricing is not yet published.
+// - Pricing: the brief asks for a pricing link in Start; left out so Start matches the homepage on every page.
 // - Invented for the scenario: the newsletter idea and its research, the renovation figures, the training log,
 //   Ride planner, the home-battery collection, the Energy research entries and the week's briefing.
 import Base from "../../layouts/Base.astro";
@@ -112,7 +112,7 @@ const related = relatedCards(["/product/chief-of-staff", "/product/artifacts", "
 
     <Related n="06" items={related}><b>Related capabilities.</b> More on what you can do with your agents in Ambulando.</Related>
 
-    <Start lead="own" pricing />
+    <Start />
   </main>
   <Footer />
 </Base>
