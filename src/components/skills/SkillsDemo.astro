@@ -75,7 +75,7 @@ const method = [
           <div class="doc-body">
             <div class="tw-page">
               <h4>AI in client reporting</h4>
-              <span class="tw-by"><img class="agent" src={lara} alt="" />Lara · 3 November<em class="v2">· revised 4 November</em></span>
+              <span class="tw-by"><span class="d1">3 November</span><span class="d2">4 November</span></span>
               <h5>Findings</h5>
               <ul class="finds">
                 <li><span class="tag ev">Evidence</span>Two in five firms of 20–150 staff use AI for some client reporting.<sup>1</sup></li>
@@ -102,7 +102,7 @@ const method = [
           <div class="skill">
             <div class="tw-page">
               <h4>Research method</h4>
-              <span class="tw-by"><img class="agent" src={lara} alt="" />Written with Andy · 4 November</span>
+              <span class="tw-by">4 November</span>
               <h5>Use when</h5>
               <p>Andy asks for research, a market assessment or a recommendation that rests on evidence.</p>
               <h5>Method</h5>
@@ -183,6 +183,10 @@ const method = [
   .tag.ev { background: color-mix(in srgb, #34D399 16%, transparent); color: #2FB585; }
   .tag.cl { background: color-mix(in srgb, #FB923C 16%, transparent); color: #EA8A3C; }
   .v2b { display: none; }
+  /* The doc's date line (the app shows only the time for a Solo doc): 3 November, then 4 November once revised. */
+  .d2 { display: none; }
+  :global(.demo[data-step="2"]) .d1 { display: none; }
+  :global(.demo[data-step="2"]) .d2 { display: inline; }
   :global(.demo[data-step="2"]) .tag, :global(.demo[data-step="2"]) .finds sup, :global(.demo[data-step="2"]) .against sup { display: inline-block; }
   :global(.demo[data-step="2"]) .finds small, :global(.demo[data-step="2"]) .tw-by em { display: inline; }
   :global(.demo[data-step="2"]) .v2b { display: block; }
