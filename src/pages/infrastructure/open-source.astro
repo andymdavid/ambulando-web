@@ -7,13 +7,14 @@
 // - NStack: humansinstitute/nostr-stack, MIT; docs/README.md; CONTRIBUTING.md. Source folders in the hero
 //   (src/app-data, managed-storage, graph, console) are real.
 // - Ambulando for Android: humansinstitute/ambulando-android, MIT, with a README.
+// - Wingman: humansinstitute/wingman, MIT (see below).
 //
 // Claims review (to confirm before publishing):
 // - Ambulando for Mac, iPhone and iPad (humansinstitute/ambulando-swift) is public but has no licence file, so it
 //   isn't open source as published and isn't listed. If it should be, it needs a licence.
-// - The web app (Flight Deck) and Wingman: no verified current open-source repository. The org has MIT repos named
-//   "wingman" and "wingman-goose", but whether they're today's Wingman is unconfirmed, so "agent tooling" isn't
-//   listed.
+// - Wingman: humansinstitute/wingman is MIT, active (Dec 2026) and titled "Wingman: Solvitur Ambulando"; its README
+//   describes running Goose agent sessions. Listed; confirm it's the Wingman Ambulando's agents run on today
+//   ("wingmen", Wingman v2, has no licence). The web app (Flight Deck): no public repository found.
 // - "Developer documentation" links NStack's application integration guide (.agents/skills/building-with-nstack/
 //   SKILL.md), which the README links as "Application integration". There's no separate developer site.
 // - Contributions are shown as proposed and in review; nothing says they're accepted. No community or governance
@@ -43,8 +44,8 @@ const why = [
   { title: "Build on what we've built", text: "Extend the underlying software, contribute improvements or use NStack as the foundation for your own applications." },
 ];
 const build = [
-  { title: "Develop your own applications", text: "Build software on NStack, using its underlying infrastructure rather than developing every component yourself.", link: { label: "Developer documentation", href: `${ns}/blob/main/.agents/skills/building-with-nstack/SKILL.md` } },
-  { title: "Contribute to the projects", text: "Explore the repositories, report issues and contribute improvements to the underlying software.", link: { label: "Explore the repositories", href: "#repos" } },
+  { title: "Develop your own applications", text: "Build your own software on NStack, rather than developing every component yourself.", link: { label: "Developer documentation", href: `${ns}/blob/main/.agents/skills/building-with-nstack/SKILL.md` } },
+  { title: "Contribute to the projects", text: "Explore the repositories, report issues and propose improvements to the software.", link: { label: "Explore the repositories", href: "#repos" } },
 ];
 const related = relatedCards(["/infrastructure", "/infrastructure/self-hosting", "/infrastructure/independence", "/product/custom-apps"]);
 ---
@@ -75,7 +76,7 @@ const related = relatedCards(["/infrastructure", "/infrastructure/self-hosting",
     <Repos />
 
     <Editorial n="04" id="build-title" items={build}>
-      <b>Build with NStack.</b> Use NStack as the foundation for your own software, with infrastructure for structured data, files, identities and permissions that people and agents can work with.
+      <b>Build with NStack.</b> A foundation for your own software.
       <BuildArt slot="art-0" mode="app" />
       <BuildArt slot="art-1" mode="contribute" />
     </Editorial>
