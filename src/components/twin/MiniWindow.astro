@@ -2,6 +2,8 @@
 // The app window, simplified for hero showcases: title bar (lights, place, a few actions), sidebar (workspace,
 // Home, Activity, your agent under Solo, one scope's channels) and the inset panel. `selected` names a channel, or the agent for a Solo chat. No search, no tabs: the
 // hero makes one point, the How it works demo carries the detail. Panel content goes in the default slot.
+// `selected="Home"` selects Home. `more` adds further scopes below the first, each with its channels (Individuals
+// shows one person's several projects this way).
 import { icons } from "./icons";
 
 interface Props {
@@ -10,8 +12,10 @@ interface Props {
   channels: string[];
   selected: string;
   scope?: string;
+  more?: { name: string; channels: string[] }[];
 }
-const { place, agent, channels, selected, scope = "Ambulando" } = Astro.props;
+const { place, agent, channels, selected, scope = "Ambulando", more = [] } = Astro.props;
+const scopes = [{ name: scope, channels }, ...more];
 ---
 <div class="base">
   <div class="hb-bar">
@@ -21,13 +25,17 @@ const { place, agent, channels, selected, scope = "Ambulando" } = Astro.props;
   </div>
   <nav class="hb-side">
     <span class="ws"><span class="ini">OS</span>Other Stuff</span>
-    <span class="it"><Fragment set:html={icons.home} />Home</span>
+    <span class={`it${selected === "Home" ? " sel" : ""}`}><Fragment set:html={icons.home} />Home</span>
     <span class="it"><Fragment set:html={icons.activity} />Activity</span>
     <span class="lbl">Solo</span>
     <span class={`it${selected === agent.name ? " sel" : ""}`}><img src={agent.img} alt="" />{agent.name}</span>
     <span class="lbl">Scopes</span>
-    <span class="it"><Fragment set:html={icons.scope} />{scope}</span>
-    {channels.map((c) => <span class={`it ch${c === selected ? " sel" : ""}`}><span class="hash">#</span>{c}</span>)}
+    {scopes.map((sc) => (
+      <Fragment>
+        <span class="it"><Fragment set:html={icons.scope} />{sc.name}</span>
+        {sc.channels.map((c) => <span class={`it ch${c === selected ? " sel" : ""}`}><span class="hash">#</span>{c}</span>)}
+      </Fragment>
+    ))}
   </nav>
   <div class="hb-panel"><slot /></div>
 </div>

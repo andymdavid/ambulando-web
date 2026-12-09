@@ -59,6 +59,15 @@ parts laid flat, fine rounded connection lines, the active route carrying a flow
 4 practical choices (Editorial, two panels), 5 related principles (Related, five across), 6 Start. More explanatory
 than product pages, never technical documentation. NStack: MIT, github.com/humansinstitute/nostr-stack. Also built: `/infrastructure/privacy` (both pairs, as on Identity and permissions; no encryption claims, since workspace encryption is still a pilot), `/infrastructure/data-ownership` (Pete + Rick), `/infrastructure/independence` (Andy + Lara), `/infrastructure/self-hosting` (Pete + Rick; `Faq` takes `items` and a lead slot), `/infrastructure/open-source` (Andy + Lara; its hero is the one exception, a code viewer open on real NStack source). Infrastructure-page heroes use the product heroes' camera on a plain base (no app window), per Andy.
 
+## Solutions pages (`/solutions/*`)
+
+Built so far: `/solutions/individuals` (Pete + Rick), which sets the template: situations and examples of work ahead of
+capabilities. 01 ProductHero with a MiniWindow scene (`more` adds scopes, `selected="Home"` selects Home), 02 How it
+works (StepDemo + AppWindow; Home is Deck across the workspace, `.tw-drawers` for Agents / Apps / Canvases / Pinned),
+03 two types of work (Editorial on Plates, matching Work management and Loops), 04 use cases (Editorial with four
+items and `flat`: flat product surfaces that grow to fit), 05 why Ambulando (three Characteristic cards with links),
+06 Related, 07 `Start` exactly as on the homepage (Andy: the same blocks on every page).
+
 ## Fidelity and accuracy
 
 - The twin copies the lab app (`~/Coding/Ambulando-UX-Lab`, read only). Reference captures and capture tools

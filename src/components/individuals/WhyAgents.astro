@@ -1,0 +1,28 @@
+---
+// Work with your own agents: Rick, Pete's agent, with the scopes Pete has given him and what he's picked up there.
+// Access is Pete's to give: the scopes are listed as shared with Rick, not assumed.
+import { icons } from "../twin/icons";
+const rick = "/people/rick-agent-128.png";
+const scopes = ["Ambulando", "Side projects", "Personal"];
+const knows = ["The newsletter plan and research", "Your renovation budget"];
+---
+<div class="card">
+  <span class="hd"><img src={rick} alt="" /><span><b>Rick</b><small>Pete's agent</small></span></span>
+  <span class="lbl">Shared with Rick</span>
+  <span class="chips">{scopes.map((s) => <i><Fragment set:html={icons.scope} />{s}</i>)}</span>
+  <span class="lbl">Working from</span>
+  {knows.map((k) => <span class="k">{k}</span>)}
+</div>
+
+<style>
+  .card { width: min(300px, calc(100% - 32px)); box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; gap: 6px; font-size: 12px; }
+  .hd { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .hd img { width: 26px; height: 26px; border-radius: 8px; image-rendering: pixelated; }
+  .hd b { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .hd small { font-size: 11.5px; color: var(--ink-3); }
+  .lbl { margin-top: 2px; font-size: 11px; color: var(--ink-3); }
+  .chips { display: flex; gap: 4px; }
+  .chips i { display: inline-flex; align-items: center; gap: 4px; padding: 4px 7px; border-radius: 6px; background: var(--accent-soft); font-style: normal; font-size: 11px; color: var(--accent-soft-ink); }
+  .chips :global(svg) { width: 11px; height: 11px; }
+  .k { padding: 4px 8px; border-radius: 6px; background: var(--muted); color: var(--ink); }
+</style>

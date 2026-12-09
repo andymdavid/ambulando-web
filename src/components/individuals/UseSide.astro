@@ -1,0 +1,65 @@
+---
+// Develop a side project: Ride planner, a cycling-route app Pete is thinking about, with the conversation, the
+// plan and a working prototype side by side in one place. Two steps done, the next one under way.
+import { icons } from "../twin/icons";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const plan = [
+  { t: "Check there's demand", s: "done" },
+  { t: "Sketch the first version", s: "done" },
+  { t: "Find ten riders to try it", s: "now" },
+  { t: "Decide on pricing", s: "" },
+];
+---
+<div class="wrap">
+  <div class="left">
+    <div class="card chat">
+      <span class="m"><img class="p" src={pete} alt="" /><span>Would riders pay for routes that avoid busy roads?</span></span>
+      <span class="m"><img class="a" src={rick} alt="" /><span>Some would. Two clubs near you already ask for them.</span></span>
+    </div>
+    <div class="card plan">
+      <span class="hd"><Fragment set:html={icons.task} /><b>Plan</b><em>2 of 4</em></span>
+      {plan.map((p) => <span class={`st ${p.s}`}><i></i>{p.t}</span>)}
+    </div>
+  </div>
+  <div class="card proto">
+    <span class="hd"><Fragment set:html={icons.apps} /><b>Ride planner</b><em>Prototype</em></span>
+    <svg class="map" viewBox="0 0 150 150" fill="none">
+      <path class="road" d="M0 40 H150 M0 110 H150 M45 0 V150 M110 0 V150" />
+      <path class="route" d="M18 132 C40 120 38 92 62 84 C88 76 82 52 104 44 C118 39 124 26 132 16" />
+      <circle cx="18" cy="132" r="4" /><circle class="end" cx="132" cy="16" r="4" />
+    </svg>
+    <span class="meta">24 mi · quiet roads</span>
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(440px, calc(100% - 32px)); display: grid; grid-template-columns: minmax(0, 1fr) 184px; gap: 12px; align-items: center; font-size: 12px; }
+  .left { display: grid; gap: 12px; min-width: 0; }
+  .card { box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; gap: 7px; min-width: 0; }
+  .m { display: flex; gap: 8px; align-items: flex-start; line-height: 1.4; color: var(--ink); }
+  .m img { width: 18px; height: 18px; flex: none; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .hd { display: flex; align-items: center; gap: 7px; }
+  .hd :global(svg) { width: 14px; height: 14px; color: var(--accent); flex: none; }
+  .hd b { font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .hd em { margin-left: auto; font-style: normal; font-size: 11.5px; color: var(--ink-3); }
+  .st { display: flex; align-items: center; gap: 8px; color: var(--ink-2); white-space: nowrap; overflow: hidden; }
+  .st i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink-4); flex: none; }
+  .st.done { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--ink-4); }
+  .st.done i { background: #2FB585; box-shadow: none; }
+  .st.now { color: var(--ink); font-weight: 500; }
+  .st.now i { box-shadow: inset 0 0 0 1.5px #F59E0B; background: conic-gradient(#F59E0B 0 50%, transparent 0); }
+  .proto { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 24px -8px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .map { width: 100%; height: auto; border-radius: 8px; background: var(--muted); }
+  .road { stroke: var(--border-strong); stroke-width: 5; }
+  .route { stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 3 0; }
+  .map circle { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
+  .map circle.end { fill: var(--accent); }
+  .meta { font-size: 11.5px; color: var(--ink-3); }
+  @media (max-width: 560px) {
+    .wrap { grid-template-columns: 1fr; }
+    .map { height: 120px; }
+  }
+</style>

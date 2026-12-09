@@ -207,6 +207,18 @@
 .tw-di div > span { display: block; color: var(--ink-2); margin-top: 2px; }
 .tw-di small { display: block; margin-top: 3px; font-size: 11.5px; color: var(--ink-3); }
 
+/* Deck's drawers, above the columns: Agents, Apps, Canvases and Pinned (Pinned here in a channel). Lab MacDeckWork. */
+.tw-drawers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.tw-drawer { display: grid; gap: 6px; min-width: 0; }
+.tw-drawer > span { font-size: 12px; font-weight: 500; color: var(--ink-2); }
+.tw-drawer > div { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 12px; border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 4px 10px -6px rgba(0, 0, 0, .15); min-width: 0; }
+.tw-drawer .ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--muted); flex: none; }
+.tw-drawer .ic svg { width: 15px; height: 15px; color: var(--ink-2); }
+.tw-drawer img { width: 30px; height: 30px; border-radius: 8px; image-rendering: pixelated; flex: none; }
+.tw-drawer b { display: block; font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tw-drawer small { display: block; font-size: 11.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tw-drawer div > span { min-width: 0; }
+
 /* Task table rows (Tasks, grouped by status). */
 .tw-tgroup { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; font-size: 13.5px; font-weight: 600; border-bottom: 1px solid var(--border); }
 .tw-tgroup em { font-style: normal; font-weight: 400; color: var(--ink-3); }

@@ -1,0 +1,46 @@
+---
+// Build your own software: Pete's training log, an app he's making with Rick. Pete asks for a change in the
+// conversation; the app above it already shows the weekly distance Rick added (this week lit).
+import { icons } from "../twin/icons";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const weeks = [14, 18, 16, 21, 19, 24, 26];
+---
+<div class="wrap">
+  <div class="card app">
+    <span class="hd"><Fragment set:html={icons.apps} /><b>Training log</b><em>Pete's app</em></span>
+    <span class="lbl">Miles per week</span>
+    <span class="bars">{weeks.map((v, i) => <i class={i === weeks.length - 1 ? "now" : ""} style={`--v:${v}`}></i>)}</span>
+    <span class="rows">
+      <span><b>Tue</b>Easy run<em>6.2 mi</em></span>
+      <span><b>Thu</b>Intervals<em>5.0 mi</em></span>
+      <span><b>Sat</b>Long run<em>14.8 mi</em></span>
+    </span>
+  </div>
+  <div class="card chat">
+    <span class="m"><img class="p" src={pete} alt="" /><span>Can it show my weekly distance, with this week highlighted?</span></span>
+    <span class="m"><img class="a" src={rick} alt="" /><span>Added. It reads the runs you already log.</span></span>
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(380px, calc(100% - 32px)); display: grid; gap: 12px; font-size: 12px; }
+  .card { box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; gap: 8px; }
+  .app { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 24px -8px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .hd { display: flex; align-items: center; gap: 7px; }
+  .hd :global(svg) { width: 14px; height: 14px; color: var(--accent); flex: none; }
+  .hd b { font-weight: 600; color: var(--ink); }
+  .hd em { margin-left: auto; font-style: normal; font-size: 11.5px; color: var(--ink-3); }
+  .lbl { font-size: 11px; color: var(--ink-3); }
+  .bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; gap: 6px; height: 54px; border-bottom: 1px solid var(--border-strong); }
+  .bars i { height: calc(var(--v) / 26 * 100%); border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .bars i.now { background: var(--accent); }
+  .rows { display: grid; gap: 4px; }
+  .rows span { display: flex; gap: 10px; padding: 5px 8px; border-radius: 6px; background: var(--muted); color: var(--ink); }
+  .rows b { width: 26px; font-weight: 500; color: var(--ink-3); }
+  .rows em { margin-left: auto; font-style: normal; color: var(--ink-2); }
+  .m { display: flex; gap: 8px; align-items: flex-start; line-height: 1.4; color: var(--ink); }
+  .m img { width: 18px; height: 18px; flex: none; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+</style>

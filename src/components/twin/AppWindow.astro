@@ -42,7 +42,7 @@ const { title, workspace, user, scopes, solo = [], activity = 0, bell = 0, width
 
     <nav class="aw-side">
       <span class="ws"><span class="ini">{workspace.initials}</span>{workspace.name}<Fragment set:html={icons.updown} /></span>
-      <span class="it"><Fragment set:html={icons.home} />Home</span>
+      <span class="it" data-home><Fragment set:html={icons.home} />Home</span>
       <span class="it"><Fragment set:html={icons.activity} />Activity{activity > 0 && <em>{activity}</em>}</span>
       <span class="it"><Fragment set:html={icons.apps} />Apps</span>
       <span class="lbl">Solo<Fragment set:html={icons.plus} /></span>

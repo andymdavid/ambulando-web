@@ -1,0 +1,82 @@
+---
+// Individuals hero: one person's working environment. The app lies flat on Home, Pete's sidebar holding three
+// areas of his life (work on Ambulando, a side project, personal); above it three cards step up: Rick researching a
+// newsletter idea (lowest), the pricing page Rick is drafting for Pete's work (an artifact), and the renovation
+// budget, an app Pete built with Rick (highest, lit). Same camera and simplified window as the product heroes.
+import MiniWindow from "../twin/MiniWindow.astro";
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const rick = "/people/rick-agent-128.png";
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <MiniWindow place="Home" agent={{ name: "Rick", img: rick }} channels={["pricing", "launch"]} selected="Home"
+      more={[{ name: "Side projects", channels: ["newsletter"] }, { name: "Personal", channels: ["renovation", "running"] }]}>
+      <div class="home">
+        <b>Good afternoon, Pete</b>
+        <span class="sub">2 things need you</span>
+      </div>
+    </MiniWindow>
+
+    <div class="float card f-agent">
+      <span class="col"><img class="a" src={rick} alt="" />Rick<span class="tw-working">Agent working</span></span>
+      <span class="line">Researching the newsletter market</span>
+      <small>Side projects · #newsletter</small>
+    </div>
+    <div class="float card f-doc">
+      <span class="col"><Fragment set:html={icons.doc} />Pricing page<em>Draft · v2</em></span>
+      <span class="lns"><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:56%"></i></span>
+      <small>Ambulando · #pricing</small>
+    </div>
+    <div class="float card f-app">
+      <span class="col"><Fragment set:html={icons.apps} />Renovation budget<em>App</em></span>
+      <span class="rows"><span>Kitchen<b>$18,400</b></span><span>Bathroom<b class="over">$9,750 · Over</b></span></span>
+      <small>Personal · #renovation</small>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .iso {
+    position: relative;
+    width: 540px;
+    height: 380px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
+    transform-style: preserve-3d;
+  }
+  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+
+  /* Home, quietly: Deck's greeting. */
+  .home { display: grid; gap: 3px; padding: 14px 16px; }
+  .home b { font-size: 14px; font-weight: 700; }
+  .sub { font-size: 11px; color: var(--ink-3); }
+
+  /* Three cards stepping up: an agent at work, an artifact in progress, an app Pete built. */
+  .float { position: absolute; left: 226px; transform: translateZ(var(--z)); }
+  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
+  .col { display: flex; align-items: center; gap: 7px; font-weight: 600; color: var(--ink); }
+  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
+  .col .tw-working { margin-left: auto; font-weight: 500; }
+  img.a { width: 18px; height: 18px; border-radius: 5px; image-rendering: pixelated; }
+  .line { font-size: 12px; color: var(--ink-2); }
+  small { font-size: 11px; color: var(--ink-3); }
+  .lns { display: grid; gap: 5px; }
+  .lns i { width: var(--w); height: 5px; border-radius: 3px; background: var(--border-strong); }
+  .rows { display: grid; gap: 4px; }
+  .rows span { display: flex; justify-content: space-between; padding: 4px 8px; border-radius: 6px; background: var(--muted); font-size: 11.5px; color: var(--ink); }
+  .rows b { font-weight: 500; color: var(--ink-2); }
+  .rows b.over { color: var(--urgent); }
+  .f-agent { top: 268px; --z: 18px; }
+  .f-doc { top: 148px; --z: 38px; }
+  .f-app { top: 24px; --z: 58px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
+
+  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+
+  @media (max-width: 1280px) { .iso { --k: .86; } }
+  @media (max-width: 960px) { .iso { --k: .8; } }
+  @media (max-width: 560px) { .iso { --k: .56; } }
+  @media (prefers-reduced-motion: reduce) { .f-app { animation: none; } }
+</style>

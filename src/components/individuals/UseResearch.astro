@@ -1,0 +1,46 @@
+---
+// Research a subject in depth: a collection Pete keeps with Rick on home batteries. Sources, notes and analysis
+// gather beneath an assessment that has been revised as the evidence came in (v3; earlier versions behind it).
+import { icons } from "../twin/icons";
+const rick = "/people/rick-agent-128.png";
+const sources = [
+  { t: "Utility rate filing, 2026", k: "Source" },
+  { t: "Three installer quotes", k: "Source" },
+  { t: "What the quotes leave out", k: "Note" },
+  { t: "Payback with and without solar", k: "Analysis" },
+];
+---
+<div class="wrap">
+  <div class="col">
+    <span class="hd"><Fragment set:html={icons.folder} /><b>Home batteries</b><em>14 items</em></span>
+    {sources.map((s) => <span class="row"><i class={s.k.toLowerCase()}>{s.k}</i>{s.t}</span>)}
+  </div>
+  <div class="assess">
+    <span class="ghost g2"></span><span class="ghost g1"></span>
+    <div class="card">
+      <span class="hd"><Fragment set:html={icons.doc} /><b>Assessment</b><em>v3 · today</em></span>
+      <p>Worth it with solar. Without it, payback runs past twelve years.</p>
+      <span class="by"><img src={rick} alt="" />Revised by Rick after the quotes</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .wrap { width: min(420px, calc(100% - 32px)); display: grid; gap: 12px; font-size: 12px; }
+  .col, .card { box-sizing: border-box; padding: 12px 14px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border), 0 16px 40px -24px rgba(0, 0, 0, .35); display: grid; gap: 6px; }
+  .hd { display: flex; align-items: center; gap: 7px; margin-bottom: 2px; }
+  .hd :global(svg) { width: 14px; height: 14px; color: var(--accent); flex: none; }
+  .hd b { font-weight: 600; color: var(--ink); }
+  .hd em { margin-left: auto; font-style: normal; font-size: 11.5px; color: var(--ink-3); }
+  .row { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 7px; background: var(--muted); color: var(--ink); white-space: nowrap; overflow: hidden; }
+  .row i { width: 58px; flex: none; font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--ink-3); }
+  .row i.note { color: var(--accent-soft-ink); }
+  .row i.analysis { color: #2FB585; }
+  .assess { position: relative; padding-top: 10px; }
+  .ghost { position: absolute; left: 12px; right: 12px; top: 0; height: 40px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border); opacity: .55; }
+  .g1 { left: 6px; right: 6px; top: 5px; opacity: .8; }
+  .card { position: relative; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 24px -8px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .card p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink); }
+  .by { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink-3); }
+  .by img { width: 16px; height: 16px; border-radius: 4px; image-rendering: pixelated; }
+</style>

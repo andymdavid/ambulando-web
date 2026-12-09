@@ -3,11 +3,12 @@
 // panels, each a larger illustration above a two-tone caption and an optional link. For contrasting two ideas
 // (two ways of working) or setting out a few principles. Illustrations go in the named slots "art-0", "art-1"
 // and "art-2". Four items make a two-by-two grid. An optional "lead" slot puts one wider panel between the header
-// and the grid (Integrations uses it for Models).
+// and the grid (Integrations uses it for Models). `flat` is for arts drawn as flat product surfaces rather than on a
+// Plate: their panels keep the usual height but grow to fit, so nothing is clipped on phones (Individuals' use cases).
 import SectionHead from "./SectionHead.astro";
 interface Item { title: string; text: string; link?: { label: string; href: string } }
-interface Props { n: string; id: string; items: Item[]; }
-const { n, id, items } = Astro.props;
+interface Props { n: string; id: string; items: Item[]; flat?: boolean; }
+const { n, id, items, flat = false } = Astro.props;
 const arts = await Promise.all(items.map((_, i) => Astro.slots.render(`art-${i}`)));
 ---
 <section class="ed-wrap" aria-labelledby={id}>
@@ -15,7 +16,7 @@ const arts = await Promise.all(items.map((_, i) => Astro.slots.render(`art-${i}`
     <SectionHead n={n} id={id}><slot /></SectionHead>
   </div>
   {Astro.slots.has("lead") && <slot name="lead" />}
-  <div class={`ed n${items.length}`}>
+  <div class:list={["ed", `n${items.length}`, { flat }]}>
     {items.map((it, i) => (
       <article class="item panel" data-reveal style={`--i:${i}`}>
         <div class="art" aria-hidden="true" set:html={arts[i]} />
@@ -39,6 +40,7 @@ const arts = await Promise.all(items.map((_, i) => Astro.slots.render(`art-${i}`
   .more span { transition: translate .3s var(--ease-spring); }
   .more:hover { color: var(--ink); }
   .more:hover span { translate: 4px 0; }
+  .flat .art { height: auto; min-height: clamp(300px, 30vw, 420px); padding-block: 32px; box-sizing: border-box; }
   /* Three across: the art and caption step down to the characteristic cards' scale. */
   .ed.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .n3 .art { height: clamp(280px, 26vw, 360px); }
