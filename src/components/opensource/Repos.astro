@@ -1,7 +1,7 @@
 ---
 // Open source, 03: repository cards. Only repositories verified as open source (an OSI licence in the repository,
 // Dec 2026) and relevant to the current architecture: the working environment (web and Android), the
-// infrastructure, the agent runtime and the agents' skills. No star or contributor counts.
+// infrastructure and the agent runtime (the skills repositories are left out on purpose). No star or contributor counts.
 import SectionHead from "../product/SectionHead.astro";
 import { icons } from "../twin/icons";
 const hi = "https://github.com/humansinstitute";
@@ -21,33 +21,24 @@ const repos = [
   {
     name: "NStack", path: "humansinstitute/nostr-stack", licence: "MIT",
     text: "The infrastructure: identities and access, records, files and sync for people, agents and apps.",
-    links: [{ label: "Repository", href: `${hi}/nostr-stack` }, { label: "Documentation", href: `${hi}/nostr-stack/blob/main/docs/README.md` }, { label: "Contributing", href: `${hi}/nostr-stack/blob/main/CONTRIBUTING.md` }],
+    links: [{ label: "Repository", href: `${hi}/nostr-stack` }, { label: "Docs", href: `${hi}/nostr-stack/blob/main/docs/README.md` }, { label: "Contributing", href: `${hi}/nostr-stack/blob/main/CONTRIBUTING.md` }],
   },
   {
     name: "Wingman Autopilot", path: "OtherStuffAI/wm-autopilot", licence: "MIT",
     text: "The agent runtime: launches and supervises agent sessions, pipelines and triggers.",
     links: [{ label: "Repository", href: `${os}/wm-autopilot` }, { label: "README", href: `${os}/wm-autopilot/blob/main/README.md` }],
   },
-  {
-    name: "Ambulando skills", path: "OtherStuffAI/ambulando-skills", licence: "MIT",
-    text: "A command line and skills that let agents find channels, read chats and look up records.",
-    links: [{ label: "Repository", href: `${os}/ambulando-skills` }, { label: "README", href: `${os}/ambulando-skills/blob/main/README.md` }],
-  },
-  {
-    name: "Wingman skills", path: "OtherStuffAI/wm-skills", licence: "MIT",
-    text: "Portable skills for agents working with Wingman, Ambulando and their pipelines.",
-    links: [{ label: "Repository", href: `${os}/wm-skills` }, { label: "README", href: `${os}/wm-skills/blob/main/README.md` }],
-  },
 ];
 ---
 <section class="repos-wrap" id="repos" aria-labelledby="repos-title">
   <div class="head panel inset head-panel">
-    <SectionHead n="03" id="repos-title"><b>Explore the source code.</b> The projects behind Ambulando.</SectionHead>
+    <SectionHead n="04" id="repos-title"><b>Explore the source code.</b> The projects behind Ambulando.</SectionHead>
   </div>
   <div class="repos">
     {repos.map((r) => (
       <article class="repo panel">
-        <span class="top"><span class="ic"><Fragment set:html={icons.code} /></span><span class="nm"><b>{r.name}</b><small>{r.path}</small></span><span class="lic">{r.licence}</span></span>
+        <span class="top"><span class="ic"><Fragment set:html={icons.code} /></span><span class="lic">{r.licence}</span></span>
+        <span class="nm"><b>{r.name}</b><small>{r.path}</small></span>
         <p>{r.text}</p>
         <span class="links">{r.links.map((l, i) => <a class={i === 0 ? "primary" : ""} href={l.href}>{l.label}<span aria-hidden="true">→</span></a>)}</span>
       </article>
@@ -57,18 +48,20 @@ const repos = [
 
 <style>
   .repos-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
-  .repos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .repos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
   /* Tall, roomy cards: name and licence at the top, the description in the middle, links at the foot. */
-  .repo { display: flex; flex-direction: column; gap: 22px; min-height: clamp(240px, 22vw, 300px); padding: clamp(28px, 3vw, 40px); }
-  .top { display: flex; align-items: center; gap: 12px; }
+  .repo { display: flex; flex-direction: column; gap: 20px; min-height: clamp(260px, 22vw, 320px); padding: clamp(24px, 2.4vw, 32px); }
+  /* Icon and licence on one line; the name and path below at full width, so neither wraps against the badge. */
+  .top { display: flex; align-items: center; justify-content: space-between; }
   .ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--accent-soft); flex: none; }
   .ic :global(svg) { width: 17px; height: 17px; color: var(--accent-soft-ink); }
-  .nm { display: grid; gap: 3px; } .nm b { font-size: 18px; font-weight: 600; color: var(--ink); } .nm small { font: 400 12.5px/1.2 var(--font-mono); color: var(--ink-3); }
-  .lic { margin-left: auto; padding: 3px 10px; border-radius: 999px; box-shadow: 0 0 0 1px var(--border-strong); font: 500 12px/1.4 var(--font-mono); color: var(--ink-2); }
-  .repo p { margin: 0; font-size: 17px; line-height: 1.45; color: var(--ink-3); max-width: 34ch; }
+  .nm { display: grid; gap: 5px; margin-top: -4px; } .nm b { font-size: 18px; font-weight: 600; color: var(--ink); } .nm small { font: 400 12px/1.3 var(--font-mono); color: var(--ink-3); overflow-wrap: anywhere; }
+  .lic { padding: 3px 10px; border-radius: 999px; box-shadow: 0 0 0 1px var(--border-strong); font: 500 12px/1.4 var(--font-mono); color: var(--ink-2); }
+  .repo p { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ink-3); max-width: 34ch; }
   .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .links a { display: inline-flex; gap: 7px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; }
   .links a.primary { color: var(--ink); }
   .links a:hover { color: var(--ink); }
-  @media (max-width: 1100px) { .repos { grid-template-columns: 1fr; } .repo { min-height: 0; } }
+  @media (max-width: 1100px) { .repos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .repos { grid-template-columns: 1fr; } .repo { min-height: 0; } }
 </style>

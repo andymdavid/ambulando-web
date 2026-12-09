@@ -1,6 +1,6 @@
 ---
 // Open source: the compact Infrastructure and principles page. Hero (the foundation with its source standing behind
-// it), 02 why open source (Editorial), 03 repository cards, 04 build and contribute (Editorial), 05 related, 06 Start.
+// it), 02 why open source (Editorial), 03 build and contribute (Editorial), 04 repository cards, 05 related, 06 Start.
 // Andy and Lara. Copy and SEO from the page brief (Dec 2026).
 //
 // What's verified (GitHub, Dec 2026). The code is spread across two organisations:
@@ -39,10 +39,11 @@ import { relatedCards } from "../../data/related";
 
 const r = route("/infrastructure/open-source");
 const ns = "https://github.com/humansinstitute/nostr-stack";
+// Reasons rewritten from the user's side at Andy's request (Dec 2026); the wording is ours, not the brief's.
 const why = [
-  { title: "See how it works", text: "The source code is available for inspection. You can see how the underlying software works and how it handles your information." },
-  { title: "Reduce dependence on us", text: "Open-source infrastructure gives you options beyond the services we operate. Run it yourself or continue developing it independently.", link: { label: "Explore self-hosting", href: "/infrastructure/self-hosting" } },
-  { title: "Build on what we've built", text: "Extend the underlying software, contribute improvements or use NStack as the foundation for your own applications." },
+  { title: "Not dependent on us", text: "If our service changes or stops, the software behind your work doesn't. You, or another provider, can keep running it.", link: { label: "Explore self-hosting", href: "/infrastructure/self-hosting" } },
+  { title: "Know what's handling your work", text: "You don't have to take our word for how your information is handled. The code is there for you, or someone you trust, to check." },
+  { title: "Make it fit how you work", text: "If something doesn't work the way you need, you can change it, or build your own tools on the same foundation." },
 ];
 const build = [
   { title: "Develop your own applications", text: "Build your own software on NStack, rather than developing every component yourself.", link: { label: "Developer documentation", href: `${ns}/blob/main/.agents/skills/building-with-nstack/SKILL.md` } },
@@ -69,18 +70,18 @@ const related = relatedCards(["/infrastructure", "/infrastructure/self-hosting",
 
     <Editorial n="02" id="why-title" items={why}>
       <b>Why open source?</b>
-      <FoundSee slot="art-0" />
-      <FoundDepend slot="art-1" />
+      <FoundDepend slot="art-0" />
+      <FoundSee slot="art-1" />
       <FoundBuild slot="art-2" />
     </Editorial>
 
-    <Repos />
-
-    <Editorial n="04" id="build-title" items={build}>
+    <Editorial n="03" id="build-title" items={build}>
       <b>Build with NStack.</b> A foundation for your own software.
       <BuildArt slot="art-0" mode="app" />
       <BuildArt slot="art-1" mode="contribute" />
     </Editorial>
+
+    <Repos />
 
     <Related n="05" items={related}><b>Related principles.</b></Related>
 
