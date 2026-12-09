@@ -1,4 +1,98 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Self-hosting: run NStack yourself, separately from where agents run and which models they use. Infrastructure and
+// principles template, more practical: hero (a boundary Pete runs, with what connects to it floating outside),
+// 02 the architecture (StepDemo rail: data, agents, models, each hosted or yours), 03 why self-host (Editorial),
+// 04 getting started (functional blocks with the repository and guides), 05 FAQ, 06 related principles, 07 Start.
+// Pete and Rick. Copy and SEO from the page brief (Dec 2026); the migration answer is ours (see below).
+//
+// What's verified (NStack, Dec 2026):
+// - Repository: github.com/humansinstitute/nostr-stack (MIT). Setup guide: docs/nstack-setup.md. Requirements as
+//   listed in 04: Git, Bun 1.4.4, Docker with Compose; macOS Docker Desktop or Linux Docker Engine (the packaged
+//   archive is for Apple Silicon macOS or Linux arm64); substantial disk; SeaweedFS limited to 2 GiB and two CPUs;
+//   network access during setup; an HTTPS route is needed for workspace sharing beyond the local machine.
+// - No stable release yet (docs/status.md); the page says so and links the status.
+// - Backups: encrypted, with the key held off the host; verify and restore (docs/backup-and-restore).
+// - Moving: an operator tool copies a workspace into another NStack (workspace-copy-v1); members can export what
+//   they can read (migration export). No one-step move; the FAQ answer says so.
+// - Connecting the app: Ambulando discovers Towers for the signed-in identity, or connects from a shared workspace
+//   code or QR (lab workspace-discovery, workspace-qr). Agents are added by key with their own grants.
+//
+// Claims review (to confirm before publishing):
+// - Hosted offering: unconfirmed (see Infrastructure). The FAQ's "hosted infrastructure" answer is the brief's.
+// - Agent execution: "Hosted runtime" / "Your machine" (Wingman) and whether a self-hosted NStack works with hosted
+//   agents are unverified here. Local models: only NStack's test harness runs a local model; marked "Where
+//   supported".
+// - "Configuration guide" links /learn/documentation, which isn't built; there's no public connection guide yet.
+// - The hero's storage and backups labels follow the docs; "Run by Pete · his own server" is the scenario.
+// - Related: the cards come from src/data/related.ts, one description per page, shared across the site.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Start from "../../components/Start.astro";
+import Faq from "../../components/Faq.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import Editorial from "../../components/product/Editorial.astro";
+import Related from "../../components/product/Related.astro";
+import ShHeroArt from "../../components/selfhost/ShHeroArt.astro";
+import ShArch from "../../components/selfhost/ShArch.astro";
+import FoundPlaces from "../../components/selfhost/FoundPlaces.astro";
+import FoundOps from "../../components/selfhost/FoundOps.astro";
+import FoundOwn from "../../components/selfhost/FoundOwn.astro";
+import GettingStarted from "../../components/selfhost/GettingStarted.astro";
+import { route } from "../../data/routes";
+import { relatedCards } from "../../data/related";
+
+const r = route("/infrastructure/self-hosting");
+const repo = "https://github.com/humansinstitute/nostr-stack";
+const why = [
+  { title: "Choose where your data resides", text: "Run NStack on hardware at home, on your organisation's infrastructure or with a cloud provider of your choosing." },
+  { title: "Manage your own infrastructure", text: "Take responsibility for how your infrastructure is configured, maintained and backed up, rather than relying on a managed hosting service." },
+  { title: "Work independently of our hosting service", text: "Use Ambulando with your own compatible NStack environment without relying on us to operate your data infrastructure." },
+];
+const faqs = [
+  { q: "Do I need to self-host to use Ambulando?", a: "No. You can get started with hosted infrastructure without having to set up and maintain your own servers." },
+  { q: "Do I need a GPU to self-host NStack?", a: "Running your data infrastructure is separate from running AI models. Your hardware requirements depend on which components you choose to operate yourself." },
+  { q: "Can I use commercial AI models with a self-hosted NStack?", a: "Yes. Self-hosting your data infrastructure doesn't require you to run your own AI models. You can use supported external models through compatible agent environments." },
+  { q: "Does self-hosting make all my AI interactions private?", a: "Not necessarily. Privacy also depends on where your agents run, which models they use and what information is sent to external services.", link: { label: "Explore privacy", href: "/infrastructure/privacy" } },
+  { q: "Can I move from hosted NStack to my own infrastructure?", a: "Not in a single step yet. NStack includes tools for backing up and restoring an installation and for copying a workspace into another NStack, and workspace members can export what they can read. Moving a hosted workspace to your own infrastructure means working through those tools with whoever operates your hosted environment." },
+];
+const related = relatedCards(["/infrastructure", "/infrastructure/data-ownership", "/infrastructure/independence", "/infrastructure/open-source"]);
 ---
-<Shell path="/infrastructure/self-hosting" />
+<Base
+  title="Self-hosting — Run Your Own AI Infrastructure | Ambulando"
+  description="Run Ambulando with your own self-hosted NStack infrastructure. Host your data on your own hardware or cloud infrastructure and work with compatible AI agents and models."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Self-hosting"
+      heading="Run Ambulando on your own infrastructure."
+      text="Host NStack on your own hardware or cloud infrastructure. Retain control over where your data resides while working with the agents and AI models you choose."
+      cta={{ label: "Self-host NStack", href: repo }}
+      secondary={{ label: "View documentation", href: `${repo}/blob/main/docs/README.md` }}
+    >
+      <ShHeroArt />
+    </ProductHero>
+
+    <ShArch />
+
+    <Editorial n="03" id="why-title" items={why}>
+      <b>Why self-host?</b>
+      <FoundPlaces slot="art-0" />
+      <FoundOps slot="art-1" />
+      <FoundOwn slot="art-2" />
+    </Editorial>
+
+    <GettingStarted />
+
+    <Faq items={faqs} id="sh-faq"><b>Questions.</b> About running your own NStack.</Faq>
+
+    <Related n="06" items={related}><b>Related principles.</b></Related>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>

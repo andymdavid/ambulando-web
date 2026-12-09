@@ -1,7 +1,9 @@
 ---
 // FAQ: the practical questions left after the letter, answered before the call to start. One panel: the
 // lead on the left, the questions on the right as a hairline list that opens one answer at a time.
-const faqs = [
+interface Faq { q: string; a: string; link?: { label: string; href: string } }
+interface Props { items?: Faq[]; id?: string }
+const homeFaqs: Faq[] = [
   {
     q: "Can I use Ambulando on my own?",
     a: "Yes. You can use Ambulando to organise your own work and manage your agents without involving anyone else. When you need to collaborate, you can bring other people into a shared workspace.",
@@ -20,13 +22,16 @@ const faqs = [
     link: { label: "Learn more about pricing", href: "/pricing" },
   },
 ];
+// Other pages pass their own questions and a lead in the default slot; the homepage uses the set above.
+const { items = homeFaqs, id = "faq" } = Astro.props;
+const faqs = items;
 ---
-<section id="faq" class="faq panel inset" aria-labelledby="faq-title" data-reveal>
-  <p class="two-tone lead" id="faq-title"><b>Questions.</b> The short answers, before you start.</p>
+<section id={id} class="faq panel inset" aria-labelledby={`${id}-title`} data-reveal>
+  <p class="two-tone lead" id={`${id}-title`}><slot><b>Questions.</b> The short answers, before you start.</slot></p>
 
   <div class="list" data-faq>
     {faqs.map((f, i) => (
-      <details name="faq" open={i === 0}>
+      <details name={id} open={i === 0}>
         <summary>
           <span class="n">{String(i + 1).padStart(2, "0")}</span>
           <span class="q">{f.q}</span>

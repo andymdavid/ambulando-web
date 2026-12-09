@@ -1,0 +1,68 @@
+---
+// Self-hosting, 04 Getting started: functional, not illustrated. A header panel, then two blocks side by side:
+// requirements (from the NStack setup guide, Dec 2026) with a repository card and the installation guide; and
+// connecting Ambulando (how the app finds a Tower: by discovery after sign-in, or a shared workspace code or QR)
+// with the configuration guide. No commands or config fields beyond what the setup guide shows.
+import SectionHead from "../product/SectionHead.astro";
+import { icons } from "../twin/icons";
+const repo = "https://github.com/humansinstitute/nostr-stack";
+const setup = `${repo}/blob/main/docs/nstack-setup.md`;
+const status = `${repo}/blob/main/docs/status.md`;
+const reqs = [
+  { k: "Runs on", v: "macOS with Docker Desktop, or Linux with Docker Engine and Compose v2" },
+  { k: "Software", v: "Git, Bun 1.4.4 and Docker with Compose" },
+  { k: "Resources", v: "Substantial Docker disk space; bundled storage uses up to 2 GiB of memory and two CPUs" },
+  { k: "Network", v: "Network access during setup; an HTTPS address to share workspaces beyond your own machine" },
+];
+---
+<section class="gs-wrap" aria-labelledby="gs-title">
+  <div class="head panel inset head-panel">
+    <SectionHead n="04" id="gs-title"><b>Set up your own NStack.</b> NStack is open source. Explore the repository, review the technical requirements and follow the installation guide to set up your own environment.</SectionHead>
+  </div>
+  <div class="gs">
+    <article class="block panel">
+      <h3>Installation and requirements</h3>
+      <a class="repo" href={repo}>
+        <span class="ic"><Fragment set:html={icons.code} /></span>
+        <span class="rt"><b>humansinstitute/nostr-stack</b><small>NStack · MIT licence · GitHub</small></span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <dl class="reqs">{reqs.map((r) => <Fragment><dt>{r.k}</dt><dd>{r.v}</dd></Fragment>)}</dl>
+      <p class="note">NStack doesn't have a stable release yet. <a href={status}>Check the release and platform status</a> before relying on it.</p>
+      <a class="btn primary" href={setup}>Installation guide</a>
+    </article>
+    <article class="block panel">
+      <h3>Connect to Ambulando</h3>
+      <p>Once your NStack environment is running, configure Ambulando to connect to it and set up the agents you want to work with.</p>
+      <ol class="ways">
+        <li><b>Sign in and choose your Tower.</b> After you sign in, Ambulando finds the NStack servers (Towers) your identity belongs to; pick yours, then a workspace on it.</li>
+        <li><b>Or use a workspace code.</b> Paste a shared workspace code, or open its QR image, and confirm the service it points to before connecting.</li>
+        <li><b>Then add your agents.</b> Add each agent to the workspace by its key and give it access to the channels it should work in.</li>
+      </ol>
+      <a class="btn primary" href="/learn/documentation">Configuration guide</a>
+    </article>
+  </div>
+</section>
+
+<style>
+  .gs-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+  .gs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  .block { display: grid; align-content: start; justify-items: start; gap: 18px; padding: clamp(24px, 3vw, 40px); }
+  h3 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+  .block > p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-3); max-width: 52ch; }
+  .repo { display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 12px; background: var(--card); box-shadow: 0 0 0 1px var(--border-strong); text-decoration: none; color: inherit; transition: box-shadow .2s; }
+  .repo:hover { box-shadow: 0 0 0 1px var(--accent); }
+  .ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--accent-soft); flex: none; }
+  .ic :global(svg) { width: 16px; height: 16px; color: var(--accent-soft-ink); }
+  .rt { display: grid; gap: 3px; } .rt b { font: 600 14px/1.2 var(--font-mono); color: var(--ink); } .rt small { font-size: 12.5px; color: var(--ink-3); }
+  .go { margin-left: auto; font: 500 14px/1 var(--font-mono); color: var(--ink-3); }
+  .reqs { margin: 0; display: grid; grid-template-columns: 92px 1fr; gap: 10px 16px; font-size: 14px; line-height: 1.45; }
+  .reqs dt { color: var(--ink-3); } .reqs dd { margin: 0; color: var(--ink); }
+  .note { font-size: 13.5px !important; }
+  .note a { color: var(--ink); }
+  .ways { margin: 0; padding-left: 20px; display: grid; gap: 12px; font-size: 14px; line-height: 1.5; color: var(--ink-3); }
+  .ways b { color: var(--ink); font-weight: 600; }
+  .btn { margin-top: 4px; padding: 9px 16px; border-radius: var(--radius-control); font: 500 13px/1.4 var(--font-mono); text-decoration: none; background: var(--accent); color: var(--accent-ink); }
+  .btn:hover { filter: brightness(1.08); }
+  @media (max-width: 960px) { .gs { grid-template-columns: 1fr; } }
+</style>

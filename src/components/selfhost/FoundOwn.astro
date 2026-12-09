@@ -1,0 +1,35 @@
+---
+// Work independently of our hosting service: Ambulando connects to Pete's own NStack (solid, lit); the hosted
+// service sits to one side, dashed and unconnected. Not everything is local: Rick's model is still an outside
+// service, drawn as such, so the card doesn't imply zero external dependencies.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+import claude from "../../assets/models/claude.svg?raw";
+// Ambulando x 170–310, y 40–90. Pete's NStack x 170–310, y 160–220. Hosted x 340–440, y 160–220 (dashed).
+// Model x 40–140, y 40–90 (outside service).
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none"><path class="on" d="M240 90 V160" /><path class="ext" d="M140 65 H170" /></svg>
+  <span class="amb"><Fragment set:html={icons.chat} />Ambulando</span>
+  <span class="mdl"><span class="mk" set:html={claude} /><span>Claude<small>Outside service</small></span></span>
+  <span class="ns"><b>Pete's NStack</b><small>Connected</small></span>
+  <span class="hosted"><b>Hosted</b><small>Not needed</small></span>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .on { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 6; animation: flow 1.1s linear infinite; }
+  .ext { stroke: var(--ink-4); stroke-width: 1.5; stroke-dasharray: 3 4; }
+  @keyframes flow { to { stroke-dashoffset: -11; } }
+  .amb, .mdl, .ns, .hosted { position: absolute; transform: translateZ(14px); box-sizing: border-box; border-radius: 10px; display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink); }
+  .amb { left: 170px; top: 40px; width: 140px; height: 50px; justify-content: center; font-weight: 600; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); }
+  .amb :global(svg) { width: 14px; height: 14px; color: var(--accent); }
+  .mdl { left: 40px; top: 40px; width: 100px; height: 50px; padding: 0 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border); font-size: 11px; font-weight: 600; }
+  .mdl span { display: grid; gap: 2px; } .mdl small { font-size: 9.5px; font-weight: 400; color: var(--ink-3); }
+  .mk { line-height: 0; } .mk :global(svg) { width: 14px; height: 14px; }
+  .ns { left: 170px; top: 160px; width: 140px; height: 60px; padding: 0 12px; display: grid; align-content: center; gap: 3px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .ns b { font: 600 11.5px/1 var(--font-mono); } .ns small { font-size: 10.5px; color: var(--accent-soft-ink); }
+  .hosted { left: 340px; top: 160px; width: 100px; height: 60px; padding: 0 12px; display: grid; align-content: center; gap: 3px; border: 1.3px dashed var(--ink-4); color: var(--ink-3); }
+  .hosted b { font: 600 11.5px/1 var(--font-mono); } .hosted small { font-size: 10px; }
+  @media (prefers-reduced-motion: reduce) { .on { animation: none; } }
+</style>
