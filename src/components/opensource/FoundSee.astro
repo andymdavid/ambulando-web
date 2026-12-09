@@ -1,0 +1,31 @@
+---
+// See how it works: a working screen (Ambulando), the part of NStack behind it (records), and the source for that
+// part (src/app-data/), linked left to right. You can follow a feature to its code. No claim that public code is
+// secure or audited.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+// Three blocks 120 wide, 20 apart, from x 40, y 70–190.
+---
+<Plate w={480} h={260}>
+  <svg class="lines" viewBox="0 0 480 260" fill="none"><path d="M160 130 H180" /><path d="M300 130 H320" /></svg>
+  <div class="b" style="left:40px"><span class="t"><Fragment set:html={icons.chat} />Ambulando</span><span class="row"></span><span class="row s"></span><small>What you use</small></div>
+  <div class="b" style="left:180px"><span class="t"><Fragment set:html={icons.folder} />NStack</span><span class="chip">Records</span><small>What runs it</small></div>
+  <div class="b code" style="left:320px"><span class="t mono">src/app-data/</span><span class="ln" style="--w:80%"></span><span class="ln hi" style="--w:64%"></span><span class="ln" style="--w:72%"></span><span class="ln" style="--w:50%"></span><small>How it works</small></div>
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .lines path { stroke: var(--accent); stroke-width: 1.5; }
+  .b { position: absolute; top: 70px; width: 120px; height: 120px; transform: translateZ(14px); box-sizing: border-box; padding: 12px; border-radius: 11px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; align-content: start; gap: 8px; color: var(--ink); }
+  .b small { margin-top: auto; font-size: 10px; color: var(--ink-3); }
+  .t { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; }
+  .t :global(svg) { width: 12px; height: 12px; color: var(--accent); }
+  .mono { font: 600 10.5px/1 var(--font-mono); }
+  .row { height: 8px; border-radius: 4px; background: var(--muted); } .row.s { width: 60%; }
+  .chip { justify-self: start; padding: 4px 9px; border-radius: 6px; background: var(--accent-soft); font-size: 11px; font-weight: 600; color: var(--accent-soft-ink); }
+  .code { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); gap: 6px; }
+  .ln { display: block; height: 5px; width: var(--w); border-radius: 3px; background: color-mix(in srgb, var(--ink) 16%, transparent); }
+  .ln.hi { background: var(--accent); animation: hi 6s infinite; }
+  @keyframes hi { 0%, 100% { opacity: .4; } 40%, 70% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .ln.hi { animation: none; } }
+</style>

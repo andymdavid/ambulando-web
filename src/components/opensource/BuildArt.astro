@@ -1,0 +1,60 @@
+---
+// Build and contribute. `mode="app"`: an independent app (not made in Ambulando) talking to NStack through its
+// supported interfaces: signed requests for records and files, authorised by the user's key. `mode="contribute"`: a
+// proposed change and its review: open, a reviewer's comment, checks running. Not shown as accepted.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+interface Props { mode: "app" | "contribute" }
+const { mode } = Astro.props;
+const andy = "/people/andy-profile-128.webp";
+---
+<Plate w={480} h={260}>
+  {mode === "app" ? (
+    <Fragment>
+      <svg class="lines" viewBox="0 0 480 260" fill="none"><path class="flow" d="M200 130 H280" /></svg>
+      <div class="box app"><span class="t"><span class="ic"><Fragment set:html={icons.apps} /></span>Field notes</span><small>Your own app</small><span class="row"></span><span class="row s"></span></div>
+      <span class="api">Signed requests</span>
+      <div class="box ns"><span class="t mono"><Fragment set:html={icons.folder} />NStack</span><span class="chips"><i>Records</i><i>Files</i><i>Identity</i></span></div>
+    </Fragment>
+  ) : (
+    <Fragment>
+      <div class="box pr">
+        <span class="t"><img src={andy} alt="" />Clearer backup verification</span>
+        <span class="meta"><em>Open</em>Proposed by Andy · 3 files changed</span>
+        <span class="diff"><i class="add"></i><i class="add s"></i><i class="del"></i><i class="add m"></i></span>
+        <span class="rev"><span class="dot"></span>Review requested · checks running</span>
+      </div>
+    </Fragment>
+  )}
+</Plate>
+
+<style>
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(14px); }
+  .flow { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 6; animation: flow 1.1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -11; } }
+  .box { position: absolute; transform: translateZ(14px); box-sizing: border-box; padding: 14px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; align-content: start; gap: 9px; color: var(--ink); }
+  .t { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; }
+  .t :global(svg) { width: 13px; height: 13px; color: var(--accent); }
+  .mono { font: 600 12.5px/1 var(--font-mono); }
+  .ic { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--accent-soft); }
+  .ic :global(svg) { width: 12px; height: 12px; color: var(--accent-soft-ink); }
+  .box small { font-size: 11px; color: var(--ink-3); }
+  .row { height: 8px; border-radius: 4px; background: var(--muted); } .row.s { width: 60%; }
+  .app { left: 40px; top: 70px; width: 160px; height: 120px; }
+  .ns { left: 280px; top: 70px; width: 160px; height: 120px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chips i { padding: 3px 8px; border-radius: 5px; background: var(--muted); font-style: normal; font-size: 10.5px; color: var(--ink-2); }
+  .api { position: absolute; left: 240px; top: 112px; transform: translate(-50%, -50%) translateZ(18px); padding: 3px 8px; border-radius: 6px; background: var(--raised); box-shadow: 0 0 0 1px var(--border); font: 500 10px/1.4 var(--font-mono); color: var(--accent-soft-ink); white-space: nowrap; }
+  .pr { left: 60px; top: 50px; width: 360px; height: 160px; gap: 12px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 22px -6px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .pr img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+  .meta { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--ink-3); }
+  .meta em { padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, #34D399 16%, transparent); font-style: normal; font-weight: 600; color: #2FB585; }
+  .diff { display: grid; gap: 5px; padding: 9px 10px; border-radius: 8px; background: var(--muted); }
+  .diff i { height: 5px; border-radius: 3px; }
+  .add { background: color-mix(in srgb, #34D399 55%, transparent); width: 82%; } .add.s { width: 54%; } .add.m { width: 68%; }
+  .del { background: color-mix(in srgb, #F87171 55%, transparent); width: 46%; }
+  .rev { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--ink-2); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #FB923C; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .flow, .dot { animation: none; } }
+</style>
