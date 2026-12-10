@@ -1,0 +1,71 @@
+---
+// Getting started, the close: two tiles side by side at the homepage Working tiles' size (art, then a short two-tone
+// caption, then one button). Download is the page's call to action; the cohort is the guided alternative. The course
+// card lists the real course's four weeks (workshops/Curriculum) with its facilitators; details from src/data/cohort.ts.
+import { cohort } from "../../data/cohort";
+
+const weeks = [["01", "Direction"], ["02", "Delegation"], ["03", "Memory"], ["04", "Rhythm"]];
+---
+<section class="close" id="download" aria-label="Get started">
+  <article class="tile panel" data-reveal>
+    <div class="media" aria-hidden="true">
+      <div class="app">
+        <img src="/brand/passage-app.png" alt="" width="120" height="120" />
+        <b>Ambulando</b>
+      </div>
+    </div>
+    <div class="cap">
+      <p class="two-tone small"><b>Download Ambulando.</b> The guided setup takes you from download to a working agent.</p>
+      <a class="btn primary" href="/download">Download Ambulando</a>
+    </div>
+  </article>
+
+  <article class="tile panel" data-reveal style="--i:1">
+    <div class="media" aria-hidden="true">
+      <div class="course">
+        <div class="c-top">
+          <span><b>Working with AI Agents</b><small>{cohort.schedule}</small></span>
+          <span class="faces"><img src="/people/pete-profile-128.webp" alt="" /><img src="/people/andy-profile-128.webp" alt="" /></span>
+        </div>
+        <ol>{weeks.map(([n, t]) => <li><span class="n">Week {n}</span>{t}</li>)}</ol>
+      </div>
+    </div>
+    <div class="cap">
+      <p class="two-tone small"><b>Prefer to get started with some guidance?</b> Join Working with AI Agents, our four-week live course, and apply it to your own projects.</p>
+      <a class="btn" href="/learn/workshops">Explore the course</a>
+    </div>
+  </article>
+</section>
+
+<style>
+  .close { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  .tile { display: flex; flex-direction: column; }
+  /* The homepage Working tiles' art: tall, quiet, a soft glow behind the piece. */
+  .media {
+    height: clamp(340px, 36vw, 540px); display: flex; align-items: center; justify-content: center; overflow: hidden;
+    background: radial-gradient(70% 60% at 50% 55%, color-mix(in srgb, var(--ink) 3.5%, transparent), transparent 70%);
+  }
+  .cap { display: grid; justify-items: start; gap: 20px; padding: 0 clamp(20px, 3vw, 48px) clamp(28px, 3.4vw, 48px); }
+  .cap .two-tone { max-width: 520px; font-size: 17px; }
+  .btn { padding: 8px 14px; border-radius: var(--radius-control); font: 500 13px/1.4 var(--font-mono); text-decoration: none; color: var(--ink); background: var(--muted); border: 1px solid var(--border); }
+  .btn:hover { background: var(--selected); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+  .btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
+
+  .app { display: grid; justify-items: center; gap: 16px; }
+  .app img { width: 120px; height: 120px; border-radius: 27px; box-shadow: 0 0 0 1px var(--border-strong), 0 24px 44px -18px rgba(0, 0, 0, .5); }
+  .app b { font-size: 15px; font-weight: 500; }
+
+  .course { width: min(340px, calc(100% - 32px)); padding: 18px 18px 8px; border-radius: 14px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 24px 44px -26px rgba(0, 0, 0, .45); font-size: 14px; }
+  .c-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; }
+  .c-top b { display: block; font-weight: 600; }
+  .c-top small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-3); }
+  .faces { display: flex; }
+  .faces img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--raised); }
+  .faces img + img { margin-left: -8px; }
+  .course ol { list-style: none; margin: 0; padding: 0; }
+  .course li { display: flex; align-items: center; gap: 14px; height: 42px; border-top: 1px solid var(--border); color: var(--ink); }
+  .course .n { width: 64px; font: 500 11.5px/1 var(--font-mono); color: var(--ink-4); }
+
+  @media (max-width: 900px) { .close { grid-template-columns: 1fr; } .media { height: 320px; } }
+</style>

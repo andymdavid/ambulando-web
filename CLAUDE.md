@@ -77,11 +77,13 @@ which now redirects here), with its enrol form at `/learn/workshops/enrol` (not 
 live once in `src/data/cohort.ts` (AUD, as published; `open: false` switches to an expression of interest).
 Facilitators: Pete Winn and Andy David. Participants in its illustrations: Sam + Ivy, Maya + Juno (the hero's call and the curriculum use Sam's photo, `sam-cam.webp`).
 `/learn/getting-started` (Andy + his agent Phil Jackson, `phil-agent-128.png`, cropped from Andy's character sheet;
-one example throughout: Andy's studio move) is the practical onboarding page, built only from existing patterns: hero
-(the first hour: three moments on the product camera, focus passing along them), 02 setup as four Characteristic
-blocks plus one wide block on where the agent runs (MacBook + phone; the host computer must stay on), 03 StepDemo, 04
-Characteristic blocks, 05–06 Related rows (`Related` takes an `id`), 07 a Start-style route panel. No setup screens
-(the launch onboarding is still being refined; the lab's nsec / Tower / Autopilot flow is not the launch flow). A guide
+one example: Andy's studio move) is the practical onboarding page, kept light like the homepage: hero (the first
+hour: three moments on the product camera, focus passing along them), 02 setup as four Characteristic blocks plus one
+wide block on where the agent runs (`start/GsDevices`: a MacBook Pro and iPhone at native size running the real app
+layouts), 03 organising (Characteristic blocks), 04 Learn (Related, which takes an `id`), then a close of two tall
+tiles, Download and the cohort (`start/GsClose`). Intros with a statement and a description use `SectionHead split`.
+No setup screens (the launch onboarding is still being refined; the lab's nsec / Tower / Autopilot flow is not the
+launch flow). A guide
 bar (`start/GsGuide`, desktop only) sticks under the nav in a chrome strip.
 
 ## Fidelity and accuracy

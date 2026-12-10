@@ -1,12 +1,11 @@
 ---
-// Getting started: a practical onboarding page, not another landing page. Andy and his agent Phil Jackson throughout
-// (Phil's avatar is the smiling face from Andy's character sheet), on one example: Andy's studio moving out of his
-// home (three options, a comparison, a decision). Built in the site's existing patterns (homepage and product
-// pages): 01 hero (the first hour: setup, a first conversation, a first piece of work), 02 setup in four standard
-// blocks plus where the agent runs (no setup screens: the launch onboarding is still being refined, per Andy),
-// 03 a continuous walkthrough (StepDemo + AppWindow), 04 organising as work grows, 05 four optional next steps and
-// 06 the other Learn pages (Related rows), 07 the course (the homepage Start section's route panel). A guide bar
-// sticks under the nav on desktop. Copy from the page brief and Andy's onboarding clarification (Dec 2026).
+// Getting started: a practical onboarding page, kept light (homepage spacing: few sections, short captions). Andy and
+// his agent Phil Jackson (Phil's avatar is the smiling face from Andy's character sheet). 01 hero (the first hour:
+// setup, a first conversation, a first piece of work), 02 setup in four standard blocks plus where the agent runs
+// (no setup screens: the launch onboarding is still being refined, per Andy), 03 organising as work grows, 04 the
+// other Learn pages (Related), then the close: Download and the cohort as two tall tiles. A guide bar sticks under
+// the nav on desktop. Copy from the page brief and Andy's onboarding clarification (Dec 2026). The brief's "Start
+// working" walkthrough and "What to try next" cards were cut at Andy's review (both cover Ambulando in general).
 //
 // Claims review (to confirm before publishing):
 // - Setup (02) follows the intended launch onboarding (Andy's clarification), not the lab app, whose setup is
@@ -15,40 +14,33 @@
 //   choosing what it can access (folder permissions), the Chief of Staff option, phone pairing by QR code ("Waiting
 //   for your phone"), and any subscription step (not mentioned on the page). "Nothing to configure" assumes the
 //   standard path needs no infrastructure setup. The step arts are illustrations, not screens.
-// - Supported platforms: the page says "your computer" and "your phone"; the art shows a MacBook and an iPhone-like
-//   phone. Which systems are supported at launch isn't stated. The lab app is Mac, iPhone and iPad.
+// - Supported platforms: the page says "your computer" and "your phone"; the art shows a MacBook Pro and an iPhone.
+//   Which systems are supported at launch isn't stated. The lab app is Mac, iPhone and iPad.
 // - Where the agent runs (02): the agent runs on the user's computer, which must stay on and connected (launch
 //   architecture brief). Private inference is named generically; Tinfoil isn't named until it's confirmed as the
-//   default. No claim that pending work resumes on reconnect. "Connect it" goes to /learn/documentation (not built).
-// - Hero and 03 (Andy and Phil): the studio move, its three options, every cost (USD), the times and the listings
-//   are invented. Phil reading listings and checking lease terms assumes the runtime can read attachments and the
-//   web. A doc in a Solo chat (Docs tab there) is unverified, as is Phil replying to a doc comment and editing the
-//   doc after it. "Running on Andy's MacBook" on the agent card is illustrative, not an app label.
-// - 04: the Priorities doc is an ordinary doc Phil writes on request; Home's goals or priorities features aren't
+//   default. No claim that pending work resumes on reconnect. "Connect an existing agent" goes to
+//   /learn/documentation (not built).
+// - Hero and devices (Andy and Phil): the studio move, its options, costs (USD), times and listings are invented.
+//   Phil reading listings and checking lease terms assumes the runtime can read attachments and the web. "Running
+//   on Andy's MacBook" on the agent card is illustrative, not an app label.
+// - 03: the Priorities doc is an ordinary doc Phil writes on request; Home's goals or priorities features aren't
 //   shown (none verified). The review surface is Deck (verified). A briefing on request is a message, not a
 //   scheduled briefing.
-// - 07: the course details come from src/data/cohort.ts, unchanged.
+// - The close: the course card's four weeks come from the course page (workshops/Curriculum), its schedule from
+//   src/data/cohort.ts.
 import Base from "../../layouts/Base.astro";
 import Nav from "../../components/Nav.astro";
 import Footer from "../../components/Footer.astro";
 import ProductHero from "../../components/product/ProductHero.astro";
-import SectionHead from "../../components/product/SectionHead.astro";
 import Related from "../../components/product/Related.astro";
 import GsHeroArt from "../../components/start/GsHeroArt.astro";
 import GsGuide from "../../components/start/GsGuide.astro";
 import GsSetup from "../../components/start/GsSetup.astro";
-import GsWork from "../../components/start/GsWork.astro";
 import GsGrow from "../../components/start/GsGrow.astro";
+import GsClose from "../../components/start/GsClose.astro";
 import { route } from "../../data/routes";
-import { cohort } from "../../data/cohort";
 
 const r = route("/learn/getting-started");
-const next = [
-  { title: "Create your first skill", text: "Capture instructions or a method you've found useful, so your agent can apply it again.", href: "/product/skills" },
-  { title: "Create your first Loop", text: "Take something you do regularly and work with your agent to turn it into a repeatable process.", href: "/product/loops" },
-  { title: "Build an application", text: "Turn an idea, a spreadsheet or an interactive artifact into a useful application that you can continue working with.", href: "/product/custom-apps" },
-  { title: "Work with someone else", text: "Invite another person into a shared area of work, where you can collaborate alongside your respective agents.", href: "/product/multiplayer" },
-];
 const further = [
   { title: "Ways of working", text: "Explore practical approaches to delegation, organising work and developing effective working relationships with agents.", href: "/learn/ways-of-working" },
   { title: "Examples", text: "See what people can build, automate and accomplish with their agents.", href: "/learn/examples" },
@@ -74,30 +66,17 @@ const further = [
 
     <GsGuide items={[
       { id: "setup", label: "Set up" },
-      { id: "work", label: "Start working" },
       { id: "organise", label: "Organise" },
-      { id: "next", label: "Try next" },
       { id: "learn", label: "Learn more" },
-      { id: "course", label: "The course" },
+      { id: "download", label: "Download" },
     ]} />
 
     <GsSetup />
-    <GsWork />
     <GsGrow />
 
-    <div id="next"><Related n="05" id="next-title" items={next}><b>Build on the work you've started.</b> Optional next steps, for when they're useful.</Related></div>
-    <div id="learn"><Related n="06" id="learn-title" items={further}><b>Learn how to work effectively with agents.</b></Related></div>
+    <div id="learn"><Related n="04" id="learn-title" items={further}><b>Learn how to work effectively with agents.</b></Related></div>
 
-    <section class="course-wrap" id="course" aria-labelledby="course-title">
-      <div class="panel inset head-panel">
-        <SectionHead n="07" id="course-title"><b>Prefer to get started with some guidance?</b></SectionHead>
-      </div>
-      <article class="route panel" data-reveal>
-        <span class="kicker">{cohort.format}</span>
-        <p class="two-tone small"><b>Join Working with AI Agents, our four-week live course.</b> Learn practical ways of working with agents and apply them to your own projects alongside other participants.</p>
-        <div class="actions"><a class="btn primary" href="/learn/workshops">Explore the course</a></div>
-      </article>
-    </section>
+    <GsClose />
   </main>
   <Footer />
 </Base>
@@ -108,13 +87,4 @@ const further = [
   /* Anchors land below the nav and the guide bar. */
   :global(html) { scroll-padding-top: 128px; }
 
-  /* 07 follows the homepage's Start section: a route panel with a kicker, a two-tone line and a button. */
-  .course-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
-  .route { display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 3vw, 40px) clamp(20px, 4.4vw, 64px); min-height: 260px; }
-  .route .two-tone { max-width: 560px; font-size: 17px; }
-  .kicker { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-4); }
-  .actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
-  .btn { padding: 8px 14px; border-radius: var(--radius-control); font: 500 13px/1.4 var(--font-mono); text-decoration: none; color: var(--ink); background: var(--muted); border: 1px solid var(--border); }
-  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
-  .btn.primary:hover { filter: brightness(1.08); }
 </style>
