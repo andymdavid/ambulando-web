@@ -26,6 +26,10 @@
 //   Elin's faces are AI-generated portraits from Andy's files (to confirm they're cleared for use). Pete's screen
 //   (his brief for Rick, the #pricing tasks, the copy doc, Deck) is illustrative. The hero's week dates (2, 9, 16, 23 Feb) follow from the
 //   published start and end dates and weekly Tuesday sessions; the live-session window is illustrative.
+// - Curriculum scenes (Sam and Ivy): the brief, the renewal emails task and its comments, the #clients doc on how
+//   Sam likes emails written, the Monday review Loop and Deck's counts over four Mondays are illustrative. The task
+//   page copies the app's task detail (title, Scope · #channel, status, assignee, description, comments); the
+//   chart of each Monday beside Deck is the site's drawing, not an app surface.
 // - Live sessions "with Pete and Andy" follows from them facilitating; recordings are in the existing inclusions.
 import Base from "../../layouts/Base.astro";
 import Nav from "../../components/Nav.astro";
@@ -82,7 +86,7 @@ const faqs = [
       <WsHeroArt />
       <dl class="hero-facts" slot="facts">
         <div><dt>Price</dt><dd>{cohort.price} <small>AUD</small></dd></div>
-        {cohort.open && <div><dt>Starts</dt><dd>{cohort.starts.replace(" 2027", "")}</dd></div>}
+        {cohort.open && <div><dt>Starts</dt><dd>{cohort.starts.replace("February", "Feb")}</dd></div>}
         <div><dt>Schedule</dt><dd>Live Tuesdays</dd></div>
         <div><dt>Format</dt><dd>Online + Cohort Workspace</dd></div>
       </dl>

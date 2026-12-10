@@ -75,7 +75,7 @@ items and `flat`: flat product surfaces that grow to fit), 05 why Ambulando (thr
 `/learn/workshops` is the Working with AI Agents course (was Chief of Staff Foundations at ambulando.io/courses/...,
 which now redirects here), with its enrol form at `/learn/workshops/enrol` (not wired up until launch). Cohort details
 live once in `src/data/cohort.ts` (AUD, as published; `open: false` switches to an expression of interest).
-Facilitators: Pete Winn and Andy David. Participants in its illustrations: Sam + Ivy, Maya + Juno (initials avatars).
+Facilitators: Pete Winn and Andy David. Participants in its illustrations: Sam + Ivy, Maya + Juno (the hero's call and the curriculum use Sam's photo, `sam-cam.webp`).
 
 ## Fidelity and accuracy
 
