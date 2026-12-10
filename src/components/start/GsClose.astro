@@ -1,17 +1,26 @@
 ---
-// Getting started, the close: two tiles side by side at the homepage Working tiles' size (art, then a short two-tone
-// caption, then one button). Download is the page's call to action; the cohort is the guided alternative. The course
-// card lists the real course's four weeks (workshops/Curriculum) with its facilitators; details from src/data/cohort.ts.
-import { cohort } from "../../data/cohort";
-
-const weeks = [["01", "Direction"], ["02", "Delegation"], ["03", "Memory"], ["04", "Rhythm"]];
+// Getting started, the close: two tiles side by side at the homepage Working tiles' height (art, then a short
+// two-tone caption, then one button), the art straight on the panel like the product pages' blocks.
+// - Download: the Mac install window people know (the app, an arrow, the Applications folder).
+// - The course: a live session window, the cohort on camera (the workshops hero's call, in miniature: Pete
+//   speaking, Andy, Sam and Maya), with this week's theme from the real curriculum. Details from src/data/cohort.ts.
+const cam = { pete: "/people/pete-photo.webp", andy: "/people/andy-photo.webp", sam: "/people/sam-cam.webp", maya: "/people/maya-cam.webp" };
+const mic = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="5.5" y="1.8" width="5" height="8" rx="2.5"/><path d="M3.2 7.6a4.8 4.8 0 0 0 9.6 0M8 12.4v2"/></svg>`;
+const camera = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="1.6" y="4" width="9" height="8" rx="2"/><path d="M10.6 7l3.8-2.2v6.4L10.6 9"/></svg>`;
 ---
 <section class="close" id="download" aria-label="Get started">
   <article class="tile panel" data-reveal>
     <div class="media" aria-hidden="true">
-      <div class="app">
-        <img src="/brand/passage-app.png" alt="" width="120" height="120" />
-        <b>Ambulando</b>
+      <div class="dmg">
+        <div class="bar"><span class="lights"><i></i><i></i><i></i></span><b>Ambulando</b></div>
+        <div class="drop">
+          <span class="item"><img src="/brand/passage-app.png" alt="" width="84" height="84" /><span>Ambulando</span></span>
+          <svg class="arrow" viewBox="0 0 64 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h58M53 2l7 6-7 6" /></svg>
+          <span class="item">
+            <svg class="folder" viewBox="0 0 84 70"><path d="M4 14a6 6 0 0 1 6-6h20l7 7h37a6 6 0 0 1 6 6v39a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#3D8BE8"/><path d="M4 24a6 6 0 0 1 6-6h64a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#5AA2F0"/><path d="M33 48l9-18 9 18m-15.5-5h13" stroke="#2F6FC2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            <span>Applications</span>
+          </span>
+        </div>
       </div>
     </div>
     <div class="cap">
@@ -22,12 +31,15 @@ const weeks = [["01", "Direction"], ["02", "Delegation"], ["03", "Memory"], ["04
 
   <article class="tile panel" data-reveal style="--i:1">
     <div class="media" aria-hidden="true">
-      <div class="course">
-        <div class="c-top">
-          <span><b>Working with AI Agents</b><small>{cohort.schedule}</small></span>
-          <span class="faces"><img src="/people/pete-profile-128.webp" alt="" /><img src="/people/andy-profile-128.webp" alt="" /></span>
+      <div class="call">
+        <div class="cbar"><span class="onair"><span class="rec"></span>Live</span><b>Working with AI Agents</b><span class="wk">Week 02 · Delegation</span><span class="steps"><i></i><i class="on"></i><i></i><i></i></span></div>
+        <div class="grid">
+          <figure class="cam talk"><img src={cam.pete} alt="" /><figcaption><span class="eq"><i></i><i></i><i></i></span>Pete</figcaption></figure>
+          <figure class="cam"><img src={cam.andy} alt="" /><figcaption>Andy</figcaption></figure>
+          <figure class="cam"><img src={cam.sam} alt="" /><figcaption>Sam</figcaption></figure>
+          <figure class="cam"><img src={cam.maya} alt="" /><figcaption>Maya</figcaption></figure>
         </div>
-        <ol>{weeks.map(([n, t]) => <li><span class="n">Week {n}</span>{t}</li>)}</ol>
+        <div class="ctrl"><span class="b"><Fragment set:html={mic} /></span><span class="b"><Fragment set:html={camera} /></span><span class="b leave">Leave</span></div>
       </div>
     </div>
     <div class="cap">
@@ -40,11 +52,7 @@ const weeks = [["01", "Direction"], ["02", "Delegation"], ["03", "Memory"], ["04
 <style>
   .close { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
   .tile { display: flex; flex-direction: column; }
-  /* The homepage Working tiles' art: tall, quiet, a soft glow behind the piece. */
-  .media {
-    height: clamp(340px, 36vw, 540px); display: flex; align-items: center; justify-content: center; overflow: hidden;
-    background: radial-gradient(70% 60% at 50% 55%, color-mix(in srgb, var(--ink) 3.5%, transparent), transparent 70%);
-  }
+  .media { height: clamp(340px, 36vw, 540px); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 0 24px; }
   .cap { display: grid; justify-items: start; gap: 20px; padding: 0 clamp(20px, 3vw, 48px) clamp(28px, 3.4vw, 48px); }
   .cap .two-tone { max-width: 520px; font-size: 17px; }
   .btn { padding: 8px 14px; border-radius: var(--radius-control); font: 500 13px/1.4 var(--font-mono); text-decoration: none; color: var(--ink); background: var(--muted); border: 1px solid var(--border); }
@@ -52,20 +60,48 @@ const weeks = [["01", "Direction"], ["02", "Delegation"], ["03", "Memory"], ["04
   .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
   .btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
 
-  .app { display: grid; justify-items: center; gap: 16px; }
-  .app img { width: 120px; height: 120px; border-radius: 27px; box-shadow: 0 0 0 1px var(--border-strong), 0 24px 44px -18px rgba(0, 0, 0, .5); }
-  .app b { font-size: 15px; font-weight: 500; }
+  /* The install window. */
+  .dmg { width: min(440px, 100%); border-radius: 12px; overflow: hidden; background: var(--page); box-shadow: 0 0 0 1px var(--border-strong), 0 30px 60px -30px rgba(0, 0, 0, .5); }
+  .bar { position: relative; display: flex; align-items: center; justify-content: center; height: 36px; border-bottom: 1px solid var(--border); background: var(--chrome); font-size: 13px; }
+  .bar b { font-weight: 600; }
+  .lights { position: absolute; left: 14px; display: flex; gap: 7px; }
+  .lights i { width: 11px; height: 11px; border-radius: 50%; background: #FF5F57; }
+  .lights i:nth-child(2) { background: #FEBC2E; }
+  .lights i:nth-child(3) { background: #28C840; }
+  .drop { display: flex; align-items: center; justify-content: space-evenly; padding: 44px 24px 48px; }
+  .item { display: grid; justify-items: center; gap: 10px; font-size: 12.5px; color: var(--ink); }
+  .item img { width: 84px; height: 84px; border-radius: 19px; box-shadow: 0 0 0 1px var(--border-strong), 0 12px 22px -12px rgba(0, 0, 0, .45); animation: nudge 3.6s var(--ease-out) infinite; }
+  .folder { width: 84px; height: 70px; margin-block: 7px; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .22)); }
+  .arrow { width: 64px; color: var(--ink-4); }
+  @keyframes nudge { 0%, 55%, 100% { translate: 0 0; } 70% { translate: 8px 0; } }
 
-  .course { width: min(340px, calc(100% - 32px)); padding: 18px 18px 8px; border-radius: 14px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 24px 44px -26px rgba(0, 0, 0, .45); font-size: 14px; }
-  .c-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; }
-  .c-top b { display: block; font-weight: 600; }
-  .c-top small { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-3); }
-  .faces { display: flex; }
-  .faces img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--raised); }
-  .faces img + img { margin-left: -8px; }
-  .course ol { list-style: none; margin: 0; padding: 0; }
-  .course li { display: flex; align-items: center; gap: 14px; height: 42px; border-top: 1px solid var(--border); color: var(--ink); }
-  .course .n { width: 64px; font: 500 11.5px/1 var(--font-mono); color: var(--ink-4); }
+  /* The live session. */
+  .call { width: min(460px, 100%); border-radius: 12px; overflow: hidden; background: var(--chrome); box-shadow: 0 0 0 1px var(--border-strong), 0 30px 60px -30px rgba(0, 0, 0, .5); font-size: 12px; color: var(--ink); }
+  .cbar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-bottom: 1px solid var(--border); }
+  .onair { display: inline-flex; align-items: center; gap: 5px; height: 19px; padding: 0 7px 0 6px; border-radius: 5px; background: #E5484D; color: #fff; font: 600 10px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .rec { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: pulse 1.6s ease-in-out infinite; }
+  .cbar b { font-weight: 600; white-space: nowrap; }
+  .wk { color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .steps { margin-left: auto; display: flex; gap: 3px; flex: none; }
+  .steps i { width: 14px; height: 4px; border-radius: 2px; background: var(--border-strong); }
+  .steps i.on { background: var(--accent); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; background: color-mix(in srgb, var(--ink) 6%, var(--chrome)); }
+  .cam { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--muted); }
+  .cam > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+  .talk { box-shadow: 0 0 0 2px var(--accent); }
+  figcaption { position: absolute; left: 6px; bottom: 6px; display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px; background: rgba(0, 0, 0, .55); color: #fff; font-size: 10.5px; font-weight: 500; line-height: 1.3; }
+  .eq { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 8px; }
+  .eq i { width: 2px; height: 100%; border-radius: 1px; background: #7DE2B5; animation: eq .9s ease-in-out infinite; transform-origin: bottom; }
+  .eq i:nth-child(2) { animation-delay: -.3s; } .eq i:nth-child(3) { animation-delay: -.6s; }
+  .ctrl { display: flex; justify-content: center; gap: 6px; height: 42px; align-items: center; border-top: 1px solid var(--border); color: var(--ink-2); }
+  .b { display: inline-flex; align-items: center; height: 26px; padding: 0 9px; border-radius: 7px; background: var(--muted); font: 500 10.5px/1 var(--font-mono); }
+  .b :global(svg) { width: 14px; height: 14px; }
+  .b.leave { background: color-mix(in srgb, #E5484D 14%, transparent); color: #E5484D; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  @keyframes eq { 0%, 100% { scale: 1 .35; } 50% { scale: 1 1; } }
 
-  @media (max-width: 900px) { .close { grid-template-columns: 1fr; } .media { height: 320px; } }
+  .dmg, .call { min-width: 0; }
+  @media (max-width: 900px) { .close { grid-template-columns: minmax(0, 1fr); } .media { height: auto; padding: 40px 20px; } }
+  @media (max-width: 560px) { .wk, .steps { display: none; } .drop { padding: 32px 12px 36px; } .item img { width: 68px; height: 68px; border-radius: 15px; } .folder { width: 68px; height: 57px; } .arrow { width: 40px; } }
+  @media (prefers-reduced-motion: reduce) { .item img, .rec, .eq i { animation: none; } }
 </style>
