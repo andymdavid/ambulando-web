@@ -1,131 +1,260 @@
 ---
-// Workshops hero: a course, not a product. Flat and editorial rather than the product heroes' tilted window: the
-// week's live session (Pete and Andy on camera, participants each with their own agent beside them), above the four
-// Tuesdays of the cohort (2 to 23 February 2027, from the course's dates). The marker steps through the weeks; the
-// live session's title and the card of what a participant makes that week change with it: a brief (Direction), a
-// task in review (Delegation), the docs that keep what's learned (Memory), Deck at the end of the week (Rhythm).
-// Reduced motion holds on week 1.
+// Workshops hero: the week's live session, as a video call with a shared screen. The call bar names the course and
+// the week; Sam shares Sam's own Ambulando workspace, and the filmstrip beside it holds Pete and Andy (facilitating),
+// Sam (speaking), Maya and Elin, each participant's agent badged on their tile. The weeks step every 5s, and the
+// shared screen shows that week's work: Sam briefing Ivy (Direction), a task in Review (Delegation), the docs that
+// keep what's learned (Memory), Deck at the end of the week (Rhythm). Reduced motion holds on week 1.
+import MiniWindow from "../twin/MiniWindow.astro";
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
 const pete = "/people/pete-portrait.webp";
 const andy = "/people/andy-portrait.webp";
-const sam = "/people/sam-initials.svg";
+const sam = "/people/sam-cam.webp";
+const maya = "/people/maya-cam.webp";
+const elin = "/people/cohort-a-cam.webp";
 const ivy = "/people/ivy-agent.svg";
-const maya = "/people/maya-initials.svg";
 const juno = "/people/juno-agent.svg";
 const weeks = [
-  { n: 1, t: "Direction", d: "2 Feb" },
-  { n: 2, t: "Delegation", d: "9 Feb" },
-  { n: 3, t: "Memory", d: "16 Feb" },
-  { n: 4, t: "Rhythm", d: "23 Feb" },
+  { n: 1, t: "Direction", d: "Tue 2 Feb" },
+  { n: 2, t: "Delegation", d: "Tue 9 Feb" },
+  { n: 3, t: "Memory", d: "Tue 16 Feb" },
+  { n: 4, t: "Rhythm", d: "Tue 23 Feb" },
 ];
+const win = { agent: { name: "Ivy", img: ivy }, scope: "Work", channels: ["clients", "proposals", "mornings"], workspace: { initials: "S", name: "Sam's workspace" } };
+const ic = {
+  mic: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="5.5" y="1.8" width="5" height="8" rx="2.5"/><path d="M3.2 7.6a4.8 4.8 0 0 0 9.6 0M8 12.4v2"/></svg>',
+  cam: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="1.6" y="4" width="9" height="8" rx="2"/><path d="M10.6 7l3.8-2.2v6.4L10.6 9"/></svg>',
+  share: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1.6" y="2.6" width="12.8" height="9" rx="1.6"/><path d="M8 9.2V5.2M6.2 6.8 8 5l1.8 1.8M5.4 14h5.2"/></svg>',
+  leave: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 2.5H4a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 4 13.5h2.5M10 5l3 3-3 3M13 8H6.5"/></svg>',
+};
 ---
 <div class="ws-scene" aria-hidden="true">
-  <div class="stage">
-    <div class="live">
-      <div class="bar">
-        <span class="rec"></span><b>Live</b>
-        <span class="titles">{weeks.map((w) => <span class={`tt w${w.n}`}>Week {w.n} · {w.t}</span>)}</span>
-        <em>Tuesday</em>
+  <div class="call">
+    <div class="bar">
+      <span class="live"><span class="rec"></span>Live</span>
+      <b>Working with AI Agents</b>
+      <span class="titles">{weeks.map((w) => <span class={`tt w${w.n}`}><span>Week {w.n} · {w.t}</span><em>{w.d}</em></span>)}</span>
+      <span class="steps">{weeks.map((w) => <i class={`w${w.n}`}></i>)}</span>
+    </div>
+
+    <div class="room">
+      <div class="share">
+        <span class="sharing"><Fragment set:html={ic.share} />Sam's screen</span>
+        <div class="screen">
+          <div class="v w1">
+            <MiniWindow place="Ivy" selected="Ivy" {...win}>
+              <div class="tw-head"><b>Ivy</b><span>Sam's agent</span></div>
+              <div class="tw-thread">
+                <div class="tw-msg"><img class="tw-av" src={sam} alt="" /><div><span class="who">Sam</span><span class="when">10:02</span><p>Three things matter this month: the client renewals, the new proposal and getting my mornings back.</p></div></div>
+                <div class="tw-msg late"><img class="tw-av agent" src={ivy} alt="" /><div><span class="who">Ivy</span><span class="when">10:02</span><p>I've put them in a brief, so every task starts from them.</p><div class="att"><span class="tw-ref"><Fragment set:html={icons.doc} />What matters this month</span></div></div></div>
+              </div>
+              <div class="tw-composer cmp"><span class="tw-ph">Message Ivy</span><span class="tw-send"><Fragment set:html={icons.send} /></span></div>
+            </MiniWindow>
+          </div>
+
+          <div class="v w2">
+            <MiniWindow place="# clients" selected="clients" {...win}>
+              <div class="tw-head"><b><span class="hash">#</span> clients</b><span>Tasks</span></div>
+              <div class="list">
+                <span class="tw-task"><span class="tw-si progress early"></span><span class="tw-si review late"></span><b>Draft the renewal emails</b><img class="tw-av sm agent" src={ivy} alt="" /><span class="st"><span class="tw-st progress early">In progress</span><span class="tw-st review late">Review</span></span></span>
+                <span class="tw-task"><span class="tw-si done"></span><b>Collect renewal dates</b><img class="tw-av sm agent" src={ivy} alt="" /><span class="st"><span class="tw-st done">Done</span></span></span>
+                <span class="tw-task"><span class="tw-si ready"></span><b>Call Northside about scope</b><img class="tw-av sm" src={sam} alt="" /><span class="st"><span class="tw-st">Ready</span></span></span>
+                <div class="tw-activity act">
+                  <div class="top"><span class="tw-spin early"></span><span class="ok late"></span><b>Ivy</b><span class="early">Drafting the renewal emails</span><span class="late">Six drafts ready for Sam</span></div>
+                  <ol><li>Read Renewal notes<time>10:14</time></li><li>Read How I like emails written<time>10:14</time></li><li>Drafted six emails<time>10:16</time></li></ol>
+                </div>
+              </div>
+            </MiniWindow>
+          </div>
+
+          <div class="v w3">
+            <MiniWindow place="How I like emails written" selected="clients" {...win}>
+              <div class="tw-doc page">
+                <h4>How I like emails written</h4>
+                <div class="by">Work · #clients · Mon</div>
+                <ul>
+                  <li>Short: three paragraphs at most.</li>
+                  <li>First names, and no "I hope this finds you well".</li>
+                  <li>One clear ask, in the last line.</li>
+                  <li class="late add">Lead with the renewal date and what changes.<em><img src={ivy} alt="" />Added by Ivy, from Sam's edits</em></li>
+                </ul>
+              </div>
+            </MiniWindow>
+          </div>
+
+          <div class="v w4">
+            <MiniWindow place="Home" selected="Home" {...win}>
+              <div class="tw-deck deck">
+                <h4>Good afternoon, Sam</h4>
+                <div class="tw-cols">
+                  <div class="tw-dcol needs"><h5>Needs you<em>2</em></h5><div class="tw-di"><span class="tw-si review"></span><div><b>Renewal emails</b><small>Ivy · Review</small></div></div><div class="tw-di"><span class="tw-si ready"></span><div><b>Northside call</b><small>Sam</small></div></div></div>
+                  <div class="tw-dcol"><h5>In progress<em>3</em></h5><div class="tw-di"><img src={ivy} alt="" /><div><b>Proposal outline</b><small><span class="tw-working">Agent working</span></small></div></div><div class="tw-di"><span class="tw-si progress"></span><div><b>Morning plan</b><small>Ivy</small></div></div></div>
+                  <div class="tw-dcol"><h5>Just finished<em>5</em></h5><div class="tw-di"><span class="tw-si done"></span><div><b>Renewal dates</b><small>Ivy</small></div></div><div class="tw-di"><span class="tw-si done"></span><div><b>Email style notes</b><small>Ivy</small></div></div></div>
+                </div>
+              </div>
+            </MiniWindow>
+          </div>
+        </div>
       </div>
-      <div class="tiles">
-        <figure class="cam big"><img src={pete} alt="" /><figcaption>Pete</figcaption></figure>
-        <figure class="cam big"><img src={andy} alt="" /><figcaption>Andy</figcaption></figure>
-        <figure class="cam you"><span class="ini"><img src={sam} alt="" /></span><span class="ag"><img src={ivy} alt="" /></span><figcaption>Sam</figcaption></figure>
-        <figure class="cam you"><span class="ini"><img src={maya} alt="" /></span><span class="ag"><img src={juno} alt="" /></span><figcaption>Maya</figcaption></figure>
-        <figure class="cam more"><b>Cohort</b><span>up to 20</span></figure>
+
+      <div class="strip">
+        <figure class="cam studio"><img src={pete} alt="" /><figcaption>Pete</figcaption></figure>
+        <figure class="cam studio"><img src={andy} alt="" /><figcaption>Andy</figcaption></figure>
+        <figure class="cam talk"><img src={sam} alt="" /><span class="ag"><img src={ivy} alt="" /></span><figcaption><span class="eq"><i></i><i></i><i></i></span>Sam</figcaption></figure>
+        <figure class="cam"><img src={maya} alt="" /><span class="ag"><img src={juno} alt="" /></span><figcaption>Maya</figcaption></figure>
+        <figure class="cam"><img src={elin} alt="" /><figcaption>Elin</figcaption></figure>
       </div>
     </div>
 
-    <div class="work">
-      <span class="lbl">In Sam's workspace this week</span>
-      <div class="wk w1"><span class="hd"><Fragment set:html={icons.doc} /><b>What matters this month</b></span><span class="sub">Sam's brief for Ivy</span><span class="lns"><i style="--w:90%"></i><i style="--w:74%"></i><i style="--w:56%"></i></span></div>
-      <div class="wk w2"><span class="hd"><span class="tw-si review"></span><b>Draft the renewal emails</b></span><span class="sub">Assigned to Ivy · in Review</span><span class="flow"><i>Ready</i><i>In progress</i><i class="now">Review</i></span></div>
-      <div class="wk w3"><span class="hd"><Fragment set:html={icons.scope} /><b># clients</b></span><span class="doc"><Fragment set:html={icons.doc} />Renewal notes</span><span class="doc"><Fragment set:html={icons.doc} />How I like emails written</span></div>
-      <div class="wk w4"><span class="hd"><Fragment set:html={icons.home} /><b>Good afternoon, Sam</b></span><span class="cnt"><span class="nd">Needs you<b>2</b></span><span>In progress<b>3</b></span><span>Finished<b>5</b></span></span></div>
+    <div class="ctrl">
+      <span class="btn"><Fragment set:html={ic.mic} /></span>
+      <span class="btn"><Fragment set:html={ic.cam} /></span>
+      <span class="mid">
+        <span class="btn on"><Fragment set:html={ic.share} /><span class="lb">Sharing</span></span>
+        <span class="btn"><Fragment set:html={icons.people} /><span class="lb">Cohort</span></span>
+        <span class="btn"><Fragment set:html={icons.chat} /><span class="lb">Chat</span></span>
+      </span>
+      <span class="btn leave"><Fragment set:html={ic.leave} /><span class="lb">Leave</span></span>
     </div>
-
-    <ol class="track">
-      {weeks.map((w) => <li class={`w${w.n}`}><span class="d">Tue {w.d}</span><b>{w.t}</b><span class="k">Week {w.n}</span></li>)}
-      <span class="fill"></span>
-    </ol>
   </div>
 </div>
 
 <style>
   .ws-scene { position: absolute; inset: 0; display: grid; place-items: center; padding: 32px clamp(16px, 3vw, 48px); }
-  .stage { position: relative; width: min(720px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) 220px; grid-template-areas: "live work" "track track"; column-gap: 16px; row-gap: 20px; }
-  .live { grid-area: live; }
-  .track { grid-area: track; }
-  .stage :global(svg) { width: 14px; height: 14px; flex: none; }
+  .call {
+    width: min(760px, 100%); border-radius: 14px; overflow: hidden; background: var(--chrome);
+    box-shadow: 0 0 0 1px var(--border-strong), 0 40px 80px -40px rgba(0, 0, 0, .55);
+    font-size: 12px; color: var(--ink);
+  }
+  .call :global(svg) { width: 14px; height: 14px; flex: none; }
 
-  /* The live session. */
-  .live { border-radius: 14px; background: var(--card); box-shadow: 0 0 0 1px var(--border-strong), 0 30px 60px -30px rgba(0, 0, 0, .45); overflow: hidden; }
-  .bar { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
-  .rec { width: 8px; height: 8px; border-radius: 50%; background: #E5484D; box-shadow: 0 0 0 3px color-mix(in srgb, #E5484D 22%, transparent); animation: pulse 1.6s ease-in-out infinite; }
-  .bar b { font-weight: 600; color: #E5484D; }
-  .titles { position: relative; display: inline-grid; margin-left: 4px; font-weight: 600; color: var(--ink); }
-  .tt { grid-area: 1 / 1; white-space: nowrap; opacity: 0; animation: wk 16s infinite; }
-  .bar em { margin-left: auto; font-style: normal; color: var(--ink-3); }
-  .tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; padding: 10px; }
-  .cam { position: relative; margin: 0; border-radius: 10px; overflow: hidden; background: var(--muted); }
-  .big { grid-column: span 3; aspect-ratio: 4 / 3; background: #ECEBEA; }
-  .big img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
-  .you, .more { grid-column: span 2; aspect-ratio: 16 / 10; display: grid; place-items: center; }
-  .you .ini img { width: 40px; height: 40px; border-radius: 50%; }
-  .you .ag { position: absolute; right: 8px; top: 8px; }
-  .you .ag img { width: 22px; height: 22px; border-radius: 6px; box-shadow: 0 0 0 2px var(--muted); }
-  figcaption { position: absolute; left: 8px; bottom: 7px; padding: 2px 7px; border-radius: 5px; background: rgba(0, 0, 0, .55); color: #fff; font-size: 11px; font-weight: 500; }
-  .more { align-content: center; gap: 2px; text-align: center; font-size: 12px; color: var(--ink-3); }
-  .more b { font-size: 13px; color: var(--ink); font-weight: 600; }
+  /* The call bar: live, the course, this week, and where it falls in the four. */
+  .bar { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-bottom: 1px solid var(--border); }
+  .live { display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 8px 0 7px; border-radius: 5px; background: #E5484D; color: #fff; font: 600 10.5px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .rec { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 1.6s ease-in-out infinite; }
+  .bar > b { font-weight: 600; font-size: 13px; white-space: nowrap; }
+  .titles { display: inline-grid; min-width: 0; color: var(--ink-3); }
+  .tt { grid-area: 1 / 1; display: flex; gap: 10px; white-space: nowrap; opacity: 0; animation: wk 20s infinite; }
+  .tt::before { content: ""; width: 1px; height: 14px; align-self: center; background: var(--border-strong); }
+  .tt em { font-style: normal; color: var(--ink-4); }
+  .steps { margin-left: auto; display: flex; gap: 4px; }
+  .steps i { width: 18px; height: 4px; border-radius: 2px; background: var(--border-strong); animation: step 20s infinite; }
 
-  /* What a participant makes this week: one card at a time, beside the session. */
-  .work { grid-area: work; align-self: end; display: grid; grid-template-areas: "lbl" "card"; gap: 10px; }
-  .lbl { grid-area: lbl; font: 500 11px/1.3 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-4); }
-  .wk { grid-area: card; display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 30px -6px color-mix(in srgb, var(--accent) 45%, transparent), 0 24px 40px -24px rgba(0, 0, 0, .5); font-size: 12.5px; color: var(--ink); opacity: 0; animation: card 16s infinite; }
-  .hd { display: flex; align-items: center; gap: 8px; }
-  .hd :global(svg) { color: var(--accent); }
-  .hd b { font-weight: 600; }
-  .sub { font-size: 11.5px; color: var(--ink-3); }
-  .lns { display: grid; gap: 5px; }
-  .lns i { width: var(--w); height: 5px; border-radius: 3px; background: var(--border-strong); }
-  .flow { display: flex; gap: 4px; }
-  .flow i { flex: 1; padding: 4px 0; border-radius: 5px; background: var(--muted); font-style: normal; font-size: 10.5px; text-align: center; color: var(--ink-3); }
-  .flow i.now { background: color-mix(in srgb, #2FB585 16%, transparent); color: #2FB585; font-weight: 600; }
-  .doc { display: flex; align-items: center; gap: 7px; padding: 5px 8px; border-radius: 6px; background: var(--muted); }
-  .doc :global(svg) { width: 12px; height: 12px; color: var(--ink-3); }
-  .cnt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .cnt span { display: grid; gap: 2px; font-size: 10.5px; font-weight: 600; color: var(--ink-2); }
-  .cnt .nd { color: var(--urgent); }
-  .cnt b { font-size: 20px; color: var(--ink); }
+  /* The room: the shared screen, and the people on the call beside it. */
+  .room { display: grid; grid-template-columns: minmax(0, 1fr) 128px; gap: 8px; padding: 8px; background: color-mix(in srgb, var(--ink) 6%, var(--chrome)); }
+  .share { position: relative; display: grid; gap: 6px; }
+  .sharing { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 6px; background: color-mix(in srgb, #2FB585 16%, transparent); color: #2FB585; font-size: 11px; font-weight: 600; }
+  .sharing :global(svg) { width: 12px; height: 12px; }
+  .screen { position: relative; aspect-ratio: 16 / 10.4; border-radius: 10px; box-shadow: 0 0 0 2px color-mix(in srgb, #2FB585 60%, transparent); }
+  .v { position: absolute; left: 0; top: 0; width: calc(100% / var(--s)); height: calc(100% / var(--s)); transform: scale(var(--s)); transform-origin: 0 0; opacity: 0; animation: view 20s infinite; }
+  .screen { --s: 1; }
 
-  /* The four Tuesdays, with a marker that steps through them. */
-  .track { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-  .track::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 1px; background: var(--border-strong); }
-  .fill { position: absolute; left: 0; top: 0; height: 2px; border-radius: 1px; background: var(--accent); width: 25%; animation: fill 16s infinite; }
-  .track li { display: grid; gap: 3px; padding-top: 14px; color: var(--ink-4); animation: on 16s infinite; }
-  .track .d { font: 500 11px/1 var(--font-mono); }
-  .track b { font-size: 15px; font-weight: 600; }
-  .track .k { font-size: 11.5px; }
+  /* Sam's workspace, one view a week. */
+  .screen :global(.tw-head) { padding: 10px 14px 8px; }
+  .screen :global(.tw-head b) { font-size: 12.5px; }
+  .screen :global(.tw-head span) { font-size: 11px; }
+  .screen :global(.tw-thread) { gap: 12px; padding: 12px 14px; font-size: 11.5px; }
+  .screen :global(.tw-msg .when) { font-size: 10px; }
+  .screen :global(.tw-msg p) { line-height: 1.45; }
+  .screen :global(.tw-ref) { height: 22px; font-size: 11px; }
+  .cmp { width: auto; margin: 0 14px 12px; padding: 7px 7px 7px 11px; border-radius: 9px; display: flex; align-items: center; }
+  .cmp .tw-ph { font-size: 11.5px; }
+  .cmp .tw-send { width: 20px; height: 20px; }
+  .cmp :global(svg) { width: 11px; height: 11px; }
+  .list { display: grid; gap: 6px; padding: 12px 14px; }
+  .screen :global(.tw-task) { height: 32px; gap: 8px; padding: 0 10px; font-size: 11.5px; }
+  .tw-task b, .doc b { font-weight: 500; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .st { display: inline-grid; justify-items: end; min-width: 62px; }
+  .st > *, .tw-task > .tw-si { grid-area: 1 / 1; }
+  .tw-task { display: grid !important; grid-template-columns: 13px minmax(0, 1fr) 18px auto; }
+  .tw-st { font-size: 11px; }
+  .act { margin-top: 6px; font-size: 11px; }
+  .act .top { display: grid; grid-template-columns: 11px auto minmax(0, 1fr); gap: 6px; }
+  .act .top > * { grid-row: 1; }
+  .act .tw-spin, .act .ok { grid-column: 1; }
+  .act .top > span:not(.tw-spin):not(.ok) { grid-column: 3; }
+  .ok { width: 11px; height: 11px; border-radius: 50%; background: #2FB585; }
+  .act li time { font-size: 10px; }
+  .page { flex: 1; padding: 18px 22px; font-size: 11.5px; }
+  .page h4 { font-size: 16px; }
+  .page .by { font-size: 10.5px; margin-bottom: 10px; }
+  .page ul { margin: 0; padding: 0 0 0 16px; display: grid; gap: 7px; line-height: 1.45; }
+  .page .add { margin-left: -6px; padding: 6px 8px 6px 6px; list-style-position: inside; border-radius: 7px; background: var(--accent-soft); color: var(--ink); }
+  .page .add em { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-style: normal; font-size: 10px; color: var(--accent-soft-ink); }
+  .page .add img { width: 12px; height: 12px; border-radius: 3px; }
+  .doc { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); font-size: 11.5px; }
+  .doc :global(svg) { width: 13px; height: 13px; color: var(--accent); }
+  .doc small { font-size: 10.5px; color: var(--ink-3); white-space: nowrap; }
+  .doc { display: grid; grid-template-columns: 13px minmax(0, 1fr) auto; }
+  .doc small { grid-column: 3; grid-row: 1; justify-self: end; }
+  .doc .upd { color: var(--accent-soft-ink); font-weight: 500; }
+  .deck { padding: 16px 18px; }
+  .deck h4 { font-size: 15px; }
+  .deck :global(.tw-cols) { margin-top: 14px; }
+  .deck :global(.tw-dcol) { padding: 0 10px; }
+  .deck :global(.tw-dcol:first-child) { padding-left: 0; }
+  .deck :global(.tw-dcol h5) { font-size: 11.5px; padding-bottom: 7px; }
+  .deck :global(.tw-di) { gap: 7px; padding: 8px 0; font-size: 11px; }
+  .deck :global(.tw-di img) { width: 14px; height: 14px; border-radius: 4px; }
+  .deck :global(.tw-di small) { font-size: 10px; }
+  .deck :global(.tw-working) { font-size: 10px; }
 
-  /* 16s: four weeks of 4s each. */
-  .w2 { animation-delay: 4s !important; } .w3 { animation-delay: 8s !important; } .w4 { animation-delay: 12s !important; }
-  @keyframes wk { 0%, 23% { opacity: 1; } 25%, 100% { opacity: 0; } }
-  @keyframes card { 0% { opacity: 0; translate: 0 8px; } 3%, 22% { opacity: 1; translate: 0 0; } 25%, 100% { opacity: 0; translate: 0 -6px; } }
-  @keyframes on { 0%, 23% { color: var(--ink); } 25%, 100% { color: var(--ink-4); } }
-  @keyframes fill { 0%, 22% { width: 25%; } 25%, 47% { width: 50%; } 50%, 72% { width: 75%; } 75%, 97% { width: 100%; } 100% { width: 25%; } }
-  @keyframes pulse { 50% { opacity: .4; } }
+  /* The filmstrip. */
+  .strip { display: grid; grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 6px; padding-top: 28px; }
+  .cam { position: relative; margin: 0; border-radius: 8px; overflow: hidden; background: var(--muted); }
+  .cam > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+  .studio { background: #ECEBEA; }
+  .studio > img { object-position: center 8%; }
+  .talk { box-shadow: 0 0 0 2px var(--accent); }
+  .ag { position: absolute; right: 5px; top: 5px; }
+  .ag img { display: block; width: 16px; height: 16px; border-radius: 4px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9); }
+  figcaption { position: absolute; left: 5px; bottom: 5px; display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px; background: rgba(0, 0, 0, .55); color: #fff; font-size: 10px; font-weight: 500; line-height: 1.3; }
+  .eq { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 8px; }
+  .eq i { width: 2px; height: 100%; border-radius: 1px; background: #7DE2B5; animation: eq .9s ease-in-out infinite; transform-origin: bottom; }
+  .eq i:nth-child(2) { animation-delay: -.3s; } .eq i:nth-child(3) { animation-delay: -.6s; }
 
-  @media (max-width: 1280px) { .stage { grid-template-columns: minmax(0, 1fr) 190px; } }
-  @media (max-width: 1100px) { .stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "live" "work" "track"; } }
-  @media (max-width: 560px) {
-    .tiles { gap: 6px; padding: 8px; }
-    .you .ini img { width: 30px; height: 30px; }
-    .you figcaption { display: none; }
+  /* The call's controls. */
+  .ctrl { display: flex; align-items: center; gap: 4px; height: 46px; padding: 0 10px; border-top: 1px solid var(--border); color: var(--ink-2); }
+  .mid { display: flex; gap: 4px; margin: 0 auto; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 9px; border-radius: 7px; font: 500 11px/1 var(--font-mono); }
+  .btn.on { background: color-mix(in srgb, #2FB585 14%, transparent); color: #2FB585; }
+  .btn.leave { background: color-mix(in srgb, #E5484D 14%, transparent); color: #E5484D; }
+
+  /* 20s: four weeks of 5s each. Within a week, .early gives way to .late after 2s. */
+  .w2 { animation-delay: 5s !important; } .w3 { animation-delay: 10s !important; } .w4 { animation-delay: 15s !important; }
+  .w1 .late, .w1 .early { animation-delay: 0s; } .w2 .late, .w2 .early { animation-delay: 5s; }
+  .w3 .late, .w3 .early { animation-delay: 10s; } .w4 .late, .w4 .early { animation-delay: 15s; }
+  .late { animation: late 20s infinite; }
+  .early { animation: early 20s infinite; }
+  @keyframes wk { 0%, 24% { opacity: 1; } 25.5%, 100% { opacity: 0; } }
+  @keyframes view { 0% { opacity: 0; } 2%, 24% { opacity: 1; } 26%, 100% { opacity: 0; } }
+  @keyframes step { 0%, 24% { background: var(--accent); } 25.5%, 100% { background: var(--border-strong); } }
+  @keyframes late { 0%, 9% { opacity: 0; translate: 0 4px; } 11%, 100% { opacity: 1; translate: 0 0; } }
+  @keyframes early { 0%, 9% { opacity: 1; } 11%, 100% { opacity: 0; } }
+  @keyframes pulse { 50% { opacity: .35; } }
+  @keyframes eq { 0%, 100% { scale: 1 .35; } 50% { scale: 1 1; } }
+
+  @media (max-width: 1280px) { .screen { --s: .8; } }
+  @media (max-width: 1100px) {
+    .screen { --s: .72; }
+    .strip { grid-template-rows: repeat(4, minmax(0, 1fr)); }
+    .strip .cam:nth-child(5) { display: none; }
+  }
+  @media (max-width: 640px) {
+    .bar > b, .tt::before, .tt em { display: none; }
+    .screen { --s: .6; }
+    .room { grid-template-columns: minmax(0, 1fr); }
+    .strip { grid-template-rows: none; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-top: 0; }
+    .strip .cam:nth-child(5) { display: block; }
+    .cam { aspect-ratio: 1; }
+    figcaption { font-size: 9px; padding: 1px 4px; left: 3px; bottom: 3px; }
+    .ag { right: 3px; top: 3px; } .ag img { width: 12px; height: 12px; }
+    .lb { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .tt, .wk, .track li, .fill, .rec { animation: none; }
-    .tt.w1, .wk.w1 { opacity: 1; }
-    .track li.w1 { color: var(--ink); }
+    .tt, .v, .steps i, .late, .early, .rec, .eq i { animation: none; }
+    .tt.w1, .v.w1, .late { opacity: 1; }
+    .early { opacity: 0; }
+    .steps i.w1 { background: var(--accent); }
   }
 </style>
