@@ -3,7 +3,7 @@
 // two-tone caption, then one button), the art straight on the panel like the product pages' blocks.
 // - Download: the Mac install window people know (the app, an arrow, the Applications folder).
 // - The course: a live session window, the cohort on camera (the workshops hero's call, in miniature: Pete
-//   speaking, Andy, Sam and Maya), with this week's theme from the real curriculum. Details from src/data/cohort.ts.
+//   speaking, Andy, Sam and Maya), with the course's four weeks as the progress marks. Details from src/data/cohort.ts.
 const cam = { pete: "/people/pete-photo.webp", andy: "/people/andy-photo.webp", sam: "/people/sam-cam.webp", maya: "/people/maya-cam.webp" };
 const mic = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="5.5" y="1.8" width="5" height="8" rx="2.5"/><path d="M3.2 7.6a4.8 4.8 0 0 0 9.6 0M8 12.4v2"/></svg>`;
 const camera = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="1.6" y="4" width="9" height="8" rx="2"/><path d="M10.6 7l3.8-2.2v6.4L10.6 9"/></svg>`;
@@ -32,7 +32,7 @@ const camera = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strok
   <article class="tile panel" data-reveal style="--i:1">
     <div class="media" aria-hidden="true">
       <div class="call">
-        <div class="cbar"><span class="onair"><span class="rec"></span>Live</span><b>Working with AI Agents</b><span class="wk">Week 02 · Delegation</span><span class="steps"><i></i><i class="on"></i><i></i><i></i></span></div>
+        <div class="cbar"><span class="onair"><span class="rec"></span>Live</span><b>Working with AI Agents</b><span class="steps"><i></i><i class="on"></i><i></i><i></i></span></div>
         <div class="grid">
           <figure class="cam talk"><img src={cam.pete} alt="" /><figcaption><span class="eq"><i></i><i></i><i></i></span>Pete</figcaption></figure>
           <figure class="cam"><img src={cam.andy} alt="" /><figcaption>Andy</figcaption></figure>
@@ -76,7 +76,7 @@ const camera = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strok
   @keyframes nudge { 0%, 55%, 100% { translate: 0 0; } 70% { translate: 8px 0; } }
 
   /* The live session. */
-  .call { width: min(460px, 100%); border-radius: 12px; overflow: hidden; background: var(--chrome); box-shadow: 0 0 0 1px var(--border-strong), 0 30px 60px -30px rgba(0, 0, 0, .5); font-size: 12px; color: var(--ink); }
+  .call { width: min(340px, 100%); border-radius: 12px; overflow: hidden; background: var(--chrome); box-shadow: 0 0 0 1px var(--border-strong), 0 30px 60px -30px rgba(0, 0, 0, .5); font-size: 12px; color: var(--ink); }
   .cbar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-bottom: 1px solid var(--border); }
   .onair { display: inline-flex; align-items: center; gap: 5px; height: 19px; padding: 0 7px 0 6px; border-radius: 5px; background: #E5484D; color: #fff; font: 600 10px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
   .rec { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: pulse 1.6s ease-in-out infinite; }
