@@ -23,6 +23,7 @@ for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!finder(x, y) && rnd
 const eyes = [[0, 0], [N - 7, 0], [0, N - 7]];
 ---
 <section class="setup-wrap" id="setup" aria-labelledby="setup-title">
+  <div class="screen">
   <div class="panel inset head-panel">
     <SectionHead n="02" id="setup-title"><b>Set up your first agent.</b></SectionHead>
   </div>
@@ -70,6 +71,7 @@ const eyes = [[0, 0], [N - 7, 0], [0, N - 7]];
       </div>
     </Characteristic>
   </div>
+  </div>
 
   <!-- Where the agent runs: one wide block, in the same pattern. -->
   <article class="panel host" id="host" data-reveal>
@@ -85,9 +87,15 @@ const eyes = [[0, 0], [N - 7, 0], [0, N - 7]];
 
 <style>
   .setup-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
-  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  /* As Why Ambulando: the intro and the four cards fill one screen (below the nav and the guide bar), the art
+     taking whatever height the captions leave. */
+  .screen { display: flex; flex-direction: column; gap: var(--gutter); height: calc(100svh - 56px - 64px - var(--gutter)); min-height: 640px; }
+  .steps { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  .steps :global(.art) { flex: 1; height: auto; min-height: 0; }
   /* Captions hold four lines, as in Why Ambulando, so the links below them start level. */
   .steps :global(.cap p) { min-height: calc(4 * 1.45em); }
+  /* Every card keeps a row for its link, so a card without one (04) still lines up. */
+  .steps :global(.cap) { grid-template-rows: auto 18px; }
   /* The step number, in the art's corner (as Why Ambulando's figures). */
   .fig { position: absolute; left: clamp(20px, 2vw, 28px); top: clamp(18px, 2vw, 24px); font: 500 12px/1 var(--font-mono); color: var(--ink-4); }
 
@@ -136,7 +144,7 @@ const eyes = [[0, 0], [N - 7, 0], [0, N - 7]];
   .links { display: inline-flex; gap: 24px; }
   .links a { display: inline-flex; gap: 8px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; }
   .links a:hover { color: var(--ink); }
-  @media (max-width: 1100px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .host-art { --z: .88; } }
+  @media (max-width: 1100px) { .screen { height: auto; min-height: 0; } .steps :global(.art) { flex: none; height: 260px; } .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .host-art { --z: .88; } }
   @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } .steps :global(.cap p) { min-height: 0; } .host-art { --z: .36; height: 300px; } }
   @media (prefers-reduced-motion: reduce) { .bar i { animation: none; width: 100%; } .caret { animation: none; } }
 </style>

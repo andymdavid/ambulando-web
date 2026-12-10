@@ -24,6 +24,7 @@ const tabs: [keyof typeof icons, string][] = [["board", "Deck"], ["chat", "Chat"
 <div class="devices" aria-hidden="true">
   <!-- MacBook Pro -->
   <div class="mac">
+    <span class="tag">Andy's MacBook · Phil runs here</span>
     <div class="lid">
       <div class="display">
         <div class="menubar">
@@ -62,13 +63,13 @@ const tabs: [keyof typeof icons, string][] = [["board", "Deck"], ["chat", "Chat"
       </div>
     </div>
     <div class="base"><span class="thumb"></span></div>
-    <span class="tag">Andy's MacBook · Phil runs here</span>
   </div>
 
   <!-- iPhone 16 Pro -->
   <div class="iphone">
-    <span class="btn action"></span><span class="btn vol-up"></span><span class="btn vol-down"></span><span class="btn power"></span>
+    <span class="tag">Andy's iPhone</span>
     <div class="band">
+      <span class="btn action"></span><span class="btn vol-up"></span><span class="btn vol-down"></span><span class="btn power"></span>
       <div class="screen">
         <div class="status">
           <b>9:46</b>
@@ -90,13 +91,14 @@ const tabs: [keyof typeof icons, string][] = [["board", "Deck"], ["chat", "Chat"
         <span class="home"></span>
       </div>
     </div>
-    <span class="tag">Andy's iPhone</span>
   </div>
 </div>
 
 <style>
-  .devices { display: flex; align-items: flex-end; gap: 56px; padding-bottom: 56px; zoom: var(--z, 1); }
-  .tag { position: absolute; left: 50%; bottom: -38px; translate: -50% 0; font: 500 12px/1 var(--font-mono); color: var(--ink-3); white-space: nowrap; }
+  /* Both devices stretch to the same height with their bodies at the foot, so the labels above them sit level. */
+  .devices { display: flex; align-items: stretch; gap: 56px; padding-bottom: 40px; zoom: var(--z, 1); }
+  .mac, .iphone { display: flex; flex-direction: column; justify-content: flex-end; padding-top: 40px; }
+  .tag { position: absolute; left: 50%; top: 0; translate: -50% 0; font: 500 12px/1 var(--font-mono); color: var(--ink-3); white-space: nowrap; }
 
   /* ── MacBook Pro ─────────────────────────────────────────────── */
   .mac { position: relative; width: 700px; --shell: #D7D8DC; --shell-hi: #EEEFF1; --shell-lo: #A9ABB1; }
@@ -128,12 +130,12 @@ const tabs: [keyof typeof icons, string][] = [["board", "Deck"], ["chat", "Chat"
   /* ── iPhone 16 Pro ───────────────────────────────────────────── */
   .iphone { position: relative; width: max-content; --ti: #C9C8C4; --ti-hi: #EDECE8; --ti-lo: #9A9995; }
   @media (prefers-color-scheme: dark) { .iphone { --ti: #4A4A4C; --ti-hi: #6E6E71; --ti-lo: #2C2C2E; } }
-  .band { padding: 2.5px; border-radius: 34px; background: linear-gradient(135deg, var(--ti-hi), var(--ti) 30%, var(--ti-lo) 70%, var(--ti)); box-shadow: 0 30px 50px -26px rgba(0, 0, 0, .55); }
+  .band { position: relative; padding: 2.5px; border-radius: 34px; background: linear-gradient(135deg, var(--ti-hi), var(--ti) 30%, var(--ti-lo) 70%, var(--ti)); box-shadow: 0 30px 50px -26px rgba(0, 0, 0, .55); }
   .btn { position: absolute; width: 2.5px; border-radius: 1px; background: linear-gradient(90deg, var(--ti-lo), var(--ti)); }
-  .action { left: -2px; top: 70px; height: 14px; }
-  .vol-up { left: -2px; top: 96px; height: 26px; }
-  .vol-down { left: -2px; top: 128px; height: 26px; }
-  .power { right: -2px; top: 104px; height: 40px; background: linear-gradient(270deg, var(--ti-lo), var(--ti)); }
+  .action { left: -4px; top: 70px; height: 14px; }
+  .vol-up { left: -4px; top: 96px; height: 26px; }
+  .vol-down { left: -4px; top: 128px; height: 26px; }
+  .power { right: -4px; top: 104px; height: 40px; background: linear-gradient(270deg, var(--ti-lo), var(--ti)); }
   /* The screen: 393 × 852 points behind a thin black bezel, scaled to fit the band. */
   .screen {
     position: relative; width: 393px; height: 852px; zoom: .4783; border-radius: 68px; overflow: hidden;
