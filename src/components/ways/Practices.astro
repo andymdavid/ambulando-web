@@ -1,0 +1,102 @@
+---
+// Ways of working, working practices: the homepage's Why Ambulando component (IsoCards) with four new scenes in
+// its plate language (one camera, a plate the same size in the same place, violet for what matters, six-second
+// loops staggered across the row). No links: these are recommendations, not product features.
+// 01 Focus: many commitments on the plate, a boundary around three, each lit in turn; Pete and Rick above it.
+// 02 Organise as it develops: a conversation plate, then a project plate rises from it, then a doc.
+// 03 Automate: a recurring route on the plate, a packet running it, the agent above tethered to it.
+// 04 Review: three pieces of work on the plate gather into one summary, which lights under Pete.
+// Captions are the brief's, edited to fit the component's four lines (01, 02 and 03 shortened).
+import IsoCards from "../IsoCards.astro";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const items = [
+  { title: "Focus on fewer things", text: "Agree on a small number of priorities with your agent, and keep track of everything else without working on it all at once." },
+  { title: "Organise work as it develops", text: "Start with a conversation. Add projects, tasks and documents once the work is complex enough to need them." },
+  { title: "Know when to automate", text: "Explore unfamiliar problems with your agent. Once you know how recurring work should be done, turn it into a Loop." },
+  { title: "Review work regularly", text: "Ask your agent to bring together progress, unresolved commitments and decisions that need your attention." },
+];
+---
+<IsoCards id="practices" items={items}>
+  <Fragment slot="head"><b>Make better use of your attention.</b> Four practices that help you work well with your agents.</Fragment>
+
+  <div slot="art-0" class="iso f1">
+    <div class="plate">
+      <span class="zone"></span>
+      <span class="pill q1"></span><span class="pill q2"></span><span class="pill q3"></span>
+      <span class="rule c1"></span><span class="rule c2"></span><span class="rule c3"></span>
+    </div>
+    <span class="tether t1"></span><span class="tether t2"></span>
+    <span class="token person k1"><img src={pete} alt="" /></span>
+    <span class="token agent k2"><img class="pixel" src={rick} alt="" /></span>
+  </div>
+
+  <div slot="art-1" class="iso f2">
+    <div class="plate base"><span class="rule r1"></span><span class="rule r2"></span><span class="rule r3"></span><span class="rule r4"></span></div>
+    <div class="plate proj"><span class="rule r1"></span><span class="rule r2"></span><span class="rule r3"></span></div>
+    <div class="plate doc"><span class="rule r1"></span><span class="rule r2"></span></div>
+  </div>
+
+  <div slot="art-2" class="iso f3">
+    <div class="plate">
+      <span class="rule r1"></span><span class="rule r4"></span>
+      <span class="track"></span>
+      <span class="spin"><span class="runner"></span></span>
+    </div>
+    <span class="tether t1"></span>
+    <span class="token agent k1"><img class="pixel" src={rick} alt="" /></span>
+  </div>
+
+  <div slot="art-3" class="iso f4">
+    <div class="plate">
+      <span class="mark agent g1"></span><span class="mark agent g2"></span><span class="mark agent g3"></span>
+      <span class="pill sum"></span>
+    </div>
+    <span class="tether t1"></span>
+    <span class="token person k1"><img src={pete} alt="" /></span>
+  </div>
+</IsoCards>
+
+<style>
+  /* 01 Focus: a boundary around three priorities, lit in turn; the rest of the plate stays quiet. */
+  .f1 .zone { position: absolute; inset: 8% 30% 50% 8%; border-radius: 10px; border: 1.5px dashed var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+  .f1 .pill { left: 14%; height: 9%; box-shadow: none; animation: prio 6s var(--ease-out) infinite both; }
+  .f1 .q1 { top: 13%; width: 46%; } .f1 .q2 { top: 26%; width: 36%; animation-delay: 2s; } .f1 .q3 { top: 39%; width: 42%; animation-delay: 4s; }
+  .f1 .c1 { top: 62%; width: 54%; } .f1 .c2 { top: 73%; width: 40%; } .f1 .c3 { top: 84%; width: 48%; }
+  .f1 .rule { opacity: .55; }
+  .f1 .t1 { left: 83%; top: 17%; } .f1 .t2 { left: 83%; top: 55%; }
+  .f1 .k1 { left: 74%; top: 8%; } .f1 .k2 { left: 74%; top: 46%; }
+  @keyframes prio { 0%, 4% { box-shadow: none; background: color-mix(in srgb, var(--accent) 12%, transparent); } 12%, 30% { box-shadow: var(--glow); background: color-mix(in srgb, var(--accent) 26%, transparent); } 40%, 100% { box-shadow: none; background: color-mix(in srgb, var(--accent) 12%, transparent); } }
+
+  /* 02 Organise as it develops: structure stacks up only once the work needs it. */
+  .f2 .proj, .f2 .doc { border-color: var(--accent); }
+  .f2 .proj { inset: 12%; animation: rise1 6s var(--ease-out) infinite both; }
+  .f2 .doc { inset: 26%; animation: rise2 6s var(--ease-out) infinite both; box-shadow: var(--glow); }
+  .f2 .proj .rule, .f2 .doc .rule { background: color-mix(in srgb, var(--accent) 55%, transparent); }
+  @keyframes rise1 { 0%, 10% { transform: translateZ(0); opacity: 0; } 28%, 86% { transform: translateZ(calc(var(--h) * .45)); opacity: 1; } 96%, 100% { transform: translateZ(calc(var(--h) * .45)); opacity: 0; } }
+  @keyframes rise2 { 0%, 34% { transform: translateZ(calc(var(--h) * .45)); opacity: 0; } 52%, 86% { transform: translateZ(calc(var(--h) * .9)); opacity: 1; } 96%, 100% { transform: translateZ(calc(var(--h) * .9)); opacity: 0; } }
+
+  /* 03 Automate: once the route is known, the work runs it on its own. */
+  .f3 .r1 { top: 12%; width: 40%; } .f3 .r4 { top: 84%; width: 30%; }
+  .f3 .track { position: absolute; inset: 26%; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--accent) 75%, transparent); }
+  .f3 .spin { position: absolute; inset: 26%; animation: orbit 6s linear infinite; }
+  .f3 .runner { position: absolute; left: calc(50% - 6%); top: -6%; width: 12%; height: 12%; border-radius: 50%; background: var(--accent); box-shadow: var(--glow); }
+  .f3 .t1 { left: 50%; top: 50%; }
+  .f3 .k1 { left: 41%; top: 41%; border-color: var(--accent); }
+  @keyframes orbit { to { rotate: 360deg; } }
+
+  /* 04 Review: pieces of work gather into one summary for Pete. */
+  .f4 .mark { width: 14%; height: 14%; border-color: var(--line); animation: gather 6s var(--ease-out) infinite both; }
+  .f4 .g1 { left: 12%; top: 14%; --dx: 34%; --dy: 32%; } .f4 .g2 { left: 70%; top: 18%; --dx: -24%; --dy: 28%; animation-delay: .25s; } .f4 .g3 { left: 18%; top: 70%; --dx: 28%; --dy: -22%; animation-delay: .5s; }
+  .f4 .sum { left: 28%; top: 44%; width: 44%; height: 12%; animation: summary 6s var(--ease-out) infinite both; }
+  .f4 .t1 { left: 50%; top: 50%; }
+  .f4 .k1 { left: 41%; top: 41%; }
+  @keyframes gather { 0%, 12% { translate: 0 0; opacity: 1; } 40% { translate: calc(var(--dx) * 2.4) calc(var(--dy) * 2.4); opacity: 0; } 88% { translate: 0 0; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
+  @keyframes summary { 0%, 30% { opacity: 0; box-shadow: none; } 44%, 82% { opacity: 1; box-shadow: var(--glow); } 94%, 100% { opacity: 0; box-shadow: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .f2 .proj { transform: translateZ(calc(var(--h) * .45)); opacity: 1; }
+    .f2 .doc { transform: translateZ(calc(var(--h) * .9)); opacity: 1; }
+    .f4 .sum { opacity: 1; }
+  }
+</style>

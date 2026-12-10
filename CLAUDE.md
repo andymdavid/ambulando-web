@@ -86,6 +86,12 @@ No setup screens (the launch onboarding is still being refined; the lab's nsec /
 launch flow). A guide
 bar (`start/GsGuide`, desktop only) sticks under the nav in a chrome strip.
 
+`/learn/ways-of-working` (Pete + Rick) is built only from the homepage's own components: the shared `Stage`
+(homepage Hero and Multiplayer: one screen, a two-tone statement at the hero's measure, a stage behind) for its hero
+and daily briefing, `IsoCards` (homepage Why Ambulando: intro + four plate-art cards, styles/iso.css) for its working
+practices, and `Start` unchanged. Its guides collection shows only when `src/data/guides.ts` lists published guides.
+New pages should reuse these components; the homepage is the design reference.
+
 ## Fidelity and accuracy
 
 - The twin copies the lab app (`~/Coding/Ambulando-UX-Lab`, read only). Reference captures and capture tools

@@ -1,4 +1,82 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Ways of working: a growing resource on working with AI agents, built from the homepage's own components (per the
+// brief: the homepage is the source of truth). 01 hero = the shared Stage (the homepage hero's measure, spacing and
+// stage), 02 working practices = IsoCards (Why Ambulando), 03 the daily briefing = Stage (Multiplayer's proportions),
+// 04 guides = a Related row, shown only when src/data/guides.ts lists published guides (none yet), 05 Start, unchanged.
+// Pete and Rick throughout.
+//
+// Deviations from the homepage, documented as the brief asks:
+// - The hero has a visible title and a button. The homepage hero has neither (its h1 is screen-reader only); here the
+//   two-tone statement is the h1, at the same size, and the button sits where the homepage puts its platforms line.
+// - The briefing statement has a link under it (to AI chief of staff); Multiplayer has none.
+// - No radial glow behind the briefing scene, though Multiplayer has one: Andy removed these glows elsewhere.
+// - The hero's art is an app scene in the stage the homepage reserves for its (unmade) film; the homepage shows a
+//   placeholder there.
+//
+// Claims review (to confirm before publishing):
+// - "Explore the guides" goes to the working practices on this page: no guides are published yet, and the brief
+//   says not to link to unpublished ones. Rename it, or point it at the first guide when there is one.
+// - Hero: Pete's Home is Deck across the workspace with drawers (as on the Solutions pages). "Rick mentioned you ·
+//   #clients" as a decision, the pinned Priorities doc, and all items and times are illustrative.
+// - The briefing: Rick summarising the workspace on request assumes his runtime can read Pete's tasks, docs and
+//   channels. Nothing shows it scheduled or proactive (unverified). Its content (workshop, renewals, newsletter,
+//   Marta's proposal and pricing) is invented. Rich text in messages (headings, lists) follows the lab's rich
+//   message layout.
+// - Practices: "Loop" for recurring work follows the site's Loops naming (Loops aren't in the lab app).
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Stage from "../../components/Stage.astro";
+import Start from "../../components/Start.astro";
+import Related from "../../components/product/Related.astro";
+import WaysHeroArt from "../../components/ways/WaysHeroArt.astro";
+import Practices from "../../components/ways/Practices.astro";
+import Briefing from "../../components/ways/Briefing.astro";
+import { route } from "../../data/routes";
+import { guides } from "../../data/guides";
+
+const r = route("/learn/ways-of-working");
 ---
-<Shell path="/learn/ways-of-working" />
+<Base
+  title="Ways of Working with AI Agents | Ambulando"
+  description="Explore practical methods for working with AI agents, organising projects, delegating work, managing priorities and automating recurring processes."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <Stage class="ways-hero" labelledby="ways-title">
+      <Fragment slot="copy">
+        <h1 class="two-tone lede" id="ways-title">
+          <b class="rise" style="--i:0">Ways of working with AI agents.</b>
+          <span class="rise" style="--i:1">Practical approaches to organising work, delegating to agents and deciding where to direct your attention.</span>
+        </h1>
+        <span class="acts rise" style="--i:2"><a class="btn primary" href="#practices">Explore the guides</a></span>
+      </Fragment>
+      <WaysHeroArt />
+    </Stage>
+
+    <Practices />
+
+    <Briefing />
+
+    {guides.length > 0 && (
+      <Related n="" id="guides-title" items={guides}><b>Explore different ways of working.</b></Related>
+    )}
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  /* The homepage hero's statement, as the page title: same size, weight and measure. */
+  .lede { font-weight: 400; }
+  .lede b, .lede span { display: inline; }
+  .acts { display: flex; margin-top: 0.9em; font-size: clamp(20px, 1.55vw, 24px); }
+  /* The homepage's button (Start). */
+  .btn { padding: 8px 14px; border-radius: var(--radius-control); font: 500 13px/1.4 var(--font-mono); text-decoration: none; color: var(--ink); background: var(--muted); border: 1px solid var(--border); transition: background-color .15s, filter .15s; }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+  .btn.primary:hover { filter: brightness(1.08); }
+</style>

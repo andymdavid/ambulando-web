@@ -1,0 +1,105 @@
+---
+// Ways of working, the daily briefing: the homepage Multiplayer section's composition (the shared Stage: one
+// screen, a two-tone statement at the top, a product scene below at the same size, 960 × 540 at most). The scene
+// is Pete's Solo chat with Rick in the real app window: Pete asks for today's briefing, Rick reads the workspace
+// (live activity), and the briefing arrives: progress against the three priorities, work awaiting review,
+// unresolved commitments and the decision that needs Pete. Pete asks for it: nothing here claims briefings are
+// scheduled or proactive. It plays once when it comes into view.
+import Stage from "../Stage.astro";
+import AppWindow from "../twin/AppWindow.astro";
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+---
+<Stage class="briefing" labelledby="brief-title" reveal>
+  <Fragment slot="copy">
+    <p class="two-tone" id="brief-title"><b>Have your agent prepare a daily briefing.</b> Rather than keeping track of every conversation and task yourself, ask your agent to summarise what has changed, what's outstanding and what needs your attention.</p>
+    <a class="go" href="/product/chief-of-staff">Explore AI chief of staff<span aria-hidden="true">→</span></a>
+  </Fragment>
+
+  <div class="film" data-brief aria-hidden="true">
+    <div class="scene">
+      <AppWindow
+        title="Rick"
+        height={675}
+        workspace={{ initials: "OS", name: "Other Stuff" }}
+        user={{ name: "Pete Winn", img: pete }}
+        solo={[{ name: "Rick", img: rick, agent: true }, { name: "Notes to self", icon: "note" }]}
+        scopes={[
+          { name: "Studio", open: true, channels: [{ name: "clients" }, { name: "writing" }, { name: "ideas" }] },
+          { name: "Ambulando", open: true, channels: [{ name: "launch" }, { name: "pricing" }] },
+        ]}
+      >
+        <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb">Solo <i>/</i> <b>Rick</b></span><Fragment set:html={icons.refresh} /></div>
+        <div class="tw-tabs"><span class="tw-tab">Deck</span><span class="tw-tab on">Chat</span><span class="tw-tab">Tasks</span><span class="tw-tab">Docs</span><span class="tw-tab">Files</span></div>
+        <div class="tw-col thread">
+          <div class="tw-m"><img src={pete} alt="" /><div><span class="tw-n">Pete</span><span class="tw-tm">8:52 am</span><p>Morning Rick. What do I need to know today?</p></div></div>
+          <div class="tw-act working"><div class="tw-a-top"><span class="tw-spin"></span><b>Rick</b><span>Reading yesterday's work…</span></div></div>
+          <div class="tw-m brief">
+            <img class="agent" src={rick} alt="" />
+            <div>
+              <span class="tw-n">Rick</span><span class="tw-tm">8:53 am</span>
+              <p>Here's today.</p>
+              <h6>Priorities</h6>
+              <ul>
+                <li><b>Workshop launch:</b> outline finished; the date is still open.</li>
+                <li><b>Client renewals:</b> three of five sent.</li>
+                <li><b>Newsletter:</b> no progress since Friday.</li>
+              </ul>
+              <h6>Waiting for your review</h6>
+              <ul><li>Proposal for Marta, in Review since 8:40.</li></ul>
+              <h6>Open commitments</h6>
+              <ul><li>You told Marta you'd confirm pricing by Friday.</li></ul>
+              <h6>Needs a decision</h6>
+              <ul><li class="ask">Workshop date: 3 or 10 February?</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="tw-composer"><span class="tw-ph">Message Rick</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
+      </AppWindow>
+    </div>
+  </div>
+</Stage>
+
+<script>
+  // Play once when the scene comes into view: Rick works for a moment, then the briefing lands.
+  document.querySelectorAll<HTMLElement>("[data-brief]").forEach((el) => {
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      el.setAttribute("data-on", "");
+      io.disconnect();
+    }, { threshold: .4 }).observe(el);
+  });
+</script>
+
+<style>
+  .go { display: inline-flex; gap: 8px; margin-top: 20px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; }
+  .go:hover { color: var(--ink); }
+
+  /* As Multiplayer's film: the scene at the foot of the panel, centred, at most 960 × 540. No glow behind it. */
+  .film { position: absolute; inset: 0; z-index: 1; display: grid; place-items: end center; border-radius: inherit; padding: 0 clamp(20px, 4.4vw, 64px) clamp(32px, 5vh, 64px); }
+  .scene { width: min(100%, 960px); }
+  :global(.briefing [data-solo="Rick"]) { background: var(--selected); font-weight: 600; }
+  .tw-tab.on { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+
+  .thread { justify-content: flex-end; gap: 16px; }
+  .brief h6 { margin: 12px 0 4px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .brief ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+  .brief li::marker { color: var(--ink-4); }
+  .brief li b { font-weight: 600; }
+  .brief .ask { color: var(--accent-soft-ink); font-weight: 500; }
+
+  /* The sequence: working, then the briefing. */
+  .working { transition: opacity .4s, max-height .5s var(--ease-out), margin .5s; max-height: 60px; overflow: hidden; }
+  .brief { opacity: 0; translate: 0 14px; transition: opacity .6s var(--ease-out), translate .6s var(--ease-out); }
+  .film[data-on] .working { opacity: 0; max-height: 0; margin-top: -16px; transition-delay: 1.6s; }
+  .film[data-on] .brief { opacity: 1; translate: 0 0; transition-delay: 1.9s; }
+
+  /* On a phone the whole window would be too small to read: show it larger, cropped to the conversation. */
+  @media (max-width: 760px) { .film { padding-inline: 12px; overflow: hidden; } .scene { width: 230%; flex: none; translate: -3% 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .working { display: none; }
+    .brief { opacity: 1; translate: none; transition: none; }
+  }
+</style>

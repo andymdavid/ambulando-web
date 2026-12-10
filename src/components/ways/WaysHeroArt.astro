@@ -1,0 +1,84 @@
+---
+// Ways of working hero art, in the homepage hero's stage: the lower two thirds of the panel, behind the copy. Pete's
+// Home (Deck across the workspace, as on the Solutions pages), angled away from the viewer like the homepage's
+// intended film (Rex's angled, shallow-focus product shots): several pieces of work with Rick in progress, a pinned
+// Priorities doc with three priorities, and two decisions waiting for Pete. The far edge falls out of focus.
+// Pete and Rick; Studio's channels follow the AI chief of staff page.
+import AppWindow from "../twin/AppWindow.astro";
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+---
+<div class="stage" aria-hidden="true">
+  <div class="cam">
+    <div class="tilt">
+      <AppWindow
+        title="Home"
+        workspace={{ initials: "OS", name: "Other Stuff" }}
+        user={{ name: "Pete Winn", img: pete }}
+        activity={3}
+        bell={2}
+        solo={[{ name: "Rick", img: rick, agent: true }, { name: "Notes to self", icon: "note" }]}
+        scopes={[
+          { name: "Studio", open: true, channels: [{ name: "clients" }, { name: "writing" }, { name: "ideas" }] },
+          { name: "Ambulando", open: true, channels: [{ name: "launch" }, { name: "pricing" }] },
+        ]}
+      >
+        <div class="tw-deck">
+          <h4>Good morning, Pete</h4>
+          <div class="sub">Tuesday 15 December · 2 decisions need you</div>
+          <div class="tw-drawers">
+            <div class="tw-drawer"><span>Agents</span><div><img src={rick} alt="" /><span><b>Rick</b><small>Working on 2 things</small></span></div></div>
+            <div class="tw-drawer"><span>Pinned</span><div class="lit"><span class="ic"><Fragment set:html={icons.doc} /></span><span><b>Priorities</b><small>3 for December</small></span></div></div>
+            <div class="tw-drawer"><span>Canvases</span><div><span class="ic"><Fragment set:html={icons.board} /></span><span><b>Workshop plan</b><small>Updated today</small></span></div></div>
+            <div class="tw-drawer"><span>Apps</span><div><span class="ic"><Fragment set:html={icons.apps} /></span><span><b>Client register</b><small>App</small></span></div></div>
+          </div>
+          <div class="tw-cols">
+            <div class="tw-dcol needs">
+              <h5>Needs you<em>2</em></h5>
+              <div class="tw-di hi"><span class="tw-si ready"></span><div><b>Choose the workshop date</b><span>Rick mentioned you · #clients</span><small>Decision · 9:12 am</small></div></div>
+              <div class="tw-di"><span class="tw-si review"></span><div><b>Proposal for Marta</b><span>Assigned to you · in Review</span><small><span class="tw-st review">Review</span> · 8:40 am</small></div></div>
+            </div>
+            <div class="tw-dcol">
+              <h5>In progress<em>3</em></h5>
+              <div class="tw-di"><span class="tw-si progress"></span><div><b>Client renewal emails</b><span>Rick</span><small><span class="tw-working">Agent working</span></small></div></div>
+              <div class="tw-di"><span class="tw-si progress"></span><div><b>Workshop outline</b><span>Rick</span><small><span class="tw-working">Agent working</span></small></div></div>
+              <div class="tw-di"><span class="tw-si progress"></span><div><b>Newsletter draft</b><span>Pete</span><small>In progress</small></div></div>
+            </div>
+            <div class="tw-dcol">
+              <h5>Just finished<em>2</em></h5>
+              <div class="tw-di"><img src={rick} alt="" /><div><b>Rick finished Invoice reminders</b><span>Sent to four clients</span><small>Done · 8:05 am</small></div></div>
+              <div class="tw-di"><img src={rick} alt="" /><div><b>Rick finished Call notes</b><span>Filed in #clients</span><small>Done · Yesterday</small></div></div>
+            </div>
+          </div>
+        </div>
+      </AppWindow>
+    </div>
+    <div class="focus"></div>
+  </div>
+</div>
+
+<style>
+  /* The stage: behind the copy, the window's top starting a third of the way down, cropped by the panel. */
+  .stage { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  .cam { position: absolute; left: 22%; right: -14%; top: 34%; height: 110%; perspective: 2400px; perspective-origin: 30% 0; }
+  .tilt { width: 100%; transform: rotateX(26deg) rotateY(-14deg) rotateZ(3deg); transform-origin: 30% 0; }
+  /* Shallow focus: the far (upper right) part of the window softens. */
+  .focus {
+    position: absolute; inset: -10% -5% 40% 30%;
+    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+    mask-image: linear-gradient(200deg, #000 10%, transparent 55%);
+    -webkit-mask-image: linear-gradient(200deg, #000 10%, transparent 55%);
+  }
+  :global(.ways-hero [data-home]) { background: var(--selected); font-weight: 600; }
+  .tw-deck { padding: 26px 40px; }
+  .tw-deck .tw-cols { margin-top: 26px; }
+  .tw-di.hi { margin: 0 -10px; padding-inline: 10px; border-radius: 8px; background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); border-bottom-color: transparent; }
+  .tw-drawer .lit { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 60%, transparent), 0 4px 10px -6px rgba(0, 0, 0, .15); }
+  .tw-drawer .lit .ic { background: var(--accent-soft); }
+  .tw-drawer .lit .ic :global(svg) { color: var(--accent-soft-ink); }
+
+  @media (max-width: 960px) { .cam { left: 8%; right: -40%; top: 46%; } }
+  @media (max-width: 560px) { .cam { left: 6%; right: -90%; top: 58%; } }
+</style>
