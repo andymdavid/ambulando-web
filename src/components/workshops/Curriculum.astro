@@ -1,6 +1,6 @@
 ---
-// 04 Curriculum: the course's four weeks, each its own editorial block: the week number and session date, its title
-// and the one line the existing course page gives it (verbatim, Dec 2026), beside a small scene in Ambulando that
+// 04 Curriculum: the course's four weeks, each its own editorial block: the week number, its title
+// and a plain-English line rewritten from the existing course page's (Dec 2026), beside a small scene in Ambulando that
 // plays what the week teaches, followed through one participant (Sam, the face from the hero's call, with Sam's own
 // agent, Ivy):
 //   Direction: Sam says what matters this month; Ivy turns it into a brief she works from.
@@ -20,19 +20,19 @@ import "../../styles/twin.css";
 const sam = "/people/sam-cam.webp";
 const ivy = "/people/ivy-agent.svg";
 const weeks = [
-  { n: "01", date: "Tue 2 Feb", t: "Direction", d: "Think out loud, define what matters and brief your first agent." },
-  { n: "02", date: "Tue 9 Feb", t: "Delegation", d: "Tasks, approvals and the review loop that keeps you in control." },
-  { n: "03", date: "Tue 16 Feb", t: "Memory", d: "Documents, channels and the knowledge your team keeps." },
-  { n: "04", date: "Tue 23 Feb", t: "Rhythm", d: "Weekly cadence, exceptions and staying sane as the work scales." },
+  { n: "01", t: "Direction", d: "Talk through your work, decide what matters most and write your first brief for an agent." },
+  { n: "02", t: "Delegation", d: "Hand work to your agent as tasks, check what comes back and send it back when it needs changes." },
+  { n: "03", t: "Memory", d: "Keep what you and your agent learn in docs and channels, so you don't have to explain it again." },
+  { n: "04", t: "Rhythm", d: "Set up a weekly routine, so your agent handles the regular work and brings you only what needs a decision." },
 ];
 // Beat lengths (ms) per scene; the last beat holds before the scene starts again.
 const beats = ["900,1900,2300,1400,6000", "1600,2200,2600,2800,2400,5200", "1200,2400,2000,2200,6200", "3600,3600,3600,6000"];
 // Rhythm: four Mondays of Deck after the Monday review has run.
 const mondays = [
-  { d: "Monday 8 February", needs: [{ k: "at", t: "Fernhill asked about a discount", s: "Ivy mentioned you · #clients" }, { k: "review", t: "Proposal outline", s: "Ivy · in Review" }], prog: ["Harbour renewal", "Proposal research", "Client notes"], done: 6, fin: ["Northwind renewal sent", "Renewal notes updated", "Inbox sorted"] },
-  { d: "Monday 15 February", needs: [{ k: "review", t: "Harbour renewal", s: "Ivy · in Review" }], prog: ["Proposal draft", "Q2 client plan", "Invoices", "Client notes"], done: 9, fin: ["Fernhill renewal sent", "Meeting notes filed", "Inbox sorted"] },
-  { d: "Monday 22 February", needs: [{ k: "at", t: "Two pricing options", s: "Ivy mentioned you · #proposals" }, { k: "review", t: "Q2 client plan", s: "Ivy · in Review" }], prog: ["Proposal draft", "Invoices", "Client notes", "Follow-ups"], done: 12, fin: ["Harbour renewal sent", "Invoices sent", "Inbox sorted"] },
-  { d: "Monday 1 March", needs: [{ k: "review", t: "Proposal final draft", s: "Ivy · in Review" }], prog: ["March renewals", "Client notes", "Follow-ups"], done: 15, fin: ["Q2 client plan agreed", "Follow-ups sent", "Inbox sorted"] },
+  { d: "Week 1", needs: [{ k: "at", t: "Fernhill asked about a discount", s: "Ivy mentioned you · #clients" }, { k: "review", t: "Proposal outline", s: "Ivy · in Review" }], prog: ["Harbour renewal", "Proposal research", "Client notes"], done: 6, fin: ["Northwind renewal sent", "Renewal notes updated", "Inbox sorted"] },
+  { d: "Week 2", needs: [{ k: "review", t: "Harbour renewal", s: "Ivy · in Review" }], prog: ["Proposal draft", "Q2 client plan", "Invoices", "Client notes"], done: 9, fin: ["Fernhill renewal sent", "Meeting notes filed", "Inbox sorted"] },
+  { d: "Week 3", needs: [{ k: "at", t: "Two pricing options", s: "Ivy mentioned you · #proposals" }, { k: "review", t: "Q2 client plan", s: "Ivy · in Review" }], prog: ["Proposal draft", "Invoices", "Client notes", "Follow-ups"], done: 12, fin: ["Harbour renewal sent", "Invoices sent", "Inbox sorted"] },
+  { d: "Week 4", needs: [{ k: "review", t: "Proposal final draft", s: "Ivy · in Review" }], prog: ["Next month's renewals", "Client notes", "Follow-ups"], done: 15, fin: ["Q2 client plan agreed", "Follow-ups sent", "Inbox sorted"] },
 ];
 ---
 <section class="cur" id="curriculum" aria-labelledby="cur-title">
@@ -42,7 +42,7 @@ const mondays = [
   {weeks.map((w, i) => (
     <article class="week panel" data-reveal style={`--i:${i}`}>
       <div class="txt">
-        <span class="k">Week {w.n}<i>{w.date}</i></span>
+        <span class="k">Week {w.n}</span>
         <h3>{w.t}</h3>
         <p>{w.d}</p>
       </div>
@@ -62,10 +62,10 @@ const mondays = [
               <div class="sf doc brief" data-at="3">
                 <div class="sf-h"><Fragment set:html={icons.doc} /><b>What matters this month</b></div>
                 <div class="sf-b">
-                  <span class="by"><img class="a" src={ivy} alt="" />Ivy · for Sam · February</span>
+                  <span class="by"><img class="a" src={ivy} alt="" />Ivy · for Sam · this month</span>
                   <ol>
-                    <li><b>Client renewals</b><span>Northwind, Fernhill and Harbour, before the end of the month.</span></li>
-                    <li><b>The new proposal</b><span>A first draft by the 20th.</span></li>
+                    <li><b>Client renewals</b><span>Northwind, Fernhill and Harbour, by the end of the month.</span></li>
+                    <li><b>The new proposal</b><span>A first draft in two weeks.</span></li>
                     <li><b>Mornings back</b><span>Nothing booked before 11.</span></li>
                   </ol>
                 </div>
@@ -103,11 +103,11 @@ const mondays = [
                 </div>
               </div>
               <ol class="cycle">
-                <li class="c-ready"><span class="tw-si ready"></span><b>Ready</b><small>Assigned to Ivy</small></li>
-                <li class="c-prog"><span class="tw-si progress"></span><b>In progress</b><small>Ivy works on it</small></li>
-                <li class="c-rev"><span class="tw-si review"></span><b>Review</b><small>Sam reads it</small></li>
-                <li class="c-done"><span class="tw-si done"></span><b>Done</b><small>Sam marks it done</small></li>
-                <span class="back"><em>Sent back</em></span>
+                <li class="c-ready"><span class="tw-si ready"></span><b>Ready</b><small>Sam hands it to Ivy</small></li>
+                <li class="c-prog"><span class="tw-si progress"></span><b>In progress</b><small class="first">Ivy drafts the emails</small><small class="again">Ivy makes Sam's changes</small></li>
+                <li class="c-rev"><span class="tw-si review"></span><b>Review</b><small>Sam checks Ivy's work</small></li>
+                <li class="c-done"><span class="tw-si done"></span><b>Done</b><small>Sam signs it off</small></li>
+                <span class="back"></span>
               </ol>
             </>)}
 
@@ -129,7 +129,7 @@ const mondays = [
               <div class="sf thread later">
                 <div class="sf-h"><b># clients</b><span class="sub">Work</span></div>
                 <div class="sf-b msgs">
-                  <span class="day" data-at="2">Tuesday 16 February</span>
+                  <span class="day" data-at="2">The next week</span>
                   <div class="m" data-at="2"><img class="p" src={sam} alt="" /><div><b>Sam</b><time>9:30 am</time><p><span class="tw-at">@Ivy</span> can you draft the Harbour renewal?</p></div></div>
                   <div class="tw-activity" data-at="3" data-until="4"><div class="top"><span class="tw-spin"></span><b>Ivy</b><span>Reading</span></div><ol><li>How I like emails written</li><li>Harbour renewal notes</li></ol></div>
                   <div class="m" data-at="4"><img class="a" src={ivy} alt="" /><div><b>Ivy</b><time>9:32 am</time><p>Drafted. It leads with the renewal date, like the others.</p><span class="refs"><span class="tw-ref lit"><Fragment set:html={icons.doc} />How I like emails written</span><span class="tw-ref"><Fragment set:html={icons.doc} />Harbour renewal</span></span></div></div>
@@ -144,7 +144,7 @@ const mondays = [
                   {mondays.map((m, k) => (
                     <div class="mon" data-at={k} data-until={k + 1 < mondays.length ? k + 1 : undefined}>
                       <h4>Good morning, Sam</h4>
-                      <span class="when">{m.d} · {m.needs.length === 1 ? "1 thing needs" : `${m.needs.length} things need`} you</span>
+                      <span class="when">Monday · {m.needs.length === 1 ? "1 thing needs" : `${m.needs.length} things need`} you</span>
                       <div class="cols">
                         <div class="col needs"><h5>Needs you<em>{m.needs.length}</em></h5>
                           {m.needs.map((x) => <div class="di">{x.k === "at" ? <Fragment set:html={icons.at} /> : <span class="tw-si review"></span>}<div><b>{x.t}</b><small>{x.s}</small></div></div>)}
@@ -173,7 +173,7 @@ const mondays = [
                 <span class="sc-h"><b>Each Monday</b><span><i class="fin"></i>Finished</span><span><i class="nd"></i>Needs you</span></span>
                 <span class="bars">
                   {mondays.map((m, k) => (
-                    <span class={`bar w${k}`}><span class="n">{m.done}<em>{m.needs.length}</em></span><span class="pair"><i class="f" style={`--h:${m.done * 3.6}px`}></i><i class="u" style={`--h:${m.needs.length * 3.6}px`}></i></span><small>{m.d.replace("Monday ", "").replace("February", "Feb").replace("March", "Mar")}</small></span>
+                    <span class={`bar w${k}`}><span class="n">{m.done}<em>{m.needs.length}</em></span><span class="pair"><i class="f" style={`--h:${m.done * 3.6}px`}></i><i class="u" style={`--h:${m.needs.length * 3.6}px`}></i></span><small>{m.d}</small></span>
                   ))}
                 </span>
               </div>
@@ -214,8 +214,7 @@ const mondays = [
 <style>
   .cur { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
   .week { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: clamp(28px, 3.4vw, 48px) clamp(20px, 4.4vw, 64px); }
-  .k { display: inline-flex; gap: 10px; font: 500 12px/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--accent-soft-ink); }
-  .k i { font-style: normal; color: var(--ink-4); }
+  .k { font: 500 12px/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--accent-soft-ink); }
   h3 { margin: 14px 0 10px; font-size: clamp(30px, 3vw, 44px); line-height: 1.05; font-weight: 600; letter-spacing: -.03em; }
   .txt p { margin: 0; max-width: 34ch; font-size: 17px; line-height: 1.5; color: var(--ink-3); }
   .art { justify-self: end; width: min(640px, 100%); box-sizing: border-box; padding: 36px 40px; border-radius: 14px; background: radial-gradient(circle, color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1.2px) 0 0 / 20px 20px; }
@@ -289,20 +288,24 @@ const mondays = [
   .cm.you p { color: var(--ink); }
 
   /* The loop beside it: each status in turn, and the way back from Review. */
-  .cycle { position: absolute; left: 400px; top: 50px; width: 140px; margin: 0; padding: 0; list-style: none; display: grid; gap: 22px; }
-  .cycle li { position: relative; display: grid; grid-template-columns: 14px 1fr; column-gap: 9px; padding: 6px 8px; margin: 0 24px 0 -8px; border-radius: 9px; transition: background-color .4s, box-shadow .4s; }
-  .cycle li .tw-si { margin-top: 1px; grid-row: span 2; }
-  .cycle li b { font-size: 12.5px; font-weight: 600; color: var(--ink-3); transition: color .4s; }
-  .cycle li small { font-size: 11px; color: var(--ink-4); }
-  .cycle li:not(:last-of-type)::after { content: ""; position: absolute; left: 14.5px; top: 27px; height: 26px; width: 1.5px; background: var(--border-strong); }
-  .back { position: absolute; right: 2px; top: 91px; height: 68px; width: 14px; border: 1.5px dashed var(--border-strong); border-left: 0; border-radius: 0 8px 8px 0; transition: border-color .4s; }
-  .back::after { content: ""; position: absolute; left: -6px; top: -4.75px; border-style: solid; border-width: 4px 6px 4px 0; border-color: transparent var(--border-strong) transparent transparent; transition: border-color .4s; }
-  .back em { position: absolute; right: 22px; top: 50%; translate: 0 -50%; white-space: nowrap; font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--ink-4); opacity: 0; transition: opacity .4s; }
-  [data-beat="0"] .c-ready, [data-beat="1"] .c-prog, [data-beat="2"] .c-rev, [data-beat="3"] .c-prog, [data-beat="4"] .c-rev, [data-beat="5"] .c-done { background: var(--card); box-shadow: 0 0 0 1px var(--border-strong); }
-  [data-beat="0"] .c-ready b, [data-beat="1"] .c-prog b, [data-beat="2"] .c-rev b, [data-beat="3"] .c-prog b, [data-beat="4"] .c-rev b, [data-beat="5"] .c-done b { color: var(--ink); }
-  [data-beat="3"] .back { border-color: var(--accent); border-style: solid; }
+  .cycle { position: absolute; left: 394px; top: 44px; width: 146px; margin: 0; padding: 0; list-style: none; }
+  .cycle li { position: relative; height: 68px; display: grid; grid-template-columns: 14px 1fr; grid-template-rows: auto 1fr; align-content: start; column-gap: 9px; padding-right: 22px; }
+  .cycle li .tw-si { grid-row: span 2; margin-top: 1px; transition: box-shadow .4s; }
+  .cycle li b { font-size: 12.5px; line-height: 16px; font-weight: 600; color: var(--ink-3); transition: color .4s; }
+  .cycle li small { margin-top: 2px; font-size: 11px; line-height: 1.35; color: var(--ink-4); transition: color .4s; }
+  .cycle li .again { display: none; }
+  /* One line from each status down to the next, stopping short of the marks. */
+  .cycle li:not(:last-of-type)::after { content: ""; position: absolute; left: 6.25px; top: 19px; bottom: 5px; width: 1.5px; border-radius: 1px; background: var(--border-strong); }
+  /* The way back: from Review up to In progress, on the right. */
+  .back { position: absolute; right: 0; top: 76px; height: 68px; width: 12px; box-sizing: border-box; border: 1.5px dashed var(--border-strong); border-left: 0; border-radius: 0 8px 8px 0; transition: border-color .4s; }
+  .back::after { content: ""; position: absolute; left: -5px; top: -4.75px; border-style: solid; border-width: 4px 6px 4px 0; border-color: transparent var(--border-strong) transparent transparent; transition: border-color .4s; }
+  :is([data-beat="0"] .c-ready, [data-beat="1"] .c-prog, [data-beat="2"] .c-rev, [data-beat="3"] .c-prog, [data-beat="4"] .c-rev, [data-beat="5"] .c-done) .tw-si { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); }
+  :is([data-beat="0"] .c-ready, [data-beat="1"] .c-prog, [data-beat="2"] .c-rev, [data-beat="3"] .c-prog, [data-beat="4"] .c-rev, [data-beat="5"] .c-done) b { color: var(--ink); }
+  :is([data-beat="0"] .c-ready, [data-beat="1"] .c-prog, [data-beat="2"] .c-rev, [data-beat="3"] .c-prog, [data-beat="4"] .c-rev, [data-beat="5"] .c-done) small { color: var(--ink-2); }
+  :is([data-beat="3"], [data-beat="4"], [data-beat="5"]) .c-prog .first { display: none; }
+  :is([data-beat="3"], [data-beat="4"], [data-beat="5"]) .c-prog .again { display: block; }
+  [data-beat="3"] .back { border-style: solid; border-color: var(--accent); }
   [data-beat="3"] .back::after { border-right-color: var(--accent); }
-  [data-beat="3"] .back em { opacity: 1; color: var(--accent-soft-ink); }
 
   /* Memory: the line Sam's comment became, and the next draft that used it. */
   .s3 .guide { left: 0; top: 0; width: 300px; height: 272px; }
