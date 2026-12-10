@@ -1,0 +1,170 @@
+---
+// Where your agent runs: Andy's MacBook Pro, where Phil runs, and his iPhone, which reaches the same workspace. Both
+// are drawn at native size and scaled down together (--z), so type and proportions stay true:
+// - MacBook Pro 14": a 1280 × 800-point display (black bezel, notch, the macOS menu bar), the real app window on it
+//   (twin/AppWindow, Phil's Solo chat, his live activity), on a thin aluminium base with its thumb notch.
+// - iPhone 16 Pro: 393 × 852 points in a titanium band with its buttons and the Dynamic Island, the iPhone app's
+//   layout (lab WorkspaceShell: toolbar with sidebar, title and search; the bottom section bar Deck, Chat, Tasks,
+//   Docs, Files, Toolbox) on the same conversation.
+// Silver in light mode, space black in dark.
+import AppWindow from "../twin/AppWindow.astro";
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+
+const andy = "/people/andy-profile-128.webp";
+const phil = "/people/phil-agent-128.png";
+const ask = "Research the three options we've discussed. Compare their costs, limitations and trade-offs, and put together a comparison I can review.";
+const reply = "On it. I'll put the comparison in a doc here and let you know when it's ready.";
+const apple = `<svg viewBox="0 0 14 17" fill="currentColor"><path d="M11.6 9c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.7-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.2 1.1 0 1.5-.7 2.8-.7s1.7.7 2.8.7c1.2 0 1.9-1.1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4s-2.5-1-2.5-3.6zM9.5 2.8c.6-.7 1-1.7.9-2.8-.9 0-2 .6-2.6 1.3-.6.6-1.1 1.6-.9 2.6 1 .1 2-.5 2.6-1.1z"/></svg>`;
+const wifi = `<svg viewBox="0 0 18 13" fill="currentColor"><path d="M9 10.2a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM4.6 8.1a6.2 6.2 0 0 1 8.8 0l-1.3 1.3a4.4 4.4 0 0 0-6.2 0zM1.9 5.4a10 10 0 0 1 14.2 0l-1.3 1.3a8.2 8.2 0 0 0-11.6 0zM0 2.7a12.7 12.7 0 0 1 18 0L16.7 4A10.9 10.9 0 0 0 1.3 4z"/></svg>`;
+const battery = `<svg viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4a2 2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></svg>`;
+const signal = `<svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>`;
+const tabs: [keyof typeof icons, string][] = [["board", "Deck"], ["chat", "Chat"], ["task", "Tasks"], ["doc", "Docs"], ["folder", "Files"], ["apps", "Toolbox"]];
+---
+<div class="devices" aria-hidden="true">
+  <!-- MacBook Pro -->
+  <div class="mac">
+    <div class="lid">
+      <div class="display">
+        <div class="menubar">
+          <span class="l"><Fragment set:html={apple} /><b>Ambulando</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span></span>
+          <span class="r"><Fragment set:html={wifi} /><Fragment set:html={battery} /><span>Tue 10 Dec</span><span>9:46</span></span>
+        </div>
+        <span class="notch"></span>
+        <div class="desk">
+          <div class="win" data-gs-mac>
+            <AppWindow
+              title="Phil"
+              height={730}
+              workspace={{ initials: "OS", name: "Other Stuff" }}
+              user={{ name: "Andy David", img: andy }}
+              solo={[{ name: "Phil", img: phil, agent: true }, { name: "Notes to self", icon: "note" }]}
+              scopes={[
+                { name: "Studio", open: true, channels: [{ name: "clients" }, { name: "admin" }] },
+                { name: "Ambulando", open: true, channels: [{ name: "launch" }, { name: "design" }] },
+              ]}
+            >
+              <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb">Solo <i>/</i> <b>Phil</b></span><Fragment set:html={icons.refresh} /></div>
+              <div class="tw-tabs"><span class="tw-tab">Deck</span><span class="tw-tab on">Chat</span><span class="tw-tab">Tasks</span><span class="tw-tab">Docs</span><span class="tw-tab">Files</span></div>
+              <div class="tw-col">
+                <div class="tw-day"><span>Today</span></div>
+                <div class="tw-m"><img src={andy} alt="" /><div><span class="tw-n">Andy</span><span class="tw-tm">9:45 am</span><p>{ask}</p></div></div>
+                <div class="tw-m"><img class="agent" src={phil} alt="" /><div><span class="tw-n">Phil</span><span class="tw-tm">9:45 am</span><p>{reply}</p></div></div>
+                <div class="tw-act">
+                  <div class="tw-a-top"><span class="tw-spin"></span><b>Phil</b><span>Working…</span></div>
+                  <ol><li>Read the three listings <time>9:46</time></li><li>Checking lease terms and extra costs <time>9:49</time></li></ol>
+                </div>
+              </div>
+              <div class="tw-composer"><span class="tw-ph">Message Phil</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
+            </AppWindow>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="base"><span class="thumb"></span></div>
+    <span class="tag">Andy's MacBook · Phil runs here</span>
+  </div>
+
+  <!-- iPhone 16 Pro -->
+  <div class="iphone">
+    <span class="btn action"></span><span class="btn vol-up"></span><span class="btn vol-down"></span><span class="btn power"></span>
+    <div class="band">
+      <div class="screen">
+        <div class="status">
+          <b>9:46</b>
+          <span class="island"></span>
+          <span class="icons"><Fragment set:html={signal} /><Fragment set:html={wifi} /><Fragment set:html={battery} /></span>
+        </div>
+        <div class="nav">
+          <Fragment set:html={icons.sidebar} />
+          <span class="title"><img src={phil} alt="" />Phil</span>
+          <Fragment set:html={icons.search} />
+        </div>
+        <div class="thread">
+          <div class="msg"><img class="p" src={andy} alt="" /><div><span class="n">Andy</span><span class="t">9:45 am</span><p>{ask}</p></div></div>
+          <div class="msg"><img src={phil} alt="" /><div><span class="n">Phil</span><span class="t">9:45 am</span><p>{reply}</p></div></div>
+          <div class="act"><span class="tw-spin"></span><b>Phil</b><span>Working…</span></div>
+        </div>
+        <div class="compose"><span>Message Phil</span><span class="send"><Fragment set:html={icons.send} /></span></div>
+        <nav class="sections">{tabs.map(([i, t]) => <span class={t === "Chat" ? "on" : ""}><Fragment set:html={icons[i]} />{t}</span>)}</nav>
+        <span class="home"></span>
+      </div>
+    </div>
+    <span class="tag">Andy's iPhone</span>
+  </div>
+</div>
+
+<style>
+  .devices { display: flex; align-items: flex-end; gap: 56px; padding-bottom: 56px; zoom: var(--z, 1); }
+  .tag { position: absolute; left: 50%; bottom: -38px; translate: -50% 0; font: 500 12px/1 var(--font-mono); color: var(--ink-3); white-space: nowrap; }
+
+  /* ── MacBook Pro ─────────────────────────────────────────────── */
+  .mac { position: relative; width: 700px; --shell: #D7D8DC; --shell-hi: #EEEFF1; --shell-lo: #A9ABB1; }
+  .lid { margin: 0 30px; padding: 9px 9px 12px; border-radius: 22px 22px 6px 6px; background: #050506; box-shadow: 0 0 0 1.5px var(--shell-lo), 0 0 0 2.5px var(--shell-hi), 0 26px 50px -30px rgba(0, 0, 0, .5); }
+  /* The display: 1280 × 800 points, scaled into the lid. */
+  .display { position: relative; width: 622px; height: 389px; border-radius: 12px 12px 2px 2px; overflow: hidden; background: linear-gradient(160deg, #CFD3DE, #E8E3EC 55%, #D9DCE6); }
+  @media (prefers-color-scheme: dark) { .display { background: linear-gradient(160deg, #1B1D24, #26222E 55%, #191B21); } }
+  .menubar { position: absolute; inset: 0 0 auto; height: 13px; display: flex; justify-content: space-between; align-items: center; padding: 0 9px; font-size: 6.5px; color: var(--ink); background: color-mix(in srgb, var(--page) 55%, transparent); backdrop-filter: blur(10px); }
+  .menubar .l, .menubar .r { display: flex; align-items: center; gap: 8px; }
+  .menubar b { font-weight: 700; }
+  .menubar :global(svg) { width: 8px; height: 8px; }
+  .menubar .r :global(svg:nth-of-type(2)) { width: 13px; }
+  .notch { position: absolute; top: 0; left: 50%; width: 92px; height: 15px; margin-left: -46px; border-radius: 0 0 7px 7px; background: #050506; }
+  .desk { position: absolute; inset: 19px 0 0; display: grid; justify-items: center; }
+  .win { width: 600px; }
+  .win :global(.aw) { box-shadow: 0 0 0 1px rgba(0, 0, 0, .25), 0 20px 50px -18px rgba(0, 0, 0, .5); }
+  :global([data-gs-mac] [data-solo="Phil"]) { background: var(--selected); font-weight: 600; }
+  .tw-tab.on { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  .win .tw-col { gap: 18px; }
+
+  /* The base: a thin aluminium slab, a little wider than the lid, with the thumb notch. */
+  .base { position: relative; height: 15px; border-radius: 2px 2px 14px 14px / 2px 2px 10px 10px; background: linear-gradient(var(--shell-hi), var(--shell) 35%, var(--shell-lo)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 14px 24px -12px rgba(0, 0, 0, .45); }
+  .thumb { position: absolute; top: 0; left: 50%; width: 118px; height: 6px; margin-left: -59px; border-radius: 0 0 8px 8px; background: linear-gradient(var(--shell-lo), var(--shell)); box-shadow: inset 0 1px 1px rgba(0, 0, 0, .12); }
+  @media (prefers-color-scheme: dark) {
+    .mac { --shell: #3A3B40; --shell-hi: #55565C; --shell-lo: #232428; }
+    .base { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 14px 24px -12px rgba(0, 0, 0, .7); }
+  }
+
+  /* ── iPhone 16 Pro ───────────────────────────────────────────── */
+  .iphone { position: relative; width: max-content; --ti: #C9C8C4; --ti-hi: #EDECE8; --ti-lo: #9A9995; }
+  @media (prefers-color-scheme: dark) { .iphone { --ti: #4A4A4C; --ti-hi: #6E6E71; --ti-lo: #2C2C2E; } }
+  .band { padding: 2.5px; border-radius: 34px; background: linear-gradient(135deg, var(--ti-hi), var(--ti) 30%, var(--ti-lo) 70%, var(--ti)); box-shadow: 0 30px 50px -26px rgba(0, 0, 0, .55); }
+  .btn { position: absolute; width: 2.5px; border-radius: 1px; background: linear-gradient(90deg, var(--ti-lo), var(--ti)); }
+  .action { left: -2px; top: 70px; height: 14px; }
+  .vol-up { left: -2px; top: 96px; height: 26px; }
+  .vol-down { left: -2px; top: 128px; height: 26px; }
+  .power { right: -2px; top: 104px; height: 40px; background: linear-gradient(270deg, var(--ti-lo), var(--ti)); }
+  /* The screen: 393 × 852 points behind a thin black bezel, scaled to fit the band. */
+  .screen {
+    position: relative; width: 393px; height: 852px; zoom: .4783; border-radius: 68px; overflow: hidden;
+    background: var(--page); box-shadow: 0 0 0 9px #050506; margin: 9px; display: flex; flex-direction: column;
+    font-size: 16px; color: var(--ink); -webkit-font-smoothing: antialiased;
+  }
+  .screen :global(svg) { width: 20px; height: 20px; flex: none; }
+  .status { position: relative; flex: none; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 6px 32px 0 48px; font-size: 17px; }
+  .status b { font-weight: 600; }
+  .island { position: absolute; top: 11px; left: 50%; width: 124px; height: 36px; margin-left: -62px; border-radius: 20px; background: #050506; }
+  .icons { display: flex; align-items: center; gap: 6px; }
+  .icons :global(svg) { width: 18px; height: 12px; }
+  .icons :global(svg:last-child) { width: 27px; height: 13px; }
+  .nav { flex: none; display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 18px; color: var(--ink-2); border-bottom: .5px solid var(--border-strong); }
+  .title { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; color: var(--ink); }
+  .title img { width: 24px; height: 24px; border-radius: 7px; }
+  .thread { flex: 1; min-height: 0; display: grid; align-content: start; gap: 18px; padding: 18px 18px 0; }
+  .msg { display: flex; gap: 10px; }
+  .msg img { width: 32px; height: 32px; border-radius: 8px; flex: none; }
+  .msg img.p { border-radius: 50%; object-fit: cover; }
+  .n { font-size: 15px; font-weight: 600; margin-right: 6px; }
+  .t { font-size: 12.5px; color: var(--ink-3); }
+  .msg p { margin: 3px 0 0; font-size: 15.5px; line-height: 1.42; }
+  .act { display: flex; align-items: center; gap: 8px; margin-left: 42px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--muted) 80%, transparent); font-size: 14px; }
+  .act span:last-child { color: var(--ink-3); }
+  .compose { flex: none; display: flex; align-items: center; justify-content: space-between; margin: 10px 14px 10px; height: 44px; padding: 0 6px 0 16px; border-radius: 22px; box-shadow: 0 0 0 1px var(--border-strong); color: var(--ink-4); }
+  .send { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--muted); color: var(--ink-3); }
+  .send :global(svg) { width: 15px; height: 15px; }
+  .sections { flex: none; display: flex; padding: 6px 6px 30px; border-top: .5px solid var(--border-strong); background: var(--card); }
+  .sections span { flex: 1; display: grid; justify-items: center; gap: 3px; font-size: 10px; font-weight: 500; color: var(--ink-3); }
+  .sections span :global(svg) { width: 22px; height: 22px; }
+  .sections .on { color: var(--accent); font-weight: 600; }
+  .home { position: absolute; bottom: 8px; left: 50%; width: 140px; height: 5px; margin-left: -70px; border-radius: 3px; background: var(--ink); }
+</style>

@@ -6,6 +6,7 @@
 // Phil. The self-hosting and existing-agent routes sit quietly in the section's intro.
 import SectionHead from "../product/SectionHead.astro";
 import Characteristic from "../product/Characteristic.astro";
+import GsDevices from "./GsDevices.astro";
 import { icons } from "../twin/icons";
 
 const andy = "/people/andy-profile-128.webp";
@@ -22,9 +23,12 @@ const eyes = [[0, 0], [N - 7, 0], [0, N - 7]];
 ---
 <section class="setup-wrap" id="setup" aria-labelledby="setup-title">
   <div class="panel inset head-panel">
-    <SectionHead n="02" id="setup-title">
-      <b>Set up your first agent.</b> Ambulando's guided setup takes you from download to a working agent.
-      <Fragment slot="more"><p class="alt">Running your own NStack? <a href="/infrastructure/self-hosting">Self-hosting<span aria-hidden="true"> →</span></a> Already run an agent? <a href="/learn/documentation">Connect it<span aria-hidden="true"> →</span></a></p></Fragment>
+    <SectionHead n="02" id="setup-title" split>
+      <b>Set up your first agent.</b>
+      <Fragment slot="more">
+        <p>Download Ambulando and the guided setup does the rest: your workspace, your agent and your phone, in four steps.</p>
+        <span class="alt"><a href="/infrastructure/self-hosting">Self-host NStack<span aria-hidden="true">→</span></a><a href="/learn/documentation">Connect an existing agent<span aria-hidden="true">→</span></a></span>
+      </Fragment>
     </SectionHead>
   </div>
 
@@ -75,51 +79,7 @@ const eyes = [[0, 0], [N - 7, 0], [0, N - 7]];
   <!-- Where the agent runs: one wide block, in the same pattern. -->
   <article class="panel host" id="host" data-reveal>
     <div class="host-art" aria-hidden="true">
-      <div class="devices">
-        <div class="mac">
-          <div class="lid">
-            <span class="cam"></span>
-            <div class="display">
-              <div class="app">
-                <div class="a-side">
-                  <span class="ws-row"><span class="ini sm">OS</span>Other Stuff</span>
-                  <span class="lbl">Solo</span>
-                  <span class="row sel"><img src={phil} alt="" />Phil</span>
-                  <span class="lbl">Scopes</span>
-                  <span class="row"><Fragment set:html={icons.scope} />Studio</span>
-                  <span class="row ch"># clients</span>
-                  <span class="row ch"># admin</span>
-                </div>
-                <div class="a-main">
-                  <div class="a-head"><img src={phil} alt="" /><b>Phil</b><span>Solo</span></div>
-                  <div class="a-thread">
-                    <div class="msg"><img class="p" src={andy} alt="" /><div><b>Andy</b><p>Research the three options and put together a comparison I can review.</p></div></div>
-                    <div class="msg"><img src={phil} alt="" /><div><b>Phil</b><p>On it. I'll put the comparison in a doc here.</p></div></div>
-                    <div class="work"><span class="tw-spin"></span><b>Phil</b><span>Checking lease terms…</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="base"><span class="lip"></span></div>
-          <span class="tag">Andy's MacBook · Phil runs here</span>
-        </div>
-
-        <div class="phone">
-          <div class="screen">
-            <span class="island"></span>
-            <span class="status"><b>9:41</b><span class="sig"><i></i><i></i><i></i></span></span>
-            <div class="p-head"><img src={phil} alt="" /><b>Phil</b></div>
-            <div class="p-thread">
-              <div class="msg"><img class="p" src={andy} alt="" /><div><b>Andy</b><p>Research the three options and put together a comparison…</p></div></div>
-              <div class="msg"><img src={phil} alt="" /><div><b>Phil</b><p>On it. I'll put the comparison in a doc here.</p></div></div>
-              <div class="work"><span class="tw-spin"></span><span>Phil is working</span></div>
-            </div>
-            <span class="p-comp">Message Phil</span>
-          </div>
-          <span class="tag">Andy's phone</span>
-        </div>
-      </div>
+      <GsDevices />
     </div>
     <div class="host-cap">
       <p class="two-tone small"><b>Your agent runs on your computer.</b> Your agent needs its host computer to be running and connected to undertake work. You can access Ambulando from other supported devices, but your agent still depends on the computer it's running on.</p>
@@ -130,9 +90,10 @@ const eyes = [[0, 0], [N - 7, 0], [0, N - 7]];
 
 <style>
   .setup-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
-  .alt { color: var(--ink-3); }
-  .alt a { color: var(--ink); text-decoration: none; margin-right: 18px; white-space: nowrap; }
-  .alt a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  /* The other routes, as quiet mono links under the description. */
+  .alt { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .alt a { display: inline-flex; gap: 8px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+  .alt a:hover { color: var(--ink); }
 
   .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
   /* The step number, in the art's corner (as Why Ambulando's figures). */
@@ -177,65 +138,13 @@ const eyes = [[0, 0], [N - 7, 0], [0, N - 7]];
 
   /* Where the agent runs: a wide block, art above a two-tone caption. */
   .host { display: flex; flex-direction: column; }
-  .host-art { position: relative; height: clamp(380px, 40vw, 580px); display: grid; place-items: end center; overflow: hidden; background: radial-gradient(70% 60% at 50% 60%, color-mix(in srgb, var(--ink) 3.5%, transparent), transparent 70%); }
-  .devices { position: relative; display: flex; align-items: flex-end; gap: 0; padding-bottom: 64px; zoom: var(--z, 1.24); }
+  .host-art { position: relative; height: clamp(380px, 40vw, 580px); display: grid; place-items: end center; overflow: hidden; --z: 1; background: radial-gradient(70% 60% at 50% 60%, color-mix(in srgb, var(--ink) 3.5%, transparent), transparent 70%); }
   .host-cap { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 0 clamp(20px, 4.4vw, 64px) clamp(28px, 3.4vw, 48px); }
   .host-cap .two-tone { max-width: 640px; font-size: 17px; }
   .links { display: inline-flex; gap: 24px; }
   .links a { display: inline-flex; gap: 8px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; }
   .links a:hover { color: var(--ink); }
-  .tag { position: absolute; left: 50%; bottom: -30px; translate: -50% 0; font: 500 11.5px/1 var(--font-mono); color: var(--ink-3); white-space: nowrap; }
-
-  /* The MacBook: dark glass display in an aluminium shell, the app on screen in the site's colours. */
-  .mac { position: relative; width: 560px; }
-  .lid { position: relative; margin: 0 26px; padding: 12px 12px 14px; border-radius: 16px 16px 4px 4px; background: #0C0C0E; box-shadow: 0 0 0 1px #2A2B30, inset 0 0 0 1px rgba(255, 255, 255, .06); }
-  .cam { position: absolute; top: 5px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #2B2D33; }
-  .display { height: 300px; border-radius: 6px; overflow: hidden; background: var(--chrome); }
-  .base { position: relative; height: 13px; border-radius: 2px 2px 12px 12px; background: linear-gradient(#E4E5E8, #B9BBC1 70%, #9C9EA4); box-shadow: 0 18px 30px -14px rgba(0, 0, 0, .45); }
-  .lip { position: absolute; top: 0; left: 50%; width: 84px; height: 5px; margin-left: -42px; border-radius: 0 0 6px 6px; background: linear-gradient(#C6C8CD, #A9ABB1); }
-  @media (prefers-color-scheme: dark) {
-    .base { background: linear-gradient(#5A5C63, #3A3C42 70%, #2A2B30); }
-    .lip { background: linear-gradient(#45474D, #34363B); }
-  }
-
-  .app { display: grid; grid-template-columns: 112px 1fr; height: 100%; font-size: 9.5px; color: var(--ink); }
-  .a-side { display: flex; flex-direction: column; gap: 1px; padding: 10px 6px; }
-  .ws-row { display: flex; align-items: center; gap: 5px; font-weight: 600; margin-bottom: 6px; }
-  .ini.sm { width: 14px; height: 14px; border-radius: 4px; font-size: 6px; }
-  .lbl { margin: 6px 4px 2px; font-size: 8.5px; color: var(--ink-3); }
-  .row { display: flex; align-items: center; gap: 5px; height: 17px; padding: 0 5px; border-radius: 4px; }
-  .row img { width: 11px; height: 11px; border-radius: 3px; }
-  .row :global(svg) { width: 10px; height: 10px; color: var(--ink-3); }
-  .row.ch { padding-left: 16px; color: var(--ink-2); }
-  .row.sel { background: var(--selected); font-weight: 600; }
-  .a-main { margin: 6px 6px 6px 0; border-radius: 6px; background: var(--page); box-shadow: 0 0 0 1px var(--border); display: flex; flex-direction: column; overflow: hidden; }
-  .a-head { display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-bottom: 1px solid var(--border); }
-  .a-head img { width: 12px; height: 12px; border-radius: 3px; }
-  .a-head span { color: var(--ink-3); }
-  .a-thread { display: grid; gap: 10px; padding: 12px 22px; }
-  .msg { display: flex; gap: 7px; }
-  .msg img { width: 18px; height: 18px; border-radius: 5px; flex: none; }
-  .msg img.p { border-radius: 50%; object-fit: cover; }
-  .msg p { margin: 1px 0 0; line-height: 1.42; color: var(--ink); }
-  .work { display: flex; align-items: center; gap: 5px; margin-left: 25px; padding: 6px 8px; border-radius: 6px; background: var(--muted); }
-  .work .tw-spin { width: 8px; height: 8px; }
-  .work span:last-child { color: var(--ink-3); }
-
-  /* The phone: same workspace, no agent running on it. */
-  .phone { position: relative; margin-left: -20px; padding: 7px; width: 168px; border-radius: 36px; background: #0C0C0E; box-shadow: 0 0 0 1px #2A2B30, inset 0 0 0 1px rgba(255, 255, 255, .07), 0 30px 50px -24px rgba(0, 0, 0, .55); z-index: 1; }
-  .screen { position: relative; height: 330px; border-radius: 29px; overflow: hidden; background: var(--page); display: flex; flex-direction: column; font-size: 9.5px; color: var(--ink); }
-  .island { position: absolute; top: 8px; left: 50%; width: 50px; height: 15px; margin-left: -25px; border-radius: 9px; background: #0C0C0E; }
-  .status { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px 0 20px; height: 26px; font-size: 9.5px; }
-  .sig { display: flex; gap: 1.5px; align-items: flex-end; }
-  .sig i { width: 2.5px; border-radius: 1px; background: var(--ink); }
-  .sig i:nth-child(1) { height: 4px; } .sig i:nth-child(2) { height: 6px; } .sig i:nth-child(3) { height: 8px; }
-  .p-head { display: flex; align-items: center; gap: 6px; padding: 10px 12px 8px; border-bottom: 1px solid var(--border); font-size: 11px; }
-  .p-head img { width: 18px; height: 18px; border-radius: 5px; }
-  .p-thread { display: grid; gap: 10px; padding: 10px 10px; }
-  .p-thread .work { margin-left: 25px; }
-  .p-comp { margin: auto 9px 14px; padding: 7px 10px; border-radius: 16px; box-shadow: 0 0 0 1px var(--border-strong); color: var(--ink-4); }
-
-  @media (max-width: 1100px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .devices { --z: .9; } }
-  @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } .devices { --z: .46; } .host-art { height: 280px; } }
+  @media (max-width: 1100px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .host-art { --z: .88; } }
+  @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } .host-art { --z: .36; height: 300px; } }
   @media (prefers-reduced-motion: reduce) { .bar i { animation: none; width: 100%; } .caret { animation: none; } }
 </style>
