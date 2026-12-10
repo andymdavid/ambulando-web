@@ -1,13 +1,15 @@
 ---
-// Ways of working, working practices: the homepage's Why Ambulando component (IsoCards) with four new scenes in
-// its plate language (one camera, a plate the same size in the same place, violet for what matters, six-second
-// loops staggered across the row). No links: these are recommendations, not product features.
-// 01 Focus: many commitments on the plate, a boundary around three, each lit in turn; Pete and Rick above it.
-// 02 Organise as it develops: a conversation plate, then a project plate rises from it, then a doc.
-// 03 Automate: a recurring route on the plate, a packet running it, the agent above tethered to it.
-// 04 Review: three pieces of work on the plate gather into one summary, which lights under Pete.
-// Captions are the brief's, edited to fit the component's four lines (01, 02 and 03 shortened).
+// Ways of working, 02 working practices: the Why Ambulando card layout (IsoCards) with the art the internal pages
+// use, small pieces of real UI on the panel (as Getting started's Organise blocks), one idea each. Pete and Rick.
+// 01 Focus: Pete's three priorities, and everything else folded away below them.
+// 02 Organise as it develops: a conversation that has just become a task (the app's Get it done card).
+// 03 Automate: a Loop (loops/LoopCard), the site's drawing of a repeatable process.
+// 04 Review: Deck's counts, what needs Pete first.
+// Captions are the brief's, edited to fit the component's four lines (01, 02 and 03 shortened). No links: these are
+// recommendations, not product features.
 import IsoCards from "../IsoCards.astro";
+import LoopCard from "../loops/LoopCard.astro";
+import "../../styles/twin.css";
 const pete = "/people/pete-profile-128.webp";
 const rick = "/people/rick-agent-128.png";
 const items = [
@@ -17,86 +19,79 @@ const items = [
   { title: "Review work regularly", text: "Ask your agent to bring together progress, unresolved commitments and decisions that need your attention." },
 ];
 ---
-<IsoCards id="practices" items={items}>
-  <Fragment slot="head"><b>Make better use of your attention.</b> Four practices that help you work well with your agents.</Fragment>
+<IsoCards id="practices" n="02" items={items}>
+  <Fragment slot="head"><b>Make better use of your attention.</b></Fragment>
 
-  <div slot="art-0" class="iso f1">
-    <div class="plate">
-      <span class="zone"></span>
-      <span class="pill q1"></span><span class="pill q2"></span><span class="pill q3"></span>
-      <span class="rule c1"></span><span class="rule c2"></span><span class="rule c3"></span>
-    </div>
-    <span class="tether t1"></span><span class="tether t2"></span>
-    <span class="token person k1"><img src={pete} alt="" /></span>
-    <span class="token agent k2"><img class="pixel" src={rick} alt="" /></span>
+  <div slot="art-0" class="surface">
+    <b class="h">Priorities</b>
+    <span class="by"><img src={rick} alt="" />Rick · for December</span>
+    <ol class="prio">
+      <li><b>Launch the workshop</b><span class="bar"><i style="--p:70%"></i></span></li>
+      <li><b>Renew client retainers</b><span class="bar"><i style="--p:60%"></i></span></li>
+      <li><b>Write the newsletter</b><span class="bar"><i style="--p:20%"></i></span></li>
+    </ol>
+    <span class="rest">7 other commitments, tracked</span>
   </div>
 
-  <div slot="art-1" class="iso f2">
-    <div class="plate base"><span class="rule r1"></span><span class="rule r2"></span><span class="rule r3"></span><span class="rule r4"></span></div>
-    <div class="plate proj"><span class="rule r1"></span><span class="rule r2"></span><span class="rule r3"></span></div>
-    <div class="plate doc"><span class="rule r1"></span><span class="rule r2"></span></div>
+  <div slot="art-1" class="surface thread">
+    <div class="m"><img class="p" src={pete} alt="" /><div><b>Pete</b><p>This workshop is getting big. Can you take the outline?</p></div></div>
+    <span class="made">Task created from this conversation</span>
+    <div class="task"><span class="tw-si ready"></span><span><b>Workshop outline</b><small>Output: Doc · Assigned to Rick</small></span></div>
   </div>
 
-  <div slot="art-2" class="iso f3">
-    <div class="plate">
-      <span class="rule r1"></span><span class="rule r4"></span>
-      <span class="track"></span>
-      <span class="spin"><span class="runner"></span></span>
-    </div>
-    <span class="tether t1"></span>
-    <span class="token agent k1"><img class="pixel" src={rick} alt="" /></span>
+  <div slot="art-2" class="loopwrap">
+    <LoopCard name="Monday client check-in" meta="Weekly" lit width={250} steps={[
+      { kind: "code", label: "Pull last week's emails" },
+      { kind: "agent", label: "Draft each update", img: rick },
+      { kind: "person", label: "Pete approves", img: pete, hi: true },
+    ]} />
   </div>
 
-  <div slot="art-3" class="iso f4">
-    <div class="plate">
-      <span class="mark agent g1"></span><span class="mark agent g2"></span><span class="mark agent g3"></span>
-      <span class="pill sum"></span>
+  <div slot="art-3" class="surface deck">
+    <b class="h">Good morning, Pete</b>
+    <span class="sub">Tuesday · 2 things need you</span>
+    <div class="counts">
+      <span class="needs"><em>2</em>Needs you</span>
+      <span><em>3</em>In progress</span>
+      <span><em>5</em>Just finished</span>
     </div>
-    <span class="tether t1"></span>
-    <span class="token person k1"><img src={pete} alt="" /></span>
   </div>
 </IsoCards>
 
 <style>
-  /* 01 Focus: a boundary around three priorities, lit in turn; the rest of the plate stays quiet. */
-  .f1 .zone { position: absolute; inset: 8% 30% 50% 8%; border-radius: 10px; border: 1.5px dashed var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); }
-  .f1 .pill { left: 14%; height: 9%; box-shadow: none; animation: prio 6s var(--ease-out) infinite both; }
-  .f1 .q1 { top: 13%; width: 46%; } .f1 .q2 { top: 26%; width: 36%; animation-delay: 2s; } .f1 .q3 { top: 39%; width: 42%; animation-delay: 4s; }
-  .f1 .c1 { top: 62%; width: 54%; } .f1 .c2 { top: 73%; width: 40%; } .f1 .c3 { top: 84%; width: 48%; }
-  .f1 .rule { opacity: .55; }
-  .f1 .t1 { left: 83%; top: 17%; } .f1 .t2 { left: 83%; top: 55%; }
-  .f1 .k1 { left: 74%; top: 8%; } .f1 .k2 { left: 74%; top: 46%; }
-  @keyframes prio { 0%, 4% { box-shadow: none; background: color-mix(in srgb, var(--accent) 12%, transparent); } 12%, 30% { box-shadow: var(--glow); background: color-mix(in srgb, var(--accent) 26%, transparent); } 40%, 100% { box-shadow: none; background: color-mix(in srgb, var(--accent) 12%, transparent); } }
+  /* The surfaces: the same card as Getting started's blocks, sized to sit inside the art with even space. */
+  .surface { width: min(250px, calc(100% - 32px)); box-sizing: border-box; padding: 16px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 18px 36px -22px rgba(0, 0, 0, .35); font-size: 13px; color: var(--ink); }
+  .h { display: block; font-size: 16px; font-weight: 700; letter-spacing: -.015em; }
+  .by { display: flex; align-items: center; gap: 6px; margin: 4px 0 12px; font-size: 11.5px; color: var(--ink-3); }
+  .by img { width: 15px; height: 15px; border-radius: 4px; image-rendering: pixelated; }
 
-  /* 02 Organise as it develops: structure stacks up only once the work needs it. */
-  .f2 .proj, .f2 .doc { border-color: var(--accent); }
-  .f2 .proj { inset: 12%; animation: rise1 6s var(--ease-out) infinite both; }
-  .f2 .doc { inset: 26%; animation: rise2 6s var(--ease-out) infinite both; box-shadow: var(--glow); }
-  .f2 .proj .rule, .f2 .doc .rule { background: color-mix(in srgb, var(--accent) 55%, transparent); }
-  @keyframes rise1 { 0%, 10% { transform: translateZ(0); opacity: 0; } 28%, 86% { transform: translateZ(calc(var(--h) * .45)); opacity: 1; } 96%, 100% { transform: translateZ(calc(var(--h) * .45)); opacity: 0; } }
-  @keyframes rise2 { 0%, 34% { transform: translateZ(calc(var(--h) * .45)); opacity: 0; } 52%, 86% { transform: translateZ(calc(var(--h) * .9)); opacity: 1; } 96%, 100% { transform: translateZ(calc(var(--h) * .9)); opacity: 0; } }
+  /* 01 Focus. */
+  .prio { margin: 0; padding: 0 0 0 18px; display: grid; gap: 10px; color: var(--ink-3); }
+  .prio li { padding-left: 4px; }
+  .prio b { display: block; font-weight: 600; color: var(--ink); }
+  .bar { display: block; height: 4px; margin-top: 6px; border-radius: 2px; background: var(--muted); overflow: hidden; }
+  .bar i { display: block; width: var(--p); height: 100%; background: var(--accent); }
+  .rest { display: block; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; color: var(--ink-3); }
 
-  /* 03 Automate: once the route is known, the work runs it on its own. */
-  .f3 .r1 { top: 12%; width: 40%; } .f3 .r4 { top: 84%; width: 30%; }
-  .f3 .track { position: absolute; inset: 26%; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--accent) 75%, transparent); }
-  .f3 .spin { position: absolute; inset: 26%; animation: orbit 6s linear infinite; }
-  .f3 .runner { position: absolute; left: calc(50% - 6%); top: -6%; width: 12%; height: 12%; border-radius: 50%; background: var(--accent); box-shadow: var(--glow); }
-  .f3 .t1 { left: 50%; top: 50%; }
-  .f3 .k1 { left: 41%; top: 41%; border-color: var(--accent); }
-  @keyframes orbit { to { rotate: 360deg; } }
+  /* 02 Organise: the conversation becomes a task. */
+  .thread { display: grid; gap: 10px; }
+  .m { display: flex; gap: 8px; }
+  .m img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex: none; }
+  .m b { font-weight: 600; }
+  .m p { margin: 2px 0 0; line-height: 1.42; }
+  .made { margin-left: 30px; font-size: 11.5px; color: var(--ink-3); }
+  .task { margin-left: 30px; display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 9px; background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .task b { display: block; font-weight: 600; }
+  .task small { display: block; margin-top: 1px; font-size: 11px; color: var(--ink-3); }
 
-  /* 04 Review: pieces of work gather into one summary for Pete. */
-  .f4 .mark { width: 14%; height: 14%; border-color: var(--line); animation: gather 6s var(--ease-out) infinite both; }
-  .f4 .g1 { left: 12%; top: 14%; --dx: 34%; --dy: 32%; } .f4 .g2 { left: 70%; top: 18%; --dx: -24%; --dy: 28%; animation-delay: .25s; } .f4 .g3 { left: 18%; top: 70%; --dx: 28%; --dy: -22%; animation-delay: .5s; }
-  .f4 .sum { left: 28%; top: 44%; width: 44%; height: 12%; animation: summary 6s var(--ease-out) infinite both; }
-  .f4 .t1 { left: 50%; top: 50%; }
-  .f4 .k1 { left: 41%; top: 41%; }
-  @keyframes gather { 0%, 12% { translate: 0 0; opacity: 1; } 40% { translate: calc(var(--dx) * 2.4) calc(var(--dy) * 2.4); opacity: 0; } 88% { translate: 0 0; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
-  @keyframes summary { 0%, 30% { opacity: 0; box-shadow: none; } 44%, 82% { opacity: 1; box-shadow: var(--glow); } 94%, 100% { opacity: 0; box-shadow: none; } }
+  /* 03 Automate. */
+  .loopwrap { display: grid; place-items: center; width: 100%; }
 
-  @media (prefers-reduced-motion: reduce) {
-    .f2 .proj { transform: translateZ(calc(var(--h) * .45)); opacity: 1; }
-    .f2 .doc { transform: translateZ(calc(var(--h) * .9)); opacity: 1; }
-    .f4 .sum { opacity: 1; }
-  }
+  /* 04 Review. */
+  .sub { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-3); }
+  .counts { display: grid; margin-top: 14px; }
+  .counts span { display: flex; align-items: center; gap: 10px; height: 36px; border-top: 1px solid var(--border); color: var(--ink-2); }
+  .counts em { min-width: 24px; font-style: normal; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .counts .needs { color: var(--urgent); font-weight: 600; }
+  .counts .needs em { color: var(--urgent); }
 </style>

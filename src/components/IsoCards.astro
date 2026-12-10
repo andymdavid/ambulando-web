@@ -3,17 +3,19 @@
 // component rather than a copy. An intro panel (one two-tone statement, slot "head") and four tile panels, together
 // one screen; each tile has its art (slots "art-0" … "art-3", drawn in the plate language of styles/iso.css), a
 // numbered figure, a two-tone caption held to four lines and, when the item has an href, a "Learn more" link (the
-// whole tile is the link). Used by the homepage (Why Ambulando) and Ways of working (working practices).
+// whole tile is the link). Internal pages pass `n` for a numbered intro (SectionHead), as their other sections
+// have. Used by the homepage (Why Ambulando) and Ways of working (working practices, with product UI as art).
 import "../styles/iso.css";
+import SectionHead from "./product/SectionHead.astro";
 
 interface Item { title: string; text: string; href?: string; }
-interface Props { id: string; items: Item[]; }
-const { id, items } = Astro.props;
+interface Props { id: string; items: Item[]; n?: string; }
+const { id, items, n } = Astro.props;
 const arts = await Promise.all(items.map((_, i) => Astro.slots.render(`art-${i}`)));
 ---
 <section id={id} class="iso-cards" aria-labelledby={`${id}-title`}>
   <header class="head panel inset head-panel" data-reveal>
-    <p class="two-tone" id={`${id}-title`}><slot name="head" /></p>
+    {n ? <SectionHead n={n} id={`${id}-title`}><slot name="head" /></SectionHead> : <p class="two-tone" id={`${id}-title`}><slot name="head" /></p>}
   </header>
 
   <div class="grid">

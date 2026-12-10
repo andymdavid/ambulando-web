@@ -86,11 +86,12 @@ No setup screens (the launch onboarding is still being refined; the lab's nsec /
 launch flow). A guide
 bar (`start/GsGuide`, desktop only) sticks under the nav in a chrome strip.
 
-`/learn/ways-of-working` (Pete + Rick) is built only from the homepage's own components: the shared `Stage`
-(homepage Hero and Multiplayer: one screen, a two-tone statement at the hero's measure, a stage behind) for its hero
-and daily briefing, `IsoCards` (homepage Why Ambulando: intro + four plate-art cards, styles/iso.css) for its working
-practices, and `Start` unchanged. Its guides collection shows only when `src/data/guides.ts` lists published guides.
-New pages should reuse these components; the homepage is the design reference.
+`/learn/ways-of-working` (Pete + Rick) keeps the internal templates (per Andy: the homepage is the benchmark for
+proportions and quality, not a layout to migrate to): ProductHero with a product-camera scene, `IsoCards` (the Why
+Ambulando card layout, here with product UI as art and a numbered intro via `n`), the daily briefing as a numbered
+intro plus one wide block (as Getting started's devices block), then `Start`. The briefing is Pete's Home each
+morning (not requested; Home's briefing isn't designed yet). Guides show only when `src/data/guides.ts` lists
+published ones. `Stage` and `IsoCards` are shared homepage components (Hero/Multiplayer, Why Ambulando).
 
 ## Fidelity and accuracy
 
