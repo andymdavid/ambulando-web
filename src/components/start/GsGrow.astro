@@ -52,8 +52,12 @@ const phil = "/people/phil-agent-128.png";
 </section>
 
 <style>
-  .grow-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
-  .blocks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  /* As 02 and Why Ambulando: the intro and the three cards fill one screen below the nav and the guide bar, the
+     art taking whatever height the captions leave. */
+  .grow-wrap { display: flex; flex-direction: column; gap: var(--gutter); height: calc(100svh - 56px - 64px - var(--gutter)); min-height: 640px; }
+  .blocks { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .blocks :global(.art) { flex: 1; height: auto; min-height: 0; }
+  .blocks :global(.cap p) { min-height: calc(4 * 1.45em); }
 
   .surface { width: min(280px, calc(100% - 32px)); box-sizing: border-box; padding: 16px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 18px 36px -22px rgba(0, 0, 0, .35); font-size: 13px; color: var(--ink); }
   .surface :global(svg) { width: 14px; height: 14px; color: var(--ink-3); flex: none; }
@@ -86,5 +90,5 @@ const phil = "/people/phil-agent-128.png";
   .deck .tw-di { padding: 9px 0; font-size: 12.5px; }
   .deck .tw-di:last-child { border-bottom: 0; padding-bottom: 0; }
 
-  @media (max-width: 960px) { .blocks { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) { .grow-wrap { height: auto; min-height: 0; } .blocks { grid-template-columns: 1fr; } .blocks :global(.art) { flex: none; height: 280px; } .blocks :global(.cap p) { min-height: 0; } }
 </style>
