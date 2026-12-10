@@ -10,8 +10,8 @@
 // card payment, 2–23 Feb 2027, 20 seats, the four inclusions, the Nostr identity note, the enrol form's fields.
 //
 // Claims review (to confirm before publishing):
-// - Facilitators: Pete Winn and Andy David, co-founders (per Andy). The existing page names no facilitators; the
-//   shared line ("build Ambulando, and run their own work through it with their agents every day") is ours.
+// - Facilitators: Pete Winn and Andy David (per Andy). Portraits, "Co-Founder", the biographies (verbatim) and the
+//   LinkedIn and Nostr links come from the Other Stuff website (OS-Website src/pages/about.astro).
 // - The existing page has no per-week objectives, activities or outcomes, no session times, no prerequisites and no
 //   FAQ. None are invented: the curriculum shows each week's one line; "Who it's for" and the course introduction
 //   are our adaptation of the page's intro; every FAQ answer restates the existing page.
@@ -22,7 +22,8 @@
 // - The enrol form doesn't submit yet (per Andy: wire it up at launch). Redirects from /courses/... assume this
 //   site serves ambulando.io.
 // - Hero and illustrations: Sam (with Sam's agent Ivy) and Maya (with Maya's agent Juno) are invented participants;
-//   the Cohort Workspace's scope and channel names (#week-1, #show-and-tell) are ours.
+//   the #clients and #show-and-tell channels are ours. The hero's week dates (2, 9, 16, 23 Feb) follow from the
+//   published start and end dates and weekly Tuesday sessions; the live-session window is illustrative.
 // - Live sessions "with Pete and Andy" follows from them facilitating; recordings are in the existing inclusions.
 import Base from "../../layouts/Base.astro";
 import Nav from "../../components/Nav.astro";
@@ -38,13 +39,21 @@ import Facilitators from "../../components/workshops/Facilitators.astro";
 import Register from "../../components/workshops/Register.astro";
 import { route } from "../../data/routes";
 import { cohort } from "../../data/cohort";
+import { icons } from "../../components/twin/icons";
 
 const r = route("/learn/workshops");
-const forYou = [
-  { t: "You already use AI", d: "and want to hand it real work: tasks you can leave with an agent and come back to, not just questions." },
-  { t: "You want a way of working you can rely on", d: "clear briefs, a review step you trust and knowledge that builds up rather than starting again each time." },
-  { t: "You work with other people", d: "or want to, and need your agents to fit into that, alongside the people you work with and their agents." },
+const forYou: { i: keyof typeof icons; t: string; d: string }[] = [
+  { i: "chat", t: "You already use AI", d: "and want to hand it real work: tasks you can leave with an agent and come back to, not just questions." },
+  { i: "task", t: "You want a way of working you can rely on", d: "clear briefs, a review step you trust and knowledge that builds up rather than starting again each time." },
+  { i: "people", t: "You work with other people", d: "or want to, and need your agents to fit into that, alongside the people you work with and their agents." },
 ];
+// The four inclusions, as published, each with an icon.
+const gets = [
+  { t: cohort.includes[0], i: "home" },
+  { t: cohort.includes[1], i: "skill" },
+  { t: cohort.includes[2], i: "chat" },
+  { t: cohort.includes[3], i: "people" },
+] as const;
 const faqs = [
   { q: "How long is the course?", a: `Four weeks, with a live session each Tuesday. The next cohort runs from ${cohort.starts} to ${cohort.ends}.` },
   { q: "Where does it take place?", a: "Online, with the Ambulando Cohort Workspace, where the cohort works and shares between sessions." },
@@ -79,17 +88,20 @@ const faqs = [
 
     <section class="intro-wrap" aria-labelledby="intro-title">
       <div class="head panel inset head-panel">
-        <SectionHead n="02" id="intro-title"><b>Learn by working with agents.</b> Over four weeks, you'll develop practical ways of working with AI agents, applying what you learn to your own projects and working alongside other participants in Ambulando.</SectionHead>
+        <SectionHead n="02" id="intro-title"><b>Learn by working with agents.</b></SectionHead>
       </div>
       <div class="intro">
         <div class="panel about" data-reveal>
           <span class="k">About the course</span>
-          <p class="two-tone"><b>A four-week live cohort for people who want to put AI agents to work without losing their head.</b> You'll set up your own Ambulando workspace, name and shape your own agent, a chief of staff for your work, and leave with ways of working you actually use.</p>
-          <p class="small">Every participant receives a fresh Nostr identity, backed up behind their password, so your agents and your data stay yours.</p>
+          <div class="body">
+            <p class="two-tone lead"><b>Over four weeks, you'll develop practical ways of working with AI agents,</b> applying what you learn to your own projects and working alongside other participants in Ambulando.</p>
+            <p>It's a live cohort for people who want to put AI agents to work without losing their head. You'll set up your own Ambulando workspace, name and shape your own agent, a chief of staff for your work, and leave with ways of working you actually use.</p>
+            <p>Every participant receives a fresh Nostr identity, backed up behind their password, so your agents and your data stay yours.</p>
+          </div>
         </div>
         <div class="panel gets" data-reveal style="--i:1">
           <span class="k">What you get</span>
-          <ul>{cohort.includes.map((x) => <li>{x}</li>)}</ul>
+          <ul>{gets.map((g) => <li><span class="ic" set:html={icons[g.i]} />{g.t}</li>)}</ul>
         </div>
       </div>
     </section>
@@ -99,7 +111,7 @@ const faqs = [
         <SectionHead n="03" id="for-title"><b>Who it's for.</b> People already using AI who want to delegate more of their work, manage their agents with confidence and work well with others.</SectionHead>
       </div>
       <div class="for">
-        {forYou.map((f, i) => <div class="panel f" data-reveal style={`--i:${i}`}><span class="n">0{i + 1}</span><p class="two-tone small"><b>{f.t},</b> {f.d}</p></div>)}
+        {forYou.map((f, i) => <div class="panel f" data-reveal style={`--i:${i}`}><span class="top"><span class="ic" set:html={icons[f.i]} /><span class="n">0{i + 1}</span></span><p class="two-tone small"><b>{f.t},</b> {f.d}</p></div>)}
       </div>
     </section>
 
@@ -143,19 +155,24 @@ const faqs = [
   .hero-facts small { font-size: 12px; color: var(--ink-3); }
 
   .intro-wrap, .for-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+  /* Card heights follow the Related cards (square at four across), so text panels read the same across the site. */
   .intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gutter); }
-  .about, .gets { display: grid; align-content: start; gap: 18px; padding: clamp(28px, 3.4vw, 48px) clamp(20px, 4.4vw, 64px); }
-  .about .two-tone { margin: 0; font-size: clamp(20px, 1.7vw, 24px); max-width: 30ch; }
-  .about .small { margin: 0; max-width: 52ch; font-size: 16px; line-height: 1.55; color: var(--ink-3); }
+  .about, .gets { display: flex; flex-direction: column; gap: 32px; min-height: calc((100vw - 40px) / 4); padding: clamp(24px, 3vw, 44px) clamp(20px, 3.4vw, 52px); }
   .k { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-4); }
-  .gets ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-  .gets li { position: relative; padding-left: 28px; font-size: 16px; line-height: 1.45; }
-  .gets li::before { content: "✓"; position: absolute; left: 0; top: 3px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-soft-ink); font-size: 10px; font-weight: 700; }
+  .body { margin-top: auto; display: grid; gap: 14px; max-width: 60ch; }
+  .body p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink-3); }
+  .body .lead { font-size: clamp(19px, 1.45vw, 22px); line-height: 1.35; margin-bottom: 6px; }
+  .gets ul { margin: auto 0 0; padding: 0; list-style: none; display: grid; }
+  .gets li { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--border); font-size: 16px; line-height: 1.4; color: var(--ink); }
+  .gets li:last-child { padding-bottom: 0; }
+  .ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--accent-soft); flex: none; }
+  .ic :global(svg) { width: 16px; height: 16px; color: var(--accent-soft-ink); }
 
   .for { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
-  .f { display: grid; align-content: space-between; gap: 40px; min-height: 200px; padding: clamp(24px, 2.4vw, 32px); }
-  .f .n { font: 500 12px/1 var(--font-mono); color: var(--ink-4); }
-  .f .two-tone { margin: 0; font-size: 17px; }
+  .f { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: calc((100vw - 40px) / 4); padding: clamp(20px, 2vw, 28px); }
+  .f .top { display: flex; align-items: flex-start; justify-content: space-between; }
+  .f .n { font: 500 11px/1 var(--font-mono); letter-spacing: .04em; color: var(--ink-4); }
+  .f .two-tone { margin: 0; font-size: 16px; max-width: 30ch; }
 
   .traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
 
@@ -167,5 +184,5 @@ const faqs = [
   .link { display: inline-flex; gap: 8px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; }
   .link:hover { color: var(--ink); }
 
-  @media (max-width: 960px) { .intro, .for, .traits { grid-template-columns: 1fr; } .f { min-height: 0; } }
+  @media (max-width: 960px) { .intro, .for, .traits { grid-template-columns: 1fr; } .f, .about, .gets { min-height: 220px; } }
 </style>
