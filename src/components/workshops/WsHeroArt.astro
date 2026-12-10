@@ -193,7 +193,7 @@ const composer = `<div class="tw-composer"><span class="tw-ph">Reply</span><span
 <style>
   .ws-scene { position: absolute; inset: 0; display: grid; place-items: center; padding: 32px clamp(16px, 3vw, 48px); }
   .call {
-    width: min(780px, 100%); border-radius: 14px; overflow: hidden; background: var(--chrome);
+    width: min(690px, 100%); border-radius: 14px; overflow: hidden; background: var(--chrome);
     box-shadow: 0 0 0 1px var(--border-strong), 0 40px 80px -40px rgba(0, 0, 0, .55);
     font-size: 12px; color: var(--ink);
   }
@@ -230,7 +230,7 @@ const composer = `<div class="tw-composer"><span class="tw-ph">Reply</span><span
   @keyframes land { from { opacity: 0; translate: 0 6px; } }
 
   /* The room: the shared screen, and the people on the call beside it. */
-  .room { display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 8px; padding: 8px; background: color-mix(in srgb, var(--ink) 6%, var(--chrome)); }
+  .room { display: grid; grid-template-columns: minmax(0, 1fr) 80px; gap: 8px; padding: 8px; background: color-mix(in srgb, var(--ink) 6%, var(--chrome)); }
   .share { position: relative; display: grid; gap: 6px; align-content: start; }
   .sharing { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 6px; background: color-mix(in srgb, #2FB585 16%, transparent); color: #2FB585; font-size: 11px; font-weight: 600; }
   .sharing :global(svg) { width: 12px; height: 12px; }
