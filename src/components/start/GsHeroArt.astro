@@ -1,0 +1,137 @@
+---
+// Getting started hero: the first hour, from setup to useful work. Three moments stand on the product heroes'
+// camera, stepping back along the diagonal, each labelled on the ground with its time: Phil, just set up and
+// running on Andy's MacBook; Andy's first conversation with him; the first piece of work he hands back. Focus moves
+// along them in turn (Rex's shallow focus): one sharp and lifted, the others soft. Andy and Phil, as on the rest
+// of the page; the studio move is the example.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const andy = "/people/andy-profile-128.webp";
+const phil = "/people/phil-agent-128.png";
+const rows = [
+  { o: "Coworking desks", c: "$780", t: "Monthly" },
+  { o: "Private studio", c: "$1,900", t: "12 months" },
+  { o: "Remote + room", c: "$320", t: "None" },
+];
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <span class="ground g1"><b>10:00</b>Phil is set up</span>
+    <span class="ground g2"><b>10:05</b>A first conversation</span>
+    <span class="ground g3"><b>10:40</b>A first piece of work</span>
+
+    <div class="moment m1">
+      <div class="agent">
+        <img src={phil} alt="" />
+        <b>Phil Jackson</b>
+        <span class="role">Agent · Andy's</span>
+        <span class="run"><i></i>Running on Andy's MacBook</span>
+      </div>
+      <ul class="access">
+        <li><span class="ok"></span>Documents / Studio</li>
+        <li><span class="ok"></span>Chief of Staff</li>
+      </ul>
+    </div>
+
+    <div class="moment m2">
+      <div class="bar"><img src={phil} alt="" /><b>Phil</b><span>Solo</span></div>
+      <div class="thread">
+        <div class="m"><img class="p" src={andy} alt="" /><div><span class="n">Andy</span><p>I've got three options for the studio and some notes. Can we work through it together?</p></div></div>
+        <div class="m"><img src={phil} alt="" /><div><span class="n">Phil</span><p>Happy to. What matters most: cost, flexibility or somewhere to meet clients?</p></div></div>
+        <div class="act"><span class="tw-spin"></span><b>Phil</b><span>Reading the listings…</span></div>
+      </div>
+    </div>
+
+    <div class="moment m3">
+      <div class="d-head"><Fragment set:html={icons.doc} /><b>Studio options</b></div>
+      <span class="by"><img src={phil} alt="" />Phil · for Andy's review</span>
+      <table>
+        <thead><tr><th>Option</th><th>Month</th><th>Tie-in</th></tr></thead>
+        <tbody>{rows.map((r) => <tr><td>{r.o}</td><td>{r.c}</td><td>{r.t}</td></tr>)}</tbody>
+      </table>
+      <span class="lns"><span style="--w:94%"></span><span style="--w:78%"></span><span style="--w:56%"></span></span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .scene :global(svg) { width: 13px; height: 13px; flex: none; }
+  .iso {
+    position: relative;
+    width: 860px;
+    height: 330px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .84));
+    transform-style: preserve-3d;
+  }
+
+  /* The ground labels: a time and what happened, lying flat in front of each moment. */
+  .ground { position: absolute; top: 292px; display: flex; gap: 8px; font: 500 11.5px/1 var(--font-mono); color: var(--ink-3); white-space: nowrap; }
+  .ground b { font-weight: 500; color: var(--accent); }
+  .g1 { left: 0; }
+  .g2 { left: 288px; }
+  .g3 { left: 590px; }
+
+  /* Each moment: a raised surface with a soft shadow; focus passes along them. */
+  .moment {
+    position: absolute; top: 0; box-sizing: border-box; height: 272px;
+    border-radius: 14px; background: var(--raised);
+    box-shadow: 0 0 0 1px var(--border-strong), 0 30px 40px -24px rgba(0, 0, 0, .45);
+    transform: translateZ(14px);
+    font-size: 12.5px; color: var(--ink);
+    animation: focus 12s var(--ease-out) infinite;
+  }
+  .m1 { left: 0; width: 256px; padding: 22px 20px; animation-delay: 0s; }
+  .m2 { left: 288px; width: 270px; overflow: hidden; animation-delay: -8s; }
+  .m3 { left: 590px; width: 270px; padding: 18px 18px; animation-delay: -4s; }
+  @keyframes focus {
+    0%, 26% { filter: none; opacity: 1; transform: translateZ(30px); }
+    34%, 92% { filter: blur(2.2px); opacity: .5; transform: translateZ(12px); }
+    100% { filter: none; opacity: 1; transform: translateZ(30px); }
+  }
+
+  /* 1: the agent card. */
+  .agent { display: grid; justify-items: center; text-align: center; }
+  .agent img { width: 64px; height: 64px; border-radius: 14px; box-shadow: 0 0 0 1px var(--border-strong); }
+  .agent b { margin-top: 12px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+  .role { margin-top: 2px; font-size: 12px; color: var(--ink-3); }
+  .run { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 4px 10px; border-radius: 99px; background: color-mix(in srgb, #34D399 12%, transparent); font-size: 11.5px; font-weight: 500; color: color-mix(in srgb, #10B981 80%, var(--ink)); }
+  .run i { width: 6px; height: 6px; border-radius: 50%; background: #34D399; box-shadow: 0 0 0 3px color-mix(in srgb, #34D399 25%, transparent); }
+  .access { list-style: none; margin: 18px 0 0; padding: 0; display: grid; }
+  .access li { display: flex; align-items: center; gap: 9px; height: 34px; border-top: 1px solid var(--border); color: var(--ink-2); }
+  .ok { width: 15px; height: 15px; border-radius: 5px; background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%237C6AE6' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.8 7.2l2 2 4.4-4.6'/%3E%3C/svg%3E") center / 13px no-repeat; flex: none; }
+
+  /* 2: the conversation. */
+  .bar { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-bottom: 1px solid var(--border); }
+  .bar img { width: 18px; height: 18px; border-radius: 5px; }
+  .bar span { color: var(--ink-3); }
+  .thread { display: grid; gap: 12px; padding: 14px 14px 0; }
+  .m { display: flex; gap: 8px; }
+  .m img { width: 22px; height: 22px; border-radius: 6px; flex: none; }
+  .m img.p { border-radius: 50%; object-fit: cover; }
+  .n { font-weight: 600; }
+  .m p { margin: 2px 0 0; line-height: 1.42; color: var(--ink); }
+  .act { display: flex; align-items: center; gap: 6px; margin-left: 30px; padding: 7px 10px; border-radius: 8px; background: var(--muted); font-size: 11.5px; }
+  .act span:last-child { color: var(--ink-3); }
+
+  /* 3: the comparison. */
+  .d-head { display: flex; align-items: center; gap: 7px; }
+  .d-head :global(svg) { color: var(--accent); }
+  .d-head b { font-size: 15px; letter-spacing: -.01em; }
+  .by { display: flex; align-items: center; gap: 6px; margin: 5px 0 12px; font-size: 11px; color: var(--ink-3); }
+  .by img { width: 14px; height: 14px; border-radius: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  th { text-align: left; font-weight: 600; color: var(--ink-3); padding: 0 4px 6px 0; border-bottom: 1px solid var(--border-strong); }
+  td { padding: 7px 4px 7px 0; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .lns { display: grid; gap: 7px; margin-top: 14px; }
+  .lns span { display: block; width: var(--w); height: 6px; border-radius: 3px; background: var(--muted); }
+
+  @media (max-width: 1280px) { .iso { --k: .88; } }
+  @media (max-width: 1100px) { .iso { --k: .78; } }
+  @media (max-width: 960px) { .iso { --k: .9; } }
+  @media (max-width: 560px) { .iso { --k: .5; } }
+  @media (prefers-reduced-motion: reduce) {
+    .moment { animation: none; filter: blur(2px); opacity: .55; }
+    .m2 { filter: none; opacity: 1; transform: translateZ(30px); }
+  }
+</style>

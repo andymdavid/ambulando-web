@@ -1,4 +1,90 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Getting started: a practical onboarding page, kept light (homepage spacing: few sections, short captions). Andy and
+// his agent Phil Jackson (Phil's avatar is the smiling face from Andy's character sheet). 01 hero (the first hour:
+// setup, a first conversation, a first piece of work), 02 setup in four standard blocks plus where the agent runs
+// (no setup screens: the launch onboarding is still being refined, per Andy), 03 organising as work grows, 04 the
+// other Learn pages (Related), then the close: Download and the cohort as two tall tiles. A guide bar sticks under
+// the nav on desktop. Copy from the page brief and Andy's onboarding clarification (Dec 2026). The brief's "Start
+// working" walkthrough and "What to try next" cards were cut at Andy's review (both cover Ambulando in general).
+//
+// Claims review (to confirm before publishing):
+// - Setup (02) follows the intended launch onboarding (Andy's clarification), not the lab app, whose setup is
+//   still nsec import + PIN, choosing a Tower, and adding agents by Autopilot address. Not verified as shipped:
+//   account creation, hosted NStack provisioned by default, private AI inference included, naming the agent,
+//   choosing what it can access (folder permissions), the Chief of Staff option, phone pairing by QR code ("Waiting
+//   for your phone"), and any subscription step (not mentioned on the page). "Nothing to configure" assumes the
+//   standard path needs no infrastructure setup. The step arts are illustrations, not screens.
+// - Supported platforms: the page says "your computer" and "your phone"; the art shows a MacBook Pro and an iPhone.
+//   Which systems are supported at launch isn't stated. The lab app is Mac, iPhone and iPad.
+// - Where the agent runs (02): the agent runs on the user's computer, which must stay on and connected (launch
+//   architecture brief). Private inference is named generically; Tinfoil isn't named until it's confirmed as the
+//   default. No claim that pending work resumes on reconnect. "Connect an existing agent" goes to
+//   /learn/documentation (not built).
+// - Hero and devices (Andy and Phil): the studio move, its options, costs (USD), times and listings are invented.
+//   Phil reading listings and checking lease terms assumes the runtime can read attachments and the web. "Running
+//   on Andy's MacBook" on the agent card is illustrative, not an app label.
+// - 03: the Priorities doc is an ordinary doc Phil writes on request; Home's goals or priorities features aren't
+//   shown (none verified). The review surface is Deck (verified). A briefing on request is a message, not a
+//   scheduled briefing.
+// - The close: the course card's four weeks come from the course page (workshops/Curriculum), its schedule from
+//   src/data/cohort.ts.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import Related from "../../components/product/Related.astro";
+import GsHeroArt from "../../components/start/GsHeroArt.astro";
+import GsGuide from "../../components/start/GsGuide.astro";
+import GsSetup from "../../components/start/GsSetup.astro";
+import GsGrow from "../../components/start/GsGrow.astro";
+import GsClose from "../../components/start/GsClose.astro";
+import { route } from "../../data/routes";
+
+const r = route("/learn/getting-started");
+const further = [
+  { title: "Ways of working", text: "Explore practical approaches to delegation, organising work and developing effective working relationships with agents.", href: "/learn/ways-of-working" },
+  { title: "Examples", text: "See what people can build, automate and accomplish with their agents.", href: "/learn/examples" },
+  { title: "Documentation", text: "Find technical guides, configuration instructions and product reference material.", href: "/learn/documentation" },
+];
 ---
-<Shell path="/learn/getting-started" />
+<Base
+  title="Getting Started with Ambulando — Set Up Your First AI Agent"
+  description="Learn how to set up Ambulando, start working with your first AI agent, delegate tasks and organise your projects."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Getting started"
+      heading="Get started with Ambulando."
+      text="Set up your first agent, bring something you're working on into Ambulando and learn how to delegate and organise work with your agents."
+      cta={{ label: "Download Ambulando", href: "/download" }}
+      secondary={{ label: "Join a workshop", href: "/learn/workshops" }}
+    >
+      <GsHeroArt />
+    </ProductHero>
+
+    <GsGuide items={[
+      { id: "setup", label: "Set up" },
+      { id: "organise", label: "Organise" },
+      { id: "learn", label: "Learn more" },
+      { id: "download", label: "Download" },
+    ]} />
+
+    <GsSetup />
+    <GsGrow />
+
+    <div id="learn"><Related n="04" id="learn-title" items={further}><b>Learn how to work effectively with agents.</b></Related></div>
+
+    <GsClose />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  /* Anchors land below the nav and the guide bar. */
+  :global(html) { scroll-padding-top: 128px; }
+
+</style>

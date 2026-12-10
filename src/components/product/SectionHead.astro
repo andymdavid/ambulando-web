@@ -1,9 +1,12 @@
 ---
 // A section's opening line on product pages: a mono number, then the two-tone heading and description.
-interface Props { n: string; id: string; }
-const { n, id } = Astro.props;
+// Two shapes (Getting started, Dec 2026): a statement on its own reads as one line, as on the homepage; a statement
+// with a description can take `split`, which sets the statement at a fixed measure on the left and the description
+// (and any links) in its own column on the right, so the two never crowd each other.
+interface Props { n: string; id: string; split?: boolean; }
+const { n, id, split = false } = Astro.props;
 ---
-<header class="s-head" data-reveal>
+<header class={`s-head${split ? " split" : ""}`} data-reveal>
   <span class="n">{n}</span>
   <h2 class="two-tone" id={id}><slot /></h2>
   {Astro.slots.has("more") && <div class="more"><slot name="more" /></div>}
@@ -15,5 +18,16 @@ const { n, id } = Astro.props;
   h2 { font-weight: 400; }
   .more { grid-column: 2; max-width: 600px; font-size: 16px; line-height: 1.55; color: var(--ink-3); }
   .more :global(p) { margin: 0; }
-  @media (max-width: 640px) { .s-head { grid-template-columns: 1fr; } .more { grid-column: 1; } }
+
+  /* Split: statement left at the homepage's measure, description right, tops aligned. */
+  .split { grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; align-items: start; }
+  .split h2 { max-width: 560px; padding-right: 48px; }
+  .split .more { grid-column: 3; max-width: 520px; padding-top: .3em; display: grid; gap: 16px; }
+
+  @media (max-width: 960px) {
+    .split { grid-template-columns: 40px minmax(0, 1fr); }
+    .split h2 { padding-right: 0; }
+    .split .more { grid-column: 2; padding-top: 0; }
+  }
+  @media (max-width: 640px) { .s-head, .split { grid-template-columns: 1fr; } .more, .split .more { grid-column: 1; } }
 </style>

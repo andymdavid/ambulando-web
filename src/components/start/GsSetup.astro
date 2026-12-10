@@ -1,0 +1,150 @@
+---
+// Getting started, 02 Get set up: the guided setup as four standard blocks (product/Characteristic: art, then a
+// two-tone caption), numbered in the art's corner like Why Ambulando's figures. The arts are small pieces of setup
+// UI, not screens (the launch onboarding is still being refined, per Andy). Then one wide block for where the agent
+// runs: Andy's MacBook with Phil at work on it, and Andy's phone, which reaches the same workspace but doesn't run
+// Phil. The intro is one statement (as Why Ambulando); the self-hosting and existing-agent routes are the links of the
+// blocks they belong to.
+import SectionHead from "../product/SectionHead.astro";
+import Characteristic from "../product/Characteristic.astro";
+import GsDevices from "./GsDevices.astro";
+import { icons } from "../twin/icons";
+
+const andy = "/people/andy-profile-128.webp";
+const phil = "/people/phil-agent-128.png";
+
+// A QR-like pattern for the illustration (not a working code): three finder squares and a fixed scatter.
+const N = 25;
+const cells: [number, number][] = [];
+const finder = (x: number, y: number) => (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9);
+let seed = 11;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!finder(x, y) && rnd() > .55) cells.push([x, y]);
+const eyes = [[0, 0], [N - 7, 0], [0, N - 7]];
+---
+<section class="setup-wrap" id="setup" aria-labelledby="setup-title">
+  <div class="screen">
+  <div class="panel inset head-panel">
+    <SectionHead n="02" id="setup-title"><b>Set up your first agent.</b></SectionHead>
+  </div>
+
+  <div class="steps">
+    <Characteristic i={0} title="Download Ambulando" text="Install Ambulando on your computer, then follow the guided setup. It takes you through each step." link={{ label: "Download Ambulando", href: "/download" }}>
+      <span class="fig">01</span>
+      <div class="dl">
+        <img src="/brand/passage-app.png" alt="" width="80" height="80" />
+        <span class="name">Ambulando</span>
+        <span class="bar"><i></i></span>
+      </div>
+    </Characteristic>
+    <Characteristic i={1} title="Create your workspace" text="Create your account and your workspace. Hosting and private AI are included, so there's nothing to configure." link={{ label: "Or self-host NStack", href: "/infrastructure/self-hosting" }}>
+      <span class="fig">02</span>
+      <div class="card ws">
+        <div class="top"><span class="ini">OS</span><span><b>Other Stuff</b><small>Andy's workspace</small></span></div>
+        <ul>
+          <li><span class="ok"></span>Hosted NStack<em>Included</em></li>
+          <li><span class="ok"></span>Private AI inference<em>Included</em></li>
+        </ul>
+      </div>
+    </Characteristic>
+    <Characteristic i={2} title="Meet your agent" text="Name your agent, choose what it can access and decide whether it acts as your Chief of Staff." link={{ label: "Or connect an existing agent", href: "/learn/documentation" }}>
+      <span class="fig">03</span>
+      <div class="card agent">
+        <div class="top"><img src={phil} alt="" /><span class="field">Phil Jackson<i class="caret"></i></span></div>
+        <ul>
+          <li><Fragment set:html={icons.folder} />Documents / Studio<span class="sw on"></span></li>
+          <li><Fragment set:html={icons.task} />Chief of Staff<span class="sw on"></span></li>
+        </ul>
+      </div>
+    </Characteristic>
+    <Characteristic i={3} title="Connect your phone" text="Scan a QR code to use Ambulando on your phone and keep working with your agent while you're away.">
+      <span class="fig">04</span>
+      <div class="card pair">
+        <b>Connect your phone</b>
+        <svg class="qr" viewBox={`-2 -2 ${N + 4} ${N + 4}`}>
+          {cells.map(([x, y]) => <rect x={x + .1} y={y + .1} width=".8" height=".8" rx=".2" />)}
+          {eyes.map(([x, y]) => (
+            <g><rect x={x + .5} y={y + .5} width="6" height="6" rx="1.6" fill="none" stroke-width="1" /><rect x={x + 2} y={y + 2} width="3" height="3" rx=".7" /></g>
+          ))}
+        </svg>
+        <span class="wait"><span class="tw-spin"></span>Waiting for your phone</span>
+      </div>
+    </Characteristic>
+  </div>
+  </div>
+
+  <!-- Where the agent runs: one wide block, in the same pattern. -->
+  <article class="panel host" id="host" data-reveal>
+    <div class="host-art" aria-hidden="true">
+      <GsDevices />
+    </div>
+    <div class="host-cap">
+      <p class="two-tone small"><b>Your agent runs on your computer.</b> Your agent needs its host computer to be running and connected to undertake work. You can access Ambulando from other supported devices, but your agent still depends on the computer it's running on.</p>
+      <span class="links"><a href="/infrastructure">Infrastructure<span aria-hidden="true">→</span></a><a href="/infrastructure/privacy">Privacy<span aria-hidden="true">→</span></a></span>
+    </div>
+  </article>
+</section>
+
+<style>
+  .setup-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+  /* As Why Ambulando: the intro and the four cards fill one screen (below the nav and the guide bar), the art
+     taking whatever height the captions leave. */
+  .screen { display: flex; flex-direction: column; gap: var(--gutter); height: calc(100svh - 56px - 64px - var(--gutter)); min-height: 640px; }
+  .steps { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  .steps :global(.art) { flex: 1; height: auto; min-height: 0; }
+  /* Captions hold four lines, as in Why Ambulando, so the links below them start level. */
+  .steps :global(.cap p) { min-height: calc(4 * 1.45em); }
+  /* Every card keeps a row for its link, so a card without one (04) still lines up. */
+  .steps :global(.cap) { grid-template-rows: auto 18px; }
+  /* The step number, in the art's corner (as Why Ambulando's figures). */
+  .fig { position: absolute; left: clamp(20px, 2vw, 28px); top: clamp(18px, 2vw, 24px); font: 500 12px/1 var(--font-mono); color: var(--ink-4); }
+
+  .card { width: min(250px, calc(100% - 32px)); padding: 14px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 18px 36px -22px rgba(0, 0, 0, .35); font-size: 13px; color: var(--ink); }
+  .card ul { list-style: none; margin: 0; padding: 0; display: grid; }
+  .card li { display: flex; align-items: center; gap: 9px; height: 36px; border-top: 1px solid var(--border); }
+  .card li :global(svg) { width: 14px; height: 14px; color: var(--ink-3); flex: none; }
+  .top { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; }
+
+  /* 01: the app, installing. */
+  .dl { display: grid; justify-items: center; gap: 12px; }
+  .dl img { width: 80px; height: 80px; border-radius: 19px; box-shadow: 0 0 0 1px var(--border-strong), 0 16px 30px -14px rgba(0, 0, 0, .45); }
+  .name { font-size: 13px; font-weight: 500; }
+  .bar { width: 112px; height: 4px; border-radius: 2px; background: var(--border-strong); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); animation: install 5s var(--ease-out) infinite; }
+  @keyframes install { 0% { width: 0; } 60%, 100% { width: 100%; } }
+
+  /* 02: the workspace, with what comes with it. */
+  .ini { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--selected); font-size: 11px; font-weight: 600; color: var(--ink-2); flex: none; }
+  .ws b { display: block; font-weight: 600; }
+  .ws small { display: block; font-size: 11.5px; color: var(--ink-3); }
+  .ws em { margin-left: auto; font-style: normal; font-size: 11.5px; color: var(--ink-3); }
+  .ok { width: 16px; height: 16px; border-radius: 5px; background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%237C6AE6' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.8 7.2l2 2 4.4-4.6'/%3E%3C/svg%3E") center / 13px no-repeat; flex: none; }
+
+  /* 03: naming the agent and choosing what it can reach. */
+  .agent img { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 0 0 1px var(--border-strong); flex: none; }
+  .field { flex: 1; display: flex; align-items: center; height: 32px; padding: 0 10px; border-radius: 8px; background: var(--muted); box-shadow: inset 0 0 0 1px var(--border-strong); font-weight: 500; white-space: nowrap; }
+  .caret { width: 1.5px; height: 14px; margin-left: 1px; background: var(--accent); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .sw { margin-left: auto; width: 28px; height: 16px; border-radius: 8px; background: var(--border-strong); position: relative; flex: none; }
+  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
+  .sw.on { background: var(--accent); }
+  .sw.on::after { left: 14px; }
+
+  /* 04: the pairing sheet on the computer. */
+  .pair { display: grid; justify-items: center; gap: 12px; padding: 16px 14px 14px; }
+  .pair > b { font-size: 13px; font-weight: 600; }
+  .qr { width: 118px; height: 118px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--border-strong); fill: #1B1C1F; stroke: #1B1C1F; }
+  .wait { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink-3); }
+
+  /* Where the agent runs: a wide block, art above a two-tone caption. */
+  .host { display: flex; flex-direction: column; }
+  .host-art { position: relative; height: clamp(380px, 40vw, 580px); display: grid; place-items: end center; overflow: hidden; --z: 1; }
+  .host-cap { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 0 clamp(20px, 4.4vw, 64px) clamp(28px, 3.4vw, 48px); }
+  .host-cap .two-tone { max-width: 640px; font-size: 17px; }
+  .links { display: inline-flex; gap: 24px; }
+  .links a { display: inline-flex; gap: 8px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; }
+  .links a:hover { color: var(--ink); }
+  @media (max-width: 1100px) { .screen { height: auto; min-height: 0; } .steps :global(.art) { flex: none; height: 260px; } .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .host-art { --z: .88; } }
+  @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } .steps :global(.cap p) { min-height: 0; } .host-art { --z: .36; height: 300px; } }
+  @media (prefers-reduced-motion: reduce) { .bar i { animation: none; width: 100%; } .caret { animation: none; } }
+</style>

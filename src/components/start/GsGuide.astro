@@ -1,0 +1,68 @@
+---
+// The guide bar: a compact section navigation that sticks under the site nav on desktop, so a reader can move
+// between the stages of the guide. The section on screen is marked as current. It sits in a strip of the page's
+// chrome, so it keeps a gutter below the nav and the content scrolls under both cleanly. Hidden below 960px.
+interface Props { items: { id: string; label: string }[]; }
+const { items } = Astro.props;
+---
+<div class="guide-wrap">
+<nav class="guide" aria-label="On this page" data-guide>
+  <span class="lbl">Guide</span>
+  <ol>
+    {items.map((it, i) => (
+      <li><a href={`#${it.id}`} data-for={it.id}><span class="k">{String(i + 2).padStart(2, "0")}</span>{it.label}</a></li>
+    ))}
+  </ol>
+</nav>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-guide]").forEach((nav) => {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>("[data-for]")];
+    const sections = links.map((a) => document.getElementById(a.dataset.for!)).filter(Boolean) as HTMLElement[];
+    // The current section is the last one whose top has passed a line a third of the way down the screen.
+    const mark = () => {
+      const line = innerHeight / 3;
+      let cur = -1;
+      sections.forEach((s, i) => { if (s.getBoundingClientRect().top < line) cur = i; });
+      links.forEach((a, i) => {
+        const on = i === cur;
+        a.toggleAttribute("aria-current", on);
+        if (on && nav.scrollWidth > nav.clientWidth) a.scrollIntoView({ block: "nearest", inline: "nearest" });
+      });
+    };
+    addEventListener("scroll", mark, { passive: true });
+    addEventListener("resize", mark);
+    mark();
+  });
+</script>
+
+<style>
+  /* The strip: chrome behind the bar, from the nav's foot to a gutter below the bar. */
+  .guide-wrap { position: sticky; top: 56px; z-index: 5; margin-block: calc(var(--gutter) * -1); padding-block: var(--gutter); background: var(--chrome); }
+  .guide {
+    display: flex; align-items: center; gap: 24px;
+    height: 48px; padding-inline: clamp(20px, 4.4vw, 64px);
+    border-radius: var(--radius-panel);
+    background: color-mix(in srgb, var(--page) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    box-shadow: 0 0 0 1px var(--border);
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .guide::-webkit-scrollbar { display: none; }
+  .lbl { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-4); flex: none; }
+  ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+  a {
+    display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: var(--radius-control);
+    font: 500 13px/1 var(--font-mono); color: var(--ink-3); text-decoration: none; white-space: nowrap;
+    transition: color .2s, background-color .2s;
+  }
+  a:hover { color: var(--ink); background: var(--hover); }
+  a[aria-current] { color: var(--ink); background: var(--selected); }
+  .k { font-size: 11px; color: var(--ink-4); }
+  a[aria-current] .k { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  @media (max-width: 960px) { .guide-wrap { display: none; } }
+</style>
