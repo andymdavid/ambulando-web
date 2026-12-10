@@ -87,11 +87,11 @@ launch flow). A guide
 bar (`start/GsGuide`, desktop only) sticks under the nav in a chrome strip.
 
 `/learn/ways-of-working` (Pete + Rick) keeps the internal templates (per Andy: the homepage is the benchmark for
-proportions and quality, not a layout to migrate to): ProductHero with a product-camera scene, `IsoCards` (the Why
-Ambulando card layout, here with product UI as art and a numbered intro via `n`), the daily briefing as a numbered
-intro plus one wide block (as Getting started's devices block), then `Start`. The briefing is Pete's Home each
-morning (not requested; Home's briefing isn't designed yet). Guides show only when `src/data/guides.ts` lists
-published ones. `Stage` and `IsoCards` are shared homepage components (Hero/Multiplayer, Why Ambulando).
+proportions and quality, not a layout to migrate to): ProductHero (a working rhythm around a loop), 02 the challenges
+(Editorial on Plates, as Work management), 03 practices (`IsoCards`, the Why Ambulando card layout, product UI as art,
+numbered via `n`), 04 working with an AI Chief of Staff (three Characteristic cards; no Home screen, which is being
+redesigned), then `Start`. Guides show only when `src/data/guides.ts` lists published ones. `Stage` and `IsoCards` are
+shared homepage components (Hero/Multiplayer, Why Ambulando).
 
 ## Fidelity and accuracy
 

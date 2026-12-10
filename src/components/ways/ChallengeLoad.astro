@@ -1,0 +1,68 @@
+---
+// The first challenge: taking on too much work. Pete in the middle of the plate; projects, conversations and Rick's
+// outputs keep arriving around him, each pulling a line to him, until his attention ring is crowded. In the
+// Editorial plates' language (Work management's exploratory and operational work). Loops every 10s.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+// Plate coordinates (540 × 300); Pete at the centre.
+const items: { x: number; y: number; t: string; k: "ch" | "doc" | "task" | "agent" }[] = [
+  { x: 92, y: 62, t: "#clients", k: "ch" },
+  { x: 270, y: 34, t: "Workshop", k: "task" },
+  { x: 448, y: 62, t: "Draft ready", k: "agent" },
+  { x: 486, y: 150, t: "Newsletter", k: "doc" },
+  { x: 448, y: 238, t: "3 questions", k: "agent" },
+  { x: 270, y: 266, t: "Renewals", k: "task" },
+  { x: 92, y: 238, t: "Pricing", k: "doc" },
+  { x: 54, y: 150, t: "#launch", k: "ch" },
+];
+---
+<Plate>
+  <svg class="links" viewBox="0 0 540 300" fill="none">
+    {items.map((it, i) => <path class="ln" pathLength="1" style={`--i:${i}`} d={`M${it.x} ${it.y} L270 150`} />)}
+  </svg>
+  <span class="ring"></span>
+  <span class="me"><img src={pete} alt="" /></span>
+  {items.map((it, i) => (
+    <span class={`node ${it.k}`} style={`left:${it.x}px; top:${it.y}px; --i:${i}`}>
+      {it.k === "agent" ? <img class="a" src={rick} alt="" /> : it.k === "ch" ? <span class="hash">#</span> : <Fragment set:html={it.k === "doc" ? icons.doc : icons.task} />}
+      {it.k === "ch" ? it.t.slice(1) : it.t}
+    </span>
+  ))}
+</Plate>
+
+<style>
+  .links { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: translateZ(14px); }
+  .ln { stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 10s var(--ease-out) infinite; animation-delay: calc(var(--i) * .7s); }
+  @keyframes draw { 0% { stroke-dashoffset: 1; opacity: 1; } 8% { stroke-dashoffset: 0; } 82% { stroke-dashoffset: 0; opacity: 1; } 92%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+  .me { position: absolute; left: 270px; top: 150px; width: 44px; height: 44px; transform: translate(-50%, -50%) translateZ(18px); border-radius: 50%; box-shadow: 0 0 0 2px var(--raised), 0 0 0 3px var(--border-strong); }
+  .me img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  /* Pete's attention: the ring tightens and warms as more arrives. */
+  .ring { position: absolute; left: 270px; top: 150px; width: 120px; height: 120px; transform: translate(-50%, -50%) translateZ(15px); border-radius: 50%; border: 1.5px dashed var(--ink-4); animation: strain 10s var(--ease-out) infinite; }
+  @keyframes strain {
+    0%, 10% { border-color: var(--ink-4); scale: 1; box-shadow: none; }
+    70%, 86% { border-color: var(--urgent); scale: .78; box-shadow: 0 0 24px -4px color-mix(in srgb, var(--urgent) 55%, transparent); }
+    96%, 100% { border-color: var(--ink-4); scale: 1; box-shadow: none; }
+  }
+
+  .node {
+    position: absolute; transform: translate(-50%, -50%) translateZ(14px);
+    display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 8px;
+    background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 12.5px; font-weight: 500; color: var(--ink); white-space: nowrap;
+    opacity: 0; animation: pop 10s var(--ease-out) infinite; animation-delay: calc(var(--i) * .7s);
+  }
+  .node :global(svg) { width: 13px; height: 13px; color: var(--ink-3); flex: none; }
+  .hash { color: var(--ink-3); }
+  .node img.a { width: 16px; height: 16px; border-radius: 4px; image-rendering: pixelated; }
+  .agent { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); }
+  @keyframes pop { 0% { opacity: 0; scale: .85; } 5%, 82% { opacity: 1; scale: 1; } 92%, 100% { opacity: 0; scale: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ln, .node, .ring { animation: none; }
+    .ln { stroke-dashoffset: 0; }
+    .node { opacity: 1; }
+    .ring { border-color: var(--urgent); scale: .78; }
+  }
+</style>

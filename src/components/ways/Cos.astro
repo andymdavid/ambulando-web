@@ -1,0 +1,97 @@
+---
+// Ways of working, 04 Working with an AI Chief of Staff: the product pages' key-characteristics pattern (a header
+// panel, then three product/Characteristic cards, each a small piece of real UI showing one idea). Built from the
+// app's conversation, task and doc surfaces; no Home screen (it's being redesigned). Each shows something Pete asks
+// Rick to do, or a practice they've set up together, not behaviour that's on out of the box.
+// 1 Priorities: Pete tells Rick what matters and what can wait; Rick keeps a short Priorities doc.
+// 2 Unfinished work: Rick, reviewing outstanding work for Pete, finds an unanswered request from a week ago.
+// 3 Briefing: a briefing doc Rick wrote: what changed, what needs reviewing, which decisions need Pete.
+// The link to AI chief of staff is on the first card; every card keeps a row for a link so captions line up.
+import SectionHead from "../product/SectionHead.astro";
+import Characteristic from "../product/Characteristic.astro";
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+---
+<section class="cos-wrap" id="chief-of-staff" aria-labelledby="cos-title">
+  <div class="panel inset head-panel">
+    <SectionHead n="04" id="cos-title"><b>Working with an AI Chief of Staff.</b></SectionHead>
+  </div>
+  <div class="traits">
+    <Characteristic i={0} title="Keep your priorities in focus" text="Give your Chief of Staff an understanding of what you're trying to achieve. Work with it to identify which commitments deserve your attention and which can wait." link={{ label: "Explore AI chief of staff", href: "/product/chief-of-staff" }}>
+      <div class="surface chat">
+        <div class="m"><img class="p" src={pete} alt="" /><div><b>Pete</b><p>This month: the workshop, renewals and the newsletter. The rest can wait.</p></div></div>
+        <div class="m"><img src={rick} alt="" /><div><b>Rick</b>
+          <div class="doc">
+            <span class="dh"><Fragment set:html={icons.doc} />Priorities · December</span>
+            <ol><li>Workshop launch</li><li>Client renewals</li><li>Newsletter</li></ol>
+          </div>
+        </div></div>
+      </div>
+    </Characteristic>
+
+    <Characteristic i={1} title="Don't let unfinished work slip away" text="Ask your Chief of Staff to review outstanding tasks, unresolved conversations and commitments you may have overlooked.">
+      <div class="surface chat">
+        <div class="m"><img src={rick} alt="" /><div><b>Rick</b><p>Jo asked about the podcast a week ago and it hasn't been answered. Shall I pick it up?</p>
+          <span class="tw-link ref"><Fragment set:html={icons.chat} /><span>#clients · Podcast invite<small>8 days ago</small></span></span>
+        </div></div>
+        <div class="m"><img class="p" src={pete} alt="" /><div><b>Pete</b><p>Yes, draft a reply for me.</p></div></div>
+      </div>
+    </Characteristic>
+
+    <Characteristic i={2} title="Start your day with a briefing" text="Instead of catching up across dozens of conversations, ask your Chief of Staff to summarise what's changed, what needs reviewing and which decisions need your input.">
+      <div class="surface brief">
+        <b class="t">Tuesday briefing</b>
+        <span class="by"><img src={rick} alt="" />Rick · Doc · 7:30 am</span>
+        <h6>What changed</h6>
+        <p>Three renewals sent; the workshop outline is done.</p>
+        <h6>To review</h6>
+        <p><span class="tw-st review">Review</span> Proposal for Marta</p>
+        <h6>Needs your decision</h6>
+        <p class="ask">Workshop date: 3 or 10 February?</p>
+      </div>
+    </Characteristic>
+  </div>
+</section>
+
+<style>
+  .cos-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+  .traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  /* Captions hold the longest caption's lines and every card keeps its link row, so captions and links line up. */
+  .traits :global(.cap p) { min-height: calc(4 * 1.45em); }
+  .traits :global(.cap) { grid-template-rows: auto 18px; }
+  @media (max-width: 1280px) { .traits :global(.cap p) { min-height: calc(6 * 1.45em); } }
+
+  .surface { width: min(290px, calc(100% - 32px)); box-sizing: border-box; padding: 14px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 18px 36px -22px rgba(0, 0, 0, .35); font-size: 12.5px; color: var(--ink); }
+  .surface :global(svg) { width: 13px; height: 13px; color: var(--ink-3); flex: none; }
+
+  /* Conversations. */
+  .chat { display: grid; gap: 12px; }
+  .m { display: flex; gap: 8px; }
+  .m > img { width: 22px; height: 22px; border-radius: 6px; image-rendering: pixelated; flex: none; }
+  .m > img.p { border-radius: 50%; object-fit: cover; image-rendering: auto; }
+  .m b { font-weight: 600; }
+  .m p { margin: 2px 0 0; line-height: 1.42; }
+  .doc { margin-top: 6px; padding: 10px 11px; border-radius: 9px; background: var(--card); box-shadow: 0 0 0 1px var(--border-strong); }
+  .dh { display: flex; align-items: center; gap: 6px; font-weight: 600; margin-bottom: 6px; }
+  .dh :global(svg) { color: var(--accent); }
+  .doc ol { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
+  .later { display: block; margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--ink-3); }
+  .ref { display: inline-flex; margin-top: 8px; height: auto; padding: 6px 9px; font-size: 12px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); background: var(--accent-soft); }
+  .ref small { display: block; font-size: 11px; color: var(--ink-3); }
+
+  /* The briefing doc. */
+  .brief { padding: 16px; }
+  .t { display: block; font-size: 16px; font-weight: 700; letter-spacing: -.015em; }
+  .by { display: flex; align-items: center; gap: 6px; margin: 4px 0 10px; font-size: 11.5px; color: var(--ink-3); }
+  .by img { width: 15px; height: 15px; border-radius: 4px; image-rendering: pixelated; }
+  .brief h6 { margin: 10px 0 3px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
+  .brief p { margin: 0; line-height: 1.42; }
+  .brief .ask { color: var(--accent-soft-ink); font-weight: 500; }
+
+  @media (max-width: 960px) {
+    .traits { grid-template-columns: 1fr; }
+    .traits :global(.cap p) { min-height: 0; }
+  }
+</style>
