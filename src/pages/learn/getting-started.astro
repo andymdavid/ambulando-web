@@ -1,58 +1,58 @@
 ---
-// Getting started: a practical onboarding page, not another landing page. Andy and Lara throughout, on one example
-// (Andy's studio moving out of his home: three options, a comparison, a decision). More instructional than the
-// product pages: a sticky guide bar after the hero moves between the stages. 01 hero (the app front on, a
-// conversation underway and an output forming), 02 setup in four steps (no setup screens: the launch onboarding is
-// still being refined, per Andy), 03 where your agent runs (the host computer must stay on), 04 a continuous
-// walkthrough (StepDemo + AppWindow), 05 organising as work grows, 06 four optional next steps, 07 other Learn
-// pages, 08 the course. Copy from the page brief and Andy's onboarding clarification (Dec 2026).
+// Getting started: a practical onboarding page, not another landing page. Andy and his agent Phil Jackson throughout
+// (Phil's avatar is the smiling face from Andy's character sheet), on one example: Andy's studio moving out of his
+// home (three options, a comparison, a decision). Built in the site's existing patterns (homepage and product
+// pages): 01 hero (the first hour: setup, a first conversation, a first piece of work), 02 setup in four standard
+// blocks plus where the agent runs (no setup screens: the launch onboarding is still being refined, per Andy),
+// 03 a continuous walkthrough (StepDemo + AppWindow), 04 organising as work grows, 05 four optional next steps and
+// 06 the other Learn pages (Related rows), 07 the course (the homepage Start section's route panel). A guide bar
+// sticks under the nav on desktop. Copy from the page brief and Andy's onboarding clarification (Dec 2026).
 //
 // Claims review (to confirm before publishing):
 // - Setup (02) follows the intended launch onboarding (Andy's clarification), not the lab app, whose setup is
 //   still nsec import + PIN, choosing a Tower, and adding agents by Autopilot address. Not verified as shipped:
-//   account creation, hosted NStack provisioned by default, private AI inference as standard, naming the agent,
-//   choosing what it can access (folder permissions), the Chief of Staff option, phone pairing by QR code, and
-//   any subscription step (not mentioned on the page). The step arts are illustrations, not screens.
-// - Supported platforms: the page says "your computer" and "your phone"; which systems are supported at launch
-//   isn't stated. The lab app is Mac, iPhone and iPad.
-// - 03: the agent runs on the user's computer and stops when it sleeps or goes offline (launch architecture brief).
-//   "Shows as stopped, not finished" follows the lab's live activity ("Stopped responding" after the lease runs
-//   out). Private inference is named generically; Tinfoil isn't named until it's confirmed as the default. The
-//   page makes no claim that pending work resumes on reconnect. "Connect an existing agent" goes to
-//   /learn/documentation (not built yet).
-// - 04 (Andy and Lara): the studio move, its three options, every cost (USD) and the listings are invented. Lara
-//   reading listings and checking lease terms assumes her runtime can read attachments and the web. A doc in a
-//   Solo chat (Docs tab there) is unverified, as is Lara replying to a doc comment and editing the doc after it.
-// - 05: the Priorities doc is an ordinary doc Lara writes on request; Home's goals or priorities features aren't
+//   account creation, hosted NStack provisioned by default, private AI inference included, naming the agent,
+//   choosing what it can access (folder permissions), the Chief of Staff option, phone pairing by QR code ("Waiting
+//   for your phone"), and any subscription step (not mentioned on the page). "Nothing to configure" assumes the
+//   standard path needs no infrastructure setup. The step arts are illustrations, not screens.
+// - Supported platforms: the page says "your computer" and "your phone"; the art shows a MacBook and an iPhone-like
+//   phone. Which systems are supported at launch isn't stated. The lab app is Mac, iPhone and iPad.
+// - Where the agent runs (02): the agent runs on the user's computer, which must stay on and connected (launch
+//   architecture brief). Private inference is named generically; Tinfoil isn't named until it's confirmed as the
+//   default. No claim that pending work resumes on reconnect. "Connect it" goes to /learn/documentation (not built).
+// - Hero and 03 (Andy and Phil): the studio move, its three options, every cost (USD), the times and the listings
+//   are invented. Phil reading listings and checking lease terms assumes the runtime can read attachments and the
+//   web. A doc in a Solo chat (Docs tab there) is unverified, as is Phil replying to a doc comment and editing the
+//   doc after it. "Running on Andy's MacBook" on the agent card is illustrative, not an app label.
+// - 04: the Priorities doc is an ordinary doc Phil writes on request; Home's goals or priorities features aren't
 //   shown (none verified). The review surface is Deck (verified). A briefing on request is a message, not a
 //   scheduled briefing.
-// - 08: the course facts come from src/data/cohort.ts, unchanged.
+// - 07: the course details come from src/data/cohort.ts, unchanged.
 import Base from "../../layouts/Base.astro";
 import Nav from "../../components/Nav.astro";
 import Footer from "../../components/Footer.astro";
 import ProductHero from "../../components/product/ProductHero.astro";
 import SectionHead from "../../components/product/SectionHead.astro";
+import Related from "../../components/product/Related.astro";
 import GsHeroArt from "../../components/start/GsHeroArt.astro";
 import GsGuide from "../../components/start/GsGuide.astro";
 import GsSetup from "../../components/start/GsSetup.astro";
-import GsHost from "../../components/start/GsHost.astro";
 import GsWork from "../../components/start/GsWork.astro";
 import GsGrow from "../../components/start/GsGrow.astro";
 import { route } from "../../data/routes";
 import { cohort } from "../../data/cohort";
-import { icons } from "../../components/twin/icons";
 
 const r = route("/learn/getting-started");
-const next: { i: keyof typeof icons; t: string; d: string; l: string; href: string }[] = [
-  { i: "skill", t: "Create your first skill", d: "Capture instructions or a method you've found useful, so your agent can apply it again.", l: "Explore skills", href: "/product/skills" },
-  { i: "loop", t: "Create your first Loop", d: "Take something you do regularly and work with your agent to turn it into a repeatable process.", l: "Explore Loops", href: "/product/loops" },
-  { i: "apps", t: "Build an application", d: "Turn an idea, a spreadsheet or an interactive artifact into a useful application that you can continue working with.", l: "Explore custom apps", href: "/product/custom-apps" },
-  { i: "people", t: "Work with someone else", d: "Invite another person into a shared area of work, where you can collaborate alongside your respective agents.", l: "Explore multiplayer", href: "/product/multiplayer" },
+const next = [
+  { title: "Create your first skill", text: "Capture instructions or a method you've found useful, so your agent can apply it again.", href: "/product/skills" },
+  { title: "Create your first Loop", text: "Take something you do regularly and work with your agent to turn it into a repeatable process.", href: "/product/loops" },
+  { title: "Build an application", text: "Turn an idea, a spreadsheet or an interactive artifact into a useful application that you can continue working with.", href: "/product/custom-apps" },
+  { title: "Work with someone else", text: "Invite another person into a shared area of work, where you can collaborate alongside your respective agents.", href: "/product/multiplayer" },
 ];
 const further = [
-  { t: "Ways of working", d: "Explore practical approaches to delegation, organising work and developing effective working relationships with agents.", href: "/learn/ways-of-working" },
-  { t: "Examples", d: "See what people can build, automate and accomplish with their agents.", href: "/learn/examples" },
-  { t: "Documentation", d: "Find technical guides, configuration instructions and product reference material.", href: "/learn/documentation" },
+  { title: "Ways of working", text: "Explore practical approaches to delegation, organising work and developing effective working relationships with agents.", href: "/learn/ways-of-working" },
+  { title: "Examples", text: "See what people can build, automate and accomplish with their agents.", href: "/learn/examples" },
+  { title: "Documentation", text: "Find technical guides, configuration instructions and product reference material.", href: "/learn/documentation" },
 ];
 ---
 <Base
@@ -74,54 +74,29 @@ const further = [
 
     <GsGuide items={[
       { id: "setup", label: "Set up" },
-      { id: "host", label: "Where it runs" },
       { id: "work", label: "Start working" },
       { id: "organise", label: "Organise" },
       { id: "next", label: "Try next" },
       { id: "learn", label: "Learn more" },
+      { id: "course", label: "The course" },
     ]} />
 
     <GsSetup />
-    <GsHost />
     <GsWork />
     <GsGrow />
 
-    <section class="next-wrap" id="next" aria-labelledby="next-title">
+    <div id="next"><Related n="05" id="next-title" items={next}><b>Build on the work you've started.</b> Optional next steps, for when they're useful.</Related></div>
+    <div id="learn"><Related n="06" id="learn-title" items={further}><b>Learn how to work effectively with agents.</b> More from Learn.</Related></div>
+
+    <section class="course-wrap" id="course" aria-labelledby="course-title">
       <div class="panel inset head-panel">
-        <SectionHead n="06" id="next-title"><b>Build on the work you've started.</b> Optional next steps, for when they're useful.</SectionHead>
+        <SectionHead n="07" id="course-title"><b>Prefer to get started with some guidance?</b> Learn alongside other people, with Pete and Andy.</SectionHead>
       </div>
-      <div class="next">
-        {next.map((n, i) => (
-          <a class="panel card" href={n.href} data-reveal style={`--i:${i}`}>
-            <span class="ic" set:html={icons[n.i]} />
-            <span class="txt"><b>{n.t}</b><span>{n.d}</span></span>
-            <span class="go">{n.l}<span aria-hidden="true">→</span></span>
-          </a>
-        ))}
-      </div>
-    </section>
-
-    <section class="further panel inset" id="learn" aria-labelledby="further-title">
-      <SectionHead n="07" id="further-title"><b>Learn how to work effectively with agents.</b></SectionHead>
-      <ul>
-        {further.map((f) => (
-          <li><a href={f.href}><b>{f.t}</b><span>{f.d}</span><i aria-hidden="true">→</i></a></li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="course panel inset" aria-labelledby="course-title">
-      <div class="c-copy">
-        <SectionHead n="08" id="course-title"><b>Prefer to get started with some guidance?</b></SectionHead>
-        <p>Join Working with AI Agents, our four-week live course. Learn practical ways of working with agents and apply them to your own projects alongside other participants.</p>
-        <a class="btn" href="/learn/workshops">Explore the course</a>
-      </div>
-      <dl class="c-facts">
-        <div><dt>Format</dt><dd>{cohort.format}</dd></div>
-        <div><dt>Schedule</dt><dd>{cohort.schedule}</dd></div>
-        <div><dt>Price</dt><dd>{cohort.price} <small>AUD</small></dd></div>
-        {cohort.open && <div><dt>Next cohort</dt><dd>{cohort.starts}</dd></div>}
-      </dl>
+      <article class="route panel" data-reveal>
+        <span class="kicker">{cohort.format}</span>
+        <p class="two-tone small"><b>Join Working with AI Agents, our four-week live course.</b> Learn practical ways of working with agents and apply them to your own projects alongside other participants.</p>
+        <div class="actions"><a class="btn primary" href="/learn/workshops">Explore the course</a></div>
+      </article>
     </section>
   </main>
   <Footer />
@@ -131,51 +106,15 @@ const further = [
 
 <style>
   /* Anchors land below the nav and the guide bar. */
-  :global(html) { scroll-padding-top: 120px; }
-  .next-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
-  .next { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
-  .card { display: flex; flex-direction: column; gap: 28px; padding: clamp(20px, 2vw, 28px); text-decoration: none; color: inherit; min-height: 280px; transition: background-color .2s; }
-  .card:hover { background: color-mix(in srgb, var(--page) 94%, var(--ink)); }
-  .ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--accent-soft); }
-  .ic :global(svg) { width: 17px; height: 17px; color: var(--accent-soft-ink); }
-  .txt { display: grid; gap: 8px; margin-top: auto; }
-  .txt b { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
-  .txt span { font-size: 15px; line-height: 1.5; color: var(--ink-3); }
-  .go { display: inline-flex; gap: 8px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); }
-  .card:hover .go { color: var(--ink); }
+  :global(html) { scroll-padding-top: 128px; }
 
-  .further { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); padding-block: clamp(40px, 6vw, 72px); align-items: start; }
-  .further ul { list-style: none; margin: 0; padding: 0; display: grid; }
-  .further li + li { border-top: 1px solid var(--border); }
-  .further a { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(0, 2.2fr) auto; gap: 8px 24px; align-items: baseline; padding: 18px 0; text-decoration: none; color: inherit; }
-  .further li:first-child a { padding-top: 4px; }
-  .further a b { font-size: 16px; font-weight: 600; }
-  .further a span { font-size: 15px; line-height: 1.5; color: var(--ink-3); }
-  .further a i { font: normal 500 13px/1 var(--font-mono); color: var(--ink-4); transition: translate .3s var(--ease-spring), color .2s; }
-  .further a:hover i { color: var(--ink); translate: 3px 0; }
-  .further a:hover b { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-
-  .course { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); padding-block: clamp(40px, 6vw, 80px); align-items: end; }
-  .c-copy { display: grid; gap: 20px; justify-items: start; }
-  .c-copy > p { margin: 0 0 0 48px; max-width: 54ch; font-size: 16px; line-height: 1.55; color: var(--ink-3); }
-  .btn { margin-left: 48px; padding: 9px 16px; border-radius: var(--radius-control); font: 500 13px/1.4 var(--font-mono); text-decoration: none; background: var(--accent); color: var(--accent-ink); }
-  .btn:hover { filter: brightness(1.08); }
-  .c-facts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
-  .c-facts div { padding: 14px 0; border-top: 1px solid var(--border); }
-  .c-facts dt { font: 500 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-4); }
-  .c-facts dd { margin: 8px 0 0; font-size: 15px; color: var(--ink); }
-  .c-facts small { font-size: 12px; color: var(--ink-3); }
-
-  @media (max-width: 1100px) { .next { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 960px) {
-    .further, .course { grid-template-columns: 1fr; }
-    .further a { grid-template-columns: 1fr auto; }
-    .further a span { grid-column: 1; }
-    .further a i { grid-row: 1; grid-column: 2; }
-  }
-  @media (max-width: 640px) {
-    .next { grid-template-columns: 1fr; }
-    .card { min-height: 0; }
-    .c-copy > p, .btn { margin-left: 0; }
-  }
+  /* 07 follows the homepage's Start section: a route panel with a kicker, a two-tone line and a button. */
+  .course-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+  .route { display: flex; flex-direction: column; gap: 16px; padding: clamp(24px, 3vw, 40px) clamp(20px, 4.4vw, 64px); min-height: 260px; }
+  .route .two-tone { max-width: 560px; font-size: 17px; }
+  .kicker { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-4); }
+  .actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { padding: 8px 14px; border-radius: var(--radius-control); font: 500 13px/1.4 var(--font-mono); text-decoration: none; color: var(--ink); background: var(--muted); border: 1px solid var(--border); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+  .btn.primary:hover { filter: brightness(1.08); }
 </style>

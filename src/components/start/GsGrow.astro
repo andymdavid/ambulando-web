@@ -1,107 +1,79 @@
 ---
-// Getting started, 05 Organise your work as it grows: three guidance blocks, each with a piece of the app that the
-// work from 04 has grown into. A place to live: the sidebar, with a #move channel just added to Studio.
-// Priorities: a short doc Lara wrote from a conversation. Review: Deck on a Monday morning. Copy first, the surface
-// below it running off the panel's foot, so they read as the app rather than as cards.
+// Getting started, 04 Organise your work as it grows: three standard blocks (product/Characteristic), each with a
+// piece of the app the work from 03 grows into. A place to live: the sidebar, a #move channel just added to Studio.
+// Priorities: a short doc Phil wrote from a conversation. Review: Deck on a Monday morning.
 import SectionHead from "../product/SectionHead.astro";
+import Characteristic from "../product/Characteristic.astro";
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
 
-const lara = "/people/lara-agent-128.png";
-const blocks = [
-  { t: "Give ongoing work a place to live", d: "Use scopes and channels to organise projects and areas of work that you expect to return to. Keep one-off requests in simpler conversations where appropriate.", l: "Explore work management", href: "/product/work-management" },
-  { t: "Establish your priorities", d: "Talk to your agent about what you're trying to achieve and which projects or commitments matter most. Start with a small number of active priorities.", l: "Explore AI chief of staff", href: "/product/chief-of-staff" },
-  { t: "Make time to review", d: "Develop a habit of reviewing your agents' progress, outstanding work and decisions that need your attention. Ask your agent to help you prepare a regular briefing if useful.", l: "Explore agent management", href: "/product/agent-management" },
-];
+const phil = "/people/phil-agent-128.png";
 ---
 <section class="grow-wrap" id="organise" aria-labelledby="grow-title">
   <div class="panel inset head-panel">
-    <SectionHead n="05" id="grow-title">
+    <SectionHead n="04" id="grow-title">
       <b>You don't need to organise everything upfront.</b> Start with conversations and introduce more structure as you need it.
       <Fragment slot="more"><p>Work with your agent to organise projects, capture commitments and keep track of outstanding work.</p></Fragment>
     </SectionHead>
   </div>
 
   <div class="blocks">
-    {blocks.map((b, i) => (
-      <article class="panel block" data-reveal style={`--i:${i}`}>
-        <div class="copy">
-          <b>{b.t}</b>
-          <p>{b.d}</p>
-          <a class="go" href={b.href}>{b.l}<span aria-hidden="true">→</span></a>
-        </div>
-        <div class="art" aria-hidden="true">
-          {i === 0 && (
-            <div class="side surface">
-              <span class="lbl">Solo</span>
-              <span class="it"><img src={lara} alt="" />Lara</span>
-              <span class="lbl">Scopes</span>
-              <span class="it"><Fragment set:html={icons.scope} />Studio</span>
-              <span class="it ch"><span class="hash">#</span>clients</span>
-              <span class="it ch"><span class="hash">#</span>admin</span>
-              <span class="it ch new"><span class="hash">#</span>move<em>New</em></span>
-              <span class="it"><Fragment set:html={icons.scope} />Ambulando</span>
-            </div>
-          )}
-          {i === 1 && (
-            <div class="doc surface">
-              <b class="h">Priorities</b>
-              <span class="by"><img src={lara} alt="" />Lara · Solo · Tuesday</span>
-              <ol>
-                <li><b>Launch the course</b><span>First cohort starts in February</span></li>
-                <li><b>Move the studio</b><span>Coworking desks from March</span></li>
-                <li><b>Keep client work steady</b><span>Three days a week at most</span></li>
-              </ol>
-            </div>
-          )}
-          {i === 2 && (
-            <div class="deck surface">
-              <b class="h">Good morning, Andy</b>
-              <span class="sub">Monday · 2 things need you</span>
-              <span class="col needs">Needs you<em>2</em></span>
-              <div class="tw-di"><span class="tw-si review"></span><div><b>Note to the team</b><small><span class="tw-st review">Review</span> · Lara</small></div></div>
-              <div class="tw-di"><span class="tw-si ready"></span><div><b>Sign the coworking agreement</b><small>Assigned to you</small></div></div>
-              <span class="col">Just finished<em>1</em></span>
-              <div class="tw-di"><img src={lara} alt="" /><div><b>Lara finished This week's briefing</b><small>Done · 8:30 am</small></div></div>
-            </div>
-          )}
-        </div>
-      </article>
-    ))}
+    <Characteristic i={0} title="Give ongoing work a place to live" text="Use scopes and channels to organise projects and areas of work that you expect to return to. Keep one-off requests in simpler conversations where appropriate." link={{ label: "Explore work management", href: "/product/work-management" }}>
+      <div class="surface side">
+        <span class="lbl">Solo</span>
+        <span class="it"><img src={phil} alt="" />Phil</span>
+        <span class="lbl">Scopes</span>
+        <span class="it"><Fragment set:html={icons.scope} />Studio</span>
+        <span class="it ch"><span class="hash">#</span>clients</span>
+        <span class="it ch new"><span class="hash">#</span>move<em>New</em></span>
+      </div>
+    </Characteristic>
+    <Characteristic i={1} title="Establish your priorities" text="Talk to your agent about what you're trying to achieve and which projects or commitments matter most. Start with a small number of active priorities." link={{ label: "Explore AI chief of staff", href: "/product/chief-of-staff" }}>
+      <div class="surface doc">
+        <b class="h">Priorities</b>
+        <span class="by"><img src={phil} alt="" />Phil · Solo · Tuesday</span>
+        <ol>
+          <li><b>Launch the course</b><span>First cohort starts in February</span></li>
+          <li><b>Move the studio</b><span>Coworking desks from March</span></li>
+          <li><b>Keep client work steady</b><span>Three days a week at most</span></li>
+        </ol>
+      </div>
+    </Characteristic>
+    <Characteristic i={2} title="Make time to review" text="Develop a habit of reviewing your agents' progress, outstanding work and decisions that need your attention. Ask your agent to help you prepare a regular briefing if useful." link={{ label: "Explore agent management", href: "/product/agent-management" }}>
+      <div class="surface deck">
+        <b class="h">Good morning, Andy</b>
+        <span class="sub">Monday · 2 things need you</span>
+        <span class="col needs">Needs you<em>2</em></span>
+        <div class="tw-di"><span class="tw-si review"></span><div><b>Note to the team</b><small><span class="tw-st review">Review</span> · Phil</small></div></div>
+        <div class="tw-di"><span class="tw-si ready"></span><div><b>Sign the coworking agreement</b><small>Assigned to you</small></div></div>
+      </div>
+    </Characteristic>
   </div>
 </section>
 
 <style>
   .grow-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
   .blocks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
-  .block { display: flex; flex-direction: column; gap: 32px; padding-top: clamp(24px, 2.4vw, 32px); }
-  .copy { display: grid; gap: 8px; justify-items: start; padding-inline: clamp(20px, 2.4vw, 32px); }
-  .copy > b { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
-  .copy p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-3); max-width: 44ch; }
-  .go { margin-top: 8px; display: inline-flex; gap: 8px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; }
-  .go:hover { color: var(--ink); }
 
-  /* The surface rises from the panel's foot: a chrome well, the piece of app in it, cut off at the bottom. */
-  .art { margin-top: auto; height: 250px; margin-inline: clamp(20px, 2.4vw, 32px); border-radius: 12px 12px 0 0; background: var(--chrome); box-shadow: inset 0 0 0 1px var(--border); display: flex; justify-content: center; padding-top: 24px; overflow: hidden; }
-  .surface { width: min(300px, calc(100% - 32px)); border-radius: 10px 10px 0 0; background: var(--page); box-shadow: 0 0 0 1px var(--border-strong), 0 14px 30px -18px rgba(0, 0, 0, .3); padding: 14px 16px; font-size: 13px; }
+  .surface { width: min(280px, calc(100% - 32px)); box-sizing: border-box; padding: 16px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 18px 36px -22px rgba(0, 0, 0, .35); font-size: 13px; color: var(--ink); }
   .surface :global(svg) { width: 14px; height: 14px; color: var(--ink-3); flex: none; }
 
-  /* A place to live: the sidebar. */
-  .side { background: var(--chrome); display: flex; flex-direction: column; gap: 2px; padding: 10px; }
+  /* A place to live: the sidebar, on the app's chrome. */
+  .side { background: var(--chrome); display: flex; flex-direction: column; gap: 2px; padding: 12px 10px; }
   .lbl { margin: 8px 8px 3px; font-size: 12px; font-weight: 500; color: var(--ink-3); }
   .lbl:first-child { margin-top: 0; }
-  .it { display: flex; align-items: center; gap: 9px; height: 27px; padding: 0 8px; border-radius: 7px; color: var(--ink); }
-  .it img { width: 17px; height: 17px; border-radius: 5px; image-rendering: pixelated; }
+  .it { display: flex; align-items: center; gap: 9px; height: 28px; padding: 0 8px; border-radius: 7px; }
+  .it img { width: 17px; height: 17px; border-radius: 5px; }
   .ch { padding-left: 28px; }
   .hash { color: var(--ink-3); }
   .new { background: var(--accent-soft); font-weight: 600; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
   .new em { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 500; color: var(--accent-soft-ink); }
 
   /* Priorities: a short doc. */
-  .h { display: block; font-size: 18px; font-weight: 700; letter-spacing: -.015em; }
+  .h { display: block; font-size: 17px; font-weight: 700; letter-spacing: -.015em; }
   .by { display: flex; align-items: center; gap: 6px; margin: 4px 0 12px; font-size: 11.5px; color: var(--ink-3); }
-  .by img { width: 15px; height: 15px; border-radius: 4px; image-rendering: pixelated; }
-  .doc ol { margin: 0; padding: 0 0 0 18px; display: grid; gap: 10px; color: var(--ink-3); }
+  .by img { width: 15px; height: 15px; border-radius: 4px; }
+  .doc ol { margin: 0; padding: 0 0 0 18px; display: grid; gap: 9px; color: var(--ink-3); }
   .doc li { padding-left: 4px; }
   .doc li b { display: block; font-weight: 600; color: var(--ink); }
   .doc li span { display: block; font-size: 12px; color: var(--ink-3); }
@@ -112,6 +84,7 @@ const blocks = [
   .col em { font-style: normal; font-weight: 400; color: var(--ink-3); }
   .col.needs { color: var(--urgent); }
   .deck .tw-di { padding: 9px 0; font-size: 12.5px; }
+  .deck .tw-di:last-child { border-bottom: 0; padding-bottom: 0; }
 
-  @media (max-width: 1100px) { .blocks { grid-template-columns: 1fr; } .art { height: 230px; } }
+  @media (max-width: 960px) { .blocks { grid-template-columns: 1fr; } }
 </style>

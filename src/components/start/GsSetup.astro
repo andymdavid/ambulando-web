@@ -1,155 +1,241 @@
 ---
-// Getting started, 02 Get set up: the guided setup as four steps, each with a small illustration rather than a
-// setup screen (the launch onboarding is still being refined, per Andy; screens come later). A track joins the
-// four numbers. Below, quiet links for self-hosting and for connecting an agent you already run.
+// Getting started, 02 Get set up: the guided setup as four standard blocks (product/Characteristic: art, then a
+// two-tone caption), numbered in the art's corner like Why Ambulando's figures. The arts are small pieces of setup
+// UI, not screens (the launch onboarding is still being refined, per Andy). Then one wide block for where the agent
+// runs: Andy's MacBook with Phil at work on it, and Andy's phone, which reaches the same workspace but doesn't run
+// Phil. The self-hosting and existing-agent routes sit quietly in the section's intro.
 import SectionHead from "../product/SectionHead.astro";
+import Characteristic from "../product/Characteristic.astro";
 import { icons } from "../twin/icons";
 
-const lara = "/people/lara-agent-128.png";
-const steps = [
-  { t: "Download Ambulando", d: "Install Ambulando on your computer and follow the guided setup process.", link: { l: "Download Ambulando", href: "/download" } },
-  { t: "Create your workspace", d: "Create your account and establish your Ambulando workspace, with hosted NStack and private AI inference as the standard offering." },
-  { t: "Meet your agent", d: "Give your agent a name, establish what it can access and decide whether you'd like it to act as your Chief of Staff." },
-  { t: "Connect your phone", d: "Scan a QR code to connect Ambulando on your phone and continue working with your agent when you're away from your computer." },
-];
+const andy = "/people/andy-profile-128.webp";
+const phil = "/people/phil-agent-128.png";
 
 // A QR-like pattern for the illustration (not a working code): three finder squares and a fixed scatter.
-const N = 21;
+const N = 25;
 const cells: [number, number][] = [];
-const finder = (x: number, y: number) => x < 8 && y < 8 || x > N - 9 && y < 8 || x < 8 && y > N - 9;
-let seed = 7;
+const finder = (x: number, y: number) => (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9);
+let seed = 11;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!finder(x, y) && rnd() > .5) cells.push([x, y]);
+for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!finder(x, y) && rnd() > .55) cells.push([x, y]);
 const eyes = [[0, 0], [N - 7, 0], [0, N - 7]];
 ---
 <section class="setup-wrap" id="setup" aria-labelledby="setup-title">
   <div class="panel inset head-panel">
-    <SectionHead n="02" id="setup-title"><b>Set up your first agent.</b> Ambulando's guided setup takes you through each step.</SectionHead>
+    <SectionHead n="02" id="setup-title">
+      <b>Set up your first agent.</b> Ambulando's guided setup takes you from download to a working agent.
+      <Fragment slot="more"><p class="alt">Running your own NStack? <a href="/infrastructure/self-hosting">Self-hosting<span aria-hidden="true"> →</span></a> Already run an agent? <a href="/learn/documentation">Connect it<span aria-hidden="true"> →</span></a></p></Fragment>
+    </SectionHead>
   </div>
 
-  <ol class="steps">
-    {steps.map((s, i) => (
-      <li class="panel step" data-reveal style={`--i:${i}`}>
-        <div class={`art a${i}`} aria-hidden="true">
-          {i === 0 && (
-            <div class="dl">
-              <img src="/brand/passage-app.png" alt="" width="72" height="72" />
-              <b>Ambulando</b>
-              <span class="bar"><i></i></span>
-            </div>
-          )}
-          {i === 1 && (
-            <div class="ws">
-              <div class="ws-top"><span class="ini">OS</span><span><b>Other Stuff</b><small>Your workspace</small></span></div>
-              <ul>
-                <li><span class="tick"></span>Hosted NStack</li>
-                <li><span class="tick"></span>Private AI inference</li>
-              </ul>
-            </div>
-          )}
-          {i === 2 && (
-            <div class="agent">
-              <div class="a-top"><img src={lara} alt="" /><span class="field">Lara<i class="caret"></i></span></div>
-              <ul>
-                <li><Fragment set:html={icons.folder} />Documents / Studio<span class="sw on"></span></li>
-                <li><Fragment set:html={icons.task} />Chief of Staff<span class="sw on"></span></li>
-              </ul>
-            </div>
-          )}
-          {i === 3 && (
-            <div class="pair">
-              <svg class="qr" viewBox={`-1 -1 ${N + 2} ${N + 2}`}>
-                {cells.map(([x, y]) => <rect x={x + .08} y={y + .08} width=".84" height=".84" rx=".18" />)}
-                {eyes.map(([x, y]) => (
-                  <g><rect x={x + .5} y={y + .5} width="6" height="6" fill="none" stroke-width="1" /><rect x={x + 2} y={y + 2} width="3" height="3" /></g>
-                ))}
-              </svg>
-              <div class="phone">
-                <span class="notch"></span>
-                <span class="p-row"><img src={lara} alt="" />Lara</span>
-                <span class="p-msg"></span><span class="p-msg s"></span>
-                <span class="p-ok">Connected</span>
+  <div class="steps">
+    <Characteristic i={0} title="Download Ambulando" text="Install Ambulando on your computer, then follow the guided setup. It takes you through each step." link={{ label: "Download Ambulando", href: "/download" }}>
+      <span class="fig">01</span>
+      <div class="dl">
+        <img src="/brand/passage-app.png" alt="" width="80" height="80" />
+        <span class="name">Ambulando</span>
+        <span class="bar"><i></i></span>
+      </div>
+    </Characteristic>
+    <Characteristic i={1} title="Create your workspace" text="Create your account and your workspace. Hosting and private AI are included, so there's nothing to configure.">
+      <span class="fig">02</span>
+      <div class="card ws">
+        <div class="top"><span class="ini">OS</span><span><b>Other Stuff</b><small>Andy's workspace</small></span></div>
+        <ul>
+          <li><span class="ok"></span>Hosted NStack<em>Included</em></li>
+          <li><span class="ok"></span>Private AI inference<em>Included</em></li>
+        </ul>
+      </div>
+    </Characteristic>
+    <Characteristic i={2} title="Meet your agent" text="Name your agent, choose what it can access and decide whether it acts as your Chief of Staff.">
+      <span class="fig">03</span>
+      <div class="card agent">
+        <div class="top"><img src={phil} alt="" /><span class="field">Phil Jackson<i class="caret"></i></span></div>
+        <ul>
+          <li><Fragment set:html={icons.folder} />Documents / Studio<span class="sw on"></span></li>
+          <li><Fragment set:html={icons.task} />Chief of Staff<span class="sw on"></span></li>
+        </ul>
+      </div>
+    </Characteristic>
+    <Characteristic i={3} title="Connect your phone" text="Scan a QR code to use Ambulando on your phone and keep working with your agent while you're away.">
+      <span class="fig">04</span>
+      <div class="card pair">
+        <b>Connect your phone</b>
+        <svg class="qr" viewBox={`-2 -2 ${N + 4} ${N + 4}`}>
+          {cells.map(([x, y]) => <rect x={x + .1} y={y + .1} width=".8" height=".8" rx=".2" />)}
+          {eyes.map(([x, y]) => (
+            <g><rect x={x + .5} y={y + .5} width="6" height="6" rx="1.6" fill="none" stroke-width="1" /><rect x={x + 2} y={y + 2} width="3" height="3" rx=".7" /></g>
+          ))}
+        </svg>
+        <span class="wait"><span class="tw-spin"></span>Waiting for your phone</span>
+      </div>
+    </Characteristic>
+  </div>
+
+  <!-- Where the agent runs: one wide block, in the same pattern. -->
+  <article class="panel host" id="host" data-reveal>
+    <div class="host-art" aria-hidden="true">
+      <div class="devices">
+        <div class="mac">
+          <div class="lid">
+            <span class="cam"></span>
+            <div class="display">
+              <div class="app">
+                <div class="a-side">
+                  <span class="ws-row"><span class="ini sm">OS</span>Other Stuff</span>
+                  <span class="lbl">Solo</span>
+                  <span class="row sel"><img src={phil} alt="" />Phil</span>
+                  <span class="lbl">Scopes</span>
+                  <span class="row"><Fragment set:html={icons.scope} />Studio</span>
+                  <span class="row ch"># clients</span>
+                  <span class="row ch"># admin</span>
+                </div>
+                <div class="a-main">
+                  <div class="a-head"><img src={phil} alt="" /><b>Phil</b><span>Solo</span></div>
+                  <div class="a-thread">
+                    <div class="msg"><img class="p" src={andy} alt="" /><div><b>Andy</b><p>Research the three options and put together a comparison I can review.</p></div></div>
+                    <div class="msg"><img src={phil} alt="" /><div><b>Phil</b><p>On it. I'll put the comparison in a doc here.</p></div></div>
+                    <div class="work"><span class="tw-spin"></span><b>Phil</b><span>Checking lease terms…</span></div>
+                  </div>
+                </div>
               </div>
             </div>
-          )}
+          </div>
+          <div class="base"><span class="lip"></span></div>
+          <span class="tag">Andy's MacBook · Phil runs here</span>
         </div>
-        <div class="copy">
-          <span class="n">{String(i + 1).padStart(2, "0")}</span>
-          <b>{s.t}</b>
-          <p>{s.d}</p>
-          {s.link && <a class="go" href={s.link.href}>{s.link.l}<span aria-hidden="true">→</span></a>}
-        </div>
-      </li>
-    ))}
-  </ol>
 
-  <div class="panel inset alt">
-    <span>Running your own infrastructure? <a href="/infrastructure/self-hosting">Self-host NStack<span aria-hidden="true"> →</span></a></span>
-    <span>Already run an agent? <a href="/learn/documentation">Connect an existing agent<span aria-hidden="true"> →</span></a></span>
-  </div>
+        <div class="phone">
+          <div class="screen">
+            <span class="island"></span>
+            <span class="status"><b>9:41</b><span class="sig"><i></i><i></i><i></i></span></span>
+            <div class="p-head"><img src={phil} alt="" /><b>Phil</b></div>
+            <div class="p-thread">
+              <div class="msg"><img class="p" src={andy} alt="" /><div><b>Andy</b><p>Research the three options and put together a comparison…</p></div></div>
+              <div class="msg"><img src={phil} alt="" /><div><b>Phil</b><p>On it. I'll put the comparison in a doc here.</p></div></div>
+              <div class="work"><span class="tw-spin"></span><span>Phil is working</span></div>
+            </div>
+            <span class="p-comp">Message Phil</span>
+          </div>
+          <span class="tag">Andy's phone</span>
+        </div>
+      </div>
+    </div>
+    <div class="host-cap">
+      <p class="two-tone small"><b>Your agent runs on your computer.</b> Your agent needs its host computer to be running and connected to undertake work. You can access Ambulando from other supported devices, but your agent still depends on the computer it's running on.</p>
+      <span class="links"><a href="/infrastructure">Infrastructure<span aria-hidden="true">→</span></a><a href="/infrastructure/privacy">Privacy<span aria-hidden="true">→</span></a></span>
+    </div>
+  </article>
 </section>
 
 <style>
   .setup-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
-  .step { display: flex; flex-direction: column; }
-  .art { height: 230px; display: grid; place-items: center; margin: 8px 8px 0; border-radius: 10px; background: color-mix(in srgb, var(--chrome) 60%, var(--page)); box-shadow: inset 0 0 0 1px var(--border); }
-  .copy { display: grid; gap: 8px; align-content: start; padding: 22px clamp(20px, 2vw, 28px) 26px; flex: 1; }
-  .n { font: 500 12px/1 var(--font-mono); color: var(--accent); margin-bottom: 6px; }
-  .copy b { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
-  .copy p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-3); }
-  .go { margin-top: 8px; display: inline-flex; gap: 8px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; }
-  .go:hover { color: var(--ink); }
+  .alt { color: var(--ink-3); }
+  .alt a { color: var(--ink); text-decoration: none; margin-right: 18px; white-space: nowrap; }
+  .alt a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
-  /* Shared card look for the small pieces of UI. */
-  .ws, .agent { width: min(240px, calc(100% - 32px)); padding: 14px; border-radius: 12px; background: var(--page); box-shadow: 0 0 0 1px var(--border-strong), 0 14px 30px -18px rgba(0, 0, 0, .3); font-size: 13px; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; }
-  .ws li, .agent li { display: flex; align-items: center; gap: 9px; height: 36px; border-top: 1px solid var(--border); color: var(--ink); }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  /* The step number, in the art's corner (as Why Ambulando's figures). */
+  .fig { position: absolute; left: clamp(20px, 2vw, 28px); top: clamp(18px, 2vw, 24px); font: 500 12px/1 var(--font-mono); color: var(--ink-4); }
 
-  /* 01: the app icon, installing. */
-  .dl { display: grid; justify-items: center; gap: 10px; }
-  .dl img { width: 72px; height: 72px; border-radius: 17px; box-shadow: 0 0 0 1px var(--border-strong), 0 10px 20px -8px rgba(0, 0, 0, .3); }
-  .dl b { font-size: 13px; font-weight: 500; }
-  .bar { width: 120px; height: 4px; border-radius: 2px; background: var(--border-strong); overflow: hidden; }
+  .card { width: min(250px, calc(100% - 32px)); padding: 14px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 18px 36px -22px rgba(0, 0, 0, .35); font-size: 13px; color: var(--ink); }
+  .card ul { list-style: none; margin: 0; padding: 0; display: grid; }
+  .card li { display: flex; align-items: center; gap: 9px; height: 36px; border-top: 1px solid var(--border); }
+  .card li :global(svg) { width: 14px; height: 14px; color: var(--ink-3); flex: none; }
+  .top { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; }
+
+  /* 01: the app, installing. */
+  .dl { display: grid; justify-items: center; gap: 12px; }
+  .dl img { width: 80px; height: 80px; border-radius: 19px; box-shadow: 0 0 0 1px var(--border-strong), 0 16px 30px -14px rgba(0, 0, 0, .45); }
+  .name { font-size: 13px; font-weight: 500; }
+  .bar { width: 112px; height: 4px; border-radius: 2px; background: var(--border-strong); overflow: hidden; }
   .bar i { display: block; height: 100%; background: var(--accent); animation: install 5s var(--ease-out) infinite; }
   @keyframes install { 0% { width: 0; } 60%, 100% { width: 100%; } }
 
-  /* 02: the workspace and what comes with it. */
-  .ws-top { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; }
-  .ini { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--selected); font-size: 11px; font-weight: 600; color: var(--ink-2); }
-  .ws-top b { display: block; font-weight: 600; }
-  .ws-top small { display: block; font-size: 11.5px; color: var(--ink-3); }
-  .tick { width: 16px; height: 16px; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.8 7.2l2 2 4.4-4.6'/%3E%3C/svg%3E") center / 12px no-repeat; flex: none; }
+  /* 02: the workspace, with what comes with it. */
+  .ini { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--selected); font-size: 11px; font-weight: 600; color: var(--ink-2); flex: none; }
+  .ws b { display: block; font-weight: 600; }
+  .ws small { display: block; font-size: 11.5px; color: var(--ink-3); }
+  .ws em { margin-left: auto; font-style: normal; font-size: 11.5px; color: var(--ink-3); }
+  .ok { width: 16px; height: 16px; border-radius: 5px; background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%237C6AE6' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.8 7.2l2 2 4.4-4.6'/%3E%3C/svg%3E") center / 13px no-repeat; flex: none; }
 
-  /* 03: naming the agent and setting what it can reach. */
-  .a-top { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; }
-  .a-top img { width: 34px; height: 34px; border-radius: 8px; image-rendering: pixelated; }
-  .field { flex: 1; display: flex; align-items: center; height: 30px; padding: 0 10px; border-radius: 7px; background: var(--muted); box-shadow: inset 0 0 0 1px var(--border-strong); font-weight: 500; }
+  /* 03: naming the agent and choosing what it can reach. */
+  .agent img { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 0 0 1px var(--border-strong); flex: none; }
+  .field { flex: 1; display: flex; align-items: center; height: 32px; padding: 0 10px; border-radius: 8px; background: var(--muted); box-shadow: inset 0 0 0 1px var(--border-strong); font-weight: 500; white-space: nowrap; }
   .caret { width: 1.5px; height: 14px; margin-left: 1px; background: var(--accent); animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
-  .agent li :global(svg) { width: 14px; height: 14px; color: var(--ink-3); flex: none; }
   .sw { margin-left: auto; width: 28px; height: 16px; border-radius: 8px; background: var(--border-strong); position: relative; flex: none; }
   .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
   .sw.on { background: var(--accent); }
   .sw.on::after { left: 14px; }
 
-  /* 04: the code on the computer, the phone that scans it. */
-  .pair { display: flex; align-items: center; gap: 18px; }
-  .qr { width: 104px; height: 104px; padding: 8px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--border-strong); fill: #1B1C1F; stroke: #1B1C1F; }
-  .phone { position: relative; width: 84px; height: 156px; padding: 22px 8px 10px; border-radius: 16px; background: var(--page); box-shadow: 0 0 0 1.5px var(--border-strong), 0 14px 30px -18px rgba(0, 0, 0, .35); display: flex; flex-direction: column; gap: 6px; font-size: 10px; }
-  .notch { position: absolute; top: 7px; left: 50%; translate: -50% 0; width: 26px; height: 6px; border-radius: 3px; background: var(--border-strong); }
-  .p-row { display: flex; align-items: center; gap: 5px; font-weight: 600; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
-  .p-row img { width: 12px; height: 12px; border-radius: 3px; image-rendering: pixelated; }
-  .p-msg { height: 14px; border-radius: 5px; background: var(--muted); }
-  .p-msg.s { width: 70%; align-self: flex-end; background: var(--accent-soft); }
-  .p-ok { margin-top: auto; align-self: center; display: inline-flex; align-items: center; gap: 4px; font-size: 9.5px; font-weight: 500; color: var(--accent-soft-ink); }
-  .p-ok::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #34D399; }
+  /* 04: the pairing sheet on the computer. */
+  .pair { display: grid; justify-items: center; gap: 12px; padding: 16px 14px 14px; }
+  .pair > b { font-size: 13px; font-weight: 600; }
+  .qr { width: 118px; height: 118px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--border-strong); fill: #1B1C1F; stroke: #1B1C1F; }
+  .wait { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink-3); }
 
-  .alt { display: flex; flex-wrap: wrap; gap: 12px 40px; padding-block: 20px; font-size: 15px; color: var(--ink-3); }
-  .alt a { color: var(--ink); font-weight: 500; text-decoration: none; }
-  .alt a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  /* Where the agent runs: a wide block, art above a two-tone caption. */
+  .host { display: flex; flex-direction: column; }
+  .host-art { position: relative; height: clamp(380px, 40vw, 580px); display: grid; place-items: end center; overflow: hidden; background: radial-gradient(70% 60% at 50% 60%, color-mix(in srgb, var(--ink) 3.5%, transparent), transparent 70%); }
+  .devices { position: relative; display: flex; align-items: flex-end; gap: 0; padding-bottom: 64px; zoom: var(--z, 1.24); }
+  .host-cap { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 0 clamp(20px, 4.4vw, 64px) clamp(28px, 3.4vw, 48px); }
+  .host-cap .two-tone { max-width: 640px; font-size: 17px; }
+  .links { display: inline-flex; gap: 24px; }
+  .links a { display: inline-flex; gap: 8px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; }
+  .links a:hover { color: var(--ink); }
+  .tag { position: absolute; left: 50%; bottom: -30px; translate: -50% 0; font: 500 11.5px/1 var(--font-mono); color: var(--ink-3); white-space: nowrap; }
 
-  @media (max-width: 1100px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } .art { height: 210px; } }
+  /* The MacBook: dark glass display in an aluminium shell, the app on screen in the site's colours. */
+  .mac { position: relative; width: 560px; }
+  .lid { position: relative; margin: 0 26px; padding: 12px 12px 14px; border-radius: 16px 16px 4px 4px; background: #0C0C0E; box-shadow: 0 0 0 1px #2A2B30, inset 0 0 0 1px rgba(255, 255, 255, .06); }
+  .cam { position: absolute; top: 5px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #2B2D33; }
+  .display { height: 300px; border-radius: 6px; overflow: hidden; background: var(--chrome); }
+  .base { position: relative; height: 13px; border-radius: 2px 2px 12px 12px; background: linear-gradient(#E4E5E8, #B9BBC1 70%, #9C9EA4); box-shadow: 0 18px 30px -14px rgba(0, 0, 0, .45); }
+  .lip { position: absolute; top: 0; left: 50%; width: 84px; height: 5px; margin-left: -42px; border-radius: 0 0 6px 6px; background: linear-gradient(#C6C8CD, #A9ABB1); }
+  @media (prefers-color-scheme: dark) {
+    .base { background: linear-gradient(#5A5C63, #3A3C42 70%, #2A2B30); }
+    .lip { background: linear-gradient(#45474D, #34363B); }
+  }
+
+  .app { display: grid; grid-template-columns: 112px 1fr; height: 100%; font-size: 9.5px; color: var(--ink); }
+  .a-side { display: flex; flex-direction: column; gap: 1px; padding: 10px 6px; }
+  .ws-row { display: flex; align-items: center; gap: 5px; font-weight: 600; margin-bottom: 6px; }
+  .ini.sm { width: 14px; height: 14px; border-radius: 4px; font-size: 6px; }
+  .lbl { margin: 6px 4px 2px; font-size: 8.5px; color: var(--ink-3); }
+  .row { display: flex; align-items: center; gap: 5px; height: 17px; padding: 0 5px; border-radius: 4px; }
+  .row img { width: 11px; height: 11px; border-radius: 3px; }
+  .row :global(svg) { width: 10px; height: 10px; color: var(--ink-3); }
+  .row.ch { padding-left: 16px; color: var(--ink-2); }
+  .row.sel { background: var(--selected); font-weight: 600; }
+  .a-main { margin: 6px 6px 6px 0; border-radius: 6px; background: var(--page); box-shadow: 0 0 0 1px var(--border); display: flex; flex-direction: column; overflow: hidden; }
+  .a-head { display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-bottom: 1px solid var(--border); }
+  .a-head img { width: 12px; height: 12px; border-radius: 3px; }
+  .a-head span { color: var(--ink-3); }
+  .a-thread { display: grid; gap: 10px; padding: 12px 22px; }
+  .msg { display: flex; gap: 7px; }
+  .msg img { width: 18px; height: 18px; border-radius: 5px; flex: none; }
+  .msg img.p { border-radius: 50%; object-fit: cover; }
+  .msg p { margin: 1px 0 0; line-height: 1.42; color: var(--ink); }
+  .work { display: flex; align-items: center; gap: 5px; margin-left: 25px; padding: 6px 8px; border-radius: 6px; background: var(--muted); }
+  .work .tw-spin { width: 8px; height: 8px; }
+  .work span:last-child { color: var(--ink-3); }
+
+  /* The phone: same workspace, no agent running on it. */
+  .phone { position: relative; margin-left: -20px; padding: 7px; width: 168px; border-radius: 36px; background: #0C0C0E; box-shadow: 0 0 0 1px #2A2B30, inset 0 0 0 1px rgba(255, 255, 255, .07), 0 30px 50px -24px rgba(0, 0, 0, .55); z-index: 1; }
+  .screen { position: relative; height: 330px; border-radius: 29px; overflow: hidden; background: var(--page); display: flex; flex-direction: column; font-size: 9.5px; color: var(--ink); }
+  .island { position: absolute; top: 8px; left: 50%; width: 50px; height: 15px; margin-left: -25px; border-radius: 9px; background: #0C0C0E; }
+  .status { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px 0 20px; height: 26px; font-size: 9.5px; }
+  .sig { display: flex; gap: 1.5px; align-items: flex-end; }
+  .sig i { width: 2.5px; border-radius: 1px; background: var(--ink); }
+  .sig i:nth-child(1) { height: 4px; } .sig i:nth-child(2) { height: 6px; } .sig i:nth-child(3) { height: 8px; }
+  .p-head { display: flex; align-items: center; gap: 6px; padding: 10px 12px 8px; border-bottom: 1px solid var(--border); font-size: 11px; }
+  .p-head img { width: 18px; height: 18px; border-radius: 5px; }
+  .p-thread { display: grid; gap: 10px; padding: 10px 10px; }
+  .p-thread .work { margin-left: 25px; }
+  .p-comp { margin: auto 9px 14px; padding: 7px 10px; border-radius: 16px; box-shadow: 0 0 0 1px var(--border-strong); color: var(--ink-4); }
+
+  @media (max-width: 1100px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .devices { --z: .9; } }
+  @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } .devices { --z: .46; } .host-art { height: 280px; } }
   @media (prefers-reduced-motion: reduce) { .bar i { animation: none; width: 100%; } .caret { animation: none; } }
 </style>

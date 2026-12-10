@@ -1,11 +1,11 @@
 ---
 // Getting started, 04 Start working with your agent: one continuous example, Andy's studio move, from a first
 // conversation to work that later conversations build on. Twelve beats over four steps:
-//   Start (0–3): Andy's opening message with his listings and notes; Lara asks what matters; Andy answers; Lara
+//   Start (0–3): Andy's opening message with his listings and notes; Phil asks what matters; Andy answers; Phil
 //     states the decision back.
-//   Delegate (4–6): Andy's brief goes in; Lara takes it on and her activity strip runs; Andy moves to #launch and
-//     works on the launch post while she does.
-//   Review (7–9): the comparison doc; Andy's comment on a row; Lara's reply and the revised figure.
+//   Delegate (4–6): Andy's brief goes in; Phil takes it on and the activity strip runs; Andy moves to #launch and
+//     works on the launch post meanwhile.
+//   Review (7–9): the comparison doc; Andy's comment on a row; Phil's reply and the revised figure.
 //   Continue (10–11): the Docs tab keeps the comparison and the files; a week later, a new message builds on it.
 // Elements carry data-b="from-to" (beats); a small script marks the ones in range with data-vis, so the styles
 // below only say how something looks when it's in or out.
@@ -14,18 +14,18 @@ import AppWindow from "../twin/AppWindow.astro";
 import { icons } from "../twin/icons";
 
 const steps = [
-  { title: "Start a conversation", text: "Andy brings in the studio move and his notes. Lara asks what matters, and they agree what he's deciding." },
-  { title: "Delegate a piece of work", text: "He hands Lara the research as a piece of work and gets on with the launch post while she does it." },
-  { title: "Review the results", text: "Lara's comparison arrives as a doc. Andy questions a figure, and she revises it." },
+  { title: "Start a conversation", text: "Andy brings in the studio move and his notes. Phil asks what matters, and they agree what he's deciding." },
+  { title: "Delegate a piece of work", text: "He hands Phil the research as a piece of work and gets on with the launch post while Phil does it." },
+  { title: "Review the results", text: "Phil's comparison arrives as a doc. Andy questions a figure, and Phil revises it." },
   { title: "Continue the work", text: "A week later, the comparison is still there, and the next conversation builds on it." },
 ];
 const andy = "/people/andy-profile-128.webp";
-const lara = "/people/lara-agent-128.png";
+const phil = "/people/phil-agent-128.png";
 const brief = "Research the three options we've discussed. Compare their costs, limitations and trade-offs, and put together a comparison I can review.";
 const line = "Short and plain: what's new, who it's for, how to start.";
 ---
 <div id="work" class="gs-work-anchor">
-<StepDemo n="04" id="gs-work-title" steps={steps} beats={[2200, 2600, 2600, 3000, 3400, 3000, 3600, 2600, 2800, 3600, 3000, 3800]} rail={[0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3]} still={9}>
+<StepDemo n="03" id="gs-work-title" steps={steps} beats={[2200, 2600, 2600, 3000, 3400, 3000, 3600, 2600, 2800, 3600, 3000, 3800]} rail={[0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3]} still={9}>
   <b>Start with something you're already working on.</b> Bring a project, problem or idea into Ambulando.
   <Fragment slot="more">
     <p>Talk it through with your agent and work out what you want to achieve, what you already know and what you need help with.</p>
@@ -33,18 +33,18 @@ const line = "Short and plain: what's new, who it's for, how to start.";
 
   <div slot="app" data-gs-work>
     <AppWindow
-      title="Lara"
+      title="Phil"
       workspace={{ initials: "OS", name: "Other Stuff" }}
       user={{ name: "Andy David", img: andy }}
-      solo={[{ name: "Lara", img: lara, agent: true }, { name: "Notes to self", icon: "note" }]}
+      solo={[{ name: "Phil", img: phil, agent: true }, { name: "Notes to self", icon: "note" }]}
       scopes={[
         { name: "Studio", open: true, channels: [{ name: "clients" }, { name: "admin" }] },
         { name: "Ambulando", open: true, channels: [{ name: "launch" }, { name: "design" }] },
       ]}
     >
-      <Fragment slot="title"><span data-b="0-5,7-11">Lara</span><span data-b="6-6">#launch</span></Fragment>
+      <Fragment slot="title"><span data-b="0-5,7-11">Phil</span><span data-b="6-6">#launch</span></Fragment>
 
-      <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb"><span data-b="0-5,7-11">Solo <i>/</i> <b>Lara</b></span><span data-b="6-6">Ambulando <i>/</i> <b># launch</b></span></span><Fragment set:html={icons.refresh} /></div>
+      <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb"><span data-b="0-5,7-11">Solo <i>/</i> <b>Phil</b></span><span data-b="6-6">Ambulando <i>/</i> <b># launch</b></span></span><Fragment set:html={icons.refresh} /></div>
       <div class="tw-tabs"><span class="tw-tab">Deck</span><span class="tw-tab" data-b="0-5,11-11">Chat</span><span class="tw-tab">Tasks</span><span class="tw-tab" data-b="6-10">Docs</span><span class="tw-tab">Files</span></div>
 
       <div class="tw-views">
@@ -61,9 +61,9 @@ const line = "Short and plain: what's new, who it's for, how to start.";
               </div>
             </div>
             <div class="tw-m rv" data-b="1-3">
-              <img class="agent" src={lara} alt="" />
+              <img class="agent" src={phil} alt="" />
               <div>
-                <span class="tw-n">Lara</span><span class="tw-tm">9:41 am</span>
+                <span class="tw-n">Phil</span><span class="tw-tm">9:41 am</span>
                 <p>Happy to. From your notes, it's where the studio works from next year: coworking desks, a private studio, or staying remote and renting a meeting room. What matters most?</p>
               </div>
             </div>
@@ -75,23 +75,23 @@ const line = "Short and plain: what's new, who it's for, how to start.";
               </div>
             </div>
             <div class="tw-m rv" data-b="3-3">
-              <img class="agent" src={lara} alt="" />
+              <img class="agent" src={phil} alt="" />
               <div>
-                <span class="tw-n">Lara</span><span class="tw-tm">9:43 am</span>
+                <span class="tw-n">Phil</span><span class="tw-tm">9:43 am</span>
                 <p>So you're looking for the cheapest option that still gives you somewhere to meet clients, without a long commitment.</p>
               </div>
             </div>
           </div>
-          <div class="tw-composer"><span class="tw-ph">Message Lara</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
+          <div class="tw-composer"><span class="tw-ph">Message Phil</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
         </div>
 
-        <!-- Delegate: the brief, and Lara taking it on. -->
+        <!-- Delegate: the brief, and Phil taking it on. -->
         <div class="tw-view" data-b="4-5">
           <div class="tw-col">
             <div class="tw-m faded">
-              <img class="agent" src={lara} alt="" />
+              <img class="agent" src={phil} alt="" />
               <div>
-                <span class="tw-n">Lara</span><span class="tw-tm">9:43 am</span>
+                <span class="tw-n">Phil</span><span class="tw-tm">9:43 am</span>
                 <p>So you're looking for the cheapest option that still gives you somewhere to meet clients, without a long commitment.</p>
               </div>
             </div>
@@ -103,21 +103,21 @@ const line = "Short and plain: what's new, who it's for, how to start.";
               </div>
             </div>
             <div class="tw-m rv" data-b="5-5">
-              <img class="agent" src={lara} alt="" />
+              <img class="agent" src={phil} alt="" />
               <div>
-                <span class="tw-n">Lara</span><span class="tw-tm">9:45 am</span>
+                <span class="tw-n">Phil</span><span class="tw-tm">9:45 am</span>
                 <p>On it. I'll put the comparison in a doc here and let you know when it's ready.</p>
               </div>
             </div>
             <div class="tw-act rv" data-b="5-5">
-              <div class="tw-a-top"><span class="tw-spin"></span><b>Lara</b><span>Working…</span></div>
+              <div class="tw-a-top"><span class="tw-spin"></span><b>Phil</b><span>Working…</span></div>
               <ol>
                 <li>Reading the three listings <time>9:46</time></li>
                 <li>Checking lease terms and extra costs <time>9:49</time></li>
               </ol>
             </div>
           </div>
-          <div class="tw-composer"><span class="tw-ph">Message Lara</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
+          <div class="tw-composer"><span class="tw-ph">Message Phil</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
         </div>
 
         <!-- Delegate: Andy gets on with something else. -->
@@ -140,12 +140,12 @@ const line = "Short and plain: what's new, who it's for, how to start.";
         <div class="tw-view" data-b="7-9">
           <div class="tw-v-head">
             <Fragment set:html={icons.back} /><b>Studio options</b><span class="tw-sub">Docs</span>
-            <span class="tw-v-acts"><span class="tw-faces"><img class="agent" src={lara} alt="" /><img src={andy} alt="" /></span><Fragment set:html={icons.more} /></span>
+            <span class="tw-v-acts"><span class="tw-faces"><img class="agent" src={phil} alt="" /><img src={andy} alt="" /></span><Fragment set:html={icons.more} /></span>
           </div>
           <div class="doc-body">
             <div class="tw-page">
               <h4>Studio options</h4>
-              <span class="tw-by"><img class="agent" src={lara} alt="" />Lara · Solo · 11:20 am</span>
+              <span class="tw-by"><img class="agent" src={phil} alt="" />Phil · Solo · 11:20 am</span>
               <p>Three ways to give the studio a base next year, compared on cost, commitment and somewhere to meet clients.</p>
               <table>
                 <thead><tr><th>Option</th><th>Per month</th><th>Commitment</th><th>Meeting clients</th></tr></thead>
@@ -160,7 +160,7 @@ const line = "Short and plain: what's new, who it's for, how to start.";
             </div>
             <aside class="comments">
               <div class="cm rv" data-b="8-9"><img src={andy} alt="" /><div><b>Andy</b><span>11:32 am</span><p>What if we only book desks three days a week?</p></div></div>
-              <div class="cm rv reply" data-b="9-9"><img class="agent" src={lara} alt="" /><div><b>Lara</b><span>11:33 am</span><p>That brings it to $540 a month. I've updated the table.</p></div></div>
+              <div class="cm rv reply" data-b="9-9"><img class="agent" src={phil} alt="" /><div><b>Phil</b><span>11:33 am</span><p>That brings it to $540 a month. I've updated the table.</p></div></div>
             </aside>
           </div>
         </div>
@@ -169,7 +169,7 @@ const line = "Short and plain: what's new, who it's for, how to start.";
         <div class="tw-view" data-b="10-10">
           <div class="files">
             <div class="f-head"><span>Name</span><span>From</span><span>Updated</span></div>
-            <div class="f-row hl"><span><Fragment set:html={icons.doc} /><b>Studio options</b></span><span><img class="agent" src={lara} alt="" />Lara</span><span>Monday</span></div>
+            <div class="f-row hl"><span><Fragment set:html={icons.doc} /><b>Studio options</b></span><span><img class="agent" src={phil} alt="" />Phil</span><span>Monday</span></div>
             <div class="f-row"><span><Fragment set:html={icons.note} />Notes on the move</span><span><img src={andy} alt="" />Andy</span><span>Monday</span></div>
           </div>
         </div>
@@ -186,9 +186,9 @@ const line = "Short and plain: what's new, who it's for, how to start.";
               </div>
             </div>
             <div class="tw-m rv" data-b="11-11" data-d>
-              <img class="agent" src={lara} alt="" />
+              <img class="agent" src={phil} alt="" />
               <div>
-                <span class="tw-n">Lara</span><span class="tw-tm">9:17 am</span>
+                <span class="tw-n">Phil</span><span class="tw-tm">9:17 am</span>
                 <p>Here's a draft. It uses the figures and trade-offs from the comparison, and says which days you'll be in.</p>
                 <div class="tw-links">
                   <span class="tw-link doc"><Fragment set:html={icons.doc} /><span>Note to the team<small>Doc · Draft</small></span></span>
@@ -197,7 +197,7 @@ const line = "Short and plain: what's new, who it's for, how to start.";
               </div>
             </div>
           </div>
-          <div class="tw-composer"><span class="tw-ph">Message Lara</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
+          <div class="tw-composer"><span class="tw-ph">Message Phil</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
         </div>
       </div>
     </AppWindow>
@@ -212,7 +212,7 @@ const line = "Short and plain: what's new, who it's for, how to start.";
     const els = [...app.querySelectorAll<HTMLElement>("[data-b]")].map((el) => ({
       el, ranges: el.dataset.b!.split(",").map((r) => r.split("-").map(Number)),
     }));
-    const solo = app.querySelector<HTMLElement>('[data-solo="Lara"]');
+    const solo = app.querySelector<HTMLElement>('[data-solo="Phil"]');
     const launch = app.querySelector<HTMLElement>('[data-ch="launch"]');
     const sync = () => {
       const b = Number(demo.dataset.step);
@@ -244,7 +244,7 @@ const line = "Short and plain: what's new, who it's for, how to start.";
   :global(.demo[data-step="4"]) .sent { animation: land .6s var(--ease-out) .5s backwards; }
   @keyframes land { from { opacity: 0; translate: 0 10px; } }
 
-  /* Moving on: Andy writes the launch post while Lara works. */
+  /* Moving on: Andy writes the launch post while Phil works. */
   .line { display: flex; align-items: center; min-height: 1.55em; margin-top: 8px !important; white-space: nowrap; }
   .typed { color: var(--ink-2); white-space: pre; }
   .typed .ch { display: inline-block; max-width: 0; overflow: hidden; vertical-align: bottom; }
