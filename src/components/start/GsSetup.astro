@@ -3,7 +3,8 @@
 // two-tone caption), numbered in the art's corner like Why Ambulando's figures. The arts are small pieces of setup
 // UI, not screens (the launch onboarding is still being refined, per Andy). Then one wide block for where the agent
 // runs: Andy's MacBook with Phil at work on it, and Andy's phone, which reaches the same workspace but doesn't run
-// Phil. The self-hosting and existing-agent routes sit quietly in the section's intro.
+// Phil. The intro is one statement (as Why Ambulando); the self-hosting and existing-agent routes are the links of the
+// blocks they belong to.
 import SectionHead from "../product/SectionHead.astro";
 import Characteristic from "../product/Characteristic.astro";
 import GsDevices from "./GsDevices.astro";
@@ -23,13 +24,7 @@ const eyes = [[0, 0], [N - 7, 0], [0, N - 7]];
 ---
 <section class="setup-wrap" id="setup" aria-labelledby="setup-title">
   <div class="panel inset head-panel">
-    <SectionHead n="02" id="setup-title" split>
-      <b>Set up your first agent.</b>
-      <Fragment slot="more">
-        <p>Download Ambulando and the guided setup does the rest: your workspace, your agent and your phone, in four steps.</p>
-        <span class="alt"><a href="/infrastructure/self-hosting">Self-host NStack<span aria-hidden="true">→</span></a><a href="/learn/documentation">Connect an existing agent<span aria-hidden="true">→</span></a></span>
-      </Fragment>
-    </SectionHead>
+    <SectionHead n="02" id="setup-title"><b>Set up your first agent.</b></SectionHead>
   </div>
 
   <div class="steps">
@@ -41,7 +36,7 @@ const eyes = [[0, 0], [N - 7, 0], [0, N - 7]];
         <span class="bar"><i></i></span>
       </div>
     </Characteristic>
-    <Characteristic i={1} title="Create your workspace" text="Create your account and your workspace. Hosting and private AI are included, so there's nothing to configure.">
+    <Characteristic i={1} title="Create your workspace" text="Create your account and your workspace. Hosting and private AI are included, so there's nothing to configure." link={{ label: "Or self-host NStack", href: "/infrastructure/self-hosting" }}>
       <span class="fig">02</span>
       <div class="card ws">
         <div class="top"><span class="ini">OS</span><span><b>Other Stuff</b><small>Andy's workspace</small></span></div>
@@ -51,7 +46,7 @@ const eyes = [[0, 0], [N - 7, 0], [0, N - 7]];
         </ul>
       </div>
     </Characteristic>
-    <Characteristic i={2} title="Meet your agent" text="Name your agent, choose what it can access and decide whether it acts as your Chief of Staff.">
+    <Characteristic i={2} title="Meet your agent" text="Name your agent, choose what it can access and decide whether it acts as your Chief of Staff." link={{ label: "Or connect an existing agent", href: "/learn/documentation" }}>
       <span class="fig">03</span>
       <div class="card agent">
         <div class="top"><img src={phil} alt="" /><span class="field">Phil Jackson<i class="caret"></i></span></div>
@@ -90,12 +85,9 @@ const eyes = [[0, 0], [N - 7, 0], [0, N - 7]];
 
 <style>
   .setup-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
-  /* The other routes, as quiet mono links under the description. */
-  .alt { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-  .alt a { display: inline-flex; gap: 8px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; white-space: nowrap; }
-  .alt a:hover { color: var(--ink); }
-
   .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+  /* Captions hold four lines, as in Why Ambulando, so the links below them start level. */
+  .steps :global(.cap p) { min-height: calc(4 * 1.45em); }
   /* The step number, in the art's corner (as Why Ambulando's figures). */
   .fig { position: absolute; left: clamp(20px, 2vw, 28px); top: clamp(18px, 2vw, 24px); font: 500 12px/1 var(--font-mono); color: var(--ink-4); }
 
@@ -145,6 +137,6 @@ const eyes = [[0, 0], [N - 7, 0], [0, N - 7]];
   .links a { display: inline-flex; gap: 8px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; }
   .links a:hover { color: var(--ink); }
   @media (max-width: 1100px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .host-art { --z: .88; } }
-  @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } .host-art { --z: .36; height: 300px; } }
+  @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } .steps :global(.cap p) { min-height: 0; } .host-art { --z: .36; height: 300px; } }
   @media (prefers-reduced-motion: reduce) { .bar i { animation: none; width: 100%; } .caret { animation: none; } }
 </style>
