@@ -13,8 +13,9 @@ interface Props {
   selected: string;
   scope?: string;
   more?: { name: string; channels: string[] }[];
+  workspace?: { initials: string; name: string };
 }
-const { place, agent, channels, selected, scope = "Ambulando", more = [] } = Astro.props;
+const { place, agent, channels, selected, scope = "Ambulando", more = [], workspace = { initials: "OS", name: "Other Stuff" } } = Astro.props;
 const scopes = [{ name: scope, channels }, ...more];
 ---
 <div class="base">
@@ -24,7 +25,7 @@ const scopes = [{ name: scope, channels }, ...more];
     <span class="acts"><Fragment set:html={icons.bell} /><span class="pin"><Fragment set:html={icons.pin} /></span><Fragment set:html={icons.globe} /></span>
   </div>
   <nav class="hb-side">
-    <span class="ws"><span class="ini">OS</span>Other Stuff</span>
+    <span class="ws"><span class="ini">{workspace.initials}</span>{workspace.name}</span>
     <span class={`it${selected === "Home" ? " sel" : ""}`}><Fragment set:html={icons.home} />Home</span>
     <span class="it"><Fragment set:html={icons.activity} />Activity</span>
     <span class="lbl">Solo</span>

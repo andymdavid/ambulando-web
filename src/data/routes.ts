@@ -36,6 +36,7 @@ export const routes: Route[] = [
   { path: "/solutions/teams", title: "Teams", group: "Solutions", published: false },
 
   { path: "/learn/workshops", title: "Workshops", group: "Learn", published: false },
+  { path: "/learn/workshops/enrol", title: "Enrol", group: "Learn", published: false },
   { path: "/learn/getting-started", title: "Getting started", group: "Learn", published: false },
   { path: "/learn/ways-of-working", title: "Ways of working", group: "Learn", published: false },
   { path: "/learn/examples", title: "Examples", group: "Learn", published: false },

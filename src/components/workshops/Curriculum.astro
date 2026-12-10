@@ -1,0 +1,370 @@
+---
+// 04 Curriculum: the course's four weeks, each its own editorial block: the week number, its title
+// and a plain-English line rewritten from the existing course page's (Dec 2026), beside a small scene in Ambulando that
+// plays what the week teaches, followed through one participant (Sam, the face from the hero's call, with Sam's own
+// agent, Ivy):
+//   Direction: Sam says what matters this month; Ivy turns it into a brief she works from.
+//   Delegation: the task's own page (title, Scope · #channel, status, assignee, description, comments newest first,
+//     as the app's task detail) going round the review loop: Ivy drafts, Sam sends it back with a comment, Ivy
+//     revises, Sam marks it done. Beside it, the loop itself: Ready, In progress, Review, Done, and the way back.
+//   Memory: Sam's comment from that review becomes a line in the #clients doc on how Sam likes emails written; a
+//     week later Ivy drafts the next renewal from it without being told again, and says where it came from.
+//   Rhythm: a Loop each Monday clears the routine and leaves Sam the exceptions; Deck over four Mondays, with Just
+//     finished growing while Needs you stays at one or two.
+// The existing page lists no further objectives, activities or outcomes per week, so none are added to the text.
+// Each scene starts from the beginning when it scrolls into view; reduced motion shows its last beat.
+import SectionHead from "../product/SectionHead.astro";
+import LoopCard from "../loops/LoopCard.astro";
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const sam = "/people/sam-cam.webp";
+const ivy = "/people/ivy-agent.svg";
+const weeks = [
+  { n: "01", t: "Direction", d: "Talk through your work, decide what matters most and write your first brief for an agent." },
+  { n: "02", t: "Delegation", d: "Hand work to your agent as tasks, check what comes back and send it back when it needs changes." },
+  { n: "03", t: "Memory", d: "Keep what you and your agent learn in docs and channels, so you don't have to explain it again." },
+  { n: "04", t: "Rhythm", d: "Set up a weekly routine, so your agent handles the regular work and brings you only what needs a decision." },
+];
+// Beat lengths (ms) per scene; the last beat holds before the scene starts again.
+const beats = ["900,1900,2300,1400,6000", "1600,2200,2600,2800,2400,5200", "1200,2400,2000,2200,6200", "3600,3600,3600,6000"];
+// Rhythm: four Mondays of Deck after the Monday review has run.
+const mondays = [
+  { d: "Week 1", needs: [{ k: "at", t: "Fernhill asked about a discount", s: "Ivy mentioned you · #clients" }, { k: "review", t: "Proposal outline", s: "Ivy · in Review" }], prog: ["Harbour renewal", "Proposal research", "Client notes"], done: 6, fin: ["Northwind renewal sent", "Renewal notes updated", "Inbox sorted"] },
+  { d: "Week 2", needs: [{ k: "review", t: "Harbour renewal", s: "Ivy · in Review" }], prog: ["Proposal draft", "Q2 client plan", "Invoices", "Client notes"], done: 9, fin: ["Fernhill renewal sent", "Meeting notes filed", "Inbox sorted"] },
+  { d: "Week 3", needs: [{ k: "at", t: "Two pricing options", s: "Ivy mentioned you · #proposals" }, { k: "review", t: "Q2 client plan", s: "Ivy · in Review" }], prog: ["Proposal draft", "Invoices", "Client notes", "Follow-ups"], done: 12, fin: ["Harbour renewal sent", "Invoices sent", "Inbox sorted"] },
+  { d: "Week 4", needs: [{ k: "review", t: "Proposal final draft", s: "Ivy · in Review" }], prog: ["Next month's renewals", "Client notes", "Follow-ups"], done: 15, fin: ["Q2 client plan agreed", "Follow-ups sent", "Inbox sorted"] },
+];
+---
+<section class="cur" id="curriculum" aria-labelledby="cur-title">
+  <div class="head panel inset head-panel">
+    <SectionHead n="04" id="cur-title"><b>What you'll learn over four weeks.</b> One theme a week, practised in your own workspace between sessions.</SectionHead>
+  </div>
+  {weeks.map((w, i) => (
+    <article class="week panel" data-reveal style={`--i:${i}`}>
+      <div class="txt">
+        <span class="k">Week {w.n}</span>
+        <h3>{w.t}</h3>
+        <p>{w.d}</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="fit">
+          <div class={`stage s${i + 1}`} data-cur={beats[i]} data-beat="0">
+
+            {i === 0 && (<>
+              <div class="sf thread">
+                <div class="sf-h"><img class="a" src={ivy} alt="" /><b>Ivy</b><span class="sub">Solo chat</span></div>
+                <div class="sf-b msgs">
+                  <div class="m" data-at="1"><img class="p" src={sam} alt="" /><div><b>Sam</b><time>9:12 am</time><p>Three things matter this month: the client renewals, the new proposal and getting my mornings back.</p></div></div>
+                  <div class="m" data-at="2"><img class="a" src={ivy} alt="" /><div><b>Ivy</b><time>9:13 am</time><p>Got it. I've written them up as a brief I'll work from, and I'll check new requests against it.</p><span class="tw-ref lit"><Fragment set:html={icons.doc} />What matters this month</span></div></div>
+                </div>
+                <div class="composer">Message Ivy</div>
+              </div>
+              <div class="sf doc brief" data-at="3">
+                <div class="sf-h"><Fragment set:html={icons.doc} /><b>What matters this month</b></div>
+                <div class="sf-b">
+                  <span class="by"><img class="a" src={ivy} alt="" />Ivy · for Sam · this month</span>
+                  <ol>
+                    <li><b>Client renewals</b><span>Northwind, Fernhill and Harbour, by the end of the month.</span></li>
+                    <li><b>The new proposal</b><span>A first draft in two weeks.</span></li>
+                    <li><b>Mornings back</b><span>Nothing booked before 11.</span></li>
+                  </ol>
+                </div>
+              </div>
+            </>)}
+
+            {i === 1 && (<>
+              <div class="sf task">
+                <div class="sf-h"><Fragment set:html={icons.task} /><span class="crumb">Work <i>/</i> # clients <i>/</i> Tasks</span></div>
+                <div class="sf-b">
+                  <h4>Draft the renewal emails</h4>
+                  <span class="where">Work · #clients</span>
+                  <div class="chips">
+                    <span class="state">
+                      <span class="st ready" data-at="0" data-until="1"><span class="tw-si ready"></span>Ready</span>
+                      <span class="st progress" data-at="1" data-until="2"><span class="tw-si progress"></span>In progress</span>
+                      <span class="st review" data-at="2" data-until="3"><span class="tw-si review"></span>Review</span>
+                      <span class="st progress" data-at="3" data-until="4"><span class="tw-si progress"></span>In progress</span>
+                      <span class="st review" data-at="4" data-until="5"><span class="tw-si review"></span>Review</span>
+                      <span class="st done" data-at="5"><span class="tw-si done"></span>Done</span>
+                    </span>
+                    <span class="chip"><img class="a" src={ivy} alt="" />Ivy</span>
+                    <span class="tw-working" data-at="1" data-until="2">Agent working</span>
+                    <span class="tw-working" data-at="3" data-until="4">Agent working</span>
+                  </div>
+                  <p class="desc">Renewal emails for Northwind, Fernhill and Harbour, from the renewal notes in #clients.</p>
+                  <div class="cms-h"><b>Comments</b>
+                    <span data-at="0" data-until="2">No comments yet</span><span data-at="2" data-until="3">1 comment</span><span data-at="3" data-until="4">2 comments</span><span data-at="4">3 comments</span>
+                  </div>
+                  <div class="cms">
+                    <div class="cm" data-at="4"><img class="a" src={ivy} alt="" /><div><b>Ivy</b><time>11:20 am</time><p>Revised. All three lead with the renewal date and stay under 120 words.</p></div></div>
+                    <div class="cm you" data-at="3"><img class="p" src={sam} alt="" /><div><b>Sam</b><time>11:05 am</time><p>Lead with the renewal date, and keep each one under 120 words.</p></div></div>
+                    <div class="cm" data-at="2"><img class="a" src={ivy} alt="" /><div><b>Ivy</b><time>10:40 am</time><p>Three drafts are ready for you.</p><span class="tw-ref"><Fragment set:html={icons.doc} />Renewal emails</span></div></div>
+                  </div>
+                </div>
+              </div>
+              <ol class="cycle">
+                <li class="c-ready"><span class="tw-si ready"></span><b>Ready</b><small>Sam hands it to Ivy</small></li>
+                <li class="c-prog"><span class="tw-si progress"></span><b>In progress</b><small class="first">Ivy drafts the emails</small><small class="again">Ivy makes Sam's changes</small></li>
+                <li class="c-rev"><span class="tw-si review"></span><b>Review</b><small>Sam checks Ivy's work</small></li>
+                <li class="c-done"><span class="tw-si done"></span><b>Done</b><small>Sam signs it off</small></li>
+                <span class="back"></span>
+              </ol>
+            </>)}
+
+            {i === 2 && (<>
+              <div class="sf doc guide">
+                <div class="sf-h"><Fragment set:html={icons.doc} /><span class="crumb">Work <i>/</i> # clients <i>/</i> Docs</span></div>
+                <div class="sf-b">
+                  <h4>How I like emails written</h4>
+                  <span class="by"><img class="p" src={sam} alt="" /><img class="a" src={ivy} alt="" />Sam and Ivy · #clients</span>
+                  <ul>
+                    <li>Short sentences and plain words.</li>
+                    <li>Sign off as Sam, not "the team".</li>
+                    <li class="new" data-at="1"><mark>Lead with the renewal date.</mark></li>
+                  </ul>
+                  <span class="lns"><span class="ln" style="--w:86%"></span><span class="ln" style="--w:62%"></span></span>
+                  <div class="note" data-at="1"><img class="a" src={ivy} alt="" /><span><b>Ivy</b> Added from your comment on the renewal emails.</span></div>
+                </div>
+              </div>
+              <div class="sf thread later">
+                <div class="sf-h"><b># clients</b><span class="sub">Work</span></div>
+                <div class="sf-b msgs">
+                  <span class="day" data-at="2">The next week</span>
+                  <div class="m" data-at="2"><img class="p" src={sam} alt="" /><div><b>Sam</b><time>9:30 am</time><p><span class="tw-at">@Ivy</span> can you draft the Harbour renewal?</p></div></div>
+                  <div class="tw-activity" data-at="3" data-until="4"><div class="top"><span class="tw-spin"></span><b>Ivy</b><span>Reading</span></div><ol><li>How I like emails written</li><li>Harbour renewal notes</li></ol></div>
+                  <div class="m" data-at="4"><img class="a" src={ivy} alt="" /><div><b>Ivy</b><time>9:32 am</time><p>Drafted. It leads with the renewal date, like the others.</p><span class="refs"><span class="tw-ref lit"><Fragment set:html={icons.doc} />How I like emails written</span><span class="tw-ref"><Fragment set:html={icons.doc} />Harbour renewal</span></span></div></div>
+                </div>
+              </div>
+            </>)}
+
+            {i === 3 && (<>
+              <div class="sf deck">
+                <div class="sf-h"><Fragment set:html={icons.home} /><b>Home</b><span class="sub">Deck</span></div>
+                <div class="sf-b">
+                  {mondays.map((m, k) => (
+                    <div class="mon" data-at={k} data-until={k + 1 < mondays.length ? k + 1 : undefined}>
+                      <h4>Good morning, Sam</h4>
+                      <span class="when">Monday · {m.needs.length === 1 ? "1 thing needs" : `${m.needs.length} things need`} you</span>
+                      <div class="cols">
+                        <div class="col needs"><h5>Needs you<em>{m.needs.length}</em></h5>
+                          {m.needs.map((x) => <div class="di">{x.k === "at" ? <Fragment set:html={icons.at} /> : <span class="tw-si review"></span>}<div><b>{x.t}</b><small>{x.s}</small></div></div>)}
+                        </div>
+                        <div class="col"><h5>In progress<em>{m.prog.length}</em></h5>
+                          {m.prog.slice(0, 2).map((x) => <div class="di"><span class="tw-si progress"></span><div><b>{x}</b></div></div>)}
+                          {m.prog.length > 2 && <small class="more">and {m.prog.length - 2} more</small>}
+                        </div>
+                        <div class="col fin"><h5>Just finished<em>{m.done}</em></h5>
+                          {m.fin.slice(0, 2).map((x) => <div class="di"><span class="tw-si done"></span><div><b>{x}</b></div></div>)}
+                          <small class="more">and {m.done - 2} more</small>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div class="loopc">
+                <LoopCard name="Monday review" meta="Each week" width={250} compact lit run steps={[
+                  { kind: "code", label: "Collect last week's work" },
+                  { kind: "agent", label: "Clear the routine", img: ivy },
+                  { kind: "person", label: "Decide the exceptions", img: sam },
+                ]} />
+              </div>
+              <div class="scale">
+                <span class="sc-h"><b>Each Monday</b><span><i class="fin"></i>Finished</span><span><i class="nd"></i>Needs you</span></span>
+                <span class="bars">
+                  {mondays.map((m, k) => (
+                    <span class={`bar w${k}`}><span class="n">{m.done}<em>{m.needs.length}</em></span><span class="pair"><i class="f" style={`--h:${m.done * 3.6}px`}></i><i class="u" style={`--h:${m.needs.length * 3.6}px`}></i></span><small>{m.d}</small></span>
+                  ))}
+                </span>
+              </div>
+            </>)}
+
+          </div>
+        </div>
+      </div>
+    </article>
+  ))}
+</section>
+
+<script>
+  // Scale each scene to its column, and play it from the start whenever it comes into view.
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll<HTMLElement>(".cur .fit").forEach((fit) => {
+    new ResizeObserver(() => fit.style.setProperty("--s", String(Math.min(1, fit.clientWidth / 540)))).observe(fit);
+  });
+  document.querySelectorAll<HTMLElement>("[data-cur]").forEach((el) => {
+    const beats = el.dataset.cur!.split(",").map(Number);
+    const parts = [...el.querySelectorAll<HTMLElement>("[data-at]")];
+    const set = (b: number) => {
+      el.dataset.beat = String(b);
+      parts.forEach((p) => p.classList.toggle("on", b >= +p.dataset.at! && (p.dataset.until === undefined || b < +p.dataset.until)));
+    };
+    el.classList.add("run");
+    if (reduce) { set(beats.length - 1); return; }
+    let b = 0, t = 0, live = false;
+    const tick = () => { set(b); t = window.setTimeout(() => { b = (b + 1) % beats.length; tick(); }, beats[b]); };
+    set(beats.length - 1);
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !live) { live = true; b = 0; tick(); }
+      else if (!e.isIntersecting && live) { live = false; clearTimeout(t); }
+    }, { threshold: 0.4 }).observe(el);
+  });
+</script>
+
+<style>
+  .cur { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+  .week { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: clamp(28px, 3.4vw, 48px) clamp(20px, 4.4vw, 64px); }
+  .k { font: 500 12px/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--accent-soft-ink); }
+  h3 { margin: 14px 0 10px; font-size: clamp(30px, 3vw, 44px); line-height: 1.05; font-weight: 600; letter-spacing: -.03em; }
+  .txt p { margin: 0; max-width: 34ch; font-size: 17px; line-height: 1.5; color: var(--ink-3); }
+  .art { justify-self: end; width: min(640px, 100%); box-sizing: border-box; padding: 36px 40px; border-radius: 14px; background: radial-gradient(circle, color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1.2px) 0 0 / 20px 20px; }
+
+  /* The scene: drawn at 540 × 360 and scaled to fit. */
+  .fit { --s: 1; max-width: 540px; height: calc(360px * var(--s)); margin: 0 auto; }
+  .stage { position: relative; width: 540px; height: 360px; scale: var(--s); transform-origin: 0 0; font-size: 12.5px; color: var(--ink); }
+  .run [data-at]:not(.on) { display: none !important; }
+  .run [data-at].on { animation: cur-in .55s var(--ease-out) both; }
+  @keyframes cur-in { from { opacity: 0; translate: 0 6px; } }
+
+  /* A surface: a piece of the app, with its header. */
+  .sf { position: absolute; display: flex; flex-direction: column; border-radius: 12px; background: var(--page); box-shadow: 0 0 0 1px var(--border-strong), 0 22px 44px -26px rgba(0, 0, 0, .5); overflow: hidden; }
+  .sf-h { flex: none; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-bottom: 1px solid var(--border); background: var(--chrome); color: var(--ink-3); }
+  .sf-h :global(svg) { width: 14px; height: 14px; flex: none; }
+  .sf-h b { font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sf-h .sub { font-size: 11.5px; }
+  .crumb { color: var(--ink-2); }
+  .crumb i { font-style: normal; margin: 0 4px; color: var(--ink-4); }
+  .sf-b { flex: 1; min-height: 0; padding: 14px 16px; }
+  img.p, img.a { width: 22px; height: 22px; flex: none; }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 6px; image-rendering: pixelated; }
+  .sf-h img.a { width: 18px; height: 18px; border-radius: 5px; }
+  time { margin-left: 7px; font-size: 11px; color: var(--ink-4); }
+  .tw-ref { margin-top: 7px; }
+  .tw-ref.lit { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: var(--accent-soft); }
+
+  /* Messages, oldest at the top, the newest at the foot. */
+  .msgs { display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
+  .m { display: flex; gap: 10px; align-items: flex-start; line-height: 1.45; }
+  .m b { font-weight: 600; }
+  .m p { margin: 2px 0 0; color: var(--ink-2); }
+  .composer { flex: none; margin: 0 14px 14px; padding: 9px 12px; border-radius: 10px; box-shadow: 0 0 0 1px var(--border-strong); color: var(--ink-4); }
+
+  /* Direction: the chat, and the brief Ivy wrote from it. */
+  .s1 .thread { left: 0; top: 0; width: 322px; height: 300px; }
+  .s1 .thread .msgs { padding-right: 24px; }
+  .s1 .brief { left: 290px; top: 112px; width: 250px; height: 248px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 30px -8px color-mix(in srgb, var(--accent) 40%, transparent), 0 24px 44px -24px rgba(0, 0, 0, .55); }
+  .s1 .brief :global(svg) { color: var(--accent); }
+  .by { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ink-3); }
+  .by img { width: 16px; height: 16px; }
+  .by img.a { border-radius: 4px; }
+  .brief ol { list-style: none; counter-reset: n; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+  .brief li { counter-increment: n; display: grid; grid-template-columns: 18px 1fr; column-gap: 6px; line-height: 1.4; }
+  .brief li::before { content: counter(n); grid-row: span 2; font: 600 11px/18px var(--font-mono); color: var(--accent-soft-ink); }
+  .brief li b { font-weight: 600; }
+  .brief li span { font-size: 11.5px; color: var(--ink-3); }
+
+  /* Delegation: the task's page, round the review loop. */
+  .s2 .task { left: 0; top: 0; width: 372px; height: 360px; }
+  .task .sf-b { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent); }
+  .task h4 { margin: 2px 0 3px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+  .where { font-size: 11.5px; color: var(--ink-3); }
+  .chips { display: flex; align-items: center; gap: 8px; margin-top: 12px; height: 28px; }
+  .state { display: inline-grid; }
+  .st { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 13px; font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--c) 15%, transparent); color: var(--ink); }
+  .st.ready { --c: #F87171; } .st.progress { --c: #FB923C; } .st.review { --c: #34D399; } .st.done { --c: #60A5FA; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px 0 5px; border-radius: 13px; background: var(--muted); font-size: 12px; font-weight: 600; }
+  .chip img { width: 17px; height: 17px; border-radius: 4px; }
+  .desc { margin: 12px 0 0; padding: 9px 11px; border-radius: 9px; background: var(--card); box-shadow: 0 0 0 1px var(--border); color: var(--ink-2); line-height: 1.45; }
+  .cms-h { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 8px; }
+  .cms-h b { font-weight: 600; }
+  .cms-h span { font-size: 11.5px; color: var(--ink-3); }
+  .cms { display: grid; gap: 10px; }
+  .cm { display: flex; gap: 9px; line-height: 1.4; }
+  .cm img { width: 20px; height: 20px; }
+  .cm b { font-weight: 600; }
+  .cm p { margin: 1px 0 0; color: var(--ink-2); }
+  .cm .tw-ref { margin-top: 5px; height: 22px; }
+  .cm.you p { color: var(--ink); }
+
+  /* The loop beside it: each status in turn, and the way back from Review. */
+  .cycle { position: absolute; left: 394px; top: 44px; width: 146px; margin: 0; padding: 0; list-style: none; }
+  .cycle li { position: relative; height: 68px; display: grid; grid-template-columns: 14px 1fr; grid-template-rows: auto 1fr; align-content: start; column-gap: 9px; padding-right: 22px; }
+  .cycle li .tw-si { grid-row: span 2; margin-top: 1px; transition: box-shadow .4s; }
+  .cycle li b { font-size: 12.5px; line-height: 16px; font-weight: 600; color: var(--ink-3); transition: color .4s; }
+  .cycle li small { margin-top: 2px; font-size: 11px; line-height: 1.35; color: var(--ink-4); transition: color .4s; }
+  .cycle li .again { display: none; }
+  /* One line from each status down to the next, stopping short of the marks. */
+  .cycle li:not(:last-of-type)::after { content: ""; position: absolute; left: 6.25px; top: 19px; bottom: 5px; width: 1.5px; border-radius: 1px; background: var(--border-strong); }
+  /* The way back: from Review up to In progress, on the right. */
+  .back { position: absolute; right: 0; top: 76px; height: 68px; width: 12px; box-sizing: border-box; border: 1.5px dashed var(--border-strong); border-left: 0; border-radius: 0 8px 8px 0; transition: border-color .4s; }
+  .back::after { content: ""; position: absolute; left: -5px; top: -4.75px; border-style: solid; border-width: 4px 6px 4px 0; border-color: transparent var(--border-strong) transparent transparent; transition: border-color .4s; }
+  :is([data-beat="0"] .c-ready, [data-beat="1"] .c-prog, [data-beat="2"] .c-rev, [data-beat="3"] .c-prog, [data-beat="4"] .c-rev, [data-beat="5"] .c-done) .tw-si { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); }
+  :is([data-beat="0"] .c-ready, [data-beat="1"] .c-prog, [data-beat="2"] .c-rev, [data-beat="3"] .c-prog, [data-beat="4"] .c-rev, [data-beat="5"] .c-done) b { color: var(--ink); }
+  :is([data-beat="0"] .c-ready, [data-beat="1"] .c-prog, [data-beat="2"] .c-rev, [data-beat="3"] .c-prog, [data-beat="4"] .c-rev, [data-beat="5"] .c-done) small { color: var(--ink-2); }
+  :is([data-beat="3"], [data-beat="4"], [data-beat="5"]) .c-prog .first { display: none; }
+  :is([data-beat="3"], [data-beat="4"], [data-beat="5"]) .c-prog .again { display: block; }
+  [data-beat="3"] .back { border-style: solid; border-color: var(--accent); }
+  [data-beat="3"] .back::after { border-right-color: var(--accent); }
+
+  /* Memory: the line Sam's comment became, and the next draft that used it. */
+  .s3 .guide { left: 0; top: 0; width: 300px; height: 272px; }
+  .guide .sf-b { padding-right: 70px; }
+  .guide h4 { margin: 2px 0 6px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+  .guide .by img.a { width: 16px; height: 16px; }
+  .guide ul { margin: 12px 0 0; padding: 0 0 0 16px; display: grid; gap: 6px; color: var(--ink-2); line-height: 1.4; }
+  .guide mark { padding: 1px 2px; border-radius: 3px; background: color-mix(in srgb, #F5C542 30%, transparent); color: var(--ink); box-shadow: 0 2px 0 color-mix(in srgb, #E0A800 70%, transparent); }
+  .lns { display: grid; gap: 8px; margin-top: 12px; }
+  .ln { display: block; height: 6px; width: var(--w); border-radius: 3px; background: var(--muted); }
+  .note { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; padding: 8px 10px; border-radius: 9px; background: var(--card); box-shadow: 0 0 0 1px var(--border); font-size: 11.5px; line-height: 1.4; color: var(--ink-2); }
+  .note img { width: 18px; height: 18px; border-radius: 5px; }
+  .note b { font-weight: 600; color: var(--ink); margin-right: 4px; }
+  .s3 .later { left: 236px; top: 100px; width: 304px; height: 260px; }
+  .s3 .later .msgs { gap: 10px; }
+  .day { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; color: var(--ink-3); }
+  .day::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .refs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+  .refs .tw-ref { margin: 0; }
+  .s3 .tw-activity { margin-left: 32px; }
+  [data-beat="4"] .guide { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 30px -8px color-mix(in srgb, var(--accent) 40%, transparent), 0 22px 44px -26px rgba(0, 0, 0, .5); transition: box-shadow .5s; }
+
+  /* Rhythm: Deck on four Mondays, the Monday review that clears the routine, and the weeks side by side. */
+  .s4 .deck { left: 0; top: 0; width: 540px; height: 222px; }
+  .deck .sf-b { position: relative; padding: 14px 16px 0; }
+  .deck h4 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.015em; }
+  .when { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ink-3); }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; }
+  .col { min-width: 0; padding: 0 12px; border-left: 1px solid var(--border); }
+  .col:first-child { padding-left: 0; border-left: 0; }
+  .col h5 { margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .col h5 em { margin-left: 5px; font-style: normal; font-weight: 400; color: var(--ink-3); }
+  .col.needs h5 { color: var(--urgent); }
+  .di { display: flex; gap: 7px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 11.5px; line-height: 1.35; }
+  .di > :global(svg) { width: 13px; height: 13px; color: var(--accent-soft-ink); flex: none; margin-top: 1px; }
+  .di > .tw-si { width: 11px; height: 11px; margin-top: 2px; }
+  .di div { min-width: 0; }
+  .di b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .di small { display: block; margin-top: 1px; font-size: 10.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .more { display: block; padding-top: 6px; font-size: 11px; color: var(--ink-4); }
+  .loopc { position: absolute; left: 0; top: 234px; }
+  .scale { position: absolute; left: 264px; top: 234px; width: 276px; height: 126px; box-sizing: border-box; padding: 10px 14px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; grid-template-rows: auto 1fr; }
+  .sc-h { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--ink-3); }
+  .sc-h b { margin-right: auto; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .sc-h span { display: inline-flex; align-items: center; gap: 4px; }
+  .sc-h i { width: 7px; height: 7px; border-radius: 2px; }
+  .sc-h .fin, .bar .f { background: color-mix(in srgb, #60A5FA 70%, transparent); }
+  .sc-h .nd, .bar .u { background: var(--urgent); }
+  .bars { display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; gap: 12px; }
+  .bar { display: grid; justify-items: center; gap: 2px; opacity: .35; transition: opacity .4s; }
+  .pair { display: flex; align-items: flex-end; gap: 3px; }
+  .bar i { display: block; width: 16px; height: var(--h); border-radius: 3px; }
+  .bar .n { display: flex; gap: 11px; font-size: 10.5px; font-weight: 600; color: var(--ink-2); }
+  .bar .n em { font-style: normal; color: var(--urgent); }
+  .bar small { margin-top: 3px; font-size: 10px; color: var(--ink-3); white-space: nowrap; }
+  [data-beat="0"] .w0, [data-beat="1"] :is(.w0, .w1), [data-beat="2"] :is(.w0, .w1, .w2), [data-beat="3"] .bar { opacity: 1; }
+  [data-beat="0"] .w0 .f, [data-beat="1"] .w1 .f, [data-beat="2"] .w2 .f, [data-beat="3"] .w3 .f { background: #60A5FA; animation: grow .7s var(--ease-out) both; }
+  @keyframes grow { from { height: 0; } }
+
+  @media (max-width: 860px) { .week { grid-template-columns: minmax(0, 1fr); } .art { justify-self: stretch; width: auto; } }
+  @media (max-width: 560px) { .art { padding: 20px 12px; } }
+</style>

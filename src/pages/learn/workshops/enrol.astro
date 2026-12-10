@@ -1,0 +1,84 @@
+---
+// Enrol in Working with AI Agents: the existing course's enrol form, re-created on this site (ambulando.io/courses/
+// chief-of-staff-foundations/enrol, read Dec 2026). Same fields, notes and button; "Name your Chief of Staff agent"
+// becomes "Name your agent". The form doesn't submit yet: account creation, the in-browser Nostr key and card payment
+// get wired up at launch (per Andy). Sidebar: the cohort, from src/data/cohort.ts.
+import Base from "../../../layouts/Base.astro";
+import Nav from "../../../components/Nav.astro";
+import Footer from "../../../components/Footer.astro";
+import { route } from "../../../data/routes";
+import { cohort } from "../../../data/cohort";
+const r = route("/learn/workshops/enrol");
+---
+<Base title="Enrol · Working with AI Agents · Ambulando" description="Enrol in Working with AI Agents, a four-week live cohort from Ambulando." noindex={!r.published}>
+  <Nav />
+  <main class="frame">
+    <div class="enrol">
+      <section class="panel form-panel" aria-labelledby="enrol-title">
+        <a class="back" href="/learn/workshops"><span aria-hidden="true">←</span> Course details</a>
+        <h1 id="enrol-title">Enrol</h1>
+        <h2>Create your account</h2>
+        <form data-enrol novalidate>
+          <label>Your name<input name="name" autocomplete="name" required /></label>
+          <label>Username or email<input name="username" autocomplete="username" required /></label>
+          <label>Password<input name="password" type="password" autocomplete="new-password" required /></label>
+          <label>Confirm password<input name="confirm" type="password" autocomplete="new-password" required /></label>
+          <label>Name your agent<input name="agent" required /><small>Your agent's name. You can change it any time in your account.</small></label>
+          <p class="note">We create a new Nostr key for you in your browser. Its private key (nsec) is encrypted with your password before it is backed up to us.</p>
+          <button type="submit">Continue to card payment</button>
+          <p class="signin">Already have an account? <a href="#">Sign in.</a></p>
+        </form>
+      </section>
+
+      <aside class="panel side" aria-label="Your cohort">
+        <span class="k">Your cohort</span>
+        <h2>Working with AI Agents</h2>
+        <p>Learn how to delegate work to AI agents, develop effective working practices and collaborate with other people and their agents.</p>
+        <dl>
+          <div><dt>Schedule</dt><dd>{cohort.schedule}</dd></div>
+          <div><dt>Format</dt><dd>{cohort.format}</dd></div>
+          <div><dt>Starts</dt><dd>{cohort.starts}</dd></div>
+          <div><dt>Cohort</dt><dd>{cohort.seats}</dd></div>
+        </dl>
+        <span class="price"><b>{cohort.price}</b>{cohort.priceNote}</span>
+      </aside>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  // Not wired up yet: keep the visitor on the page rather than submitting anywhere.
+  document.querySelector<HTMLFormElement>("[data-enrol]")?.addEventListener("submit", (e) => e.preventDefault());
+</script>
+<script src="../../../scripts/site.js"></script>
+
+<style>
+  .enrol { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gutter); align-items: start; }
+  .form-panel, .side { padding: clamp(28px, 3.4vw, 56px) clamp(20px, 4.4vw, 64px); }
+  .back { font: 500 13px/1.4 var(--font-mono); color: var(--ink-3); text-decoration: none; }
+  .back:hover { color: var(--ink); }
+  h1 { margin: 24px 0 8px; font-size: clamp(36px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; }
+  h2 { margin: 0 0 24px; font-size: 18px; font-weight: 500; color: var(--ink-2); }
+  form { display: grid; gap: 18px; max-width: 460px; }
+  label { display: grid; gap: 7px; font-size: 14px; font-weight: 500; color: var(--ink); }
+  input { box-sizing: border-box; width: 100%; height: 42px; padding: 0 12px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--page); font: inherit; font-weight: 400; color: var(--ink); }
+  input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  label small { font-size: 13px; font-weight: 400; color: var(--ink-3); }
+  .note { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-3); }
+  button { justify-self: start; padding: 10px 18px; border: 0; border-radius: var(--radius-control); background: var(--accent); color: var(--accent-ink); font: 500 13px/1.4 var(--font-mono); cursor: pointer; }
+  button:hover { filter: brightness(1.08); }
+  .signin { margin: 0; font-size: 14px; color: var(--ink-3); }
+  .signin a { color: var(--ink); }
+  .side { display: grid; gap: 14px; position: sticky; top: 56px; }
+  .k { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-4); }
+  .side h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+  .side p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-3); }
+  dl { margin: 0; display: grid; }
+  dl div { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  dt { color: var(--ink-3); }
+  dd { margin: 0; }
+  .price { display: flex; align-items: baseline; gap: 10px; font-size: 13px; color: var(--ink-3); }
+  .price b { font-size: 32px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+  @media (max-width: 860px) { .enrol { grid-template-columns: 1fr; } .side { position: static; } }
+</style>

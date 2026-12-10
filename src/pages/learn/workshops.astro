@@ -1,4 +1,196 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Workshops: the Chief of Staff Foundations course, renamed Working with AI Agents and redesigned for this site. A
+// course page rather than a product page: 01 hero (ProductHero with the cohort's facts), 02 course introduction,
+// 03 who it's for, 04 curriculum (workshops/Curriculum), 05 the learning environment (three Characteristic cards),
+// 06 facilitators, 07 join the next cohort (workshops/Register), 08 FAQ, 09 a compact route for starting on your own.
+// The enrol form is /learn/workshops/enrol. Commercial details live in src/data/cohort.ts.
+//
+// Source: ambulando.io/courses/chief-of-staff-foundations and its /enrol page (read Dec 2026). Kept: the four-week
+// live format, online + Ambulando Cohort Workspace, the four weeks (their lines rewritten in plainer English, per Andy), $495 AUD one-off
+// card payment, 2–23 Feb 2027, 20 seats, the four inclusions, the Nostr identity note, the enrol form's fields.
+//
+// Claims review (to confirm before publishing):
+// - Facilitators: Pete Winn and Andy David (per Andy). "Co-Founder", the biographies (verbatim) and the LinkedIn and
+//   Nostr links come from the Other Stuff website (OS-Website src/pages/about.astro), the X links from Andy; photos are the site's own.
+// - The existing page has no per-week objectives, activities or outcomes, no session times, no prerequisites and no
+//   FAQ. None are invented: the curriculum shows each week's one line; "Who it's for" and the course introduction
+//   are our adaptation of the page's intro; every FAQ answer restates the existing page.
+// - "Chief of Staff agent" becomes "a named agent of your own" (the course is renamed); the intro keeps the chief-
+//   of-staff idea in one phrase.
+// - Price is AUD as published, not US dollars (per Andy).
+// - Seat count: shown as 20 seats per cohort, not the live "19 open" count.
+// - The enrol form doesn't submit yet (per Andy: wire it up at launch). Redirects from /courses/... assume this
+//   site serves ambulando.io.
+// - Hero and illustrations: Sam (with Sam's agent Ivy) and Maya (with Maya's agent Juno) are invented participants;
+//   the #clients and #show-and-tell channels are ours. The hero's call adds Elin, also invented; Sam's, Maya's and
+//   Elin's faces are AI-generated portraits from Andy's files (to confirm they're cleared for use). Pete's screen
+//   (his brief for Rick, the #pricing tasks, the copy doc, Deck) is illustrative. The hero's week dates (2, 9, 16, 23 Feb) follow from the
+//   published start and end dates and weekly Tuesday sessions; the live-session window is illustrative.
+// - Curriculum scenes (Sam and Ivy): the brief, the renewal emails task and its comments, the #clients doc on how
+//   Sam likes emails written, the Monday review Loop and Deck's counts over four Mondays are illustrative. The task
+//   page copies the app's task detail (title, Scope · #channel, status, assignee, description, comments); the
+//   chart of each Monday beside Deck is the site's drawing, not an app surface.
+// - Live sessions "with Pete and Andy" follows from them facilitating; recordings are in the existing inclusions.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import Faq from "../../components/Faq.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import SectionHead from "../../components/product/SectionHead.astro";
+import Characteristic from "../../components/product/Characteristic.astro";
+import WsHeroArt from "../../components/workshops/WsHeroArt.astro";
+import Curriculum from "../../components/workshops/Curriculum.astro";
+import EnvArts from "../../components/workshops/EnvArts.astro";
+import Facilitators from "../../components/workshops/Facilitators.astro";
+import Register from "../../components/workshops/Register.astro";
+import { route } from "../../data/routes";
+import { cohort } from "../../data/cohort";
+import { icons } from "../../components/twin/icons";
+
+const r = route("/learn/workshops");
+const forYou: { i: keyof typeof icons; t: string; d: string }[] = [
+  { i: "chat", t: "You already use AI", d: "and want to hand it work you can leave and come back to." },
+  { i: "task", t: "You want a way of working you can rely on", d: "with clear briefs, reviews you trust and knowledge that builds up." },
+  { i: "people", t: "You work with other people", d: "and want your agents to fit in alongside them and theirs." },
+];
+// The four inclusions, as published, each with an icon.
+const gets = [
+  { t: cohort.includes[0], i: "home" },
+  { t: cohort.includes[1], i: "skill" },
+  { t: cohort.includes[2], i: "chat" },
+  { t: cohort.includes[3], i: "people" },
+] as const;
+const faqs = [
+  { q: "How long is the course?", a: `Four weeks, with a live session each Tuesday. The next cohort runs from ${cohort.starts} to ${cohort.ends}.` },
+  { q: "Where does it take place?", a: "Online, with the Ambulando Cohort Workspace, where the cohort works and shares between sessions." },
+  { q: "What do I get?", a: "Your own Ambulando workspace and Nostr identity, a named agent of your own configured for your work, live weekly sessions with recordings, and a small cohort with direct feedback." },
+  { q: "What if I miss a session?", a: "Every live session is recorded, so you can catch up." },
+  { q: "What happens to my identity and data?", a: "Every participant receives a fresh Nostr identity. Its private key is created in your browser and encrypted with your password before it's backed up, so your agents and your data stay yours." },
+  { q: "How much does it cost?", a: `${cohort.price} ${cohort.priceNote.replace(" · ", ", as a ")}. Each cohort has ${cohort.seats.replace(" seats", "")} places.` },
+];
 ---
-<Shell path="/learn/workshops" />
+<Base
+  title="Working with AI Agents — Live Course | Ambulando"
+  description="Learn how to work effectively with AI agents in a four-week live cohort. Develop practical working methods through guided sessions and hands-on work in Ambulando."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Four-week live cohort"
+      heading="Working with AI Agents"
+      text="Learn how to delegate work to AI agents, develop effective working practices and collaborate with other people and their agents."
+      cta={cohort.open ? { label: "Join the next cohort", href: "/learn/workshops/enrol" } : { label: "Register your interest", href: "/contact" }}
+      secondary={{ label: "Explore the curriculum", href: "#curriculum" }}
+    >
+      <WsHeroArt />
+      <dl class="hero-facts" slot="facts">
+        <div><dt>Price</dt><dd>{cohort.price} <small>AUD</small></dd></div>
+        {cohort.open && <div><dt>Starts</dt><dd>{cohort.starts.replace("February", "Feb")}</dd></div>}
+        <div><dt>Schedule</dt><dd>Live Tuesdays</dd></div>
+        <div><dt>Format</dt><dd>Online + Cohort Workspace</dd></div>
+      </dl>
+    </ProductHero>
+
+    <section class="intro-wrap" aria-labelledby="intro-title">
+      <div class="head panel inset head-panel">
+        <SectionHead n="02" id="intro-title"><b>Learn by working with agents.</b></SectionHead>
+      </div>
+      <div class="intro">
+        <div class="panel about" data-reveal>
+          <span class="k">About the course</span>
+          <div class="body">
+            <p class="two-tone lead"><b>Over four weeks, you'll develop practical ways of working with AI agents,</b> applying what you learn to your own projects and working alongside other participants in Ambulando.</p>
+            <p>It's a live cohort for people who want to put AI agents to work without losing their head. You'll set up your own Ambulando workspace, name and shape your own agent, a chief of staff for your work, and leave with ways of working you actually use.</p>
+            <p>Every participant receives a fresh Nostr identity, backed up behind their password, so your agents and your data stay yours.</p>
+          </div>
+        </div>
+        <div class="panel gets" data-reveal style="--i:1">
+          <span class="k">What you get</span>
+          <ul>{gets.map((g) => <li><span class="ic" set:html={icons[g.i]} />{g.t}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="for-wrap" aria-labelledby="for-title">
+      <div class="head panel inset head-panel">
+        <SectionHead n="03" id="for-title"><b>Who it's for.</b> People who already use AI and want to hand it more of their work.</SectionHead>
+      </div>
+      <div class="for">
+        {forYou.map((f, i) => <div class="panel f" data-reveal style={`--i:${i}`}><span class="top"><span class="ic" set:html={icons[f.i]} /><span class="n">0{i + 1}</span></span><p class="two-tone small"><b>{f.t},</b> {f.d}</p></div>)}
+      </div>
+    </section>
+
+    <Curriculum />
+
+    <section class="traits-wrap panel inset head-panel" aria-labelledby="env-title">
+      <SectionHead n="05" id="env-title"><b>Work alongside other people and their agents.</b> Live sessions, your own workspace and a cohort to learn with.</SectionHead>
+    </section>
+    <div class="traits">
+      <Characteristic i={0} title="Live sessions" text="Each week begins with a live session on Tuesday with Pete and Andy. Every session is recorded, so you can catch up on any you miss.">
+        <EnvArts kind="live" />
+      </Characteristic>
+      <Characteristic i={1} title="Your own workspace and agent" text="Set up your own Ambulando workspace and Nostr identity, then name and shape your own agent. You practise on your own work, and it stays yours.">
+        <EnvArts kind="own" />
+      </Characteristic>
+      <Characteristic i={2} title="A small cohort" text="Work alongside the rest of the cohort in the Ambulando Cohort Workspace. Share what you choose, see how others approach the same work and get direct feedback.">
+        <EnvArts kind="cohort" />
+      </Characteristic>
+    </div>
+
+    <Facilitators />
+
+    <Register />
+
+    <Faq id="ws-faq" items={faqs}><b>Questions.</b> About the course, the cohort and your workspace.</Faq>
+
+    <section class="own panel inset" aria-labelledby="own-title">
+      <p class="two-tone small" id="own-title"><b>Prefer to get started on your own?</b> Open Ambulando and bring the agents you already use.</p>
+      <span class="own-acts"><a class="btn" href="/learn/getting-started">Get started with Ambulando</a><a class="link" href="/pricing">View pricing<span aria-hidden="true">→</span></a></span>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  .hero-facts { margin: 8px 0 0; display: grid; grid-template-columns: repeat(2, auto); gap: 14px 32px; justify-content: start; }
+  .hero-facts dt { font: 500 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-4); }
+  .hero-facts dd { margin: 6px 0 0; font-size: 15px; color: var(--ink); }
+  .hero-facts small { font-size: 12px; color: var(--ink-3); }
+
+  .intro-wrap, .for-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+  /* 02 fills the screen below the nav, so 03 waits for the next scroll. */
+  .intro-wrap { grid-template-rows: auto 1fr; min-height: calc(100svh - 56px - var(--gutter) * 2); }
+  /* Card heights follow the Related cards (square at four across), so text panels read the same across the site. */
+  .intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gutter); }
+  .about, .gets { display: flex; flex-direction: column; gap: 32px; min-height: calc((100vw - 40px) / 4); padding: clamp(24px, 3vw, 44px) clamp(20px, 3.4vw, 52px); }
+  .k { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-4); }
+  .body { margin-top: auto; display: grid; gap: 14px; max-width: 60ch; }
+  .body p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink-3); }
+  .body .lead { font-size: clamp(19px, 1.45vw, 22px); line-height: 1.35; margin-bottom: 6px; }
+  .gets ul { margin: auto 0 0; padding: 0; list-style: none; display: grid; }
+  .gets li { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--border); font-size: 16px; line-height: 1.4; color: var(--ink); }
+  .gets li:last-child { padding-bottom: 0; }
+  .ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--accent-soft); flex: none; }
+  .ic :global(svg) { width: 16px; height: 16px; color: var(--accent-soft-ink); }
+
+  .for { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .f { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: calc((100vw - 40px) / 4); padding: clamp(20px, 2vw, 28px); }
+  .f .top { display: flex; align-items: flex-start; justify-content: space-between; }
+  .f .n { font: 500 11px/1 var(--font-mono); letter-spacing: .04em; color: var(--ink-4); }
+  .f .two-tone { margin: 0; font-size: 16px; max-width: 30ch; }
+
+  .traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+
+  .own { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-block: clamp(24px, 3vw, 36px); }
+  .own .two-tone { margin: 0; font-size: 17px; }
+  .own-acts { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .own .btn { padding: 8px 14px; border-radius: var(--radius-control); font: 500 13px/1.4 var(--font-mono); text-decoration: none; color: var(--ink); background: var(--muted); border: 1px solid var(--border); }
+  .own .btn:hover { background: var(--selected); }
+  .link { display: inline-flex; gap: 8px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; }
+  .link:hover { color: var(--ink); }
+
+  @media (max-width: 960px) { .intro, .for, .traits { grid-template-columns: 1fr; } .f, .about, .gets { min-height: 220px; } .intro-wrap { min-height: 0; } }
+</style>

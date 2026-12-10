@@ -70,6 +70,13 @@ works (StepDemo + AppWindow; Home is Deck across the workspace, `.tw-drawers` fo
 items and `flat`: flat product surfaces that grow to fit), 05 why Ambulando (three Characteristic cards with links),
 06 Related, 07 `Start` exactly as on the homepage (Andy: the same blocks on every page).
 
+## Learn pages
+
+`/learn/workshops` is the Working with AI Agents course (was Chief of Staff Foundations at ambulando.io/courses/...,
+which now redirects here), with its enrol form at `/learn/workshops/enrol` (not wired up until launch). Cohort details
+live once in `src/data/cohort.ts` (AUD, as published; `open: false` switches to an expression of interest).
+Facilitators: Pete Winn and Andy David. Participants in its illustrations: Sam + Ivy, Maya + Juno (the hero's call and the curriculum use Sam's photo, `sam-cam.webp`).
+
 ## Fidelity and accuracy
 
 - The twin copies the lab app (`~/Coding/Ambulando-UX-Lab`, read only). Reference captures and capture tools
