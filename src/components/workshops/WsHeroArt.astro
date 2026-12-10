@@ -1,26 +1,29 @@
 ---
 // Workshops hero: the week's live session, as a video call with a shared screen. The call bar names the course and
-// the week; Sam shares Sam's own Ambulando workspace, and the filmstrip beside it holds Pete and Andy (facilitating),
-// Sam (speaking), Maya and Elin, each participant's agent badged on their tile. The weeks step every 5s, and the
-// shared screen shows that week's work: Sam briefing Ivy (Direction), a task in Review (Delegation), the docs that
-// keep what's learned (Memory), Deck at the end of the week (Rhythm). Reduced motion holds on week 1.
+// the week; Pete shares his Ambulando workspace, and the filmstrip beside it holds Pete (speaking) and Andy, who
+// facilitate, then participants Sam, Maya and Elin, each tile badged with that person's agent. The weeks step every
+// 5s, and the shared screen shows that week's work with Rick: Pete's brief (Direction), a task in Review
+// (Delegation), a doc that keeps what's learned (Memory), Deck at the end of the week (Rhythm). Reduced motion holds
+// on week 1.
 import MiniWindow from "../twin/MiniWindow.astro";
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
-const pete = "/people/pete-portrait.webp";
-const andy = "/people/andy-portrait.webp";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
 const sam = "/people/sam-cam.webp";
-const maya = "/people/maya-cam.webp";
-const elin = "/people/cohort-a-cam.webp";
 const ivy = "/people/ivy-agent.svg";
+const maya = "/people/maya-cam.webp";
 const juno = "/people/juno-agent.svg";
+const elin = "/people/cohort-a-cam.webp";
 const weeks = [
   { n: 1, t: "Direction", d: "Tue 2 Feb" },
   { n: 2, t: "Delegation", d: "Tue 9 Feb" },
   { n: 3, t: "Memory", d: "Tue 16 Feb" },
   { n: 4, t: "Rhythm", d: "Tue 23 Feb" },
 ];
-const win = { agent: { name: "Ivy", img: ivy }, scope: "Work", channels: ["clients", "proposals", "mornings"], workspace: { initials: "S", name: "Sam's workspace" } };
+const win = { agent: { name: "Rick", img: rick }, channels: ["pricing", "launch", "design"] };
 const ic = {
   mic: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="5.5" y="1.8" width="5" height="8" rx="2.5"/><path d="M3.2 7.6a4.8 4.8 0 0 0 9.6 0M8 12.4v2"/></svg>',
   cam: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="1.6" y="4" width="9" height="8" rx="2"/><path d="M10.6 7l3.8-2.2v6.4L10.6 9"/></svg>',
@@ -39,44 +42,44 @@ const ic = {
 
     <div class="room">
       <div class="share">
-        <span class="sharing"><Fragment set:html={ic.share} />Sam's screen</span>
+        <span class="sharing"><Fragment set:html={ic.share} />Pete's screen</span>
         <div class="screen">
           <div class="v w1">
-            <MiniWindow place="Ivy" selected="Ivy" {...win}>
-              <div class="tw-head"><b>Ivy</b><span>Sam's agent</span></div>
+            <MiniWindow place="Rick" selected="Rick" {...win}>
+              <div class="tw-head"><b>Rick</b><span>Pete's agent</span></div>
               <div class="tw-thread">
-                <div class="tw-msg"><img class="tw-av" src={sam} alt="" /><div><span class="who">Sam</span><span class="when">10:02</span><p>Three things matter this month: the client renewals, the new proposal and getting my mornings back.</p></div></div>
-                <div class="tw-msg late"><img class="tw-av agent" src={ivy} alt="" /><div><span class="who">Ivy</span><span class="when">10:02</span><p>I've put them in a brief, so every task starts from them.</p><div class="att"><span class="tw-ref"><Fragment set:html={icons.doc} />What matters this month</span></div></div></div>
+                <div class="tw-msg"><img class="tw-av" src={pete} alt="" /><div><span class="who">Pete</span><span class="when">10:02</span><p>Three things matter this month: the launch, the pricing page and getting my mornings back.</p></div></div>
+                <div class="tw-msg late"><img class="tw-av agent" src={rick} alt="" /><div><span class="who">Rick</span><span class="when">10:02</span><p>I've put them in a brief, so every task starts from them.</p><div class="att"><span class="tw-ref"><Fragment set:html={icons.doc} />What matters this month</span></div></div></div>
               </div>
-              <div class="tw-composer cmp"><span class="tw-ph">Message Ivy</span><span class="tw-send"><Fragment set:html={icons.send} /></span></div>
+              <div class="tw-composer cmp"><span class="tw-ph">Message Rick</span><span class="tw-send"><Fragment set:html={icons.send} /></span></div>
             </MiniWindow>
           </div>
 
           <div class="v w2">
-            <MiniWindow place="# clients" selected="clients" {...win}>
-              <div class="tw-head"><b><span class="hash">#</span> clients</b><span>Tasks</span></div>
+            <MiniWindow place="# pricing" selected="pricing" {...win}>
+              <div class="tw-head"><b><span class="hash">#</span> pricing</b><span>Tasks</span></div>
               <div class="list">
-                <span class="tw-task"><span class="tw-si progress early"></span><span class="tw-si review late"></span><b>Draft the renewal emails</b><img class="tw-av sm agent" src={ivy} alt="" /><span class="st"><span class="tw-st progress early">In progress</span><span class="tw-st review late">Review</span></span></span>
-                <span class="tw-task"><span class="tw-si done"></span><b>Collect renewal dates</b><img class="tw-av sm agent" src={ivy} alt="" /><span class="st"><span class="tw-st done">Done</span></span></span>
-                <span class="tw-task"><span class="tw-si ready"></span><b>Call Northside about scope</b><img class="tw-av sm" src={sam} alt="" /><span class="st"><span class="tw-st">Ready</span></span></span>
+                <span class="tw-task"><span class="tw-si progress early"></span><span class="tw-si review late"></span><b>Draft the pricing page copy</b><img class="tw-av sm agent" src={rick} alt="" /><span class="st"><span class="tw-st progress early">In progress</span><span class="tw-st review late">Review</span></span></span>
+                <span class="tw-task"><span class="tw-si done"></span><b>Collect competitor prices</b><img class="tw-av sm agent" src={rick} alt="" /><span class="st"><span class="tw-st done">Done</span></span></span>
+                <span class="tw-task"><span class="tw-si ready"></span><b>Decide the plan names</b><img class="tw-av sm" src={pete} alt="" /><span class="st"><span class="tw-st">Ready</span></span></span>
                 <div class="tw-activity act">
-                  <div class="top"><span class="tw-spin early"></span><span class="ok late"></span><b>Ivy</b><span class="early">Drafting the renewal emails</span><span class="late">Six drafts ready for Sam</span></div>
-                  <ol><li>Read Renewal notes<time>10:14</time></li><li>Read How I like emails written<time>10:14</time></li><li>Drafted six emails<time>10:16</time></li></ol>
+                  <div class="top"><span class="tw-spin early"></span><span class="ok late"></span><b>Rick</b><span class="early">Drafting the pricing page copy</span><span class="late">Three drafts ready for Pete</span></div>
+                  <ol><li>Read Competitor prices<time>10:14</time></li><li>Read How I like copy written<time>10:14</time></li><li>Drafted three versions<time>10:16</time></li></ol>
                 </div>
               </div>
             </MiniWindow>
           </div>
 
           <div class="v w3">
-            <MiniWindow place="How I like emails written" selected="clients" {...win}>
+            <MiniWindow place="How I like copy written" selected="pricing" {...win}>
               <div class="tw-doc page">
-                <h4>How I like emails written</h4>
-                <div class="by">Work · #clients · Mon</div>
+                <h4>How I like copy written</h4>
+                <div class="by">Ambulando · #pricing · Mon</div>
                 <ul>
-                  <li>Short: three paragraphs at most.</li>
-                  <li>First names, and no "I hope this finds you well".</li>
-                  <li>One clear ask, in the last line.</li>
-                  <li class="late add">Lead with the renewal date and what changes.<em><img src={ivy} alt="" />Added by Ivy, from Sam's edits</em></li>
+                  <li>Short sentences, and plain words.</li>
+                  <li>Prices in US dollars, with what's included.</li>
+                  <li>No "unlock", "supercharge" or "seamless".</li>
+                  <li class="late add">Lead with what it costs, then what you get.<em><img src={rick} alt="" />Added by Rick, from Pete's edits</em></li>
                 </ul>
               </div>
             </MiniWindow>
@@ -85,11 +88,11 @@ const ic = {
           <div class="v w4">
             <MiniWindow place="Home" selected="Home" {...win}>
               <div class="tw-deck deck">
-                <h4>Good afternoon, Sam</h4>
+                <h4>Good afternoon, Pete</h4>
                 <div class="tw-cols">
-                  <div class="tw-dcol needs"><h5>Needs you<em>2</em></h5><div class="tw-di"><span class="tw-si review"></span><div><b>Renewal emails</b><small>Ivy · Review</small></div></div><div class="tw-di"><span class="tw-si ready"></span><div><b>Northside call</b><small>Sam</small></div></div></div>
-                  <div class="tw-dcol"><h5>In progress<em>3</em></h5><div class="tw-di"><img src={ivy} alt="" /><div><b>Proposal outline</b><small><span class="tw-working">Agent working</span></small></div></div><div class="tw-di"><span class="tw-si progress"></span><div><b>Morning plan</b><small>Ivy</small></div></div></div>
-                  <div class="tw-dcol"><h5>Just finished<em>5</em></h5><div class="tw-di"><span class="tw-si done"></span><div><b>Renewal dates</b><small>Ivy</small></div></div><div class="tw-di"><span class="tw-si done"></span><div><b>Email style notes</b><small>Ivy</small></div></div></div>
+                  <div class="tw-dcol needs"><h5>Needs you<em>2</em></h5><div class="tw-di"><span class="tw-si review"></span><div><b>Pricing page copy</b><small>Rick · Review</small></div></div><div class="tw-di"><span class="tw-si ready"></span><div><b>Plan names</b><small>Pete</small></div></div></div>
+                  <div class="tw-dcol"><h5>In progress<em>3</em></h5><div class="tw-di"><img src={rick} alt="" /><div><b>Launch email</b><small><span class="tw-working">Agent working</span></small></div></div><div class="tw-di"><span class="tw-si progress"></span><div><b>Morning plan</b><small>Rick</small></div></div></div>
+                  <div class="tw-dcol"><h5>Just finished<em>5</em></h5><div class="tw-di"><span class="tw-si done"></span><div><b>Competitor prices</b><small>Rick</small></div></div><div class="tw-di"><span class="tw-si done"></span><div><b>Copy style notes</b><small>Rick</small></div></div></div>
                 </div>
               </div>
             </MiniWindow>
@@ -98,9 +101,9 @@ const ic = {
       </div>
 
       <div class="strip">
-        <figure class="cam studio"><img src={pete} alt="" /><figcaption>Pete</figcaption></figure>
-        <figure class="cam studio"><img src={andy} alt="" /><figcaption>Andy</figcaption></figure>
-        <figure class="cam talk"><img src={sam} alt="" /><span class="ag"><img src={ivy} alt="" /></span><figcaption><span class="eq"><i></i><i></i><i></i></span>Sam</figcaption></figure>
+        <figure class="cam talk"><img src={pete} alt="" /><span class="ag"><img class="px" src={rick} alt="" /></span><figcaption><span class="eq"><i></i><i></i><i></i></span>Pete</figcaption></figure>
+        <figure class="cam"><img src={andy} alt="" /><span class="ag"><img class="px" src={lara} alt="" /></span><figcaption>Andy</figcaption></figure>
+        <figure class="cam"><img src={sam} alt="" /><span class="ag"><img src={ivy} alt="" /></span><figcaption>Sam</figcaption></figure>
         <figure class="cam"><img src={maya} alt="" /><span class="ag"><img src={juno} alt="" /></span><figcaption>Maya</figcaption></figure>
         <figure class="cam"><img src={elin} alt="" /><figcaption>Elin</figcaption></figure>
       </div>
@@ -149,7 +152,7 @@ const ic = {
   .v { position: absolute; left: 0; top: 0; width: calc(100% / var(--s)); height: calc(100% / var(--s)); transform: scale(var(--s)); transform-origin: 0 0; opacity: 0; animation: view 20s infinite; }
   .screen { --s: 1; }
 
-  /* Sam's workspace, one view a week. */
+  /* Pete's workspace, one view a week. */
   .screen :global(.tw-head) { padding: 10px 14px 8px; }
   .screen :global(.tw-head b) { font-size: 12.5px; }
   .screen :global(.tw-head span) { font-size: 11px; }
@@ -203,10 +206,9 @@ const ic = {
   .strip { display: grid; grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 6px; padding-top: 28px; }
   .cam { position: relative; margin: 0; border-radius: 8px; overflow: hidden; background: var(--muted); }
   .cam > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
-  .studio { background: #ECEBEA; }
-  .studio > img { object-position: center 8%; }
   .talk { box-shadow: 0 0 0 2px var(--accent); }
   .ag { position: absolute; right: 5px; top: 5px; }
+  .ag img.px, .page .add img, .deck img { image-rendering: pixelated; }
   .ag img { display: block; width: 16px; height: 16px; border-radius: 4px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9); }
   figcaption { position: absolute; left: 5px; bottom: 5px; display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px; background: rgba(0, 0, 0, .55); color: #fff; font-size: 10px; font-weight: 500; line-height: 1.3; }
   .eq { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 8px; }
