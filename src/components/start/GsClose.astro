@@ -61,7 +61,7 @@ const camera = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strok
   .btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
 
   /* The install window. */
-  .dmg { width: min(440px, 100%); border-radius: 12px; overflow: hidden; background: var(--page); box-shadow: 0 0 0 1px var(--border-strong), 0 30px 60px -30px rgba(0, 0, 0, .5); }
+  .dmg { width: min(440px, 100%); border-radius: 12px; overflow: hidden; background: var(--page); box-shadow: 0 0 0 1px var(--border-strong); }
   .bar { position: relative; display: flex; align-items: center; justify-content: center; height: 36px; border-bottom: 1px solid var(--border); background: var(--chrome); font-size: 13px; }
   .bar b { font-weight: 600; }
   .lights { position: absolute; left: 14px; display: flex; gap: 7px; }
@@ -76,7 +76,7 @@ const camera = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strok
   @keyframes nudge { 0%, 55%, 100% { translate: 0 0; } 70% { translate: 8px 0; } }
 
   /* The live session. */
-  .call { width: min(340px, 100%); border-radius: 12px; overflow: hidden; background: var(--chrome); box-shadow: 0 0 0 1px var(--border-strong), 0 30px 60px -30px rgba(0, 0, 0, .5); font-size: 12px; color: var(--ink); }
+  .call { width: min(340px, 100%); border-radius: 12px; overflow: hidden; background: var(--chrome); box-shadow: 0 0 0 1px var(--border-strong); font-size: 12px; color: var(--ink); }
   .cbar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-bottom: 1px solid var(--border); }
   .onair { display: inline-flex; align-items: center; gap: 5px; height: 19px; padding: 0 7px 0 6px; border-radius: 5px; background: #E5484D; color: #fff; font: 600 10px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
   .rec { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: pulse 1.6s ease-in-out infinite; }
