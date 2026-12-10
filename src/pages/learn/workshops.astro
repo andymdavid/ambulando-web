@@ -45,9 +45,9 @@ import { icons } from "../../components/twin/icons";
 
 const r = route("/learn/workshops");
 const forYou: { i: keyof typeof icons; t: string; d: string }[] = [
-  { i: "chat", t: "You already use AI", d: "and want to hand it real work: tasks you can leave with an agent and come back to, not just questions." },
-  { i: "task", t: "You want a way of working you can rely on", d: "clear briefs, a review step you trust and knowledge that builds up rather than starting again each time." },
-  { i: "people", t: "You work with other people", d: "or want to, and need your agents to fit into that, alongside the people you work with and their agents." },
+  { i: "chat", t: "You already use AI", d: "and want to hand it work you can leave and come back to." },
+  { i: "task", t: "You want a way of working you can rely on", d: "with clear briefs, reviews you trust and knowledge that builds up." },
+  { i: "people", t: "You work with other people", d: "and want your agents to fit in alongside them and theirs." },
 ];
 // The four inclusions, as published, each with an icon.
 const gets = [
@@ -110,7 +110,7 @@ const faqs = [
 
     <section class="for-wrap" aria-labelledby="for-title">
       <div class="head panel inset head-panel">
-        <SectionHead n="03" id="for-title"><b>Who it's for.</b> People already using AI who want to delegate more of their work, manage their agents with confidence and work well with others.</SectionHead>
+        <SectionHead n="03" id="for-title"><b>Who it's for.</b> People who already use AI and want to hand it more of their work.</SectionHead>
       </div>
       <div class="for">
         {forYou.map((f, i) => <div class="panel f" data-reveal style={`--i:${i}`}><span class="top"><span class="ic" set:html={icons[f.i]} /><span class="n">0{i + 1}</span></span><p class="two-tone small"><b>{f.t},</b> {f.d}</p></div>)}
@@ -157,6 +157,8 @@ const faqs = [
   .hero-facts small { font-size: 12px; color: var(--ink-3); }
 
   .intro-wrap, .for-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+  /* 02 fills the screen below the nav, so 03 waits for the next scroll. */
+  .intro-wrap { grid-template-rows: auto 1fr; min-height: calc(100svh - 56px - var(--gutter) * 2); }
   /* Card heights follow the Related cards (square at four across), so text panels read the same across the site. */
   .intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gutter); }
   .about, .gets { display: flex; flex-direction: column; gap: 32px; min-height: calc((100vw - 40px) / 4); padding: clamp(24px, 3vw, 44px) clamp(20px, 3.4vw, 52px); }
@@ -186,5 +188,5 @@ const faqs = [
   .link { display: inline-flex; gap: 8px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; }
   .link:hover { color: var(--ink); }
 
-  @media (max-width: 960px) { .intro, .for, .traits { grid-template-columns: 1fr; } .f, .about, .gets { min-height: 220px; } }
+  @media (max-width: 960px) { .intro, .for, .traits { grid-template-columns: 1fr; } .f, .about, .gets { min-height: 220px; } .intro-wrap { min-height: 0; } }
 </style>
