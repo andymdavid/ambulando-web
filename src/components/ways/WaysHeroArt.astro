@@ -1,77 +1,145 @@
 ---
-// Ways of working hero: where to direct your attention. The product heroes' camera over a plate of Pete's work, nine
-// pieces laid out three by three. Three priorities lift and stay sharp; the two that need Pete (a decision and a
-// review) lift highest, the decision lit; everything else stays on the plate, out of focus (Rex's shallow focus).
-// Rick is at work on two of them. Pete and Rick; items from the page's example.
+// Ways of working hero: a working rhythm, the page's practices as one day that repeats. Four moments of Pete's day
+// stand on the product heroes' camera around a loop: Rick's morning briefing (review), choosing today's three
+// priorities (focus), handing work to Rick (delegate), and reviewing what came back. A marker runs the loop and focus
+// passes with it (Rex's shallow focus: one moment sharp and lifted, the rest soft), each labelled on the ground with
+// its time, as on Getting started's hero. A loop rather than a line, because these are habits, not steps.
+import { icons } from "../twin/icons";
 import "../../styles/twin.css";
 const pete = "/people/pete-profile-128.webp";
 const rick = "/people/rick-agent-128.png";
-type Kind = "prio" | "needs" | "decide" | "dim";
-const cards: { k: Kind; t: string; who: string; s: string; work?: boolean }[] = [
-  { k: "prio", t: "Workshop outline", who: rick, s: "Agent working", work: true },
-  { k: "dim", t: "Q1 plan", who: pete, s: "Not started" },
-  { k: "dim", t: "Podcast reply", who: pete, s: "Later" },
-  { k: "dim", t: "Website copy", who: rick, s: "Done" },
-  { k: "prio", t: "Client renewals", who: rick, s: "3 of 5 sent", work: true },
-  { k: "needs", t: "Proposal for Marta", who: rick, s: "Review" },
-  { k: "decide", t: "Choose the workshop date", who: rick, s: "Decision" },
-  { k: "dim", t: "Invoice reminders", who: rick, s: "Done" },
-  { k: "prio", t: "Newsletter", who: pete, s: "In progress" },
-];
-const label: Record<Kind, string> = { prio: "Priority", needs: "Needs you", decide: "Needs you", dim: "" };
 ---
 <div class="scene" aria-hidden="true">
   <div class="iso">
-    {cards.map((c, i) => (
-      <div class={`card ${c.k}`} style={`--c:${i % 3}; --r:${Math.floor(i / 3)}`}>
-        {label[c.k] && <span class="kick">{label[c.k]}</span>}
-        <b>{c.t}</b>
-        <span class="meta">
-          <img class={c.who === rick ? "a" : "p"} src={c.who} alt="" />
-          {c.work ? <span class="tw-working">{c.s}</span> : <span class={c.s === "Review" ? "tw-st review" : ""}>{c.s}</span>}
-        </span>
-      </div>
-    ))}
+    <span class="path"></span>
+    <span class="runner"></span>
+
+    <span class="ground g1"><b>8:30</b>Read the briefing</span>
+    <span class="ground g2"><b>9:00</b>Choose today's focus</span>
+    <span class="ground g3"><b>9:20</b>Hand it off</span>
+    <span class="ground g4"><b>4:00</b>Review what's back</span>
+
+    <div class="moment m1">
+      <div class="hd"><img class="a" src={rick} alt="" /><b>Rick's briefing</b><span>8:30</span></div>
+      <ul class="rows">
+        <li><em class="needs">2</em>need you</li>
+        <li><em>3/5</em>renewals sent</li>
+        <li class="q">Workshop date: 3 or 10 Feb?</li>
+      </ul>
+    </div>
+
+    <div class="moment m2">
+      <div class="hd"><b>Today</b><span>3 priorities</span></div>
+      <ol class="prio">
+        <li><span class="dot"></span>Workshop date</li>
+        <li><span class="dot"></span>Client renewals</li>
+        <li><span class="dot"></span>Newsletter</li>
+      </ol>
+      <span class="later">Everything else can wait</span>
+    </div>
+
+    <div class="moment m3">
+      <div class="m"><img class="p" src={pete} alt="" /><p>Can you draft the last two renewal emails?</p></div>
+      <div class="task"><span class="tw-si progress"></span><span><b>Renewal emails</b><small><img class="a" src={rick} alt="" /><span class="tw-working">Agent working</span></small></span></div>
+    </div>
+
+    <div class="moment m4">
+      <div class="hd"><Fragment set:html={icons.doc} /><b>Northwind renewal</b><span class="tw-st review">Review</span></div>
+      <span class="lns"><span style="--w:92%"></span><span style="--w:80%"></span><span style="--w:64%"></span></span>
+      <span class="acts"><span class="ok">Approve</span><span>Send back</span></span>
+    </div>
   </div>
 </div>
 
 <style>
   .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .scene :global(svg) { width: 13px; height: 13px; flex: none; }
   .iso {
-    position: relative; width: 640px; height: 430px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.05));
+    position: relative; width: 620px; height: 500px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .92));
     transform-style: preserve-3d;
   }
-  /* The plate the work lies on. */
-  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 16px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
 
-  /* A piece of work: placed on a 3 × 3 grid with even gutters. */
-  .card {
-    position: absolute; left: calc(20px + var(--c) * 206px); top: calc(20px + var(--r) * 136px);
-    width: 188px; height: 118px; box-sizing: border-box; padding: 14px 16px;
-    display: flex; flex-direction: column; border-radius: 12px; background: var(--raised);
-    box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; color: var(--ink);
-    transform: translateZ(var(--z, 0));
+  /* The loop through the four moments' centres, and a marker running it once every 12s. */
+  .path { position: absolute; left: 125px; top: 100px; width: 370px; height: 300px; border-radius: 36px; border: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent); }
+  .runner {
+    position: absolute; left: 0; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 70%, transparent);
+    offset-path: path("M 161 100 L 459 100 Q 495 100 495 136 L 495 364 Q 495 400 459 400 L 161 400 Q 125 400 125 364 L 125 136 Q 125 100 161 100 Z");
+    offset-rotate: 0deg; animation: run 12s linear infinite;
   }
-  .kick { font: 500 10px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
-  .card b { font-weight: 600; line-height: 1.3; }
-  .meta { margin-top: auto; display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ink-3); }
-  .meta img { width: 16px; height: 16px; flex: none; }
-  .meta img.a { border-radius: 4px; image-rendering: pixelated; }
-  .meta img.p { border-radius: 50%; object-fit: cover; }
+  @keyframes run { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 
-  /* Focus: what matters lifts and stays sharp; the rest stays down, soft. */
-  .dim { filter: blur(1.6px); opacity: .5; }
-  .prio { --z: 26px; box-shadow: 0 0 0 1px var(--border-strong), 0 18px 26px -18px rgba(0, 0, 0, .5); }
-  .prio .kick { color: var(--accent-soft-ink); }
-  .needs, .decide { --z: 44px; box-shadow: 0 0 0 1px var(--border-strong), 0 22px 30px -18px rgba(0, 0, 0, .5); }
-  .needs .kick, .decide .kick { color: var(--urgent); }
-  .decide { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
-  @keyframes bob { 50% { transform: translateZ(52px); } }
+  /* Ground labels: the time and the habit, flat under each moment. */
+  .ground { position: absolute; display: flex; gap: 8px; font: 500 11.5px/1 var(--font-mono); color: var(--ink-3); white-space: nowrap; }
+  .ground b { font-weight: 500; color: var(--accent); }
+  .g1 { left: 0; top: 212px; } .g2 { left: 370px; top: 212px; } .g3 { left: 370px; top: 488px; } .g4 { left: 0; top: 488px; }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 1100px) { .iso { --k: .76; } }
-  @media (max-width: 960px) { .iso { --k: .82; } }
+  /* The moments: raised surfaces; focus passes round with the marker. */
+  .moment {
+    position: absolute; width: 250px; height: 196px; box-sizing: border-box; padding: 16px 16px;
+    border-radius: 14px; background: var(--raised);
+    box-shadow: 0 0 0 1px var(--border-strong), 0 30px 40px -24px rgba(0, 0, 0, .45);
+    font-size: 12.5px; color: var(--ink); animation: focus 12s var(--ease-out) infinite;
+  }
+  .m1 { left: 0; top: 0; animation-delay: -1.6s; }
+  .m2 { left: 370px; top: 0; animation-delay: -10.2s; }
+  .m3 { left: 370px; top: 276px; animation-delay: -7.7s; }
+  .m4 { left: 0; top: 276px; animation-delay: -4.1s; }
+  @keyframes focus {
+    0%, 22% { filter: none; transform: translateZ(30px); }
+    30%, 92% { filter: blur(2px); transform: translateZ(12px); }
+    100% { filter: none; transform: translateZ(30px); }
+  }
+  /* Out of focus, a veil of the card's own colour fades its contents; the card stays opaque, so the loop never
+     shows through it. */
+  .moment::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--raised); pointer-events: none; animation: veil 12s var(--ease-out) infinite; animation-delay: inherit; }
+  @keyframes veil { 0%, 22% { opacity: 0; } 30%, 92% { opacity: .55; } 100% { opacity: 0; } }
+
+  .hd { display: flex; align-items: center; gap: 7px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .hd b { font-size: 14px; font-weight: 600; }
+  .hd > span { margin-left: auto; font-size: 11.5px; color: var(--ink-3); }
+  .hd :global(svg) { color: var(--accent); }
+  img.a { width: 18px; height: 18px; border-radius: 5px; image-rendering: pixelated; }
+  img.p { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex: none; }
+
+  /* 1 Briefing. */
+  .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; color: var(--ink-2); }
+  .rows li { display: flex; align-items: baseline; gap: 8px; }
+  .rows em { min-width: 26px; font-style: normal; font-weight: 600; color: var(--ink); }
+  .rows em.needs { color: var(--urgent); }
+  .rows .q { margin-top: 2px; padding: 7px 9px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-soft-ink); font-weight: 500; }
+
+  /* 2 Focus. */
+  .prio { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .prio li { display: flex; align-items: center; gap: 9px; height: 28px; padding: 0 10px; border-radius: 8px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 7%, transparent); font-weight: 500; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .later { display: block; margin-top: 12px; font-size: 11.5px; color: var(--ink-3); }
+
+  /* 3 Hand it off. */
+  .m { display: flex; gap: 8px; }
+  .m p { margin: 1px 0 0; line-height: 1.42; }
+  .task { margin: 14px 0 0 30px; display: flex; align-items: center; gap: 9px; padding: 10px; border-radius: 10px; background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .task b { display: block; font-weight: 600; }
+  .task small { display: flex; align-items: center; gap: 5px; margin-top: 3px; font-size: 11px; }
+  .task small img.a { width: 14px; height: 14px; border-radius: 4px; }
+
+  /* 4 Review. */
+  .lns { display: grid; gap: 8px; }
+  .lns span { display: block; width: var(--w); height: 7px; border-radius: 4px; background: var(--muted); }
+  .acts { display: flex; gap: 8px; margin-top: 18px; }
+  .acts span { padding: 6px 11px; border-radius: 7px; box-shadow: 0 0 0 1px var(--border-strong); font-size: 12px; color: var(--ink-2); }
+  .acts .ok { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+
+  @media (max-width: 1280px) { .iso { --k: .88; } }
+  @media (max-width: 1100px) { .iso { --k: .78; } }
+  @media (max-width: 960px) { .iso { --k: .86; } }
   @media (max-width: 560px) { .iso { --k: .52; } }
-  @media (prefers-reduced-motion: reduce) { .decide { animation: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .runner { animation: none; offset-distance: 0%; }
+    .moment { animation: none; filter: blur(2px); }
+    .moment::after { animation: none; opacity: .55; }
+    .m1 { filter: none; transform: translateZ(30px); }
+    .m1::after { opacity: 0; }
+  }
 </style>
