@@ -54,11 +54,13 @@ const challenges = [
       <WaysHeroArt />
     </ProductHero>
 
+    <div class="fill">
     <Editorial n="02" id="challenges-title" items={challenges}>
       <b>AI can create more work than it saves.</b>
       <ChallengeLoad slot="art-0" />
       <ChallengeDebt slot="art-1" />
     </Editorial>
+    </div>
 
     <Practices />
 
@@ -74,3 +76,15 @@ const challenges = [
 </Base>
 
 <script src="../../scripts/site.js"></script>
+
+<style>
+  /* 02 fills the screen below the nav (as Why Ambulando and Getting started's sections), its plates taking the
+     height the captions leave, so 03 waits for the next scroll. */
+  .fill :global(.ed-wrap) { display: flex; flex-direction: column; height: calc(100svh - 56px - var(--gutter)); min-height: 640px; }
+  .fill :global(.ed) { flex: 1; min-height: 0; }
+  .fill :global(.ed .art) { flex: 1; height: auto; min-height: 300px; }
+  @media (max-width: 960px) {
+    .fill :global(.ed-wrap) { height: auto; min-height: 0; }
+    .fill :global(.ed .art) { flex: none; height: clamp(300px, 30vw, 420px); }
+  }
+</style>
