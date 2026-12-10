@@ -1,0 +1,298 @@
+---
+// Getting started, 04 Start working with your agent: one continuous example, Andy's studio move, from a first
+// conversation to work that later conversations build on. Twelve beats over four steps:
+//   Start (0–3): Andy's opening message with his listings and notes; Lara asks what matters; Andy answers; Lara
+//     states the decision back.
+//   Delegate (4–6): Andy's brief goes in; Lara takes it on and her activity strip runs; Andy moves to #launch and
+//     works on the launch post while she does.
+//   Review (7–9): the comparison doc; Andy's comment on a row; Lara's reply and the revised figure.
+//   Continue (10–11): the Docs tab keeps the comparison and the files; a week later, a new message builds on it.
+// Elements carry data-b="from-to" (beats); a small script marks the ones in range with data-vis, so the styles
+// below only say how something looks when it's in or out.
+import StepDemo from "../product/StepDemo.astro";
+import AppWindow from "../twin/AppWindow.astro";
+import { icons } from "../twin/icons";
+
+const steps = [
+  { title: "Start a conversation", text: "Andy brings in the studio move and his notes. Lara asks what matters, and they agree what he's deciding." },
+  { title: "Delegate a piece of work", text: "He hands Lara the research as a piece of work and gets on with the launch post while she does it." },
+  { title: "Review the results", text: "Lara's comparison arrives as a doc. Andy questions a figure, and she revises it." },
+  { title: "Continue the work", text: "A week later, the comparison is still there, and the next conversation builds on it." },
+];
+const andy = "/people/andy-profile-128.webp";
+const lara = "/people/lara-agent-128.png";
+const brief = "Research the three options we've discussed. Compare their costs, limitations and trade-offs, and put together a comparison I can review.";
+const line = "Short and plain: what's new, who it's for, how to start.";
+---
+<div id="work" class="gs-work-anchor">
+<StepDemo n="04" id="gs-work-title" steps={steps} beats={[2200, 2600, 2600, 3000, 3400, 3000, 3600, 2600, 2800, 3600, 3000, 3800]} rail={[0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3]} still={9}>
+  <b>Start with something you're already working on.</b> Bring a project, problem or idea into Ambulando.
+  <Fragment slot="more">
+    <p>Talk it through with your agent and work out what you want to achieve, what you already know and what you need help with.</p>
+  </Fragment>
+
+  <div slot="app" data-gs-work>
+    <AppWindow
+      title="Lara"
+      workspace={{ initials: "OS", name: "Other Stuff" }}
+      user={{ name: "Andy David", img: andy }}
+      solo={[{ name: "Lara", img: lara, agent: true }, { name: "Notes to self", icon: "note" }]}
+      scopes={[
+        { name: "Studio", open: true, channels: [{ name: "clients" }, { name: "admin" }] },
+        { name: "Ambulando", open: true, channels: [{ name: "launch" }, { name: "design" }] },
+      ]}
+    >
+      <Fragment slot="title"><span data-b="0-5,7-11">Lara</span><span data-b="6-6">#launch</span></Fragment>
+
+      <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb"><span data-b="0-5,7-11">Solo <i>/</i> <b>Lara</b></span><span data-b="6-6">Ambulando <i>/</i> <b># launch</b></span></span><Fragment set:html={icons.refresh} /></div>
+      <div class="tw-tabs"><span class="tw-tab">Deck</span><span class="tw-tab" data-b="0-5,11-11">Chat</span><span class="tw-tab">Tasks</span><span class="tw-tab" data-b="6-10">Docs</span><span class="tw-tab">Files</span></div>
+
+      <div class="tw-views">
+        <!-- Start: the opening conversation. -->
+        <div class="tw-view" data-b="0-3">
+          <div class="tw-col">
+            <div class="tw-day"><span>Monday</span></div>
+            <div class="tw-m">
+              <img src={andy} alt="" />
+              <div>
+                <span class="tw-n">Andy</span><span class="tw-tm">9:40 am</span>
+                <p>I'm looking at a few different options for a project. I've collected some information, but I haven't worked out which approach makes the most sense yet. Can we work through it together?</p>
+                <div class="tw-links"><span class="tw-link"><Fragment set:html={icons.doc} />listings.pdf</span><span class="tw-link"><Fragment set:html={icons.note} />Notes on the move</span></div>
+              </div>
+            </div>
+            <div class="tw-m rv" data-b="1-3">
+              <img class="agent" src={lara} alt="" />
+              <div>
+                <span class="tw-n">Lara</span><span class="tw-tm">9:41 am</span>
+                <p>Happy to. From your notes, it's where the studio works from next year: coworking desks, a private studio, or staying remote and renting a meeting room. What matters most?</p>
+              </div>
+            </div>
+            <div class="tw-m rv" data-b="2-3">
+              <img src={andy} alt="" />
+              <div>
+                <span class="tw-n">Andy</span><span class="tw-tm">9:43 am</span>
+                <p>Cost and flexibility. We see clients about twice a month.</p>
+              </div>
+            </div>
+            <div class="tw-m rv" data-b="3-3">
+              <img class="agent" src={lara} alt="" />
+              <div>
+                <span class="tw-n">Lara</span><span class="tw-tm">9:43 am</span>
+                <p>So you're looking for the cheapest option that still gives you somewhere to meet clients, without a long commitment.</p>
+              </div>
+            </div>
+          </div>
+          <div class="tw-composer"><span class="tw-ph">Message Lara</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
+        </div>
+
+        <!-- Delegate: the brief, and Lara taking it on. -->
+        <div class="tw-view" data-b="4-5">
+          <div class="tw-col">
+            <div class="tw-m faded">
+              <img class="agent" src={lara} alt="" />
+              <div>
+                <span class="tw-n">Lara</span><span class="tw-tm">9:43 am</span>
+                <p>So you're looking for the cheapest option that still gives you somewhere to meet clients, without a long commitment.</p>
+              </div>
+            </div>
+            <div class="tw-m sent">
+              <img src={andy} alt="" />
+              <div>
+                <span class="tw-n">Andy</span><span class="tw-tm">9:45 am</span>
+                <p>{brief}</p>
+              </div>
+            </div>
+            <div class="tw-m rv" data-b="5-5">
+              <img class="agent" src={lara} alt="" />
+              <div>
+                <span class="tw-n">Lara</span><span class="tw-tm">9:45 am</span>
+                <p>On it. I'll put the comparison in a doc here and let you know when it's ready.</p>
+              </div>
+            </div>
+            <div class="tw-act rv" data-b="5-5">
+              <div class="tw-a-top"><span class="tw-spin"></span><b>Lara</b><span>Working…</span></div>
+              <ol>
+                <li>Reading the three listings <time>9:46</time></li>
+                <li>Checking lease terms and extra costs <time>9:49</time></li>
+              </ol>
+            </div>
+          </div>
+          <div class="tw-composer"><span class="tw-ph">Message Lara</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
+        </div>
+
+        <!-- Delegate: Andy gets on with something else. -->
+        <div class="tw-view" data-b="6-6">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Launch post</b><span class="tw-sub">Docs</span>
+            <span class="tw-v-acts"><span class="tw-faces"><img src={andy} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="tw-page">
+            <h4>Launch post</h4>
+            <span class="tw-by">Ambulando · #launch · 10:05 am</span>
+            <p>Ambulando opens to everyone this month.</p>
+            <p class="line"><span class="typed">{[...line].map((c, i) => <span class="ch" style={`--i:${i}`}>{c}</span>)}</span><i class="caret"></i></p>
+            <h5>What's new</h5>
+            <span class="lns"><span class="ln" style="--w:88%"></span><span class="ln" style="--w:72%"></span></span>
+          </div>
+        </div>
+
+        <!-- Review: the comparison, a question, a revision. -->
+        <div class="tw-view" data-b="7-9">
+          <div class="tw-v-head">
+            <Fragment set:html={icons.back} /><b>Studio options</b><span class="tw-sub">Docs</span>
+            <span class="tw-v-acts"><span class="tw-faces"><img class="agent" src={lara} alt="" /><img src={andy} alt="" /></span><Fragment set:html={icons.more} /></span>
+          </div>
+          <div class="doc-body">
+            <div class="tw-page">
+              <h4>Studio options</h4>
+              <span class="tw-by"><img class="agent" src={lara} alt="" />Lara · Solo · 11:20 am</span>
+              <p>Three ways to give the studio a base next year, compared on cost, commitment and somewhere to meet clients.</p>
+              <table>
+                <thead><tr><th>Option</th><th>Per month</th><th>Commitment</th><th>Meeting clients</th></tr></thead>
+                <tbody>
+                  <tr class="hl"><td>Coworking desks</td><td><span class="fig"><span class="was">$780</span><span class="now">$540</span></span></td><td>Month to month</td><td>Bookable room</td></tr>
+                  <tr><td>Private studio</td><td>$1,900</td><td>12-month lease</td><td>Your own space</td></tr>
+                  <tr><td>Remote + meeting room</td><td>$320</td><td>None</td><td>By the hour</td></tr>
+                </tbody>
+              </table>
+              <h5>Trade-offs</h5>
+              <span class="lns"><span class="ln" style="--w:94%"></span><span class="ln" style="--w:86%"></span><span class="ln" style="--w:60%"></span></span>
+            </div>
+            <aside class="comments">
+              <div class="cm rv" data-b="8-9"><img src={andy} alt="" /><div><b>Andy</b><span>11:32 am</span><p>What if we only book desks three days a week?</p></div></div>
+              <div class="cm rv reply" data-b="9-9"><img class="agent" src={lara} alt="" /><div><b>Lara</b><span>11:33 am</span><p>That brings it to $540 a month. I've updated the table.</p></div></div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Continue: everything is still here. -->
+        <div class="tw-view" data-b="10-10">
+          <div class="files">
+            <div class="f-head"><span>Name</span><span>From</span><span>Updated</span></div>
+            <div class="f-row hl"><span><Fragment set:html={icons.doc} /><b>Studio options</b></span><span><img class="agent" src={lara} alt="" />Lara</span><span>Monday</span></div>
+            <div class="f-row"><span><Fragment set:html={icons.note} />Notes on the move</span><span><img src={andy} alt="" />Andy</span><span>Monday</span></div>
+          </div>
+        </div>
+
+        <!-- Continue: a new conversation that builds on it. -->
+        <div class="tw-view" data-b="11-11">
+          <div class="tw-col">
+            <div class="tw-day"><span>Monday, a week later</span></div>
+            <div class="tw-m">
+              <img src={andy} alt="" />
+              <div>
+                <span class="tw-n">Andy</span><span class="tw-tm">9:15 am</span>
+                <p>We're going with the coworking desks, three days a week. Can you draft a note to the team about the move?</p>
+              </div>
+            </div>
+            <div class="tw-m rv" data-b="11-11" data-d>
+              <img class="agent" src={lara} alt="" />
+              <div>
+                <span class="tw-n">Lara</span><span class="tw-tm">9:17 am</span>
+                <p>Here's a draft. It uses the figures and trade-offs from the comparison, and says which days you'll be in.</p>
+                <div class="tw-links">
+                  <span class="tw-link doc"><Fragment set:html={icons.doc} /><span>Note to the team<small>Doc · Draft</small></span></span>
+                  <span class="tw-link doc"><Fragment set:html={icons.doc} /><span>Studio options<small>Doc · Monday</small></span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tw-composer"><span class="tw-ph">Message Lara</span><span class="tw-c-acts"><Fragment set:html={icons.image} /><Fragment set:html={icons.clip} /><Fragment set:html={icons.at} /><span class="tw-send"><Fragment set:html={icons.send} /></span></span></div>
+        </div>
+      </div>
+    </AppWindow>
+  </div>
+</StepDemo>
+</div>
+
+<script>
+  // Mirror the demo's beat onto every [data-b] element: data-vis when the beat is inside one of its ranges.
+  document.querySelectorAll<HTMLElement>("[data-gs-work]").forEach((app) => {
+    const demo = app.closest<HTMLElement>("[data-demo]")!;
+    const els = [...app.querySelectorAll<HTMLElement>("[data-b]")].map((el) => ({
+      el, ranges: el.dataset.b!.split(",").map((r) => r.split("-").map(Number)),
+    }));
+    const solo = app.querySelector<HTMLElement>('[data-solo="Lara"]');
+    const launch = app.querySelector<HTMLElement>('[data-ch="launch"]');
+    const sync = () => {
+      const b = Number(demo.dataset.step);
+      els.forEach(({ el, ranges }) => el.toggleAttribute("data-vis", ranges.some(([a, z]) => b >= a && b <= z)));
+      solo?.toggleAttribute("data-on", b !== 6);
+      launch?.toggleAttribute("data-on", b === 6);
+    };
+    new MutationObserver(sync).observe(demo, { attributes: true, attributeFilter: ["data-step"] });
+    sync();
+  });
+</script>
+
+<style>
+  /* Views, tabs and the place name follow the beat. */
+  .tw-view[data-vis] { opacity: 1; translate: 0 0; pointer-events: auto; }
+  .tw-tab[data-vis] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  span[data-b]:not(.tw-tab):not([data-vis]) { display: none; }
+  :global([data-gs-work] [data-solo][data-on]), :global([data-gs-work] [data-ch][data-on]) { background: var(--selected); font-weight: 600; }
+
+  /* A message or comment arriving. */
+  .rv { transition: opacity .5s var(--ease-out), max-height .6s var(--ease-out), margin .6s var(--ease-out), translate .5s var(--ease-out); max-height: 260px; }
+  .rv:not([data-vis]) { opacity: 0; max-height: 0; margin-top: -20px; overflow: hidden; translate: 0 6px; }
+  .tw-view:not([data-vis]) .rv { transition: none; }
+  .faded { opacity: .55; }
+  .tw-act ol li { color: var(--ink-2); }
+
+  /* Andy's brief lands as the view opens. */
+  .sent { animation: none; }
+  :global(.demo[data-step="4"]) .sent { animation: land .6s var(--ease-out) .5s backwards; }
+  @keyframes land { from { opacity: 0; translate: 0 10px; } }
+
+  /* Moving on: Andy writes the launch post while Lara works. */
+  .line { display: flex; align-items: center; min-height: 1.55em; margin-top: 8px !important; white-space: nowrap; }
+  .typed { color: var(--ink-2); white-space: pre; }
+  .typed .ch { display: inline-block; max-width: 0; overflow: hidden; vertical-align: bottom; }
+  :global(.demo[data-step="6"]) .typed .ch { animation: type 0s calc(.6s + var(--i) * 40ms) forwards; }
+  .caret { display: inline-block; width: 1.5px; height: 1.1em; margin-left: 1px; background: var(--accent); animation: blink 1s steps(1) infinite; }
+  @keyframes type { to { max-width: 1em; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  .lns { display: grid; gap: 9px; }
+  .ln { display: block; width: var(--w); height: 8px; border-radius: 4px; background: var(--muted); }
+
+  /* Review: the doc with its comment rail. */
+  .doc-body { flex: 1; display: grid; grid-template-columns: 1fr 260px; min-height: 0; }
+  .doc-body .tw-page { width: auto; margin: 0; padding: 28px 36px 28px 56px; }
+  .doc-body .tw-page > p { margin-bottom: 16px; }
+  .tw-by img.agent { border-radius: 5px; image-rendering: pixelated; }
+  tr.hl td { transition: background-color .4s; }
+  :global(.demo[data-step="8"]) tr.hl td, :global(.demo[data-step="9"]) tr.hl td { background: var(--accent-soft); }
+  .fig { display: inline-grid; }
+  .fig > span { grid-area: 1 / 1; transition: opacity .4s, translate .4s var(--ease-out); }
+  .now { opacity: 0; translate: 0 6px; font-weight: 600; color: var(--ink); }
+  :global(.demo[data-step="9"]) .was { opacity: 0; translate: 0 -6px; }
+  :global(.demo[data-step="9"]) .now { opacity: 1; translate: 0 0; transition-delay: .8s; }
+  .comments { border-left: 1px solid var(--border); background: var(--chrome); padding: 150px 14px 14px; display: grid; align-content: start; gap: 10px; }
+  .cm { display: flex; gap: 8px; padding: 10px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--border); font-size: 12.5px; line-height: 1.45; }
+  .cm.reply { margin-left: 16px; }
+  .cm img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; }
+  .cm img.agent { border-radius: 5px; image-rendering: pixelated; }
+  .cm b { font-weight: 600; margin-right: 6px; }
+  .cm span { font-size: 11px; color: var(--ink-4); }
+  .cm p { margin: 2px 0 0; color: var(--ink-2); }
+
+  /* Continue: the Docs tab. */
+  .files { padding: 18px 28px; font-size: 13.5px; }
+  .f-head, .f-row { display: grid; grid-template-columns: 1fr 160px 120px; align-items: center; gap: 12px; padding: 0 12px; }
+  .f-head { height: 32px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); border-bottom: 1px solid var(--border-strong); }
+  .f-row { height: 46px; border-bottom: 1px solid var(--border); color: var(--ink-2); }
+  .f-row > span { display: flex; align-items: center; gap: 9px; }
+  .f-row :global(svg) { width: 16px; height: 16px; color: var(--ink-3); }
+  .f-row b { font-weight: 600; color: var(--ink); }
+  .f-row img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+  .f-row img.agent { border-radius: 5px; image-rendering: pixelated; }
+  .f-row.hl { margin: 0 -10px; padding-inline: 22px; border-radius: 8px; background: var(--accent-soft); border-bottom-color: transparent; }
+  .f-row.hl :global(svg) { color: var(--accent); }
+  [data-d] { transition-delay: 1.2s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rv, .fig > span, tr.hl td { transition: none !important; }
+    .caret, .sent { animation: none !important; }
+    .typed .ch { max-width: none; }
+  }
+</style>

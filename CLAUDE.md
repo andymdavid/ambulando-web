@@ -76,6 +76,10 @@ items and `flat`: flat product surfaces that grow to fit), 05 why Ambulando (thr
 which now redirects here), with its enrol form at `/learn/workshops/enrol` (not wired up until launch). Cohort details
 live once in `src/data/cohort.ts` (AUD, as published; `open: false` switches to an expression of interest).
 Facilitators: Pete Winn and Andy David. Participants in its illustrations: Sam + Ivy, Maya + Juno (the hero's call and the curriculum use Sam's photo, `sam-cam.webp`).
+`/learn/getting-started` (Andy + Lara, one example throughout: Andy's studio move) is the practical onboarding page: a
+sticky guide bar (`start/GsGuide`) under the nav, setup as four illustrated steps with no setup screens (the launch
+onboarding is still being refined; the lab's nsec / Tower / Autopilot flow is not the launch flow), where the agent
+runs (the host computer must stay on; no claim that work resumes on reconnect), a StepDemo walkthrough, and the course.
 
 ## Fidelity and accuracy
 
