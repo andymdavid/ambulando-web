@@ -1,0 +1,79 @@
+---
+// Four cards with isometric art: the homepage Why Ambulando composition, shared so other pages use the same
+// component rather than a copy. An intro panel (one two-tone statement, slot "head") and four tile panels, together
+// one screen; each tile has its art (slots "art-0" … "art-3", drawn in the plate language of styles/iso.css), a
+// numbered figure, a two-tone caption held to four lines and, when the item has an href, a "Learn more" link (the
+// whole tile is the link). Used by the homepage (Why Ambulando) and Ways of working (working practices).
+import "../styles/iso.css";
+
+interface Item { title: string; text: string; href?: string; }
+interface Props { id: string; items: Item[]; }
+const { id, items } = Astro.props;
+const arts = await Promise.all(items.map((_, i) => Astro.slots.render(`art-${i}`)));
+---
+<section id={id} class="iso-cards" aria-labelledby={`${id}-title`}>
+  <header class="head panel inset head-panel" data-reveal>
+    <p class="two-tone" id={`${id}-title`}><slot name="head" /></p>
+  </header>
+
+  <div class="grid">
+    {items.map((p, i) => {
+      const Tag = p.href ? "a" : "article";
+      return (
+        <Tag class={`principle panel${p.href ? " linked" : ""}`} href={p.href} data-reveal style={`--i:${i}`}>
+          <div class="art" aria-hidden="true">
+            <span class="fig">{String(i + 1).padStart(2, "0")}</span>
+            <Fragment set:html={arts[i]} />
+          </div>
+          <p class="two-tone small cap"><b>{p.title}.</b> {p.text}</p>
+          {p.href ? <span class="more" aria-hidden="true">Learn more <span>→</span></span> : <span class="more none" aria-hidden="true"></span>}
+        </Tag>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  /* The page's conventions: panels on the chrome with the gutter between them, an intro panel, then tiles
+     with art above a two-tone caption (as in 02). The two rows together fill exactly one screen. */
+  .iso-cards {
+    height: calc(100svh - 56px - var(--gutter));
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gutter);
+  }
+
+  .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); }
+  .principle { display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: background-color .2s; }
+  .linked:hover { background: color-mix(in srgb, var(--ink) 1.5%, var(--page)); }
+
+  .art {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+    padding: clamp(20px, 2vw, 32px);
+  }
+  .cap { padding: 0 clamp(20px, 2vw, 32px); font-size: 16px; min-height: calc(4 * 1.45em); } /* four lines, so the captions start level */
+  .more { padding: 12px clamp(20px, 2vw, 32px) clamp(24px, 3vh, 36px); font-size: 13px; color: var(--ink-3); transition: color .2s; }
+  /* A tile without a link keeps the link's space, so every tile has the same proportions. */
+  .more.none::before { content: "\00a0"; }
+  .more span { display: inline-block; transition: translate .3s var(--ease-spring); }
+  .linked:hover .more { color: var(--ink); }
+  .linked:hover .more span { translate: 3px 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .art :global(.iso), .art :global(.iso *) { animation: none !important; }
+  }
+
+  @media (max-width: 1100px) {
+    .iso-cards { height: auto; min-height: 0; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .art { flex: none; height: 200px; }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .art { height: 220px; }
+  }
+</style>

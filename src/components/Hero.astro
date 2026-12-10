@@ -1,17 +1,18 @@
 ---
 // 01 Hero: a new kind of working environment.
 // A two-tone paragraph (ink lead, grey continuation) over a wide product film. The film is on hold
-// (private/film-plan.md); the stage keeps its place and proportions until then.
+// (private/film-plan.md); the stage keeps its place and proportions until then. The frame is the shared Stage.
+import Stage from "./Stage.astro";
 ---
-<section class="hero panel" aria-labelledby="hero-lead">
-  <div class="copy inset">
+<Stage class="hero" labelledby="hero-lead">
+  <Fragment slot="copy">
     <h1 class="sr-only">Ambulando</h1>
     <p class="lede">
       <span id="hero-lead" class="lead rise" style="--i:0">Ambulando is a workspace for you, the people you work with, and your agents.</span>
       <span class="rest rise" style="--i:1">Talk the work through, hand it off, and keep sight of what needs you as one agent becomes several. What you make together stays in one place, ready for the next conversation.</span>
     </p>
     <p class="aside rise" style="--i:2">On Mac, iPhone, iPad and the web.</p>
-  </div>
+  </Fragment>
 
   <div class="stage" aria-hidden="true">
     <div class="film-slot">
@@ -19,23 +20,9 @@
     </div>
     <div class="grain"></div>
   </div>
-</section>
+</Stage>
 
 <style>
-  .hero {
-    min-height: calc(100svh - 56px - var(--gutter));
-    display: flex;
-    flex-direction: column;
-    isolation: isolate;
-  }
-
-  .copy {
-    position: relative;
-    z-index: 2;
-    padding-top: clamp(40px, 7vh, 88px);
-    max-width: calc(680px + 2 * clamp(20px, 4.4vw, 64px));
-  }
-
   .lede {
     margin: 0;
     font-size: clamp(20px, 1.55vw, 24px);

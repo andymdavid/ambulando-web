@@ -1,0 +1,61 @@
+/* Isometric card art: the plate language of the homepage Why Ambulando cards (components/IsoCards).
+   Plates with fine dot texture, rules, pills, tethers, person and agent tokens, violet for what matters. Scoped
+   with :where() so each card's own (scoped) styles always win, whatever the load order. */
+/* The isometric scenes, in the infrastructure stack's language. One camera and one composition for all
+   four: the Brief sits in the same place at the same size, other layers float a fixed height above it (or,
+   for the foundation, below it), and every loop runs six seconds, staggered across the row. Positions on a
+   plate are percentages of its face; height is translateZ. */
+:where(.iso-cards) .art { position: relative; }
+:where(.iso-cards) .fig { position: absolute; left: clamp(20px, 2vw, 32px); top: 18px; font: 500 11px/1 var(--font-mono); letter-spacing: .06em; color: var(--ink-4); }
+:where(.iso-cards) .iso {
+  --s: clamp(170px, 15vw, 224px);
+  --h: calc(var(--s) * .46);
+  --line: color-mix(in srgb, var(--ink) 26%, transparent);
+  --glow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+  position: relative;
+  width: var(--s);
+  height: var(--s);
+  translate: 0 calc(var(--s) * .12);
+  transform: rotateX(58deg) rotateZ(-45deg);
+  transform-style: preserve-3d;
+}
+:where(.iso-cards) .iso * { transform-style: preserve-3d; }
+
+/* Plates: a face with fine dot texture, and a second sheet beneath for its edge. */
+:where(.iso-cards) .plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--ink) 9%, transparent) .8px, transparent 1px) 0 0 / 9px 9px,
+    var(--card);
+}
+:where(.iso-cards) .plate::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  background: var(--muted);
+  transform: translateZ(-7px);
+}
+:where(.iso-cards) .rule { position: absolute; left: 14%; height: 2px; border-radius: 2px; background: var(--line); }
+:where(.iso-cards) .r1 { top: 18%; width: 62%; } :where(.iso-cards) .r2 { top: 36%; width: 50%; } :where(.iso-cards) .r3 { top: 54%; width: 58%; } :where(.iso-cards) .r4 { top: 72%; width: 40%; }
+:where(.iso-cards) .pill { position: absolute; left: 11%; height: 11%; border-radius: 99px; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: var(--glow); transform-origin: left; }
+
+:where(.iso-cards) .tether { position: absolute; width: 0; height: var(--h); border-left: 1.5px dashed color-mix(in srgb, var(--accent) 75%, transparent); transform-origin: top; transform: rotateX(90deg); }
+:where(.iso-cards) .token, :where(.iso-cards) .mark { position: absolute; width: 18%; height: 18%; border: 1.5px solid var(--line); background: var(--card); }
+:where(.iso-cards) .person { border-radius: 50%; }
+:where(.iso-cards) .agent { border-radius: 28%; }
+:where(.iso-cards) .token::before { content: ""; position: absolute; inset: -1.5px; border-radius: inherit; border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); background: var(--muted); transform: translateZ(-5px); }
+:where(.iso-cards) .token { transform: translateZ(var(--h)); }
+:where(.iso-cards) .token img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+:where(.iso-cards) .token img.pixel { image-rendering: pixelated; }
+
+/* Lit: what the principle is about, in violet with a soft glow. */
+@keyframes lit {
+  0%, 46%, 100% { border-color: var(--line); background: var(--card); box-shadow: none; }
+  8%, 36% { border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--glow); }
+}
+

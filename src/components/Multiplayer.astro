@@ -4,15 +4,16 @@
 // project where a client, a contractor and the contractor's agent arrive in the same thread. The boundary
 // around the shared place is the permission model, shown rather than explained. The live mock plays
 // itself while in view, standing in for the film (private/film-plan.md).
+import Stage from "./Stage.astro";
 ---
-<section class="multi panel" aria-labelledby="multi-title">
-  <div class="copy inset" data-reveal>
+<Stage class="multi" labelledby="multi-title" reveal>
+  <Fragment slot="copy">
     <p class="two-tone" id="multi-title">
       <b>Bring people in, not just agents.</b> Clients, collaborators and their agents join the work itself,
       and only the part of it you choose. Everyone has a name, a role and a boundary, and nobody spends the
       morning catching anyone up.
     </p>
-  </div>
+  </Fragment>
 
   <div class="film" data-film>
     <div class="scene" aria-hidden="true">
@@ -57,7 +58,7 @@
     </div>
     <div class="grain"></div>
   </div>
-</section>
+</Stage>
 
 <script>
   // Plays the arrivals on a loop while the stage is on screen: 0 Sam and Juno, 1 the client, 2 the
@@ -87,17 +88,7 @@
 </script>
 
 <style>
-  /* The same proportions as the hero: one screen, copy at the top, the film filling the panel behind. */
-  .multi {
-    position: relative;
-    min-height: calc(100svh - 56px - var(--gutter));
-    display: flex;
-    flex-direction: column;
-    isolation: isolate;
-  }
-  .copy { position: relative; z-index: 2; padding-top: clamp(40px, 7vh, 88px); }
-  .copy .two-tone { max-width: 680px; }
-
+  /* The same proportions as the hero (the shared Stage): one screen, copy at the top, the film behind. */
   .film {
     position: absolute;
     inset: 0;
