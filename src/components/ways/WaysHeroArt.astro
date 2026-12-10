@@ -60,12 +60,14 @@ const rick = "/people/rick-agent-128.png";
     transform-style: preserve-3d;
   }
 
-  /* The loop through the four moments' centres, and a marker running it once every 12s. */
+  /* The loop through the four moments' centres, and a marker running it once every 12s, centred on the dashed
+     line (the path follows the border's centre line and corner radius). */
   .path { position: absolute; left: 125px; top: 100px; width: 370px; height: 300px; border-radius: 36px; border: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent); }
   .runner {
-    position: absolute; left: 0; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+    position: absolute; left: 0; top: 0; width: 10px; height: 10px; border-radius: 50%;
     background: var(--accent); box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 70%, transparent);
-    offset-path: path("M 161 100 L 459 100 Q 495 100 495 136 L 495 364 Q 495 400 459 400 L 161 400 Q 125 400 125 364 L 125 136 Q 125 100 161 100 Z");
+    offset-path: path("M 161 100.75 L 459 100.75 A 35.25 35.25 0 0 1 494.25 136 L 494.25 364 A 35.25 35.25 0 0 1 459 399.25 L 161 399.25 A 35.25 35.25 0 0 1 125.75 364 L 125.75 136 A 35.25 35.25 0 0 1 161 100.75 Z");
+    offset-anchor: center;
     offset-rotate: 0deg; animation: run 12s linear infinite;
   }
   @keyframes run { from { offset-distance: 0%; } to { offset-distance: 100%; } }
