@@ -39,8 +39,8 @@ import { announcement as a } from "../data/announcement";
     display: flex;
     align-items: center;
     height: 28px;
-    /* Left-aligned with the panels' text: the gutter plus the panels' inset. */
-    padding: 0 48px 0 calc(var(--gutter) + clamp(20px, 4.4vw, 64px));
+    /* Left-aligned with the panels' edge: the gutter, as the content blocks below. */
+    padding: 0 40px 0 calc(var(--gutter) + 4px);
     background: var(--ink);
     color: var(--page);
     font-size: 12px;
@@ -56,9 +56,9 @@ import { announcement as a } from "../data/announcement";
   .go span { transition: translate .3s var(--ease-spring); }
   .msg:hover .go span { translate: 3px 0; }
   .msg:focus-visible, .x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-  .x { position: absolute; right: calc(var(--gutter) + clamp(4px, 4.4vw, 48px)); top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 5px; background: none; color: color-mix(in srgb, var(--page) 60%, var(--ink)); cursor: pointer; }
+  .x { position: absolute; right: var(--gutter); top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 5px; background: none; color: color-mix(in srgb, var(--page) 60%, var(--ink)); cursor: pointer; }
   .x:hover { color: var(--page); background: color-mix(in srgb, var(--page) 12%, transparent); }
   .x svg { width: 10px; height: 10px; }
-  @media (max-width: 640px) { .text { display: none; } .announce { padding-right: 44px; } .x { right: 10px; } }
+  @media (max-width: 640px) { .text { display: none; } }
   @media (prefers-reduced-motion: reduce) { .announce { transition: none; } }
 </style>
