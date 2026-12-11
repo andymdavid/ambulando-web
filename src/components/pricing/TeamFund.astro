@@ -1,0 +1,120 @@
+---
+// Pricing, 03 Working with a team: a header panel, then one wide block in Getting started's pattern (art above a
+// two-tone caption, links on the right). The art: the team plan for Other Stuff (shared storage and a pool of AI
+// credits) on the left, the pool's shares flowing to three people on the right, each with their own agent (as on
+// Teams: Andy and Lara, Pete and Rick, Sam and Ivy). The shares differ, and so does how much of each share is used.
+// The plan card's foot keeps billing apart from access: funding doesn't reach anyone's agent or conversations.
+// Illustrative: no billing or allocation screen exists yet, and the shares are invented.
+import SectionHead from "../product/SectionHead.astro";
+import { icons } from "../twin/icons";
+import { storage } from "../../data/pricing";
+
+const people = [
+  { n: "Andy", a: "Lara", pi: "/people/andy-profile-128.webp", ai: "/people/lara-agent-128.png", share: 50, used: 78, tone: "100%" },
+  { n: "Pete", a: "Rick", pi: "/people/pete-profile-128.webp", ai: "/people/rick-agent-128.png", share: 30, used: 46, tone: "62%" },
+  { n: "Sam", a: "Ivy", pi: "/people/sam-initials.svg", ai: "/people/ivy-agent.svg", share: 20, used: 24, tone: "36%" },
+];
+---
+<section class="team-wrap" aria-labelledby="team-title">
+  <div class="panel inset head-panel">
+    <SectionHead n="03" id="team-title"><b>Fund AI usage across your team.</b></SectionHead>
+  </div>
+
+  <article class="panel block" data-reveal>
+    <div class="art" aria-hidden="true">
+      <div class="scene">
+        <div class="card plan">
+          <div class="top"><span class="ini">OS</span><span><b>Other Stuff</b><small>Team plan</small></span></div>
+          <div class="res">
+            <span class="lbl">Shared storage<em>{storage.team}</em></span>
+            <span class="meter"><i style="width:38%; --t:100%"></i></span>
+          </div>
+          <div class="res">
+            <span class="lbl">AI credits<em>Pool</em></span>
+            <span class="meter split">{people.map((p) => <i style={`width:${p.share}%; --t:${p.tone}`}></i>)}</span>
+          </div>
+          <span class="foot"><Fragment set:html={icons.key} />Billing only. Each agent answers to its own person.</span>
+        </div>
+
+        <svg class="links" viewBox="0 0 100 300" preserveAspectRatio="none">
+          {[50, 150, 250].map((y) => <path d={`M0 150 C 50 150, 50 ${y}, 100 ${y}`} />)}
+        </svg>
+
+        <ul class="people">
+          {people.map((p) => (
+            <li class="card member">
+              <span class="who">
+                <span class="pair"><img class="p" src={p.pi} alt="" /><img class="a" src={p.ai} alt="" /></span>
+                <span><b>{p.n}</b> <small>with {p.a}</small></span>
+                <em>{p.share}% of pool</em>
+              </span>
+              <span class="meter"><i style={`width:${p.used}%; --t:${p.tone}`}></i></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="cap">
+      <p class="two-tone small"><b>Each person works with their own agent.</b> Bring people into shared areas of work and allocate AI credits according to how much work each person undertakes with their agent.</p>
+      <span class="links-row"><a href="/solutions/teams">Teams<span aria-hidden="true">→</span></a><a href="/product/multiplayer">Multiplayer<span aria-hidden="true">→</span></a></span>
+    </div>
+  </article>
+</section>
+
+<style>
+  /* The intro and the block fill one screen below the nav (as Ways of working's 02), the art taking the height the
+     caption leaves, so 04 waits for the next scroll. */
+  .team-wrap { display: flex; flex-direction: column; gap: var(--gutter); height: calc(100svh - 56px - var(--gutter)); min-height: 640px; }
+
+  /* The wide block: Getting started's host block (art, then the caption with its links on the right). */
+  .block { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .art { position: relative; flex: 1; min-height: 360px; display: grid; place-items: center; overflow: hidden; padding: 0 16px; }
+  .cap { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 0 clamp(20px, 4.4vw, 64px) clamp(28px, 3.4vw, 48px); }
+  .cap .two-tone { max-width: 640px; font-size: 17px; }
+  .links-row { display: inline-flex; gap: 24px; }
+  .links-row a { display: inline-flex; gap: 8px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; }
+  .links-row a span { transition: translate .3s var(--ease-spring); }
+  .links-row a:hover { color: var(--ink); }
+  .links-row a:hover span { translate: 4px 0; }
+
+  /* The scene: the plan, the flows, the people. */
+  .scene { display: grid; grid-template-columns: 280px 120px 280px; align-items: center; }
+  .card { box-sizing: border-box; padding: 14px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 18px 36px -22px rgba(0, 0, 0, .35); font-size: 12.5px; color: var(--ink); }
+  .plan { display: grid; gap: 14px; }
+  .top { display: flex; align-items: center; gap: 10px; }
+  .top b { display: block; font-weight: 600; }
+  .top small { display: block; font-size: 11.5px; color: var(--ink-3); }
+  .ini { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--selected); font-size: 11px; font-weight: 600; color: var(--ink-2); flex: none; }
+  .res { display: grid; gap: 7px; }
+  .lbl { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-2); }
+  .lbl em { font: 500 10.5px/1.4 var(--font-mono); font-style: normal; color: var(--ink-3); }
+  .meter { display: flex; height: 8px; border-radius: 4px; background: var(--muted); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
+  .meter i { display: block; height: 100%; background: color-mix(in srgb, var(--accent) var(--t), var(--muted)); }
+  .split i + i { box-shadow: inset 1.5px 0 0 var(--raised); }
+  .foot { display: flex; align-items: flex-start; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11.5px; line-height: 1.4; color: var(--ink-3); }
+  .foot :global(svg) { width: 12px; height: 12px; margin-top: 2px; flex: none; }
+
+  /* The flows: a fine line to each person, the credits moving along it. */
+  .links { width: 100%; height: 300px; overflow: visible; }
+  .links path { fill: none; stroke: var(--border-strong); stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-dasharray: 3 5; animation: flow 1.6s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -16; } }
+
+  .people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(3, 100px); align-items: center; }
+  .member { display: grid; gap: 10px; }
+  .who { display: flex; align-items: center; gap: 10px; }
+  .who small { font-size: 11.5px; color: var(--ink-3); }
+  .who em { margin-left: auto; font: 500 11px/1 var(--font-mono); font-style: normal; color: var(--ink-3); }
+  .pair { position: relative; width: 46px; height: 24px; flex: none; }
+  .pair img { position: absolute; top: 0; width: 24px; height: 24px; }
+  .pair .p { left: 0; border-radius: 50%; object-fit: cover; }
+  .pair .a { left: 22px; border-radius: 6px; image-rendering: pixelated; box-shadow: 0 0 0 2px var(--raised); }
+
+  @media (max-width: 960px) { .team-wrap { height: auto; min-height: 0; } .art { flex: none; height: clamp(360px, 44vw, 440px); } }
+  @media (max-width: 820px) {
+    .art { height: auto; padding: 32px 16px; }
+    .scene { grid-template-columns: minmax(0, 280px); gap: 16px; justify-content: center; }
+    .links { display: none; }
+    .people { grid-template-rows: none; gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .links path { animation: none; } }
+</style>

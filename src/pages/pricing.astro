@@ -1,4 +1,82 @@
 ---
-import Shell from "../components/Shell.astro";
+// Pricing: the two plans first, then what happens as usage grows, funding AI across a team, self-hosting, questions
+// and Start. Kept compact (no full-screen sections), in the internal pages' components: 01 the opening and the two
+// plans (pricing/Plans, the one new format, agreed with Andy), 02 additional usage (two Characteristic blocks),
+// 03 a team's credits (a wide block, as Getting started's "Your agent runs on your computer"), 04 self-hosting (a
+// head panel with its link), 05 FAQ, 06 Start, unchanged. Both pairs plus Sam and Ivy in 03, as on Teams. Copy and SEO
+// from the page brief (Dec 2026). Prices and allowances live in src/data/pricing.ts.
+//
+// Claims review (to confirm before publishing): the whole page is a draft proposal for Pete and Andy.
+// - Commercial terms, none final: prices and currency (USD), whether prices include tax, storage allowances (5 GB,
+//   25 GB), included inference allowances (not stated on the page), whether Team is "From" a price and what moves it,
+//   additional credit and storage pricing (not stated), whether credits expire or roll over, usage limits and
+//   spending controls, collaborator subscription requirements, self-hosted arrangements, cancellation and export.
+// - Not built: billing, subscriptions, credits, team allocation and storage management don't exist in the lab app
+//   (its parity matrix lists hosted signup and billing as a later package). Every billing surface drawn here is an
+//   illustration, not a screen. The plan buttons go to Getting started; nothing is connected to payments.
+// - Private inference is presented as included, subject to technical confirmation (as on Getting started).
+// - Team (03): whether credits are pooled, allocated per person or both, and whether storage is pooled, is open; the
+//   art shows a pool allocated per person, with shares invented. "Funding usage doesn't give access to anyone's agent
+//   or conversations" follows NStack (only an agent's instructor can direct it; channel grants are separate) but
+//   isn't a billing feature anyone has built. The caption's lead ("Each person works with their own agent") is ours.
+// - FAQ answers are the brief's, to be reviewed against final terms and what ships.
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import Start from "../components/Start.astro";
+import Faq from "../components/Faq.astro";
+import SectionHead from "../components/product/SectionHead.astro";
+import Plans from "../components/pricing/Plans.astro";
+import Usage from "../components/pricing/Usage.astro";
+import TeamFund from "../components/pricing/TeamFund.astro";
+import { route } from "../data/routes";
+
+const r = route("/pricing");
+const faqs = [
+  { q: "What's included in my subscription?", a: "Access to Ambulando, hosted NStack infrastructure, storage and an allowance of private AI inference credits." },
+  { q: "What's the difference between Individual and Team?", a: "The Team plan includes more storage, a larger AI inference allowance and the ability to allocate credits to team members and manage billing centrally." },
+  { q: "Is Team pricing based on the number of people?", a: "The proposed Team pricing model is based on the storage and AI inference your team needs, rather than a fixed subscription fee for every member." },
+  { q: "What happens if I need more AI credits or storage?", a: "You can purchase additional credits and storage as your usage grows, without having to move to a different subscription tier." },
+  { q: "Can I collaborate with other people on an Individual plan?", a: "Collaboration is a core part of Ambulando. The Team plan is intended for people who want to fund and manage AI usage for multiple members centrally. The subscription requirements for invited collaborators are still to be confirmed." },
+  { q: "Where do my agents run?", a: "Your agents run on a device you control. With private remote AI inference, you don't need to run large language models on your computer." },
+  { q: "Do I need a separate AI subscription?", a: "Your Ambulando subscription is intended to include private AI inference. Additional subscriptions or provider accounts may be necessary if you choose alternative AI services." },
+  { q: "Can I host my own NStack infrastructure?", a: "Yes. Ambulando is designed to support both hosted and self-hosted NStack environments.", link: { label: "Explore self-hosting", href: "/infrastructure/self-hosting" } },
+  { q: "What happens to my data if I cancel?", a: "Data ownership is a fundamental principle of Ambulando. The specific arrangements for retaining, exporting or migrating data following cancellation will be confirmed before launch.", link: { label: "Explore data ownership", href: "/infrastructure/data-ownership" } },
+];
 ---
-<Shell path="/pricing" />
+<Base
+  title="Pricing — Individual and Team Plans | Ambulando"
+  description="Explore Ambulando's subscription plans for individuals and teams, including private AI inference, hosted storage and flexible usage."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <Plans />
+
+    <Usage />
+
+    <TeamFund />
+
+    <section class="panel inset head-panel" aria-labelledby="selfhost-title">
+      <SectionHead n="04" id="selfhost-title">
+        <b>Prefer to run your own infrastructure?</b> Ambulando is built on open-source infrastructure. You can choose to operate your own NStack environment rather than using our hosted service.
+        <a slot="more" class="go" href="/infrastructure/self-hosting">Explore self-hosting<span aria-hidden="true">→</span></a>
+      </SectionHead>
+    </section>
+
+    <Faq items={faqs} id="pricing-faq"><b>Questions.</b> About plans, usage and billing.</Faq>
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../scripts/site.js"></script>
+
+<style>
+  /* 04's link: the blocks' link treatment (Characteristic, Editorial). */
+  .go { display: inline-flex; gap: 8px; margin-top: 6px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; transition: color .2s; }
+  .go span { transition: translate .3s var(--ease-spring); }
+  .go:hover { color: var(--ink); }
+  .go:hover span { translate: 4px 0; }
+</style>
