@@ -1,6 +1,7 @@
 // Pricing: the plans, in one place, so prices and allowances can change after the founders' review without touching
 // the page. Draft (Dec 2026): an initial proposal for Pete and Andy, not final commercial terms. Nothing here is
 // connected to payment processing; the plan buttons go to Getting started. Money on the site is in US dollars.
+// These are the early adopter prices (Andy, Dec 2026): they may rise later. The homepage's announcement refers to them.
 // Inference allowances aren't set yet, so the plans describe them in words, not numbers.
 export interface Plan {
   id: string;
