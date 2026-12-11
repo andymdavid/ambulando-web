@@ -1,8 +1,7 @@
 /* Scene lighting for hero art on the product camera (from the Linear review, Dec 2026). One key light from the top
    left: surfaces are lit across their face, raised ones catch it on the near edge, and they cast a layered shadow on
    what's below. The scene fades out at its edges instead of ending as a hard object in empty space.
-   .sc-fade on the scene, .sc-plane on the surface lying on the ground, .sc-lift (frosted glass) on anything raised
-   above it. */
+   .sc-fade on the scene, .sc-plane on the surface lying on the ground, .sc-lift on anything raised above it. */
 
 :root {
   --sc-plane-a: #F5F5F7;
@@ -12,6 +11,7 @@
   --sc-face-a: #FFFFFF;
   --sc-face-b: #F9F9FA;
   --sc-rim: rgba(255, 255, 255, 0);
+  --sc-sheen: rgba(255, 255, 255, .7);
   --sc-edge: rgba(20, 20, 40, .12);
   --sc-shadow:
     0 1px 2px rgba(20, 20, 40, .08),
@@ -27,6 +27,7 @@
     --sc-face-a: #242428;
     --sc-face-b: #1A1A1D;
     --sc-rim: rgba(255, 255, 255, .2);
+    --sc-sheen: rgba(255, 255, 255, .045);
     --sc-edge: rgba(255, 255, 255, .05);
     --sc-shadow:
       0 2px 4px rgba(0, 0, 0, .5),
@@ -48,16 +49,15 @@
   box-shadow: inset 0 0 0 1px var(--sc-edge);
 }
 
-/* Raised surfaces are frosted glass: about 90% solid, with what's underneath blurred to a haze where the browser
-   applies backdrop-filter in a 3D scene (Chrome); where it doesn't (Safari), what's underneath is only a faint
-   ghost. Reveal raised surfaces without fading them where you can (a menu drops open with clip-path): a fade is
+/* Raised surfaces are solid; they read as glass through light, not transparency: a soft sheen across the top
+   and the lit edge. (Safari doesn't apply backdrop-filter in a 3D scene, so any translucency shows what's
+   underneath sharp.) Reveal them without fading where you can (a menu drops open with clip-path): a fade is
    see-through while it runs. */
 .sc-lift {
   border: 1px solid transparent;
   background:
-    linear-gradient(160deg, color-mix(in srgb, var(--sc-face-a) 90%, transparent), color-mix(in srgb, var(--sc-face-b) 93%, transparent)) padding-box,
+    linear-gradient(180deg, var(--sc-sheen), transparent 38%) padding-box,
+    linear-gradient(160deg, var(--sc-face-a), var(--sc-face-b)) padding-box,
     linear-gradient(135deg, var(--sc-rim), var(--sc-edge) 40%) border-box;
-  -webkit-backdrop-filter: blur(18px) saturate(1.3);
-  backdrop-filter: blur(18px) saturate(1.3);
   box-shadow: var(--sc-shadow);
 }
