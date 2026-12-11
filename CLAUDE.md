@@ -139,6 +139,8 @@ shared homepage components (Hero/Multiplayer, Why Ambulando).
   opacity. Animated focus blur on whole cards and messages is fine.
 - Hero scenes are flat (`transform-style: flat`), not `preserve-3d`: some browsers drew a blurred part over a raised
   one. Parts paint in document order; a lift of h is `translate(h·0.555, −h·0.962)` on the product camera.
+- Never `mask-image` a hero scene: Chrome dropped whole masked scenes at 1x density. Fade with `.sc-fade` (an overlay).
+  Capture at deviceScaleFactor 1 as well as 2.
 - Raised surfaces in tilted scenes stay opaque: Safari ignores `backdrop-filter` in 3D, so translucency shows what's
   underneath sharp. Reveal them without fading where possible (clip-path), and check heroes in WebKit too
   (Playwright `webkit`), not only Chrome.

@@ -36,11 +36,13 @@
   }
 }
 
-.sc-fade {
-  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
+/* The fade is a vignette in the panel's colour drawn over the scene, not a mask: Chrome dropped whole masked scenes
+   at 1x screen density. Panels are var(--page). */
+.sc-fade::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    linear-gradient(90deg, var(--page), transparent 7%, transparent 93%, var(--page)),
+    radial-gradient(closest-side, transparent 58%, var(--page) 92%);
 }
 
 /* The ground surface and, inside it, the app's content panel (--sc-panel-a / -b). */
