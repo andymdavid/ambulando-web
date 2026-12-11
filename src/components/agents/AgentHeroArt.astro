@@ -62,7 +62,9 @@ const rick = "/people/rick-agent-128.png";
   .iso {
     position: relative; width: 640px; height: 420px;
     transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.18));
-    transform-style: preserve-3d;
+    /* Flat, not preserve-3d: parts paint in document order, so a raised part is always over the app. Some browsers
+       mis-order 3D layers when one has a filter. A lift of h is translate(h·0.555, −h·0.962) on this camera. */
+    transform-style: flat;
   }
   .frame { position: absolute; left: 40px; top: 0; width: 640px; height: 560px; pointer-events: none; }
 
@@ -93,7 +95,7 @@ const rick = "/people/rick-agent-128.png";
   .card {
     position: absolute; left: 330px; top: 340px; width: 260px; box-sizing: border-box; padding: 18px;
     border-radius: 16px; font-size: 13.5px; color: var(--ink);
-    transform: translateZ(70px);
+    transform: translate(39px, -67px);
   }
   .top { display: flex; align-items: center; gap: 12px; }
   .top img { width: 44px; height: 44px; border-radius: 10px; image-rendering: pixelated; }
@@ -131,7 +133,7 @@ const rick = "/people/rick-agent-128.png";
   @keyframes a1 { 0%, 39% { opacity: 1; } 41%, 100% { opacity: 0; } }
   @keyframes a2 { 0%, 39% { opacity: 0; } 41%, 100% { opacity: 1; } }
   @keyframes rep { 0%, 54% { opacity: 0; translate: 0 8px; filter: none; } 58%, 74% { opacity: 1; translate: 0 0; filter: none; } 79%, 95% { opacity: .55; translate: 0 0; filter: blur(1.4px); } 99%, 100% { opacity: 0; translate: 0 0; filter: blur(1.4px); } }
-  @keyframes card { 0%, 75% { filter: blur(2.2px); transform: translateZ(56px); } 80%, 96% { filter: none; transform: translateZ(84px); } 100% { filter: blur(2.2px); transform: translateZ(56px); } }
+  @keyframes card { 0%, 75% { filter: blur(2.2px); transform: translate(31px, -54px); } 80%, 96% { filter: none; transform: translate(47px, -81px); } 100% { filter: blur(2.2px); transform: translate(31px, -54px); } }
   @keyframes veil { 0%, 75% { opacity: .5; } 80%, 96% { opacity: 0; } 100% { opacity: .5; } }
   @keyframes w { 0%, 56% { opacity: 1; } 58%, 98% { opacity: 0; } 100% { opacity: 1; } }
   @keyframes d { 0%, 56% { opacity: 0; } 58%, 98% { opacity: 1; } 100% { opacity: 0; } }
@@ -144,7 +146,7 @@ const rick = "/people/rick-agent-128.png";
     .req, .act, .rep, .card, .card::after, .a1, .a2, .state .w, .state .d { animation: none; }
     .req { filter: blur(1.4px); opacity: .55; }
     .act, .a1, .state .w { opacity: 0; }
-    .card { transform: translateZ(84px); }
+    .card { transform: translate(47px, -81px); }
     .card::after { opacity: 0; }
   }
 </style>
