@@ -9,14 +9,19 @@
   --sc-panel-a: #FFFFFF;
   --sc-panel-b: #FBFBFC;
   --sc-face-a: #FFFFFF;
-  --sc-face-b: #F9F9FA;
-  --sc-rim: rgba(255, 255, 255, 0);
-  --sc-sheen: rgba(255, 255, 255, .7);
-  --sc-edge: rgba(20, 20, 40, .12);
-  --sc-shadow:
-    0 1px 2px rgba(20, 20, 40, .08),
-    0 14px 28px -10px rgba(20, 20, 40, .16),
-    0 48px 80px -24px rgba(20, 20, 40, .24);
+  --sc-face-b: #FAFAFB;
+  --sc-rim: rgba(255, 255, 255, 1);
+  --sc-edge: rgba(20, 20, 40, .07);
+  /* Raised: no outline. A hairline of tone where the face meets the ground, a lit top edge, then depth from the
+     shadow: tight and dark at contact, wide and faint further out. */
+  --sc-lift-shadow:
+    inset 0 1px 0 var(--sc-rim),
+    0 0 0 1px rgba(20, 20, 40, .035),
+    0 1px 2px rgba(20, 20, 40, .06),
+    0 6px 14px -6px rgba(20, 20, 40, .10),
+    0 24px 44px -14px rgba(20, 20, 40, .14),
+    0 60px 90px -30px rgba(20, 20, 40, .14);
+  --sc-shadow: var(--sc-lift-shadow);
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -24,15 +29,17 @@
     --sc-plane-b: #0C0D0E;
     --sc-panel-a: #1C1D20;
     --sc-panel-b: #111214;
-    --sc-face-a: #242428;
+    --sc-face-a: #202023;
     --sc-face-b: #1A1A1D;
-    --sc-rim: rgba(255, 255, 255, .2);
-    --sc-sheen: rgba(255, 255, 255, .045);
-    --sc-edge: rgba(255, 255, 255, .05);
-    --sc-shadow:
-      0 2px 4px rgba(0, 0, 0, .5),
-      0 20px 40px -8px rgba(0, 0, 0, .65),
-      0 60px 100px -20px rgba(0, 0, 0, .7);
+    --sc-rim: rgba(255, 255, 255, .055);
+    --sc-edge: rgba(255, 255, 255, .04);
+    --sc-lift-shadow:
+      inset 0 1px 0 var(--sc-rim),
+      0 1px 1px rgba(0, 0, 0, .5),
+      0 6px 12px -4px rgba(0, 0, 0, .45),
+      0 24px 48px -12px rgba(0, 0, 0, .55),
+      0 70px 100px -30px rgba(0, 0, 0, .6);
+    --sc-shadow: var(--sc-lift-shadow);
   }
 }
 
@@ -51,15 +58,10 @@
   box-shadow: inset 0 0 0 1px var(--sc-edge);
 }
 
-/* Raised surfaces are solid; they read as glass through light, not transparency: a soft sheen across the top
-   and the lit edge. (Safari doesn't apply backdrop-filter in a 3D scene, so any translucency shows what's
-   underneath sharp.) Reveal them without fading where you can (a menu drops open with clip-path): a fade is
-   see-through while it runs. */
+/* Raised surfaces are opaque (Safari ignores backdrop-filter in 3D) and have no outline: the face is a shade lighter
+   than the ground, lit along its top edge, and the layered shadow gives the depth (the Linear reference, Dec 2026).
+   Reveal them without fading where you can (clip-path): a fade is see-through while it runs. */
 .sc-lift {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(180deg, var(--sc-sheen), transparent 38%) padding-box,
-    linear-gradient(160deg, var(--sc-face-a), var(--sc-face-b)) padding-box,
-    linear-gradient(135deg, var(--sc-rim), var(--sc-edge) 40%) border-box;
-  box-shadow: var(--sc-shadow);
+  background: linear-gradient(180deg, var(--sc-face-a), var(--sc-face-b));
+  box-shadow: var(--sc-lift-shadow);
 }
