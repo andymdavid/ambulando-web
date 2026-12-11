@@ -1,5 +1,5 @@
 // Lists published pages only; shells stay out until their `published` flag is set in data/routes.ts.
-// Absolute URLs need `site` in astro.config.mjs; until it's set, the request's origin stands in.
+// Absolute URLs come from `site` in astro.config.mjs (https://ambulando.io).
 import type { APIRoute } from "astro";
 import { routes } from "../data/routes";
 
