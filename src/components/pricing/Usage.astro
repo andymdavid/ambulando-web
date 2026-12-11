@@ -30,7 +30,7 @@ const kinds = [
     </Characteristic>
     <Characteristic i={1} title="Storage" text="Your subscription includes hosted storage for your conversations, files, knowledge and applications. Increase your storage as your working environment grows.">
       <div class="card">
-        <div class="hd"><b>Hosted storage</b><span class="tag">{storage.individual} included</span></div>
+        <div class="hd"><b>Hosted NStack storage</b><span class="tag">{storage.individual} included</span></div>
         <span class="meter stack">{kinds.map((k, i) => <i style={`--c:${k.c}; --n:${i}`}></i>)}</span>
         <ul class="legend">{kinds.map((k) => <li style={`--c:${k.c}`}>{k.label}</li>)}</ul>
         <span class="row"><span class="add">Add storage</span></span>
