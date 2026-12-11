@@ -1,67 +1,190 @@
 ---
-// Agent management hero: several pieces of Lara's work at once, readable at a glance. The app lies flat on
-// Deck for #launch; above it, one card from each of Deck's columns lifts out: what needs Andy (lit), what's
-// in progress (Agent working) and what's just finished, as a floating list stepping down towards the window, all within its edges. The same camera and simplified window as the AI
-// agents hero, with Andy and Lara.
-import MiniWindow from "../twin/MiniWindow.astro";
+// Agent management hero: Lara's work moving through Deck for #launch, readable at a glance. A close crop on the
+// product camera (as the AI agents hero): Deck's three columns lie on the ground and bleed into a fade. One 14s
+// timeline: three of Lara's tasks are in progress; the pricing table finishes and moves to Just finished; the
+// launch post draft finishes and moves to Needs you, where it lifts off the Deck, Andy's to review. The column
+// counts change with it. Focus is shallow: one column, or the lifted card, sharp at a time.
+// Claims review: the columns, row anatomy, tabs and "Agent working" follow the lab's Deck (lab/deck.png); the
+// tasks, times and the mention are invented for the scene.
+import { icons } from "../twin/icons";
 import "../../styles/twin.css";
+import "../../styles/scene.css";
 const lara = "/people/lara-agent-128.png";
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <MiniWindow place="Deck" agent={{ name: "Lara", img: lara }} channels={["general", "launch", "design"]} selected="launch">
-      <div class="crumb">Ambulando <i>/</i> <b># launch</b></div>
-    </MiniWindow>
+    <span class="frame" data-frame></span>
 
-    <div class="float card f-needs">
-      <span class="col needs">Needs you</span>
-      <div class="row"><span class="tw-si review"></span><span><b>Draft the launch post</b><small>Assigned to you · <span class="tw-st review">Review</span></small></span></div>
+    <div class="base sc-plane">
+      <div class="bar">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <b>Deck</b>
+      </div>
+      <nav class="side">
+        <span class="ws"><span class="ini">OS</span>Other Stuff</span>
+        <span class="it"><Fragment set:html={icons.home} />Home</span>
+        <span class="it"><Fragment set:html={icons.activity} />Activity</span>
+        <span class="lbl">Solo</span>
+        <span class="it"><img src={lara} alt="" />Lara</span>
+        <span class="lbl">Scopes</span>
+        <span class="it"><Fragment set:html={icons.scope} />Ambulando</span>
+        <span class="it ch"><i>#</i>general</span>
+        <span class="it ch sel"><i>#</i>launch</span>
+        <span class="it ch"><i>#</i>design</span>
+      </nav>
+      <div class="panel">
+        <div class="crumb">Ambulando <i>/</i> <b># launch</b></div>
+        <div class="tabs"><b>Deck</b><span>Chat</span><span>Tasks</span><span>Docs</span><span>Files</span></div>
+        <div class="cols">
+          <section class="col cn">
+            <h5 class="needs">Needs you <span class="ct"><i class="n1">1</i><i class="n2">2</i></span></h5>
+            <div class="row slot-n"></div>
+            <div class="row"><div class="in">
+              <span class="ic"><Fragment set:html={icons.at} /></span>
+              <span><b>Lara mentioned you</b><small>Launch date: 14 or 21 Jan?</small><em>Mentions · 9:40 am</em></span>
+            </div></div>
+          </section>
+          <section class="col cp">
+            <h5>In progress <span class="ct"><i class="p3">3</i><i class="p2">2</i><i class="p1">1</i></span></h5>
+            <div class="row r-draft"><div class="in">
+              <span class="tw-si progress"></span>
+              <span><b>Draft the launch post</b><small><img src={lara} alt="" />Lara</small><em><span class="tw-working">Agent working</span></em></span>
+            </div></div>
+            <div class="row r-price"><div class="in">
+              <span class="tw-si progress"></span>
+              <span><b>Update the pricing table</b><small><img src={lara} alt="" />Lara</small><em><span class="tw-working">Agent working</span></em></span>
+            </div></div>
+            <div class="row"><div class="in">
+              <span class="tw-si progress"></span>
+              <span><b>Collect press quotes</b><small><img src={lara} alt="" />Lara</small><em><span class="tw-working">Agent working</span></em></span>
+            </div></div>
+          </section>
+          <section class="col cf">
+            <h5>Just finished <span class="ct"><i class="f1">1</i><i class="f2">2</i></span></h5>
+            <div class="row r-done"><div class="in">
+              <span class="tw-si done"></span>
+              <span><b>Update the pricing table</b><small><img src={lara} alt="" />Lara</small><em>Done · 10:52 am</em></span>
+            </div></div>
+            <div class="row"><div class="in">
+              <span class="tw-si done"></span>
+              <span><b>Tidy the changelog</b><small><img src={lara} alt="" />Lara</small><em>Done · 9:15 am</em></span>
+            </div></div>
+          </section>
+        </div>
+      </div>
     </div>
-    <div class="float card f-prog">
-      <span class="col">In progress</span>
-      <div class="row"><span class="tw-si progress"></span><span><b>Update the pricing table</b><small><img src={lara} alt="" />Lara · <span class="tw-working">Agent working</span></small></span></div>
-    </div>
-    <div class="float card f-done">
-      <span class="col">Just finished</span>
-      <div class="row"><span class="tw-si done"></span><span><b>Tidy the changelog</b><small><img src={lara} alt="" />Lara · Done</small></span></div>
+
+    <div class="card sc-lift">
+      <span class="tw-si review"></span>
+      <span><b>Draft the launch post</b><small><img src={lara} alt="" />Lara · ready for your review</small><em><span class="tw-st review">Review</span> · 11:20 am</em></span>
     </div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
+  .scene :global(svg) { width: 14px; height: 14px; flex: none; }
   .iso {
-    position: relative;
-    width: 540px;
-    height: 380px;
+    position: relative; width: 640px; height: 420px;
     transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
     transform-style: preserve-3d;
   }
-  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+  .frame { position: absolute; left: 110px; top: 90px; width: 810px; height: 300px; pointer-events: none; }
 
-  .crumb { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--ink-2); }
+  /* Deck on the ground, bigger than the frame: the crop runs off the edges and into the fade. */
+  .base {
+    position: absolute; left: -40px; top: -70px; width: 1060px; height: 640px;
+    display: grid; grid-template-columns: 190px 1fr; grid-template-rows: 44px 1fr;
+    border-radius: 16px; overflow: hidden; font-size: 13.5px; line-height: 1.4; color: var(--ink);
+  }
+  .bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 0 16px; }
+  .lights { display: flex; gap: 6px; }
+  .lights i { width: 10px; height: 10px; border-radius: 50%; background: #FF5F57; }
+  .lights i:nth-child(2) { background: #FEBC2E; }
+  .lights i:nth-child(3) { background: #28C840; }
+  .bar b { font-size: 14px; }
+  .side { display: flex; flex-direction: column; gap: 2px; padding: 2px 10px; color: var(--ink-2); opacity: .7; }
+  .ws { display: flex; align-items: center; gap: 8px; height: 28px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .ini { width: 20px; height: 20px; border-radius: 5px; background: var(--selected); display: grid; place-items: center; font-size: 9px; color: var(--ink-2); }
+  .it { display: flex; align-items: center; gap: 9px; height: 27px; padding: 0 8px; border-radius: 6px; }
+  .it :global(svg) { color: var(--ink-3); }
+  .it img { width: 16px; height: 16px; border-radius: 4px; image-rendering: pixelated; }
+  .it i { font-style: normal; color: var(--ink-4); }
+  .lbl { margin: 10px 8px 2px; font-size: 12px; color: var(--ink-3); }
+  .ch { padding-left: 24px; }
+  .sel { background: var(--selected); color: var(--ink); font-weight: 600; }
+  .panel { margin: 0 8px 8px 0; border-radius: 10px; background: linear-gradient(135deg, var(--sc-panel-a), var(--sc-panel-b) 75%); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
+  .crumb { padding: 11px 18px 0; color: var(--ink-3); opacity: .75; }
   .crumb i { font-style: normal; color: var(--ink-4); }
+  .crumb b { color: var(--ink-2); }
+  .tabs { display: flex; gap: 20px; padding: 10px 34px 0; border-bottom: 1px solid var(--border); color: var(--ink-3); }
+  .tabs > * { padding-bottom: 9px; }
+  .tabs b { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
 
-  /* The three cards, lifted from their columns. */
-  .float { position: absolute; transform: translateZ(var(--z)); }
-  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; }
-  .col { display: block; font-size: 11px; font-weight: 600; color: var(--ink-3); margin-bottom: 6px; }
-  .col.needs { color: var(--urgent); }
-  .row { display: flex; gap: 8px; align-items: flex-start; }
-  .row .tw-si { margin-top: 3px; }
-  .row b { display: block; font-weight: 600; color: var(--ink); }
-  .row small { display: flex; align-items: center; gap: 4px; margin-top: 3px; font-size: 11.5px; color: var(--ink-3); }
-  .row small img { width: 14px; height: 14px; border-radius: 4px; image-rendering: pixelated; }
-  .f-needs { left: 226px; top: 78px; --z: 58px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
-  .f-prog { left: 226px; top: 176px; --z: 38px; }
-  .f-done { left: 226px; top: 274px; --z: 18px; }
+  /* The three columns, as in the lab's Deck: a header with a count, then rows. */
+  .cols { display: grid; grid-template-columns: repeat(3, 210px); gap: 0 26px; padding: 26px 34px; }
+  .col + .col { padding-left: 26px; box-shadow: -1px 0 0 var(--border); margin-left: -1px; }
+  h5 { display: flex; align-items: center; gap: 7px; margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--border); font-size: 14.5px; font-weight: 600; }
+  h5.needs { color: var(--urgent); }
+  .ct { display: grid; font-weight: 400; color: var(--ink-4); }
+  .ct i { grid-area: 1 / 1; font-style: normal; }
+  /* A row's height can open and close while its content stays put (the inner wrapper keeps the padding). */
+  .row { height: 92px; border-bottom: 1px solid var(--border); overflow: hidden; }
+  .in { display: flex; gap: 10px; padding: 17px 0; }
+  .in .tw-si, .in .ic { margin-top: 3px; }
+  .ic :global(svg) { color: var(--ink-3); }
+  .row b, .card b { display: block; font-weight: 600; white-space: nowrap; }
+  .row small, .card small { display: flex; align-items: center; gap: 5px; margin-top: 2px; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+  .row small img, .card small img { width: 14px; height: 14px; border-radius: 4px; image-rendering: pixelated; }
+  .row em, .card em { display: block; margin-top: 3px; font-style: normal; font-size: 12px; color: var(--ink-3); white-space: nowrap; }
 
+  /* The draft, lifted off Needs you: Andy's to review. */
+  .card {
+    position: absolute; left: 212px; top: 126px; width: 236px; box-sizing: border-box;
+    display: flex; gap: 10px; padding: 16px; border-radius: 12px; font-size: 13.5px; color: var(--ink);
+  }
+  .card .tw-si { margin-top: 3px; }
 
-  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+  /* The timeline: 14s, one clock. 0–27% In progress in focus; 27–54% the pricing table moves to Just finished;
+     54–97% the draft moves to Needs you and lifts; then the Deck resets and it starts again. */
+  .cp, .cf, .cn, .r-price, .r-done, .r-draft, .slot-n, .card, .ct i { animation: 14s var(--ease-out) infinite; }
+  .cp { animation-name: cp; }
+  .cf { animation-name: cf; }
+  .cn { animation-name: cn; }
+  .r-price { animation-name: out1; }
+  .r-done { animation-name: in1; }
+  .r-draft { animation-name: out2; }
+  .slot-n { animation-name: in2; }
+  .card { animation-name: card; }
+  .ct .n1 { animation-name: n1; } .ct .n2 { animation-name: n2; }
+  .ct .p3 { animation-name: p3; } .ct .p2 { animation-name: p2; } .ct .p1 { animation-name: p1; }
+  .ct .f1 { animation-name: f1; } .ct .f2 { animation-name: f2; }
+  @keyframes cp { 0%, 25% { filter: none; opacity: 1; } 30%, 96% { filter: blur(1.3px); opacity: .5; } 100% { filter: none; opacity: 1; } }
+  @keyframes cf { 0%, 26% { filter: blur(1.3px); opacity: .5; } 31%, 52% { filter: none; opacity: 1; } 57%, 100% { filter: blur(1.3px); opacity: .5; } }
+  @keyframes cn { 0%, 100% { filter: blur(1.3px); opacity: .5; } }
+  @keyframes out1 { 0%, 25% { height: 92px; opacity: 1; border-bottom-width: 1px; } 27% { height: 92px; opacity: 0; border-bottom-width: 1px; } 30%, 97% { height: 0; opacity: 0; border-bottom-width: 0; } 100% { height: 92px; opacity: 1; border-bottom-width: 1px; } }
+  @keyframes in1 { 0%, 27% { height: 0; opacity: 0; border-bottom-width: 0; } 30% { height: 92px; opacity: 0; border-bottom-width: 1px; } 32%, 97% { height: 92px; opacity: 1; border-bottom-width: 1px; } 100% { height: 0; opacity: 0; border-bottom-width: 0; } }
+  @keyframes out2 { 0%, 52% { height: 92px; opacity: 1; border-bottom-width: 1px; } 54% { height: 92px; opacity: 0; border-bottom-width: 1px; } 57%, 97% { height: 0; opacity: 0; border-bottom-width: 0; } 100% { height: 92px; opacity: 1; border-bottom-width: 1px; } }
+  @keyframes in2 { 0%, 54% { height: 0; border-bottom-width: 0; } 58%, 97% { height: 92px; border-bottom-width: 1px; } 100% { height: 0; border-bottom-width: 0; } }
+  @keyframes card { 0%, 56% { opacity: 0; transform: translateZ(10px); } 61%, 96% { opacity: 1; transform: translateZ(64px); } 100% { opacity: 0; transform: translateZ(64px); } }
+  @keyframes n1 { 0%, 56% { opacity: 1; } 58%, 98% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes n2 { 0%, 56% { opacity: 0; } 58%, 98% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes p3 { 0%, 27% { opacity: 1; } 29%, 98% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes p2 { 0%, 27% { opacity: 0; } 29%, 54% { opacity: 1; } 56%, 100% { opacity: 0; } }
+  @keyframes p1 { 0%, 54% { opacity: 0; } 56%, 98% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes f1 { 0%, 29% { opacity: 1; } 31%, 98% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes f2 { 0%, 29% { opacity: 0; } 31%, 98% { opacity: 1; } 100% { opacity: 0; } }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
-  @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .f-needs { animation: none; } }
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .86; } }
+  @media (max-width: 560px) { .iso { --k: .54; } }
+  @media (prefers-reduced-motion: reduce) {
+    .cp, .cf, .cn, .r-price, .r-done, .r-draft, .slot-n, .card, .ct i, :global(.tw-working)::before { animation: none; }
+    .cp, .cf, .cn { filter: blur(1.3px); opacity: .5; }
+    .r-price, .r-draft { height: 0; opacity: 0; border-bottom-width: 0; }
+    .card { transform: translateZ(64px); }
+    .ct .n1, .ct .p3, .ct .p2, .ct .f1 { opacity: 0; }
+  }
 </style>
