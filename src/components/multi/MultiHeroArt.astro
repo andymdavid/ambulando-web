@@ -1,13 +1,15 @@
 ---
-// Multiplayer hero: two people and their own agents working in one doc. Lara's homepage draft for Fernhill (built
-// on Rick's research for Pete) lies on the ground, all four present in its header; a comment thread opens in the
-// margin. One 14s timeline: the draft; Pete selects "wholesale" and comments that Fernhill's customers say "trade
-// account" (it's in Rick's research); Andy asks his own agent, Lara, to change it; Lara replies and the headline
-// changes. Each person directs only their own agent. Own shot: a doc page with presence, no app chrome, and a
-// comment thread as the lift. Flat scene, clip reveals (CLAUDE.md).
-// Claims review: doc comments and threaded replies are the app's; presence faces in a doc header and Lara editing
-// a doc from a comment mention assume presence and her notification on mentions (the page's claims review covers
-// agents acting only for their instructor). Fernhill, the draft's copy and the comments are invented.
+// Multiplayer hero: two people and their own agents in one doc's comments. A tall, close crop on the product
+// camera of Andy's view of the Homepage draft in #fernhill: the doc's text, and its Comments panel (the lab's
+// DocsViews: "Comments", Active / Resolved, a thread's anchor quote with Locate text, comment rows, replies
+// indented, Resolved mark). The one raised part is the app's mention picker (ChatViews MentionPicker: 46pt rows,
+// avatar or record icon, name, type label), lifting from Andy's reply field like a real popover. One 14s timeline:
+// Pete's comment on "wholesale", citing Rick's research; Andy types "@" and the picker lists people, agents and
+// docs; he asks his own agent, Lara; she replies, the word changes and the thread resolves. Each person directs
+// only their own agent. Flat scene, clip reveals (CLAUDE.md).
+// Claims review: comments, replies, resolve, mentions of people, agents and docs, and the picker are the app's
+// (docs/comment-mentions.md); Lara editing the doc when mentioned in a comment assumes she's notified and can edit
+// (the page's claims review covers agents acting only for their instructor). Fernhill and all copy are invented.
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
 import "../../styles/scene.css";
@@ -20,26 +22,41 @@ const rick = "/people/rick-agent-128.png";
   <div class="iso">
     <span class="frame" data-frame></span>
 
-    <div class="page sc-plane">
-      <div class="top">
-        <span class="crumb">Clients <i>/</i> # fernhill <i>/</i> <b>Docs</b></span>
-        <span class="faces"><img class="p" src={andy} alt="" /><img class="a" src={lara} alt="" /><img class="p" src={pete} alt="" /><img class="a" src={rick} alt="" /></span>
+    <div class="win sc-plane">
+      <div class="crumb"><Fragment set:html={icons.back} />Clients <i>/</i> # fernhill <i>/</i> Docs <i>/</i> <b>Homepage draft</b></div>
+      <div class="body">
+        <div class="doc">
+          <h4>Homepage draft</h4>
+          <span class="by">Lara · for Andy · 2:14 pm</span>
+          <h5>Hero</h5>
+          <p><b class="lead"><span class="o">Wholesale ordering,</span><span class="n">Trade account ordering,</span> without the phone calls.</b></p>
+          <p>See live stock, reorder last month's list and track every delivery from one place.</p>
+          <h5>Opening an account</h5>
+          <p>No minimum order for three months when you open a <span class="hl"><span class="o">wholesale</span><span class="n">trade</span></span> account.</p>
+          <p class="soft">Your account manager is a call away, and every order is confirmed by email within the hour.</p>
+        </div>
+
+        <aside class="comments">
+          <div class="ch"><b>Comments</b><span class="seg"><span class="on">Active</span><span>Resolved</span></span></div>
+          <div class="th">
+            <span class="quote">“wholesale”<small><Fragment set:html={icons.search} />Locate text</small></span>
+            <div class="row r1"><img class="p" src={pete} alt="" /><div><span class="hd"><b>Pete</b><time>3:10 pm</time></span><p>Fernhill's customers say “trade account”. It's all through <span class="tok"><Fragment set:html={icons.doc} />Trade customer research</span></p></div></div>
+            <div class="row reply r2"><img class="p" src={andy} alt="" /><div><span class="hd"><b>Andy</b><time>3:12 pm</time></span><p><span class="tok at">@Lara</span> can you change it throughout?</p></div></div>
+            <div class="row reply r3"><img class="a" src={lara} alt="" /><div><span class="hd"><b>Lara</b><time>3:13 pm</time><span class="res">✓ Resolved</span></span><p>Done. Changed in the headline and four other places.</p></div></div>
+            <div class="field"><img class="p" src={andy} alt="" /><span class="txt"><span class="t1">Reply…</span><span class="t2">@<i class="caret"></i></span></span></div>
+      <!-- The mention picker, anchored under the reply field's caret. -->
+      <div class="picker">
+        <span class="mi on"><img class="a" src={lara} alt="" /><span><b>Lara</b><small>Agent</small></span></span>
+        <span class="mi"><img class="a" src={rick} alt="" /><span><b>Rick</b><small>Agent</small></span></span>
+        <span class="mi"><img class="p" src={pete} alt="" /><span><b>Pete</b><small>Person</small></span></span>
+        <span class="mi"><span class="ico"><Fragment set:html={icons.doc} /></span><span><b>Trade customer research</b><small>Doc</small></span></span>
+        <span class="mi"><span class="ico"><Fragment set:html={icons.doc} /></span><span><b>Fernhill site brief</b><small>Doc</small></span></span>
       </div>
-      <div class="doc">
-        <span class="kick">Homepage draft</span>
-        <h4><span class="w1">Wholesale ordering,</span><span class="w2">Trade account ordering,</span><br />without the phone calls.</h4>
-        <span class="by"><img class="a" src={lara} alt="" />Lara · for Andy · built on <span class="ref"><Fragment set:html={icons.doc} />Trade customer research</span></span>
-        <p class="soft">See live stock, reorder last month's list and track every delivery from one place.</p>
-        <p class="soft">Open a <span class="hl"><span class="h1">wholesale</span><span class="h2">trade account</span></span> in a day. No minimum order for the first three months.</p>
-        <span class="lns"><span style="--w:92%"></span><span style="--w:78%"></span><span style="--w:60%"></span></span>
+          </div>
+        </aside>
       </div>
     </div>
 
-    <div class="thread sc-lift">
-      <div class="c c1"><img class="p" src={pete} alt="" /><div><span class="n">Pete</span><span class="tm">3:10 pm</span><p>Their customers say "trade account", not "wholesale". It's in Rick's research.</p></div></div>
-      <div class="c c2"><img class="p" src={andy} alt="" /><div><span class="n">Andy</span><span class="tm">3:12 pm</span><p><span class="at">@Lara</span> can you change it throughout?</p></div></div>
-      <div class="c c3"><img class="a" src={lara} alt="" /><div><span class="n">Lara</span><span class="tm">3:13 pm</span><p>Done. Changed in the headline and four other places.</p></div></div>
-    </div>
   </div>
 </div></div>
 
@@ -48,92 +65,111 @@ const rick = "/people/rick-agent-128.png";
   .scene { display: grid; place-items: center; }
   .scene :global(svg) { width: 14px; height: 14px; flex: none; }
   .iso {
-    position: relative; width: 640px; height: 440px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .98));
+    position: relative; width: 560px; height: 640px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.02));
     /* Flat: parts paint in document order (CLAUDE.md). A lift of h is translate(h·0.555, −h·0.962). */
     transform-style: flat;
   }
-  .frame { position: absolute; left: -40px; top: -60px; width: 820px; height: 520px; pointer-events: none; }
+  .frame { position: absolute; left: -20px; top: -60px; width: 720px; height: 680px; pointer-events: none; }
 
-  /* The doc on the ground, bigger than the frame. */
-  .page {
-    position: absolute; left: -40px; top: -60px; width: 820px; height: 640px; box-sizing: border-box;
-    border-radius: 16px; overflow: hidden; font-size: 13.5px; line-height: 1.4; color: var(--ink);
+  /* The doc window: text on the left, the Comments panel on the right. Taller than wide. */
+  .win {
+    position: absolute; left: -60px; top: -60px; width: 760px; height: 820px; box-sizing: border-box;
+    display: grid; grid-template-rows: 48px 1fr; border-radius: 16px; overflow: hidden;
+    font-size: 13.5px; line-height: 1.4; color: var(--ink);
   }
-  .top { display: flex; align-items: center; height: 50px; padding: 0 22px; border-bottom: 1px solid var(--border); }
-  .crumb { color: var(--ink-3); opacity: .75; }
-  .crumb i { font-style: normal; color: var(--ink-4); margin: 0 3px; }
-  .crumb b { color: var(--ink-2); }
-  .faces { margin-left: auto; display: flex; }
-  .faces img { width: 26px; height: 26px; margin-left: -6px; box-shadow: 0 0 0 2px var(--sc-plane-a); }
+  .crumb { display: flex; align-items: center; gap: 7px; padding: 0 22px; border-bottom: 1px solid var(--border); color: var(--ink-3); }
+  .crumb i { font-style: normal; color: var(--ink-4); }
+  .crumb b { color: var(--ink); font-weight: 600; }
+  .body { display: grid; grid-template-columns: 1fr 330px; min-height: 0; }
+  .doc { padding: 30px 30px; color: var(--ink-2); opacity: .85; }
+  h4 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+  .by { display: block; margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
+  h5 { margin: 26px 0 0; font-size: 16px; font-weight: 600; color: var(--ink); }
+  .doc p { margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; }
+  .lead { color: var(--ink); font-weight: 600; }
+  .soft { opacity: .7; }
+  .hl { border-radius: 4px; padding: 0 2px; background: color-mix(in srgb, #F5B83D 30%, transparent); color: var(--ink); }
+  .o, .n { display: inline; }
+
+  /* The Comments panel. */
+  .comments { border-left: 1px solid var(--border); padding: 20px 20px; background: color-mix(in srgb, var(--chrome) 40%, transparent); }
+  .ch { display: flex; align-items: center; justify-content: space-between; }
+  .ch b { font-size: 15px; font-weight: 600; }
+  .seg { display: flex; padding: 2px; border-radius: 8px; background: var(--muted); font-size: 12px; color: var(--ink-3); }
+  .seg span { padding: 3px 10px; border-radius: 6px; }
+  .seg .on { background: var(--raised); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
+  .th { margin-top: 18px; padding: 14px; border-radius: 12px; background: var(--card); box-shadow: inset 0 0 0 1px var(--border); display: grid; gap: 12px; }
+  .quote { display: grid; gap: 3px; padding-left: 10px; border-left: 2px solid color-mix(in srgb, #F5B83D 70%, transparent); font-size: 13.5px; color: var(--accent-soft-ink); }
+  .quote small { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--ink-3); }
+  .quote small :global(svg) { width: 11px; height: 11px; }
+  .row { display: flex; gap: 10px; }
+  .row img { width: 26px; height: 26px; }
   img.p { border-radius: 50%; object-fit: cover; flex: none; }
   img.a { border-radius: 7px; image-rendering: pixelated; flex: none; }
-  .doc { padding: 34px 60px; width: 520px; }
-  .kick { font: 500 12px/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-4); }
-  h4 { margin: 12px 0 0; font-size: 32px; line-height: 1.12; font-weight: 600; letter-spacing: -.025em; }
-  .w1, .w2, .h1, .h2 { display: inline; }
-  .by { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 14px; font-size: 13px; color: var(--ink-3); }
-  .by img { width: 18px; height: 18px; border-radius: 5px; }
-  .ref { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px; border-radius: 7px; box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--ink-2); font-weight: 500; }
-  .ref :global(svg) { color: var(--accent); }
-  .doc p { margin: 20px 0 0; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
-  .soft { opacity: .7; }
-  .hl { border-radius: 4px; padding: 0 2px; }
-  .lns { display: grid; gap: 10px; margin-top: 24px; opacity: .6; }
-  .lns span { display: block; width: var(--w); height: 8px; border-radius: 4px; background: var(--muted); }
+  .reply { margin-left: 14px; }
+  .hd { display: flex; align-items: baseline; gap: 6px; }
+  .hd b { font-weight: 600; }
+  time { font-size: 11.5px; color: var(--ink-4); }
+  .res { margin-left: auto; font-size: 11.5px; color: #2FB585; font-weight: 500; }
+  .row p { margin: 2px 0 0; line-height: 1.45; color: var(--ink); }
+  .tok { display: inline-flex; align-items: center; gap: 4px; color: var(--accent-soft-ink); font-weight: 500; }
+  .tok :global(svg) { width: 12px; height: 12px; }
+  .tok.at { background: var(--accent-soft); border-radius: 4px; padding: 0 3px; }
+  .field { display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 10px; border-radius: 9px; box-shadow: inset 0 0 0 1px var(--border-strong); background: var(--page); }
+  .field img { width: 20px; height: 20px; }
+  .txt { display: grid; color: var(--ink-4); }
+  .txt > span { grid-area: 1 / 1; display: flex; align-items: center; }
+  .t2 { color: var(--ink); }
+  .caret { width: 1.5px; height: 16px; margin-left: 1px; background: var(--accent); }
 
-  /* The comment thread, in the margin beside the passage. */
-  .thread {
-    position: absolute; left: 390px; top: 250px; width: 270px; box-sizing: border-box; padding: 6px 16px;
-    border-radius: 14px; font-size: 13.5px; color: var(--ink);
+  /* The mention picker: the app's own (solid card, 46pt rows, avatar or record icon, name over type). */
+  .th { position: relative; }
+  .picker {
+    position: absolute; left: 30px; top: calc(100% - 8px); width: 270px; z-index: 2; box-sizing: border-box; padding: 4px 0;
+    display: grid; border-radius: 12px; background: var(--card); color: var(--ink);
+    box-shadow: inset 0 1px 0 var(--sc-rim), 0 0 0 1px var(--border-strong), var(--sc-shadow);
   }
-  .c { display: flex; gap: 10px; padding: 12px 0; }
-  .c + .c { border-top: 1px solid var(--border); }
-  .c img { width: 24px; height: 24px; }
-  .n { font-weight: 600; margin-right: 7px; }
-  .tm { font-size: 12px; color: var(--ink-4); }
-  .c p { margin: 2px 0 0; line-height: 1.45; }
-  .at { color: var(--accent-soft-ink); background: var(--accent-soft); border-radius: 4px; padding: 0 3px; font-weight: 500; }
+  .mi { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 14px; }
+  .mi.on { background: var(--selected); }
+  .mi img { width: 30px; height: 30px; }
+  .mi img.a { border-radius: 8px; }
+  .ico { width: 30px; height: 30px; display: grid; place-items: center; color: var(--accent); }
+  .mi b { display: block; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .mi small { display: block; font-size: 12px; color: var(--ink-2); }
 
-  /* The timeline: 14s, one clock. 0–20% the draft; 20–45% Pete's selection and comment (the thread drops open);
-     45–66% Andy asks Lara; 66–97% Lara replies and the words change. Then it resets. Replies open their height
-     inside the thread, which grows downwards; nothing fades in on a raised surface. */
-  h4, .hl, .w1, .w2, .h1, .h2, .thread, .c2, .c3, .c1 { animation: 14s var(--ease-out) infinite; }
-  h4 { animation-name: head; }
-  .hl { animation-name: hl; }
-  .w1, .h1 { animation-name: old; }
-  .w2, .h2 { animation-name: new; }
-  .thread { animation-name: thread; }
-  .c1 { animation-name: c1; }
-  .c2 { animation-name: c2; }
-  .c3 { animation-name: c3; }
-  @keyframes head { 0%, 18% { filter: none; opacity: 1; } 23%, 76% { filter: blur(1.2px); opacity: .55; } 81%, 96% { filter: none; opacity: 1; } 100% { filter: none; opacity: 1; } }
-  @keyframes hl { 0%, 20% { background: transparent; color: inherit; } 24%, 96% { background: color-mix(in srgb, #F5B83D 30%, transparent); color: var(--ink); } 100% { background: transparent; } }
-  @keyframes old { 0%, 78% { display: inline; } 79%, 99% { display: none; } 100% { display: inline; } }
-  @keyframes new { 0%, 78% { display: none; } 79%, 99% { display: inline; } 100% { display: none; } }
-  @keyframes thread {
-    0%, 22% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(8px, -14px); }
-    27%, 96% { clip-path: inset(-80px); transform: translate(39px, -67px); }
-    100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(39px, -67px); }
+  /* The timeline: 14s, one clock. 0–24% Pete's comment; 24–50% Andy types "@" and the picker lifts from his reply
+     field; 50–70% his reply to Lara; 70–97% Lara's reply, the word changes and the thread resolves. */
+  .r1, .r2, .r3, .t1, .t2, .picker, .o, .n { animation: 14s var(--ease-out) infinite; }
+  .r1 { animation-name: r1; }
+  .r2 { animation-name: r2; }
+  .r3 { animation-name: r3; }
+  .t1 { animation-name: t1; }
+  .t2 { animation-name: t2; }
+  .picker { animation-name: picker; }
+  .o { animation-name: o; }
+  .n { animation-name: n; }
+  @keyframes r1 { 0%, 22% { filter: none; opacity: 1; } 27%, 96% { filter: blur(1px); opacity: .5; } 100% { filter: none; opacity: 1; } }
+  @keyframes r2 { 0%, 50% { display: none; } 51%, 68% { display: flex; filter: none; opacity: 1; } 73%, 99% { display: flex; filter: blur(1px); opacity: .5; } 100% { display: none; } }
+  @keyframes r3 { 0%, 70% { display: none; } 71%, 99% { display: flex; } 100% { display: none; } }
+  @keyframes t1 { 0%, 26% { opacity: 1; } 27%, 50% { opacity: 0; } 51%, 100% { opacity: 1; } }
+  @keyframes t2 { 0%, 26% { opacity: 0; } 27%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+  @keyframes picker {
+    0%, 28% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(0, 0); }
+    32%, 48% { clip-path: inset(-80px); transform: translate(36px, -62px); }
+    50%, 100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(36px, -62px); }
   }
-  @keyframes c1 { 0%, 43% { filter: none; opacity: 1; } 48%, 96% { filter: blur(1px); opacity: .5; } 100% { filter: none; opacity: 1; } }
-  @keyframes c2 {
-    0%, 45% { display: none; }
-    46%, 64% { display: flex; filter: none; opacity: 1; }
-    69%, 99% { display: flex; filter: blur(1px); opacity: .5; }
-    100% { display: none; }
-  }
-  @keyframes c3 { 0%, 66% { display: none; } 67%, 99% { display: flex; } 100% { display: none; } }
+  @keyframes o { 0%, 72% { display: inline; } 73%, 99% { display: none; } 100% { display: inline; } }
+  @keyframes n { 0%, 72% { display: none; } 73%, 99% { display: inline; } 100% { display: none; } }
 
   @media (max-width: 1280px) { .iso { --k: .9; } }
   @media (max-width: 1100px) { .iso { --k: .8; } }
-  @media (max-width: 960px) { .iso { --k: .86; } }
-  @media (max-width: 560px) { .iso { --k: .54; } }
+  @media (max-width: 960px) { .iso { --k: .82; } }
+  @media (max-width: 560px) { .iso { --k: .5; } }
   @media (prefers-reduced-motion: reduce) {
-    h4, .hl, .w1, .w2, .h1, .h2, .thread, .c2, .c3, .c1 { animation: none; }
-    .w1, .h1 { display: none; }
-    .thread { transform: translate(39px, -67px); }
-    .hl { background: color-mix(in srgb, #F5B83D 30%, transparent); }
-    .c1, .c2 { filter: blur(1px); opacity: .5; }
+    .r1, .r2, .r3, .t1, .t2, .picker, .o, .n { animation: none; }
+    .o, .t2 { display: none; }
+    .picker { transform: translate(36px, -62px); }
+    .r3 { display: none; }
   }
 </style>
