@@ -121,7 +121,7 @@ const states = [
   .sep { height: 1px; margin: 4px 6px; background: var(--border); }
 
   /* The timeline: 14s, one clock. 0–30% the task as Rick filed it; 30–58% his Wednesday comment arrives;
-     58–84% the Status menu opens and Review is chosen; 84–97% the rail shows Review; then the page resets. */
+     58–84% the Status menu drops open (a clip reveal, not a fade) and Review is chosen; 84–97% the rail shows Review; then the page resets. */
   .top, .first, .wed, .rail, .menu, .cc i, .st > span, .up > span { animation: 14s var(--ease-out) infinite; }
   .top { animation-name: top; }
   .first { animation-name: first; }
@@ -134,7 +134,7 @@ const states = [
   @keyframes first { 0%, 28% { filter: none; opacity: 1; } 33%, 96% { filter: blur(1.3px); opacity: .55; } 100% { filter: none; opacity: 1; } }
   @keyframes wed { 0%, 30% { opacity: 0; translate: 0 8px; filter: none; } 34%, 56% { opacity: 1; translate: 0 0; filter: none; } 61%, 96% { opacity: .55; translate: 0 0; filter: blur(1.3px); } 99%, 100% { opacity: 0; filter: blur(1.3px); } }
   @keyframes rail { 0%, 82% { filter: blur(1.3px); opacity: .55; } 87%, 96% { filter: none; opacity: 1; } 100% { filter: blur(1.3px); opacity: .55; } }
-  @keyframes menu { 0%, 58% { opacity: 0; transform: translateZ(10px) scale(.96); } 63%, 81% { opacity: 1; transform: translateZ(70px) scale(1); } 85%, 100% { opacity: 0; transform: translateZ(70px) scale(1); } }
+  @keyframes menu { 0%, 58% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translateZ(70px); } 63%, 81% { clip-path: inset(-80px); transform: translateZ(70px); } 85%, 100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translateZ(70px); } }
   @keyframes one { 0%, 33% { opacity: 1; } 35%, 98% { opacity: 0; } 100% { opacity: 1; } }
   @keyframes two { 0%, 33% { opacity: 0; } 35%, 98% { opacity: 1; } 100% { opacity: 0; } }
   /* Status and Updated change when Review is chosen, later than the comment count. */
@@ -150,6 +150,7 @@ const states = [
   @media (prefers-reduced-motion: reduce) {
     .top, .first, .wed, .rail, .menu, .cc i, .st > span, .up > span { animation: none; }
     .top, .first, .wed { filter: blur(1.3px); opacity: .55; }
-    .menu, .cc .c1, .st .s1, .up .u1 { opacity: 0; }
+    .menu { clip-path: inset(-80px -80px calc(100% + 1px) -80px); }
+    .cc .c1, .st .s1, .up .u1 { opacity: 0; }
   }
 </style>
