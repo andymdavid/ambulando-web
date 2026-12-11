@@ -5,7 +5,8 @@
 export const announcement = {
   show: true,
   id: "launch-2027",
-  lead: "We've officially launched.",
-  text: "Early adopter pricing is now available.",
-  link: { label: "See pricing", href: "/pricing" },
+  // One line, all of it the link: "<lead> — <text> →".
+  lead: "We've officially launched",
+  text: "early adopter pricing is now available",
+  href: "/pricing",
 };
