@@ -1,0 +1,86 @@
+---
+// Download, 01: the opening in a short panel, then the two desktop apps side by side at equal weight, in Pricing's
+// plan format (intro panel + two panels). Each: the platform's mark, its name, what it runs on, the button. The
+// visitor's system is detected: its card moves first and takes the primary button and a "Your system" tag; the other
+// stays beside it with the quiet button. Unknown systems (Windows, phones) see macOS first, nothing hidden.
+// Platforms, links and requirements come from src/data/downloads.ts.
+import { platforms } from "../../data/downloads";
+import apple from "./apple.svg?raw";
+import linux from "./linux.svg?raw";
+const marks = { mac: apple, linux };
+---
+<section class="downloads" id="downloads" aria-labelledby="download-title" data-os="mac">
+  <header class="intro panel inset">
+    <span class="kicker rise" style="--i:0">Download</span>
+    <h1 id="download-title" class="rise" style="--i:1">Download Ambulando.</h1>
+    <p class="text rise" style="--i:2">Install Ambulando on your computer and follow the guided setup to start working with your own AI agent.</p>
+  </header>
+
+  <div class="apps">
+    {platforms.map((p, i) => (
+      <article class={`app panel os-${p.id}`} id={p.id} aria-labelledby={`app-${p.id}`}>
+        <div class="body rise" style={`--i:${i + 3}`}>
+          <span class="top"><span class="mark" set:html={marks[p.id]} /><span class="you">Your system</span></span>
+          <h2 id={`app-${p.id}`}>{p.name}</h2>
+          {p.requirements.length
+            ? <ul>{p.requirements.map((r) => <li>{r}</li>)}</ul>
+            : <ul class="tbc"><li>System requirements to follow</li></ul>}
+          <span class="act"><a class="btn" href={p.href ?? `#${p.id}`}>{p.cta}</a></span>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  // Detect the visitor's desktop system. iPads report as a Mac, so a touch "Mac" counts as unknown.
+  const ua = navigator.userAgent;
+  const touch = navigator.maxTouchPoints > 1;
+  const os = /Android|iPhone|iPad/.test(ua) ? null : /Mac/.test(ua) && !touch ? "mac" : /Linux|X11/.test(ua) ? "linux" : null;
+  const el = document.querySelector<HTMLElement>(".downloads");
+  if (el) { el.dataset.os = os ?? "mac"; if (os) el.dataset.detected = ""; }
+</script>
+
+<style>
+  .downloads { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+
+  /* The opening: ProductHero's kicker, heading and text, as on Pricing. */
+  .intro { display: grid; justify-items: start; gap: 20px; padding-block: clamp(44px, 7vh, 72px) clamp(36px, 5vh, 56px); }
+  .kicker { font: 500 12px/1 var(--font-mono); color: var(--ink-4); letter-spacing: .04em; text-transform: uppercase; }
+  h1 { margin: 0; font-size: clamp(36px, 3.6vw, 52px); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; max-width: 22ch; text-wrap: balance; }
+  .text { margin: 0; max-width: 520px; font-size: 17px; line-height: 1.5; color: var(--ink-3); text-wrap: pretty; }
+
+  /* The apps: two equal panels, text on the intro's inset. */
+  .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  .app { padding: clamp(28px, 3.4vw, 48px) clamp(20px, 4.4vw, 64px) clamp(32px, 4vw, 56px); }
+  .body { display: grid; justify-items: start; height: 100%; grid-template-rows: auto auto 1fr auto; }
+  .top { display: flex; align-items: center; justify-content: space-between; align-self: start; width: 100%; }
+  .mark { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--muted); box-shadow: inset 0 0 0 1px var(--border); color: var(--ink); }
+  .mark :global(svg) { width: 24px; height: 24px; }
+  .you { display: none; padding: 4px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-soft-ink); font: 500 11px/1.2 var(--font-mono); }
+  h2 { margin: 24px 0 0; font-size: 20px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+  ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; align-content: start; }
+  li { font-size: 15px; line-height: 1.45; color: var(--ink-3); }
+  .act { margin-top: 28px; }
+  .btn {
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: var(--radius-control);
+    font: 500 13px/1.4 var(--font-mono);
+    text-decoration: none;
+    background: var(--muted);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--border);
+    transition: filter .15s, background-color .15s, translate .3s var(--ease-spring);
+  }
+  .btn:hover { background: var(--selected); }
+  .btn:active { translate: 0 1px; }
+
+  /* The visitor's system: first, with the primary button (and the tag, when it was detected). */
+  [data-os="mac"] .os-mac .btn, [data-os="linux"] .os-linux .btn { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+  [data-os="mac"] .os-mac .btn:hover, [data-os="linux"] .os-linux .btn:hover { filter: brightness(1.08); }
+  [data-os="linux"] .os-linux { order: -1; }
+  [data-detected][data-os="mac"] .os-mac .you, [data-detected][data-os="linux"] .os-linux .you { display: inline-block; }
+
+  @media (max-width: 760px) { .apps { grid-template-columns: minmax(0, 1fr); } }
+</style>
