@@ -1,0 +1,78 @@
+---
+// Download, 02 Work from your phone: a header panel, then one wide block in Getting started's pattern (art above a
+// two-tone caption), filling the screen below the nav as Pricing's 03. The art is Getting started's devices,
+// unchanged (start/GsDevices: Andy's MacBook, where Phil runs, and his iPhone on the same conversation), with the
+// pairing card from its setup blocks beside them: the QR code Andy scans with his phone during setup. The caption
+// says the agent stays on the computer. No mobile download and no onboarding flow, per the brief.
+import SectionHead from "../product/SectionHead.astro";
+import GsDevices from "../start/GsDevices.astro";
+import "../../styles/twin.css";
+
+// A QR-like pattern for the illustration (not a working code), as Getting started's: finder squares and a scatter.
+const N = 25;
+const cells: [number, number][] = [];
+const finder = (x: number, y: number) => (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9);
+let seed = 11;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!finder(x, y) && rnd() > .55) cells.push([x, y]);
+const eyes = [[0, 0], [N - 7, 0], [0, N - 7]];
+---
+<section class="phone-wrap" aria-labelledby="phone-title">
+  <div class="panel inset head-panel">
+    <SectionHead n="02" id="phone-title"><b>Keep working when you're away from your computer.</b></SectionHead>
+  </div>
+
+  <article class="panel block" data-reveal>
+    <div class="art" aria-hidden="true">
+      <div class="scene">
+        <GsDevices />
+        <div class="pairing">
+          <span class="tag">During setup</span>
+          <div class="pair">
+            <b>Connect your phone</b>
+            <svg class="qr" viewBox={`-2 -2 ${N + 4} ${N + 4}`}>
+              {cells.map(([x, y]) => <rect x={x + .1} y={y + .1} width=".8" height=".8" rx=".2" />)}
+              {eyes.map(([x, y]) => (
+                <g><rect x={x + .5} y={y + .5} width="6" height="6" rx="1.6" fill="none" stroke-width="1" /><rect x={x + 2} y={y + 2} width="3" height="3" rx=".7" /></g>
+              ))}
+            </svg>
+            <span class="wait"><span class="tw-spin"></span>Waiting for your phone</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cap">
+      <p class="two-tone small"><b>Connect your phone during onboarding by scanning a QR code.</b> Access your conversations, review work and communicate with your agent from your mobile device. Your agent continues to run on your computer, which needs to remain running and connected.</p>
+    </div>
+  </article>
+</section>
+
+<style>
+  /* The intro and the block fill one screen below the nav (as Pricing's 03); the art takes what the caption leaves. */
+  .phone-wrap { display: flex; flex-direction: column; gap: var(--gutter); height: calc(100svh - 56px - var(--gutter)); min-height: 680px; }
+  .block { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .art { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; --z: .84; }
+  .cap { padding: 0 clamp(20px, 4.4vw, 64px) clamp(28px, 3.4vw, 48px); }
+  .cap .two-tone { max-width: 760px; font-size: 17px; }
+
+  /* The devices and the pairing card, side by side at the devices' scale. */
+  .scene { display: flex; align-items: center; gap: calc(56px * var(--z)); }
+  .pairing { position: relative; padding-top: 40px; zoom: var(--z); }
+  .tag { position: absolute; left: 50%; top: 0; translate: -50% 0; font: 500 12px/1 var(--font-mono); color: var(--ink-3); white-space: nowrap; }
+  .pair { display: grid; justify-items: center; gap: 12px; width: 220px; box-sizing: border-box; padding: 16px 14px 14px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 18px 36px -22px rgba(0, 0, 0, .35); font-size: 13px; color: var(--ink); }
+  .pair > b { font-weight: 600; }
+  .qr { width: 132px; height: 132px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--border-strong); fill: #1B1C1F; stroke: #1B1C1F; }
+  .wait { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink-3); }
+
+  @media (max-width: 1280px) { .art { --z: .68; } }
+  @media (max-width: 1100px) { .art { --z: .6; } }
+  @media (max-width: 960px) {
+    .phone-wrap { height: auto; min-height: 0; }
+    .art { flex: none; padding-block: 32px; --z: .56; }
+  }
+  @media (max-width: 760px) {
+    .scene { flex-direction: column; gap: 16px; }
+    .art { --z: .34; }
+    .pairing { zoom: 1; }
+  }
+</style>
