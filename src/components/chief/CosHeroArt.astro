@@ -69,7 +69,10 @@ const states = [
   .iso {
     position: relative; width: 620px; height: 420px;
     transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.06));
-    transform-style: preserve-3d;
+    /* Flat, not preserve-3d: parts paint in document order, so the menu is always over the page. Some browsers
+       mis-order 3D layers when one has a filter and drew the blurred rail over the menu. The lift is a plane
+       offset that matches translateZ(70px) on this camera (70 × tan 48° along the screen's up direction). */
+    transform-style: flat;
   }
   .frame { position: absolute; left: 30px; top: -40px; width: 700px; height: 460px; pointer-events: none; }
 
@@ -134,7 +137,7 @@ const states = [
   @keyframes first { 0%, 28% { filter: none; opacity: 1; } 33%, 96% { filter: blur(1.3px); opacity: .55; } 100% { filter: none; opacity: 1; } }
   @keyframes wed { 0%, 30% { opacity: 0; translate: 0 8px; filter: none; } 34%, 56% { opacity: 1; translate: 0 0; filter: none; } 61%, 96% { opacity: .55; translate: 0 0; filter: blur(1.3px); } 99%, 100% { opacity: 0; filter: blur(1.3px); } }
   @keyframes rail { 0%, 82% { filter: blur(1.3px); opacity: .55; } 87%, 96% { filter: none; opacity: 1; } 100% { filter: blur(1.3px); opacity: .55; } }
-  @keyframes menu { 0%, 58% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translateZ(70px); } 63%, 81% { clip-path: inset(-80px); transform: translateZ(70px); } 85%, 100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translateZ(70px); } }
+  @keyframes menu { 0%, 58% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(39px, -67px); } 63%, 81% { clip-path: inset(-80px); transform: translate(39px, -67px); } 85%, 100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(39px, -67px); } }
   @keyframes one { 0%, 33% { opacity: 1; } 35%, 98% { opacity: 0; } 100% { opacity: 1; } }
   @keyframes two { 0%, 33% { opacity: 0; } 35%, 98% { opacity: 1; } 100% { opacity: 0; } }
   /* Status and Updated change when Review is chosen, later than the comment count. */
