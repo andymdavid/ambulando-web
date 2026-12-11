@@ -1,75 +1,139 @@
 ---
-// Multiplayer hero: two people, each with their own agent, working on one thing. The app lies flat on
-// #fernhill; above it three cards step up: the thread all four are in (lowest), Rick's research for Pete, and
-// Lara's homepage draft for Andy, built on that research (highest, lit). Each card pairs a person with their
-// own agent; no one directs anyone else's. Same camera and simplified window as the other product heroes.
-import MiniWindow from "../twin/MiniWindow.astro";
+// Multiplayer hero: two people and their own agents working in one doc. Lara's homepage draft for Fernhill (built
+// on Rick's research for Pete) lies on the ground, all four present in its header; a comment thread opens in the
+// margin. One 14s timeline: the draft; Pete selects "wholesale" and comments that Fernhill's customers say "trade
+// account" (it's in Rick's research); Andy asks his own agent, Lara, to change it; Lara replies and the headline
+// changes. Each person directs only their own agent. Own shot: a doc page with presence, no app chrome, and a
+// comment thread as the lift. Flat scene, clip reveals (CLAUDE.md).
+// Claims review: doc comments and threaded replies are the app's; presence faces in a doc header and Lara editing
+// a doc from a comment mention assume presence and her notification on mentions (the page's claims review covers
+// agents acting only for their instructor). Fernhill, the draft's copy and the comments are invented.
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
-const pete = "/people/pete-profile-128.webp";
-const rick = "/people/rick-agent-128.png";
+import "../../styles/scene.css";
 const andy = "/people/andy-profile-128.webp";
 const lara = "/people/lara-agent-128.png";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <MiniWindow place="Chat" scope="Clients" agent={{ name: "Lara", img: lara }} channels={["general", "fernhill", "kestrel"]} selected="fernhill">
-      <div class="th"><b># fernhill</b></div>
-    </MiniWindow>
+    <span class="frame" data-frame></span>
 
-    <div class="float card f-thread">
-      <span class="col"><Fragment set:html={icons.chat} />Fernhill website</span>
-      <span class="faces"><img class="p" src={pete} alt="" /><img class="a" src={rick} alt="" /><img class="p" src={andy} alt="" /><img class="a" src={lara} alt="" /><small>4 in this thread</small></span>
+    <div class="page sc-plane">
+      <div class="top">
+        <span class="crumb">Clients <i>/</i> # fernhill <i>/</i> <b>Docs</b></span>
+        <span class="faces"><img class="p" src={andy} alt="" /><img class="a" src={lara} alt="" /><img class="p" src={pete} alt="" /><img class="a" src={rick} alt="" /></span>
+      </div>
+      <div class="doc">
+        <span class="kick">Homepage draft</span>
+        <h4><span class="w1">Wholesale ordering,</span><span class="w2">Trade account ordering,</span><br />without the phone calls.</h4>
+        <span class="by"><img class="a" src={lara} alt="" />Lara · for Andy · built on <span class="ref"><Fragment set:html={icons.doc} />Trade customer research</span></span>
+        <p class="soft">See live stock, reorder last month's list and track every delivery from one place.</p>
+        <p class="soft">Open a <span class="hl"><span class="h1">wholesale</span><span class="h2">trade account</span></span> in a day. No minimum order for the first three months.</p>
+        <span class="lns"><span style="--w:92%"></span><span style="--w:78%"></span><span style="--w:60%"></span></span>
+      </div>
     </div>
-    <div class="float card f-research">
-      <span class="col"><Fragment set:html={icons.doc} />Trade customer research</span>
-      <span class="pair"><img class="p" src={pete} alt="" /><img class="a" src={rick} alt="" />Pete and Rick</span>
-    </div>
-    <div class="float card f-draft">
-      <span class="col"><Fragment set:html={icons.doc} />Homepage draft</span>
-      <span class="pair"><img class="p" src={andy} alt="" /><img class="a" src={lara} alt="" />Andy and Lara</span>
-      <span class="uses"><Fragment set:html={icons.doc} />Uses Trade customer research</span>
+
+    <div class="thread sc-lift">
+      <div class="c c1"><img class="p" src={pete} alt="" /><div><span class="n">Pete</span><span class="tm">3:10 pm</span><p>Their customers say "trade account", not "wholesale". It's in Rick's research.</p></div></div>
+      <div class="c c2"><img class="p" src={andy} alt="" /><div><span class="n">Andy</span><span class="tm">3:12 pm</span><p><span class="at">@Lara</span> can you change it throughout?</p></div></div>
+      <div class="c c3"><img class="a" src={lara} alt="" /><div><span class="n">Lara</span><span class="tm">3:13 pm</span><p>Done. Changed in the headline and four other places.</p></div></div>
     </div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
+  .scene :global(svg) { width: 14px; height: 14px; flex: none; }
   .iso {
-    position: relative;
-    width: 540px;
-    height: 380px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
-    transform-style: preserve-3d;
+    position: relative; width: 640px; height: 440px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .98));
+    /* Flat: parts paint in document order (CLAUDE.md). A lift of h is translate(h·0.555, −h·0.962). */
+    transform-style: flat;
   }
-  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+  .frame { position: absolute; left: -40px; top: -60px; width: 820px; height: 520px; pointer-events: none; }
 
-  .th { display: flex; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); }
-  .th b { font-weight: 600; }
+  /* The doc on the ground, bigger than the frame. */
+  .page {
+    position: absolute; left: -40px; top: -60px; width: 820px; height: 640px; box-sizing: border-box;
+    border-radius: 16px; overflow: hidden; font-size: 13.5px; line-height: 1.4; color: var(--ink);
+  }
+  .top { display: flex; align-items: center; height: 50px; padding: 0 22px; border-bottom: 1px solid var(--border); }
+  .crumb { color: var(--ink-3); opacity: .75; }
+  .crumb i { font-style: normal; color: var(--ink-4); margin: 0 3px; }
+  .crumb b { color: var(--ink-2); }
+  .faces { margin-left: auto; display: flex; }
+  .faces img { width: 26px; height: 26px; margin-left: -6px; box-shadow: 0 0 0 2px var(--sc-plane-a); }
+  img.p { border-radius: 50%; object-fit: cover; flex: none; }
+  img.a { border-radius: 7px; image-rendering: pixelated; flex: none; }
+  .doc { padding: 34px 60px; width: 520px; }
+  .kick { font: 500 12px/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-4); }
+  h4 { margin: 12px 0 0; font-size: 32px; line-height: 1.12; font-weight: 600; letter-spacing: -.025em; }
+  .w1, .w2, .h1, .h2 { display: inline; }
+  .by { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 14px; font-size: 13px; color: var(--ink-3); }
+  .by img { width: 18px; height: 18px; border-radius: 5px; }
+  .ref { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px; border-radius: 7px; box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--ink-2); font-weight: 500; }
+  .ref :global(svg) { color: var(--accent); }
+  .doc p { margin: 20px 0 0; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+  .soft { opacity: .7; }
+  .hl { border-radius: 4px; padding: 0 2px; }
+  .lns { display: grid; gap: 10px; margin-top: 24px; opacity: .6; }
+  .lns span { display: block; width: var(--w); height: 8px; border-radius: 4px; background: var(--muted); }
 
-  /* Three cards stepping up: the shared thread, then each pair's contribution. */
-  .float { position: absolute; transform: translateZ(var(--z)); }
-  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
-  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
-  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .faces, .pair { display: flex; align-items: center; font-size: 11.5px; color: var(--ink-3); }
-  .faces img, .pair img { width: 18px; height: 18px; box-shadow: 0 0 0 2px var(--raised); }
-  .faces img + img, .pair img + img { margin-left: -4px; }
-  .faces small { margin-left: 8px; font-size: 11.5px; }
-  .pair img:last-of-type { margin-right: 8px; }
-  .uses { display: inline-flex; align-items: center; gap: 5px; justify-self: start; height: 22px; padding: 0 8px; border-radius: 6px; box-shadow: 0 0 0 1px var(--border-strong); font-size: 11px; color: var(--ink-2); }
-  .uses :global(svg) { width: 11px; height: 11px; color: var(--ink-3); }
-  img.p { border-radius: 50%; object-fit: cover; }
-  img.a { border-radius: 5px; image-rendering: pixelated; }
-  .f-thread { left: 226px; top: 276px; --z: 18px; }
-  .f-research { left: 226px; top: 182px; --z: 38px; }
-  .f-draft { left: 226px; top: 58px; --z: 58px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
+  /* The comment thread, in the margin beside the passage. */
+  .thread {
+    position: absolute; left: 390px; top: 250px; width: 270px; box-sizing: border-box; padding: 6px 16px;
+    border-radius: 14px; font-size: 13.5px; color: var(--ink);
+  }
+  .c { display: flex; gap: 10px; padding: 12px 0; }
+  .c + .c { border-top: 1px solid var(--border); }
+  .c img { width: 24px; height: 24px; }
+  .n { font-weight: 600; margin-right: 7px; }
+  .tm { font-size: 12px; color: var(--ink-4); }
+  .c p { margin: 2px 0 0; line-height: 1.45; }
+  .at { color: var(--accent-soft-ink); background: var(--accent-soft); border-radius: 4px; padding: 0 3px; font-weight: 500; }
 
-  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+  /* The timeline: 14s, one clock. 0–20% the draft; 20–45% Pete's selection and comment (the thread drops open);
+     45–66% Andy asks Lara; 66–97% Lara replies and the words change. Then it resets. Replies open their height
+     inside the thread, which grows downwards; nothing fades in on a raised surface. */
+  h4, .hl, .w1, .w2, .h1, .h2, .thread, .c2, .c3, .c1 { animation: 14s var(--ease-out) infinite; }
+  h4 { animation-name: head; }
+  .hl { animation-name: hl; }
+  .w1, .h1 { animation-name: old; }
+  .w2, .h2 { animation-name: new; }
+  .thread { animation-name: thread; }
+  .c1 { animation-name: c1; }
+  .c2 { animation-name: c2; }
+  .c3 { animation-name: c3; }
+  @keyframes head { 0%, 18% { filter: none; opacity: 1; } 23%, 76% { filter: blur(1.2px); opacity: .55; } 81%, 96% { filter: none; opacity: 1; } 100% { filter: none; opacity: 1; } }
+  @keyframes hl { 0%, 20% { background: transparent; color: inherit; } 24%, 96% { background: color-mix(in srgb, #F5B83D 30%, transparent); color: var(--ink); } 100% { background: transparent; } }
+  @keyframes old { 0%, 78% { display: inline; } 79%, 99% { display: none; } 100% { display: inline; } }
+  @keyframes new { 0%, 78% { display: none; } 79%, 99% { display: inline; } 100% { display: none; } }
+  @keyframes thread {
+    0%, 22% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(8px, -14px); }
+    27%, 96% { clip-path: inset(-80px); transform: translate(39px, -67px); }
+    100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(39px, -67px); }
+  }
+  @keyframes c1 { 0%, 43% { filter: none; opacity: 1; } 48%, 96% { filter: blur(1px); opacity: .5; } 100% { filter: none; opacity: 1; } }
+  @keyframes c2 {
+    0%, 45% { display: none; }
+    46%, 64% { display: flex; filter: none; opacity: 1; }
+    69%, 99% { display: flex; filter: blur(1px); opacity: .5; }
+    100% { display: none; }
+  }
+  @keyframes c3 { 0%, 66% { display: none; } 67%, 99% { display: flex; } 100% { display: none; } }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
-  @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .f-draft { animation: none; } }
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .86; } }
+  @media (max-width: 560px) { .iso { --k: .54; } }
+  @media (prefers-reduced-motion: reduce) {
+    h4, .hl, .w1, .w2, .h1, .h2, .thread, .c2, .c3, .c1 { animation: none; }
+    .w1, .h1 { display: none; }
+    .thread { transform: translate(39px, -67px); }
+    .hl { background: color-mix(in srgb, #F5B83D 30%, transparent); }
+    .c1, .c2 { filter: blur(1px); opacity: .5; }
+  }
 </style>
