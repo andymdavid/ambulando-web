@@ -1,4 +1,54 @@
 ---
-import Shell from "../components/Shell.astro";
+// Download: the desktop apps first, then working from your phone, then on to Getting started. Kept compact, in the
+// internal pages' components: 01 the opening and the two downloads (Pricing's plan format: an intro panel and two
+// panels; the visitor's system first), 02 your phone (Getting started's wide block with its devices, plus the pairing
+// QR card from its setup blocks), 03 Getting started (a head panel with its link, as Pricing's self-hosting). Andy and
+// Phil, as on Getting started. No Start: its "Download for Mac" would repeat 01. Copy and SEO from the page brief
+// (Dec 2026). Platforms, links and requirements live in src/data/downloads.ts.
+//
+// Claims review (to confirm before publishing):
+// - Download links: none exist yet. Both buttons point at their own cards until src/data/downloads.ts has real URLs.
+// - macOS requirements (macOS 15 Sequoia or later; Apple silicon and Intel) are the lab app's (AmbulandoMac target,
+//   universal build); confirm for the launch build and its packaging.
+// - Linux: no build, distributions, architectures or install options are verified (nothing in the lab); the card
+//   says requirements are to follow.
+// - Phone pairing by QR code during onboarding is the intended launch flow (as on Getting started), not the lab's
+//   (nsec import + PIN, choosing a Tower). Which phones are supported isn't stated; the art shows an iPhone.
+// - "Your system" (the detected platform's tag) is our copy.
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import SectionHead from "../components/product/SectionHead.astro";
+import Downloads from "../components/download/Downloads.astro";
+import { route } from "../data/routes";
+
+const r = route("/download");
 ---
-<Shell path="/download" />
+<Base
+  title="Download Ambulando for Mac and Linux"
+  description="Download Ambulando for macOS or Linux, set up your own AI agent and connect your mobile device."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <Downloads />
+
+    <section class="panel inset head-panel" aria-labelledby="next-title">
+      <SectionHead n="03" id="next-title">
+        <b>Ready to start working with your agent?</b> Explore practical ways to delegate work, organise your projects and get more out of Ambulando.
+        <a slot="more" class="go" href="/learn/getting-started">Getting started<span aria-hidden="true">→</span></a>
+      </SectionHead>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<script src="../scripts/site.js"></script>
+
+<style>
+  /* 03's link: the blocks' link treatment (Characteristic, Editorial), as on Pricing. */
+  .go { display: inline-flex; gap: 8px; margin-top: 6px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; transition: color .2s; }
+  .go span { transition: translate .3s var(--ease-spring); }
+  .go:hover { color: var(--ink); }
+  .go:hover span { translate: 4px 0; }
+</style>
