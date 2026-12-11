@@ -1,4 +1,90 @@
 ---
-import Shell from "../../components/Shell.astro";
+// Ways of working: a growing resource on working with AI agents, in the internal pages' templates (per Andy: the
+// homepage is the benchmark for proportions and quality, not a layout to migrate to). 01 hero = ProductHero (a working
+// rhythm: briefing, focus, hand-off, review around a loop), 02 the challenges = Editorial (two plates, as Work
+// management's types of work), 03 working practices = IsoCards (the Why Ambulando card layout, product UI as art),
+// 04 working with an AI Chief of Staff = three Characteristic cards, 05 guides = a Related row shown only when
+// src/data/guides.ts lists published guides (none yet), then Start, unchanged. Pete and Rick. Copy from the page
+// brief and Andy's targeted revision (Dec 2026).
+//
+// Claims review (to confirm before publishing):
+// - "Explore the guides" goes to the working practices on this page: no guides are published yet, and the brief
+//   says not to link to unpublished ones. Rename it, or point it at the first guide when there is one.
+// - Chief of Staff (04): Rick keeping a Priorities doc, reviewing outstanding work and finding an unanswered request,
+//   and writing a briefing doc are shown as things Pete asks for or has set up with him, not default behaviour.
+//   They assume Rick's runtime can read Pete's tasks, docs and channels and write docs. A briefing on a schedule
+//   (the hero's 8:30) is a practice, unverified as a product feature (no scheduling in the lab app or NStack).
+// - All content (the workshop, renewals, newsletter, Marta, Jo's podcast, the supplier chain in 02) is invented.
+// - Practices: the Loop card is the site's drawing of a Loop (Loops aren't in the lab app); the task card copies the
+//   app's Get it done result; the Priorities list with progress bars is illustrative, not an app surface.
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import ProductHero from "../../components/product/ProductHero.astro";
+import Start from "../../components/Start.astro";
+import Related from "../../components/product/Related.astro";
+import WaysHeroArt from "../../components/ways/WaysHeroArt.astro";
+import Practices from "../../components/ways/Practices.astro";
+import Editorial from "../../components/product/Editorial.astro";
+import ChallengeLoad from "../../components/ways/ChallengeLoad.astro";
+import ChallengeDebt from "../../components/ways/ChallengeDebt.astro";
+import Cos from "../../components/ways/Cos.astro";
+import { route } from "../../data/routes";
+import { guides } from "../../data/guides";
+
+const r = route("/learn/ways-of-working");
+const challenges = [
+  { title: "Taking on too much work", text: "When starting another project or delegating another task takes almost no effort, it's easy to find yourself juggling more work than you can reasonably oversee. Managing that cognitive load becomes a job in itself." },
+  { title: "Losing touch with the work", text: "As agents make more decisions on your behalf, it becomes harder to understand how you arrived at a particular outcome. Cognitive debt accumulates, and the cost of those decisions may not become apparent for months." },
+];
 ---
-<Shell path="/learn/ways-of-working" />
+<Base
+  title="Ways of Working with AI Agents | Ambulando"
+  description="Explore practical methods for working with AI agents, organising projects, delegating work, managing priorities and automating recurring processes."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <ProductHero
+      kicker="Ways of working"
+      heading="Ways of working with AI agents."
+      text="Practical approaches to organising work, delegating to agents and deciding where to direct your attention."
+      cta={{ label: "Explore the guides", href: "#practices" }}
+    >
+      <WaysHeroArt />
+    </ProductHero>
+
+    <div class="fill">
+    <Editorial n="02" id="challenges-title" items={challenges}>
+      <b>AI can create more work than it saves.</b>
+      <ChallengeLoad slot="art-0" />
+      <ChallengeDebt slot="art-1" />
+    </Editorial>
+    </div>
+
+    <Practices />
+
+    <Cos />
+
+    {guides.length > 0 && (
+      <Related n="05" id="guides-title" items={guides}><b>Explore different ways of working.</b></Related>
+    )}
+
+    <Start />
+  </main>
+  <Footer />
+</Base>
+
+<script src="../../scripts/site.js"></script>
+
+<style>
+  /* 02 fills the screen below the nav (as Why Ambulando and Getting started's sections), its plates taking the
+     height the captions leave, so 03 waits for the next scroll. */
+  .fill :global(.ed-wrap) { display: flex; flex-direction: column; height: calc(100svh - 56px - var(--gutter)); min-height: 640px; }
+  .fill :global(.ed) { flex: 1; min-height: 0; }
+  .fill :global(.ed .art) { flex: 1; height: auto; min-height: 300px; }
+  @media (max-width: 960px) {
+    .fill :global(.ed-wrap) { height: auto; min-height: 0; }
+    .fill :global(.ed .art) { flex: none; height: clamp(300px, 30vw, 420px); }
+  }
+</style>

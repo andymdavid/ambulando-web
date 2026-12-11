@@ -1,0 +1,147 @@
+---
+// Ways of working hero: a working rhythm, the page's practices as one day that repeats. Four moments of Pete's day
+// stand on the product heroes' camera around a loop: Rick's morning briefing (review), choosing today's three
+// priorities (focus), handing work to Rick (delegate), and reviewing what came back. A marker runs the loop and focus
+// passes with it (Rex's shallow focus: one moment sharp and lifted, the rest soft), each labelled on the ground with
+// its time, as on Getting started's hero. A loop rather than a line, because these are habits, not steps.
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+---
+<div class="scene" aria-hidden="true">
+  <div class="iso">
+    <span class="path"></span>
+    <span class="runner"></span>
+
+    <span class="ground g1"><b>8:30</b>Read the briefing</span>
+    <span class="ground g2"><b>9:00</b>Choose today's focus</span>
+    <span class="ground g3"><b>9:20</b>Hand it off</span>
+    <span class="ground g4"><b>4:00</b>Review what's back</span>
+
+    <div class="moment m1">
+      <div class="hd"><img class="a" src={rick} alt="" /><b>Rick's briefing</b><span>8:30</span></div>
+      <ul class="rows">
+        <li><em class="needs">2</em>need you</li>
+        <li><em>3/5</em>renewals sent</li>
+        <li class="q">Workshop date: 3 or 10 Feb?</li>
+      </ul>
+    </div>
+
+    <div class="moment m2">
+      <div class="hd"><b>Today</b><span>3 priorities</span></div>
+      <ol class="prio">
+        <li><span class="dot"></span>Workshop date</li>
+        <li><span class="dot"></span>Client renewals</li>
+        <li><span class="dot"></span>Newsletter</li>
+      </ol>
+      <span class="later">Everything else can wait</span>
+    </div>
+
+    <div class="moment m3">
+      <div class="m"><img class="p" src={pete} alt="" /><p>Can you draft the last two renewal emails?</p></div>
+      <div class="task"><span class="tw-si progress"></span><span><b>Renewal emails</b><small><img class="a" src={rick} alt="" /><span class="tw-working">Agent working</span></small></span></div>
+    </div>
+
+    <div class="moment m4">
+      <div class="hd"><Fragment set:html={icons.doc} /><b>Northwind renewal</b><span class="tw-st review">Review</span></div>
+      <span class="lns"><span style="--w:92%"></span><span style="--w:80%"></span><span style="--w:64%"></span></span>
+      <span class="acts"><span class="ok">Approve</span><span>Send back</span></span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .scene :global(svg) { width: 13px; height: 13px; flex: none; }
+  .iso {
+    position: relative; width: 620px; height: 500px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .92));
+    transform-style: preserve-3d;
+  }
+
+  /* The loop through the four moments' centres, and a marker running it once every 12s, centred on the dashed
+     line (the path follows the border's centre line and corner radius). */
+  .path { position: absolute; left: 125px; top: 100px; width: 370px; height: 300px; border-radius: 36px; border: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent); }
+  .runner {
+    position: absolute; left: 0; top: 0; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 70%, transparent);
+    offset-path: path("M 161 100.75 L 459 100.75 A 35.25 35.25 0 0 1 494.25 136 L 494.25 364 A 35.25 35.25 0 0 1 459 399.25 L 161 399.25 A 35.25 35.25 0 0 1 125.75 364 L 125.75 136 A 35.25 35.25 0 0 1 161 100.75 Z");
+    offset-anchor: center;
+    offset-rotate: 0deg; animation: run 12s linear infinite;
+  }
+  @keyframes run { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
+  /* Ground labels: the time and the habit, flat under each moment. */
+  .ground { position: absolute; display: flex; gap: 8px; font: 500 11.5px/1 var(--font-mono); color: var(--ink-3); white-space: nowrap; }
+  .ground b { font-weight: 500; color: var(--accent); }
+  .g1 { left: 0; top: 212px; } .g2 { left: 370px; top: 212px; } .g3 { left: 370px; top: 488px; } .g4 { left: 0; top: 488px; }
+
+  /* The moments: raised surfaces; focus passes round with the marker. */
+  .moment {
+    position: absolute; width: 250px; height: 196px; box-sizing: border-box; padding: 16px 16px;
+    border-radius: 14px; background: var(--raised);
+    box-shadow: 0 0 0 1px var(--border-strong), 0 30px 40px -24px rgba(0, 0, 0, .45);
+    font-size: 12.5px; color: var(--ink); animation: focus 12s var(--ease-out) infinite;
+  }
+  .m1 { left: 0; top: 0; animation-delay: -1.6s; }
+  .m2 { left: 370px; top: 0; animation-delay: -10.2s; }
+  .m3 { left: 370px; top: 276px; animation-delay: -7.7s; }
+  .m4 { left: 0; top: 276px; animation-delay: -4.1s; }
+  @keyframes focus {
+    0%, 22% { filter: none; transform: translateZ(30px); }
+    30%, 92% { filter: blur(2px); transform: translateZ(12px); }
+    100% { filter: none; transform: translateZ(30px); }
+  }
+  /* Out of focus, a veil of the card's own colour fades its contents; the card stays opaque, so the loop never
+     shows through it. */
+  .moment::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--raised); pointer-events: none; animation: veil 12s var(--ease-out) infinite; animation-delay: inherit; }
+  @keyframes veil { 0%, 22% { opacity: 0; } 30%, 92% { opacity: .55; } 100% { opacity: 0; } }
+
+  .hd { display: flex; align-items: center; gap: 7px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .hd b { font-size: 14px; font-weight: 600; }
+  .hd > span { margin-left: auto; font-size: 11.5px; color: var(--ink-3); }
+  .hd :global(svg) { color: var(--accent); }
+  img.a { width: 18px; height: 18px; border-radius: 5px; image-rendering: pixelated; }
+  img.p { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex: none; }
+
+  /* 1 Briefing. */
+  .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; color: var(--ink-2); }
+  .rows li { display: flex; align-items: baseline; gap: 8px; }
+  .rows em { min-width: 26px; font-style: normal; font-weight: 600; color: var(--ink); }
+  .rows em.needs { color: var(--urgent); }
+  .rows .q { margin-top: 2px; padding: 7px 9px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-soft-ink); font-weight: 500; }
+
+  /* 2 Focus. */
+  .prio { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .prio li { display: flex; align-items: center; gap: 9px; height: 28px; padding: 0 10px; border-radius: 8px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 7%, transparent); font-weight: 500; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .later { display: block; margin-top: 12px; font-size: 11.5px; color: var(--ink-3); }
+
+  /* 3 Hand it off. */
+  .m { display: flex; gap: 8px; }
+  .m p { margin: 1px 0 0; line-height: 1.42; }
+  .task { margin: 14px 0 0 30px; display: flex; align-items: center; gap: 9px; padding: 10px; border-radius: 10px; background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .task b { display: block; font-weight: 600; }
+  .task small { display: flex; align-items: center; gap: 5px; margin-top: 3px; font-size: 11px; }
+  .task small img.a { width: 14px; height: 14px; border-radius: 4px; }
+
+  /* 4 Review. */
+  .lns { display: grid; gap: 8px; }
+  .lns span { display: block; width: var(--w); height: 7px; border-radius: 4px; background: var(--muted); }
+  .acts { display: flex; gap: 8px; margin-top: 18px; }
+  .acts span { padding: 6px 11px; border-radius: 7px; box-shadow: 0 0 0 1px var(--border-strong); font-size: 12px; color: var(--ink-2); }
+  .acts .ok { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+
+  @media (max-width: 1280px) { .iso { --k: .88; } }
+  @media (max-width: 1100px) { .iso { --k: .78; } }
+  @media (max-width: 960px) { .iso { --k: .86; } }
+  @media (max-width: 560px) { .iso { --k: .52; } }
+  @media (prefers-reduced-motion: reduce) {
+    .runner { animation: none; offset-distance: 0%; }
+    .moment { animation: none; filter: blur(2px); }
+    .moment::after { animation: none; opacity: .55; }
+    .m1 { filter: none; transform: translateZ(30px); }
+    .m1::after { opacity: 0; }
+  }
+</style>

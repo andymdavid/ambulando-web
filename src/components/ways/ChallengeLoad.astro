@@ -1,0 +1,97 @@
+---
+// The first challenge: taking on too much work. Pete in the middle of the plate; projects, conversations and Rick's
+// outputs keep arriving around him, each pulling a line to him, until his attention ring is crowded and strained.
+// In the Editorial plates' language (Work management's exploratory and operational work). One 10s timeline for
+// everything (each item's arrival is a point in it), so the scene builds, holds, and clears as a whole. Every item
+// sits inside the plate with a margin.
+import Plate from "../product/Plate.astro";
+import { icons } from "../twin/icons";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+---
+<Plate>
+  <span class="ring"></span>
+  <span class="me"><img src={pete} alt="" /></span>
+  <div class="cyc">
+    <svg class="links" viewBox="0 0 540 300" fill="none">
+      <path class="ln i0" pathLength="1" d="M110 60 L270 150" />
+      <path class="ln i1" pathLength="1" d="M270 42 L270 150" />
+      <path class="ln i2" pathLength="1" d="M430 60 L270 150" />
+      <path class="ln i3" pathLength="1" d="M460 150 L270 150" />
+      <path class="ln i4" pathLength="1" d="M430 240 L270 150" />
+      <path class="ln i5" pathLength="1" d="M270 258 L270 150" />
+      <path class="ln i6" pathLength="1" d="M110 240 L270 150" />
+      <path class="ln i7" pathLength="1" d="M80 150 L270 150" />
+    </svg>
+      <span class="node ch i0" style="left:110px; top:60px"><span class="hash">#</span>clients</span>
+      <span class="node task i1" style="left:270px; top:42px"><Fragment set:html={icons.task} />Workshop</span>
+      <span class="node agent i2" style="left:430px; top:60px"><img class="a" src={rick} alt="" />Draft ready</span>
+      <span class="node doc i3" style="left:460px; top:150px"><Fragment set:html={icons.doc} />Newsletter</span>
+      <span class="node agent i4" style="left:430px; top:240px"><img class="a" src={rick} alt="" />3 questions</span>
+      <span class="node task i5" style="left:270px; top:258px"><Fragment set:html={icons.task} />Renewals</span>
+      <span class="node doc i6" style="left:110px; top:240px"><Fragment set:html={icons.doc} />Pricing</span>
+      <span class="node ch i7" style="left:80px; top:150px"><span class="hash">#</span>launch</span>
+  </div>
+</Plate>
+
+<style>
+  /* Everything that arrives clears together at the end of the cycle. */
+  .cyc { position: absolute; inset: 0; transform-style: preserve-3d; animation: clear 10s linear infinite; }
+  @keyframes clear { 0%, 88% { opacity: 1; } 95%, 100% { opacity: 0; } }
+
+  .links { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: translateZ(14px); }
+  .ln { stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; animation: 10s var(--ease-out) infinite; }
+
+  .me { position: absolute; left: 270px; top: 150px; width: 44px; height: 44px; transform: translate(-50%, -50%) translateZ(18px); border-radius: 50%; box-shadow: 0 0 0 2px var(--raised), 0 0 0 3px var(--border-strong); }
+  .me img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  /* Pete's attention: the ring tightens and warms as more arrives, then eases when it clears. */
+  .ring { position: absolute; left: 270px; top: 150px; width: 120px; height: 120px; transform: translate(-50%, -50%) translateZ(15px); border-radius: 50%; border: 1.5px dashed var(--ink-4); animation: strain 10s var(--ease-out) infinite; }
+  @keyframes strain {
+    0%, 12% { border-color: var(--ink-4); scale: 1; box-shadow: none; }
+    66%, 90% { border-color: var(--urgent); scale: .8; box-shadow: 0 0 24px -4px color-mix(in srgb, var(--urgent) 55%, transparent); }
+    98%, 100% { border-color: var(--ink-4); scale: 1; box-shadow: none; }
+  }
+
+  .node {
+    position: absolute; transform: translate(-50%, -50%) translateZ(14px);
+    display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 8px;
+    background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 12.5px; font-weight: 500; color: var(--ink); white-space: nowrap;
+    opacity: 0; animation: 10s var(--ease-out) infinite;
+  }
+  .node :global(svg) { width: 13px; height: 13px; color: var(--ink-3); flex: none; }
+  .hash { color: var(--ink-3); }
+  .node img.a { width: 16px; height: 16px; border-radius: 4px; image-rendering: pixelated; }
+  .agent { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); }
+
+  @keyframes in0 { 0%, 4% { opacity: 0; scale: .85; } 8%, 100% { opacity: 1; scale: 1; } }
+  @keyframes ln0 { 0%, 4% { stroke-dashoffset: 1; } 9%, 100% { stroke-dashoffset: 0; } }
+  .node.i0 { animation-name: in0; } .ln.i0 { animation-name: ln0; }
+  @keyframes in1 { 0%, 12% { opacity: 0; scale: .85; } 16%, 100% { opacity: 1; scale: 1; } }
+  @keyframes ln1 { 0%, 12% { stroke-dashoffset: 1; } 17%, 100% { stroke-dashoffset: 0; } }
+  .node.i1 { animation-name: in1; } .ln.i1 { animation-name: ln1; }
+  @keyframes in2 { 0%, 20% { opacity: 0; scale: .85; } 24%, 100% { opacity: 1; scale: 1; } }
+  @keyframes ln2 { 0%, 20% { stroke-dashoffset: 1; } 25%, 100% { stroke-dashoffset: 0; } }
+  .node.i2 { animation-name: in2; } .ln.i2 { animation-name: ln2; }
+  @keyframes in3 { 0%, 28% { opacity: 0; scale: .85; } 32%, 100% { opacity: 1; scale: 1; } }
+  @keyframes ln3 { 0%, 28% { stroke-dashoffset: 1; } 33%, 100% { stroke-dashoffset: 0; } }
+  .node.i3 { animation-name: in3; } .ln.i3 { animation-name: ln3; }
+  @keyframes in4 { 0%, 36% { opacity: 0; scale: .85; } 40%, 100% { opacity: 1; scale: 1; } }
+  @keyframes ln4 { 0%, 36% { stroke-dashoffset: 1; } 41%, 100% { stroke-dashoffset: 0; } }
+  .node.i4 { animation-name: in4; } .ln.i4 { animation-name: ln4; }
+  @keyframes in5 { 0%, 44% { opacity: 0; scale: .85; } 48%, 100% { opacity: 1; scale: 1; } }
+  @keyframes ln5 { 0%, 44% { stroke-dashoffset: 1; } 49%, 100% { stroke-dashoffset: 0; } }
+  .node.i5 { animation-name: in5; } .ln.i5 { animation-name: ln5; }
+  @keyframes in6 { 0%, 52% { opacity: 0; scale: .85; } 56%, 100% { opacity: 1; scale: 1; } }
+  @keyframes ln6 { 0%, 52% { stroke-dashoffset: 1; } 57%, 100% { stroke-dashoffset: 0; } }
+  .node.i6 { animation-name: in6; } .ln.i6 { animation-name: ln6; }
+  @keyframes in7 { 0%, 60% { opacity: 0; scale: .85; } 64%, 100% { opacity: 1; scale: 1; } }
+  @keyframes ln7 { 0%, 60% { stroke-dashoffset: 1; } 65%, 100% { stroke-dashoffset: 0; } }
+  .node.i7 { animation-name: in7; } .ln.i7 { animation-name: ln7; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ln, .node, .ring, .cyc { animation: none !important; }
+    .ln { stroke-dashoffset: 0; }
+    .node { opacity: 1; }
+    .ring { border-color: var(--urgent); scale: .8; }
+  }
+</style>

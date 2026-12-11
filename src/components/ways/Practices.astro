@@ -1,0 +1,97 @@
+---
+// Ways of working, 03 working practices: the Why Ambulando card layout (IsoCards) with the art the internal pages
+// use, small pieces of real UI on the panel (as Getting started's Organise blocks), one idea each. Pete and Rick.
+// 01 Focus: Pete's three priorities, and everything else folded away below them.
+// 02 Organise as it develops: a conversation that has just become a task (the app's Get it done card).
+// 03 Automate: a Loop (loops/LoopCard), the site's drawing of a repeatable process.
+// 04 Review: Deck's counts, what needs Pete first.
+// Captions are the brief's, edited to fit the component's four lines (01, 02 and 03 shortened). No links: these are
+// recommendations, not product features.
+import IsoCards from "../IsoCards.astro";
+import LoopCard from "../loops/LoopCard.astro";
+import "../../styles/twin.css";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const items = [
+  { title: "Focus on fewer things", text: "Agree on a small number of priorities with your agent, and keep track of everything else without working on it all at once." },
+  { title: "Organise work as it develops", text: "Start with a conversation. Add projects, tasks and documents once the work is complex enough to need them." },
+  { title: "Know when to automate", text: "Explore unfamiliar problems with your agent. Once you know how recurring work should be done, turn it into a Loop." },
+  { title: "Review work regularly", text: "Ask your agent to bring together progress, unresolved commitments and decisions that need your attention." },
+];
+---
+<IsoCards id="practices" n="03" items={items}>
+  <Fragment slot="head"><b>Make better use of your attention.</b></Fragment>
+
+  <div slot="art-0" class="surface">
+    <b class="h">Priorities</b>
+    <span class="by"><img src={rick} alt="" />Rick · for December</span>
+    <ol class="prio">
+      <li><b>Launch the workshop</b><span class="bar"><i style="--p:70%"></i></span></li>
+      <li><b>Renew client retainers</b><span class="bar"><i style="--p:60%"></i></span></li>
+      <li><b>Write the newsletter</b><span class="bar"><i style="--p:20%"></i></span></li>
+    </ol>
+    <span class="rest">7 other commitments, tracked</span>
+  </div>
+
+  <div slot="art-1" class="surface thread">
+    <div class="m"><img class="p" src={pete} alt="" /><div><b>Pete</b><p>This workshop is getting big. Can you take the outline?</p></div></div>
+    <span class="made">Task created from this conversation</span>
+    <div class="task"><span class="tw-si ready"></span><span><b>Workshop outline</b><small>Output: Doc · Assigned to Rick</small></span></div>
+  </div>
+
+  <div slot="art-2" class="loopwrap">
+    <LoopCard name="Monday client check-in" meta="Weekly" lit width={250} steps={[
+      { kind: "code", label: "Pull last week's emails" },
+      { kind: "agent", label: "Draft each update", img: rick },
+      { kind: "person", label: "Pete approves", img: pete, hi: true },
+    ]} />
+  </div>
+
+  <div slot="art-3" class="surface deck">
+    <b class="h">Good morning, Pete</b>
+    <span class="sub">Tuesday · 2 things need you</span>
+    <div class="counts">
+      <span class="needs"><em>2</em>Needs you</span>
+      <span><em>3</em>In progress</span>
+      <span><em>5</em>Just finished</span>
+    </div>
+  </div>
+</IsoCards>
+
+<style>
+  /* The surfaces: the same card as Getting started's blocks, sized to sit inside the art with even space. */
+  .surface { width: min(250px, calc(100% - 32px)); box-sizing: border-box; padding: 16px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 18px 36px -22px rgba(0, 0, 0, .35); font-size: 13px; color: var(--ink); }
+  .h { display: block; font-size: 16px; font-weight: 700; letter-spacing: -.015em; }
+  .by { display: flex; align-items: center; gap: 6px; margin: 4px 0 12px; font-size: 11.5px; color: var(--ink-3); }
+  .by img { width: 15px; height: 15px; border-radius: 4px; image-rendering: pixelated; }
+
+  /* 01 Focus. */
+  .prio { margin: 0; padding: 0 0 0 18px; display: grid; gap: 10px; color: var(--ink-3); }
+  .prio li { padding-left: 4px; }
+  .prio b { display: block; font-weight: 600; color: var(--ink); }
+  .bar { display: block; height: 4px; margin-top: 6px; border-radius: 2px; background: var(--muted); overflow: hidden; }
+  .bar i { display: block; width: var(--p); height: 100%; background: var(--accent); }
+  .rest { display: block; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; color: var(--ink-3); }
+
+  /* 02 Organise: the conversation becomes a task. */
+  .thread { display: grid; gap: 10px; }
+  .m { display: flex; gap: 8px; }
+  .m img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex: none; }
+  .m b { font-weight: 600; }
+  .m p { margin: 2px 0 0; line-height: 1.42; }
+  .made { margin-left: 30px; font-size: 11.5px; color: var(--ink-3); }
+  .task { margin-left: 30px; display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 9px; background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .task b { display: block; font-weight: 600; }
+  .task small { display: block; margin-top: 1px; font-size: 11px; color: var(--ink-3); }
+
+  /* 03 Automate. */
+  .loopwrap { display: grid; place-items: center; width: 100%; }
+
+  /* 04 Review. */
+  .sub { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-3); }
+  .counts { display: grid; margin-top: 14px; }
+  .counts span { display: flex; align-items: center; gap: 10px; height: 36px; border-top: 1px solid var(--border); color: var(--ink-2); }
+  .counts em { min-width: 24px; font-style: normal; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .counts .needs { color: var(--urgent); font-weight: 600; }
+  .counts .needs em { color: var(--urgent); }
+</style>
