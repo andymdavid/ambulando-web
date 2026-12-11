@@ -1,179 +1,176 @@
 ---
-// Work management hero: ideas becoming work, on one canvas in #kestrel. Two of the canvas's own blocks: a board
-// (the whiteboard where Andy and Lara sketched the Kestrel pilot) and a task tree (the lab's TaskTreeNapletBody:
-// the channel, "Solid: subtasks · Dashed: dependencies", nodes outlined in their status colour, solid elbow lines to
-// subtasks, dashed lines to next tasks). One 14s timeline: the board's notes; the tree is selected and lifts off the
-// canvas; the root's subtasks grow out along their connectors; the proposal is added as the next task after both,
-// on dashed lines; the subtasks finish and the proposal starts, Lara working on it. Close crop, flat scene, clip
-// reveals, no outlines on raised surfaces (CLAUDE.md, scene.css).
-// Claims review: canvases holding boards and task trees, the tree's layout, connectors, status colours and adding a
-// subtask or next task are the app's (lab CanvasNaplets, docs/task-hierarchy.md). Lara creating the tasks from the
-// board assumes she can create tasks in #kestrel (see the page's claims review). Kestrel and all copy are invented.
-import { icons } from "../twin/icons";
-import "../../styles/twin.css";
+// Work management hero: an idea taking shape on the #kestrel canvas's Excalidraw board, where Andy and Lara
+// brainstorm the Kestrel pilot. One environment: the board itself, with Excalidraw's own toolbar, hand-drawn shapes
+// and arrows in Excalifont (the editor the app embeds: lab BoardEditor, sol's board editor), and its spatial
+// comments (a numbered pin on a shape that opens a thread). One 14s timeline: the board; an arrow is drawn from
+// the pricing question to the proposal; a comment pin lands on the pricing note; its thread opens (the one raised
+// part, anchored to the pin): Andy asks his own agent, Lara, to price both; Lara replies with the numbers.
+// Hero art directions in CLAUDE.md: real product, one environment, one real lifted control, no outlines on it.
+// Claims review: Excalidraw boards on canvases, the toolbar, drawing and spatial comment pins and threads are the
+// app's (lab BoardEditor README, sol board-editor/comments.js). Comment threads appear in sol as a side panel; here
+// the thread opens beside its pin. Lara replying in a board comment, and mentions there, are unverified. Kestrel,
+// the notes and the prices are invented.
 import "../../styles/scene.css";
 const andy = "/people/andy-profile-128.webp";
 const lara = "/people/lara-agent-128.png";
-// Tree geometry (graph coordinates inside the tree block): columns 230 apart, nodes 190 × 84.
-const W = 172, H = 84;
-const nodes = [
-  { id: "root", t: "Kestrel pilot", x: 14, y: 75 },
-  { id: "price", t: "Price the pilot", x: 220, y: 20 },
-  { id: "case", t: "Collect two case studies", x: 220, y: 130 },
-  { id: "draft", t: "Draft the proposal", x: 426, y: 75 },
+
+// Excalidraw draws shapes with rough.js: two slightly different strokes per edge. A small seeded jitter does the same.
+let seed = 7;
+const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280 - .5);
+const j = (v: number, a = 2.2) => +(v + rnd() * a).toFixed(1);
+const roughRect = (x: number, y: number, w: number, h: number) => [0, 1].map(() =>
+  `M ${j(x)} ${j(y)} L ${j(x + w)} ${j(y)} L ${j(x + w)} ${j(y + h)} L ${j(x)} ${j(y + h)} Z`).join(" ");
+const roughEllipse = (cx: number, cy: number, rx: number, ry: number) => [0, 1].map((k) => {
+  const a = rx + rnd() * 4, b = ry + rnd() * 3, s0 = .15 + k * .3;
+  const p = (t: number) => `${(cx + Math.cos(t) * a).toFixed(1)} ${(cy + Math.sin(t) * b).toFixed(1)}`;
+  return `M ${p(s0)} A ${a.toFixed(1)} ${b.toFixed(1)} 0 1 1 ${p(s0 - .12)}`;
+}).join(" ");
+const notes = [
+  { x: 40, y: 150, w: 190, h: 92, fill: "y", t: ["Six weeks,", "not a workshop"] },
+  { x: 330, y: 132, w: 180, h: 92, fill: "v", t: ["Per seat or", "flat fee?"] },
+  { x: 380, y: 340, w: 180, h: 92, fill: "", t: ["Proposal", "by Friday"] },
 ];
-const elbow = (a: { x: number; y: number }, b: { x: number; y: number }) => {
-  const x1 = a.x + W, y1 = a.y + H / 2, x2 = b.x, y2 = b.y + H / 2, mx = (x1 + x2) / 2;
-  return `M ${x1} ${y1} H ${mx} V ${y2} H ${x2}`;
-};
-const [root, price, kase, draft] = nodes;
 ---
 <div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
     <span class="frame" data-frame></span>
 
-    <!-- The canvas itself: the ground. -->
-    <div class="canvas sc-plane"></div>
-
-    <!-- The board block: where the pilot was sketched. -->
-    <div class="board">
-      <div class="bt"><Fragment set:html={icons.board} /><b>Kestrel ideas</b><span class="faces"><img class="p" src={andy} alt="" /><img class="a" src={lara} alt="" /></span></div>
-      <div class="sheet">
-        <span class="title">Kestrel pilot</span>
-        <span class="note y" style="left: 26px; top: 70px; rotate: -2deg">Six weeks, not a workshop</span>
-        <span class="note v" style="left: 176px; top: 58px; rotate: 1.5deg">Per seat or flat fee?</span>
-        <span class="note g" style="left: 40px; top: 178px; rotate: 1deg">Show two clients like them</span>
-        <span class="note y" style="left: 190px; top: 170px; rotate: -1deg">Proposal by Friday</span>
+    <div class="board sc-plane">
+      <!-- Excalidraw's toolbar island. -->
+      <div class="tools">
+        <i class="t lock"></i><span class="sep"></span>
+        <i class="t hand"></i><i class="t sel on"></i><i class="t rect"></i><i class="t dia"></i><i class="t ell"></i><i class="t arr"></i><i class="t line"></i><i class="t pen"></i><i class="t txt">A</i><i class="t img"></i><i class="t era"></i>
       </div>
+
+      <svg class="draw" viewBox="0 0 700 560">
+        <text class="h" x="96" y="92">Kestrel pilot</text>
+        <path class="ink" d="M 98 108 C 166 114, 226 102, 292 109" />
+        {notes.map((n) => (
+          <g>
+            <path class={`shape ${n.fill}`} d={roughRect(n.x, n.y, n.w, n.h)} />
+            {n.t.map((line, i) => <text x={n.x + n.w / 2} y={n.y + 40 + i * 25} text-anchor="middle">{line}</text>)}
+          </g>
+        ))}
+        <path class="shape g" d={roughEllipse(150, 380, 118, 58)} />
+        <text x="150" y="374" text-anchor="middle">Weekly reporting</text>
+        <text x="150" y="399" text-anchor="middle">first</text>
+        <!-- Arrows: two already there, one drawn on the timeline. -->
+        <path class="ink" d="M 236 190 C 268 186, 298 180, 326 176" /><path class="ink" d="M 314 168 L 327 176 L 315 186" />
+        <path class="ink" d="M 160 314 C 150 290, 140 268, 132 246" /><path class="ink" d="M 124 258 L 132 245 L 142 256" />
+        <g class="new"><path class="ink stroke" pathLength="1" d="M 430 228 C 452 262, 470 296, 468 334" /><path class="ink tip" d="M 458 323 L 468 336 L 478 322" /></g>
+      </svg>
+
+      <span class="pin">1</span>
     </div>
 
-    <!-- The task tree block: selected, it lifts off the canvas. -->
-    <div class="tree">
-      <div class="th"><span class="ch"># kestrel</span><span class="key">Solid: subtasks · Dashed: dependencies</span><span class="zoom">100%</span></div>
-      <div class="graph">
-        <svg class="links" viewBox="0 0 612 250">
-          <path class="l l-price" d={elbow(root, price)} />
-          <path class="l l-case" d={elbow(root, kase)} />
-          <path class="l dep d1" d={elbow(price, draft)} />
-          <path class="l dep d2" d={elbow(kase, draft)} />
-        </svg>
-        {nodes.map((n) => (
-          <div class={`node n-${n.id}`} style={`left:${n.x}px; top:${n.y}px; width:${W}px; height:${H}px`}>
-            <b>{n.t}</b>
-            {n.id === "root" && <span class="st"><span><span class="tw-si progress"></span>In progress</span></span>}
-            {(n.id === "price" || n.id === "case") && <span class="st"><span class="s1"><span class="tw-si ready"></span>Ready</span><span class="s2"><span class="tw-si done"></span>Done</span></span>}
-            {n.id === "draft" && <span class="st"><span class="s1"><span class="tw-si ready"></span>Ready</span><span class="s2"><span class="tw-si progress"></span><img src={lara} alt="" /><span class="tw-working">Agent working</span></span></span>}
-          </div>
-        ))}
-      </div>
+    <!-- The pin's comment thread, opened beside it: the one raised part. -->
+    <div class="thread">
+      <div class="tt"><b>Comment 1</b><span>on “Per seat or flat fee?”</span></div>
+      <div class="msg"><img class="p" src={andy} alt="" /><div><span class="hd"><b>Andy</b><time>11:40 am</time></span><p><span class="at">@Lara</span> can you price both for six weeks?</p></div></div>
+      <div class="msg reply"><img class="a" src={lara} alt="" /><div><span class="hd"><b>Lara</b><time>11:46 am</time></span><p>Per seat comes to $4,800, flat fee $4,200. Both are in the pricing doc.</p></div></div>
     </div>
   </div>
 </div></div>
 
 <style>
+  @font-face { font-family: "Excalifont"; src: url("/fonts/Excalifont-Latin.woff2") format("woff2"); font-display: swap; }
   .fade, .scene { position: absolute; inset: 0; }
   .scene { display: grid; place-items: center; }
-  .scene :global(svg) { width: 14px; height: 14px; flex: none; }
   .iso {
-    position: relative; width: 760px; height: 520px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .98));
+    position: relative; width: 700px; height: 560px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .96));
     /* Flat: parts paint in document order (CLAUDE.md). A lift of h is translate(h·0.555, −h·0.962). */
     transform-style: flat;
   }
-  .frame { position: absolute; left: 40px; top: -170px; width: 680px; height: 700px; pointer-events: none; }
+  .frame { position: absolute; left: 20px; top: -60px; width: 820px; height: 600px; pointer-events: none; }
 
-  .canvas { position: absolute; left: -200px; top: -330px; width: 1160px; height: 1000px; border-radius: 18px; }
+  /* The board: Excalidraw's canvas, edge to edge. */
+  .board { position: absolute; left: -180px; top: -140px; width: 1100px; height: 860px; border-radius: 18px; color: var(--ink); }
+  .draw { position: absolute; left: 180px; top: 140px; width: 700px; height: 560px; overflow: visible; }
+  .draw text { font: 22px/1 "Excalifont", var(--font-sans); fill: var(--ink); }
+  .draw text.h { font-size: 38px; }
+  .shape { fill: none; stroke: var(--ink-2); stroke-width: 1.6; stroke-linejoin: round; }
+  .shape.y { fill: color-mix(in srgb, #F5C542 22%, transparent); }
+  .shape.v { fill: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .shape.g { fill: color-mix(in srgb, #34D399 18%, transparent); }
+  .ink { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* The board block. */
-  .board {
-    position: absolute; left: 170px; top: -170px; width: 360px; height: 340px; box-sizing: border-box;
-    border-radius: 14px; background: var(--card); color: var(--ink); overflow: hidden;
-    box-shadow: 0 0 0 1px var(--sc-edge), 0 1px 2px rgba(0, 0, 0, .12);
+  /* Excalidraw's toolbar: a floating island at the top of the board. */
+  .tools {
+    position: absolute; left: 360px; top: 70px; display: flex; align-items: center; gap: 4px; padding: 5px;
+    border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px var(--sc-edge), 0 2px 8px rgba(0, 0, 0, .12);
   }
-  .bt { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
-  .bt :global(svg) { color: var(--ink-3); }
-  .bt b { font-weight: 600; }
-  .faces { margin-left: auto; display: flex; }
-  .faces img { width: 20px; height: 20px; margin-left: -5px; box-shadow: 0 0 0 2px var(--card); }
+  .sep { width: 1px; height: 20px; margin: 0 3px; background: var(--border); }
+  .t { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; font: 15px/1 "Excalifont", var(--font-sans); font-style: normal; color: var(--ink-2); position: relative; }
+  .t.on { background: var(--accent-soft); color: var(--accent-soft-ink); }
+  .t::before { content: ""; position: absolute; inset: 9px; border: 1.6px solid currentColor; }
+  .t.txt::before { display: none; }
+  .t.rect::before { border-radius: 2px; }
+  .t.dia::before { transform: rotate(45deg) scale(.85); border-radius: 2px; }
+  .t.ell::before { border-radius: 50%; }
+  .t.arr::before, .t.line::before { inset: 14px 8px auto; height: 0; border-width: 1.6px 0 0; }
+  .t.arr::after { content: ""; position: absolute; right: 8px; top: 11px; width: 5px; height: 5px; border: solid currentColor; border-width: 1.6px 1.6px 0 0; transform: rotate(45deg); }
+  .t.pen::before { inset: 9px 10px; border-width: 0 0 1.6px; border-radius: 0 0 50% 50%; }
+  .t.sel::before { inset: 8px 10px; border: 0; background: currentColor; clip-path: polygon(0 0, 100% 62%, 55% 66%, 75% 100%, 60% 100%, 42% 70%, 0 92%); }
+  .t.hand::before { inset: 8px 9px; border-radius: 6px 6px 8px 8px; }
+  .t.lock::before { inset: 14px 9px 8px; border-radius: 2px; }
+  .t.lock::after { content: ""; position: absolute; left: 11px; top: 8px; width: 8px; height: 7px; border: 1.6px solid currentColor; border-bottom: 0; border-radius: 5px 5px 0 0; }
+  .t.img::before { border-radius: 3px; }
+  .t.era::before { inset: 10px 8px; border-radius: 3px; transform: rotate(-35deg); }
+
+  /* A spatial comment pin, on the pricing note's corner. */
+  .pin {
+    position: absolute; left: 676px; top: 262px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); color: var(--accent-ink); font: 600 13px/1 var(--font-sans); box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
+  }
+
+  /* The thread: real anatomy, raised with the shared lift (no outline, lit top edge, layered shadow). */
+  .thread {
+    position: absolute; left: 500px; top: 150px; width: 270px; box-sizing: border-box; padding: 6px 16px 10px;
+    border-radius: 14px; color: var(--ink); font-size: 13.5px; line-height: 1.42;
+    background: linear-gradient(180deg, var(--sc-face-a), var(--sc-face-b)); box-shadow: var(--sc-lift-shadow);
+  }
+  .tt { display: grid; gap: 1px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .tt b { font-size: 14px; font-weight: 600; }
+  .tt span { font-size: 12px; color: var(--ink-3); }
+  .msg { display: flex; gap: 10px; padding: 12px 0 4px; }
+  .msg img { width: 26px; height: 26px; flex: none; }
   img.p { border-radius: 50%; object-fit: cover; }
-  img.a { border-radius: 5px; image-rendering: pixelated; }
-  .sheet { position: relative; height: 300px; }
-  .title { position: absolute; left: 26px; top: 20px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
-  .note { position: absolute; width: 124px; box-sizing: border-box; padding: 12px; border-radius: 6px; font-size: 13.5px; line-height: 1.35; font-weight: 500; color: var(--ink); }
-  .note.y { background: color-mix(in srgb, #F5C542 24%, var(--card)); }
-  .note.v { background: color-mix(in srgb, var(--accent) 22%, var(--card)); }
-  .note.g { background: color-mix(in srgb, #34D399 20%, var(--card)); }
+  img.a { border-radius: 7px; image-rendering: pixelated; }
+  .hd { display: flex; align-items: baseline; gap: 6px; }
+  .hd b { font-weight: 600; }
+  time { font-size: 11.5px; color: var(--ink-4); }
+  .msg p { margin: 2px 0 0; }
+  .at { color: var(--accent-soft-ink); background: var(--accent-soft); border-radius: 4px; padding: 0 3px; font-weight: 500; }
 
-  /* The task tree block. Selected, it rises: no outline, a lit top edge, a layered shadow. */
-  .tree {
-    position: absolute; left: 40px; top: 210px; width: 642px; box-sizing: border-box; padding-bottom: 16px;
-    border-radius: 14px; color: var(--ink); font-size: 13.5px;
-    background: linear-gradient(180deg, var(--sc-face-a), var(--sc-face-b));
-    box-shadow: var(--sc-lift-shadow);
+  /* The timeline: 14s, one clock. 0–20% the board; 20–34% an arrow is drawn from the pricing question to the
+     proposal; 34–42% a comment pin lands on the pricing note; 42–62% its thread opens with Andy's ask; 62–97%
+     Lara's reply. The board softens while the thread is open. */
+  .draw, .stroke, .tip, .pin, .thread, .reply { animation: 14s var(--ease-out) infinite; }
+  .draw { animation-name: draw; }
+  .stroke { stroke-dasharray: 1; animation-name: stroke; }
+  .tip { animation-name: tip; }
+  .pin { animation-name: pin; }
+  .thread { animation-name: thread; }
+  .reply { animation-name: reply; }
+  @keyframes draw { 0%, 42% { filter: none; opacity: 1; } 47%, 96% { filter: blur(1.2px); opacity: .55; } 100% { filter: none; opacity: 1; } }
+  @keyframes stroke { 0%, 20% { stroke-dashoffset: 1; } 32%, 98% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+  @keyframes tip { 0%, 31% { opacity: 0; } 32%, 98% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes pin { 0%, 34% { transform: scale(0); } 38%, 98% { transform: scale(1); } 100% { transform: scale(0); } }
+  @keyframes thread {
+    0%, 42% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(0, 0); }
+    47%, 96% { clip-path: inset(-80px); transform: translate(36px, -62px); }
+    100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(36px, -62px); }
   }
-  .th { display: flex; align-items: center; gap: 12px; height: 42px; padding: 0 16px; border-bottom: 1px solid var(--border); font-size: 12.5px; }
-  .ch { font-weight: 600; color: var(--ink-2); }
-  .key { color: var(--ink-3); }
-  .zoom { margin-left: auto; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-  .graph { position: relative; height: 250px; margin: 14px 15px 0; }
-  .links { position: absolute; inset: 0; width: 100% !important; height: 100% !important; fill: none; stroke: color-mix(in srgb, var(--ink-3) 70%, transparent); stroke-width: 1.5; }
-  .dep { stroke-dasharray: 5 4; }
-  /* Nodes: the app outlines each in its status colour; kept thin and muted here. */
-  .node {
-    position: absolute; box-sizing: border-box; display: grid; align-content: space-between; padding: 12px 13px;
-    border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--s) 55%, transparent);
-  }
-  .node b { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
-  .st { display: grid; font-size: 12.5px; color: var(--ink-2); }
-  .st > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 7px; }
-  .st img { width: 16px; height: 16px; border-radius: 4px; image-rendering: pixelated; }
-  .n-root { --s: #FB923C; }
-
-  /* The timeline: 14s, one clock. 0–18% the board's notes; 18–26% the tree is selected and lifts; 28–48% its
-     subtasks grow out along their connectors; 48–62% the proposal is added as the next task, on dashed lines;
-     62–97% the subtasks finish and the proposal starts. Then the canvas resets. Growth reveals left to right, as
-     a connector draws out to its node; a node's outline follows its status. */
-  .board, .tree, .l, .st > span { animation: 14s var(--ease-out) infinite; }
-  .board { animation-name: board; }
-  .tree { animation-name: tree; }
-  .l-price { animation-name: grow1; }
-  .l-case { animation-name: grow2; }
-  .d1, .d2 { animation-name: grow3; }
-  .n-price { animation: grow1 14s var(--ease-out) infinite, s-price 14s step-end infinite; }
-  .n-case { animation: grow2 14s var(--ease-out) infinite, s-case 14s step-end infinite; }
-  .n-draft { animation: grow3 14s var(--ease-out) infinite, s-draft 14s step-end infinite; }
-  .n-case .s1 { animation-name: off1; } .n-case .s2 { animation-name: on1; }
-  .n-price .s1 { animation-name: off2; } .n-price .s2 { animation-name: on2; }
-  .n-draft .s1 { animation-name: off3; } .n-draft .s2 { animation-name: on3; }
-  @keyframes board { 0%, 17% { filter: none; opacity: 1; } 23%, 96% { filter: blur(1.4px); opacity: .5; } 100% { filter: none; opacity: 1; } }
-  @keyframes tree {
-    0%, 17% { transform: translate(0, 0); filter: blur(1.2px); opacity: .7; }
-    24%, 96% { transform: translate(36px, -62px); filter: none; opacity: 1; }
-    100% { transform: translate(0, 0); filter: blur(1.2px); opacity: .7; }
-  }
-  @keyframes grow1 { 0%, 28% { clip-path: inset(0 100% 0 0); } 34%, 98% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
-  @keyframes grow2 { 0%, 36% { clip-path: inset(0 100% 0 0); } 42%, 98% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
-  @keyframes grow3 { 0%, 48% { clip-path: inset(0 100% 0 0); } 56%, 98% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
-  @keyframes s-case { 0%, 66% { --s: #F87171; } 67%, 98% { --s: #60A5FA; } 99%, 100% { --s: #F87171; } }
-  @keyframes s-price { 0%, 73% { --s: #F87171; } 74%, 98% { --s: #60A5FA; } 99%, 100% { --s: #F87171; } }
-  @keyframes s-draft { 0%, 80% { --s: #F87171; } 81%, 98% { --s: #FB923C; } 99%, 100% { --s: #F87171; } }
-  @keyframes off1 { 0%, 65% { opacity: 1; } 67%, 99% { opacity: 0; } 100% { opacity: 1; } }
-  @keyframes on1 { 0%, 65% { opacity: 0; } 67%, 99% { opacity: 1; } 100% { opacity: 0; } }
-  @keyframes off2 { 0%, 72% { opacity: 1; } 74%, 99% { opacity: 0; } 100% { opacity: 1; } }
-  @keyframes on2 { 0%, 72% { opacity: 0; } 74%, 99% { opacity: 1; } 100% { opacity: 0; } }
-  @keyframes off3 { 0%, 79% { opacity: 1; } 81%, 99% { opacity: 0; } 100% { opacity: 1; } }
-  @keyframes on3 { 0%, 79% { opacity: 0; } 81%, 99% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes reply { 0%, 62% { display: none; } 63%, 99% { display: flex; } 100% { display: none; } }
 
   @media (max-width: 1280px) { .iso { --k: .9; } }
   @media (max-width: 1100px) { .iso { --k: .8; } }
   @media (max-width: 960px) { .iso { --k: .84; } }
   @media (max-width: 560px) { .iso { --k: .52; } }
   @media (prefers-reduced-motion: reduce) {
-    .board, .tree, .l, .node, .st > span { animation: none !important; }
-    .board { filter: blur(1.4px); opacity: .5; }
-    .tree { transform: translate(36px, -62px); }
-    .st .s1 { opacity: 0; }
-    .n-case, .n-price { --s: #60A5FA; }
-    .n-draft { --s: #FB923C; }
+    .draw, .stroke, .tip, .pin, .thread, .reply { animation: none; }
+    .draw { filter: blur(1.2px); opacity: .55; }
+    .thread { transform: translate(36px, -62px); }
   }
 </style>
