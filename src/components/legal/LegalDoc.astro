@@ -27,7 +27,7 @@ const dev = import.meta.env.DEV;
 
 {dev && Astro.slots.has("review") && (
   <aside class="review panel" aria-label="Review checklist (development preview only)">
-    <span class="flag">Development preview only · not part of the policy</span>
+    <span class="flag">Development preview only · not for publication</span>
     <div class="body"><slot name="review" /></div>
   </aside>
 )}
@@ -39,7 +39,14 @@ const dev = import.meta.env.DEV;
     es.forEach((e) => {
       if (!e.isIntersecting) return;
       links.forEach((a) => a.removeAttribute("aria-current"));
-      links.get(e.target.id)?.setAttribute("aria-current", "true");
+      const a = links.get(e.target.id);
+      if (!a) return;
+      a.setAttribute("aria-current", "true");
+      // A long contents list scrolls on its own: keep the current section in view within it.
+      const toc = a.closest<HTMLElement>(".toc")!;
+      const top = a.offsetTop - toc.offsetTop, bottom = top + a.offsetHeight;
+      if (top < toc.scrollTop + 32) toc.scrollTop = top - 32;
+      else if (bottom > toc.scrollTop + toc.clientHeight - 16) toc.scrollTop = bottom - toc.clientHeight + 16;
     });
   }, { rootMargin: "-80px 0px -70% 0px" });
   document.querySelectorAll<HTMLElement>(".legal .body h2[id]").forEach((h) => io.observe(h));
@@ -49,10 +56,10 @@ const dev = import.meta.env.DEV;
   .legal { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 760px); justify-content: center; gap: clamp(40px, 6vw, 112px); padding: clamp(44px, 7vh, 80px) clamp(20px, 4.4vw, 64px) clamp(56px, 8vw, 112px); }
 
   /* Contents: compact, sticky under the nav. */
-  .toc { position: sticky; top: 88px; align-self: start; max-height: calc(100svh - 120px); overflow: auto; }
+  .toc { position: sticky; top: 88px; align-self: start; max-height: calc(100svh - 120px); overflow: auto; scrollbar-width: thin; }
   .k { display: block; margin-bottom: 14px; font: 500 12px/1 var(--font-mono); color: var(--ink-4); letter-spacing: .04em; text-transform: uppercase; }
   .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-  .toc a { display: block; padding: 5px 0 5px 12px; border-left: 1px solid var(--border); font-size: 13.5px; line-height: 1.35; color: var(--ink-3); text-decoration: none; transition: color .2s, border-color .2s; }
+  .toc a { display: block; padding: 4px 0 4px 12px; border-left: 1px solid var(--border); font-size: 13.5px; line-height: 1.35; color: var(--ink-3); text-decoration: none; transition: color .2s, border-color .2s; }
   .toc a:hover { color: var(--ink); }
   .toc a[aria-current] { color: var(--ink); border-left-color: var(--accent); }
 
