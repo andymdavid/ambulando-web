@@ -26,6 +26,7 @@ import Footer from "../components/Footer.astro";
 import Start from "../components/Start.astro";
 import Faq from "../components/Faq.astro";
 import Plans from "../components/pricing/Plans.astro";
+import Usage from "../components/pricing/Usage.astro";
 import { route } from "../data/routes";
 
 const r = route("/pricing");
@@ -49,6 +50,8 @@ const faqs = [
   <Nav />
   <main class="frame">
     <Plans />
+
+    <Usage />
 
     <Faq items={faqs} id="pricing-faq"><b>Questions.</b> About plans, usage and billing.</Faq>
 
