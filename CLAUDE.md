@@ -14,6 +14,31 @@ one violet accent. Buttons and nav links are Geist Mono.
   claim that isn't verified.
 - Small changes when asked for small changes. Ask once if a request is ambiguous after a miss.
 
+## Design reference for new pages (agreed Dec 2026, from Getting started and Ways of working)
+
+Use `/learn/getting-started` and `/learn/ways-of-working` as the reference for craft; the homepage is the benchmark
+for type, spacing, card heights and density, but keep the internal templates (don't migrate pages to homepage
+layouts). Before building a section, open the existing component that does the same job and reuse it as it is.
+
+- **Heroes** say the page's point at a glance and tell a small story: ProductHero with a scene on the product camera,
+  e.g. moments with ground labels (time + what happens) and focus passing between them (shallow focus: one sharp and
+  lifted, the rest blurred under an opaque veil). Vary the composition per page (Getting started: a line of three
+  moments; Ways of working: four moments around a loop). Never a generic window plus floating cards.
+- **Intros** (`SectionHead` strips): one statement, numbered. No description paragraph under it; if one is unavoidable,
+  `SectionHead split`. Links go in the blocks they belong to, never in the intro.
+- **Card rows** (Characteristic, IsoCards, Editorial): a row and its intro fill one screen below the nav (and any sticky
+  bar), the art flexing to fill; captions held to the same number of lines and a link row reserved on every card, so
+  captions and links start level. One two-tone caption per card ("**Title.** text"), no bullet lists or note boxes.
+- **Card art on internal pages** is small, real product UI (conversation, task, doc, Loop card, Deck counts) sized
+  `min(Npx, calc(100% - 32px))`, or Plate scenes in the Editorial style. Not the homepage's isometric plate drawings.
+- **Devices**, when needed: `start/GsDevices` (MacBook Pro and iPhone at native size running the real app layouts).
+- **No** radial glow behind art, no drop shadows on windows in tiles, labels above illustrations (not between art and
+  caption). The app's Home screen is being redesigned: don't depict it.
+- **Animation** in a scene runs on one shared timeline (each item's appearance is a point in it; the scene clears as a
+  whole), never per-item staggered loops, which drift out of step. Freeze frames (`document.getAnimations()`) to check.
+- **Copy**: keep it short; edit to fit the component rather than adding a layout variant. A daily briefing is proactive,
+  never something the user asks for; present Chief of Staff behaviour as practices, not out-of-the-box features.
+
 ## Product pages (`/product/*`): the pattern
 
 Built so far: `/product/agents` (Pete + Rick), `/product/agent-management` (Andy + Lara), `/product/chief-of-staff`
