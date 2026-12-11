@@ -9,30 +9,14 @@
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
 import "../../styles/scene.css";
+import Ground from "../scene/Ground.astro";
 const lara = "/people/lara-agent-128.png";
 ---
 <div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
     <span class="frame" data-frame></span>
 
-    <div class="base sc-plane">
-      <div class="bar">
-        <span class="lights"><i></i><i></i><i></i></span>
-        <b>Deck</b>
-      </div>
-      <nav class="side">
-        <span class="ws"><span class="ini">OS</span>Other Stuff</span>
-        <span class="it"><Fragment set:html={icons.home} />Home</span>
-        <span class="it"><Fragment set:html={icons.activity} />Activity</span>
-        <span class="lbl">Solo</span>
-        <span class="it"><img src={lara} alt="" />Lara</span>
-        <span class="lbl">Scopes</span>
-        <span class="it"><Fragment set:html={icons.scope} />Ambulando</span>
-        <span class="it ch"><i>#</i>general</span>
-        <span class="it ch sel"><i>#</i>launch</span>
-        <span class="it ch"><i>#</i>design</span>
-      </nav>
-      <div class="panel">
+    <Ground title="Deck" agent={{ name: "Lara", img: lara }} channels={["general", "launch", "design"]} selected="launch" style="left: -40px; top: -70px; width: 1060px; height: 640px;">
         <div class="crumb">Ambulando <i>/</i> <b># launch</b></div>
         <div class="tabs"><b>Deck</b><span>Chat</span><span>Tasks</span><span>Docs</span><span>Files</span></div>
         <div class="cols">
@@ -71,8 +55,7 @@ const lara = "/people/lara-agent-128.png";
             </div></div>
           </section>
         </div>
-      </div>
-    </div>
+    </Ground>
 
     <div class="card sc-lift">
       <span class="tw-si review"></span>
@@ -92,29 +75,6 @@ const lara = "/people/lara-agent-128.png";
   }
   .frame { position: absolute; left: 110px; top: 90px; width: 810px; height: 300px; pointer-events: none; }
 
-  /* Deck on the ground, bigger than the frame: the crop runs off the edges and into the fade. */
-  .base {
-    position: absolute; left: -40px; top: -70px; width: 1060px; height: 640px;
-    display: grid; grid-template-columns: 190px 1fr; grid-template-rows: 44px 1fr;
-    border-radius: 16px; overflow: hidden; font-size: 13.5px; line-height: 1.4; color: var(--ink);
-  }
-  .bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 0 16px; }
-  .lights { display: flex; gap: 6px; }
-  .lights i { width: 10px; height: 10px; border-radius: 50%; background: #FF5F57; }
-  .lights i:nth-child(2) { background: #FEBC2E; }
-  .lights i:nth-child(3) { background: #28C840; }
-  .bar b { font-size: 14px; }
-  .side { display: flex; flex-direction: column; gap: 2px; padding: 2px 10px; color: var(--ink-2); opacity: .7; }
-  .ws { display: flex; align-items: center; gap: 8px; height: 28px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
-  .ini { width: 20px; height: 20px; border-radius: 5px; background: var(--selected); display: grid; place-items: center; font-size: 9px; color: var(--ink-2); }
-  .it { display: flex; align-items: center; gap: 9px; height: 27px; padding: 0 8px; border-radius: 6px; }
-  .it :global(svg) { color: var(--ink-3); }
-  .it img { width: 16px; height: 16px; border-radius: 4px; image-rendering: pixelated; }
-  .it i { font-style: normal; color: var(--ink-4); }
-  .lbl { margin: 10px 8px 2px; font-size: 12px; color: var(--ink-3); }
-  .ch { padding-left: 24px; }
-  .sel { background: var(--selected); color: var(--ink); font-weight: 600; }
-  .panel { margin: 0 8px 8px 0; border-radius: 10px; background: linear-gradient(135deg, var(--sc-panel-a), var(--sc-panel-b) 75%); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
   .crumb { padding: 11px 18px 0; color: var(--ink-3); opacity: .75; }
   .crumb i { font-style: normal; color: var(--ink-4); }
   .crumb b { color: var(--ink-2); }
