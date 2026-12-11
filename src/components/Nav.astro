@@ -3,18 +3,15 @@
 // Infrastructure and Learn open a mega menu, which is one more panel on the chrome: it drops from the nav, changes
 // height to fit each menu and slides its content across as you move between them, with a highlight that follows the
 // pointer along the nav. Each menu is its pages as rows (icon, title, one short line) and one spotlight drawn
-// from real data: the download, the next cohort (src/data/cohort.ts), the NStack repository, the plans
-// (src/data/pricing.ts). Under 960px a menu button opens a full-height sheet with the same menus as sections.
+// from real data: the download, the next cohort (src/data/cohort.ts), the NStack repository, Pricing. Under 960px a menu button opens a full-height sheet with the same menus as sections.
 // Menus live in src/data/nav.ts.
 import { menus, pricingLink } from "../data/nav";
 import { icons } from "./twin/icons";
 import { cohort } from "../data/cohort";
-import { plans } from "../data/pricing";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const inMenu = (id: string) => menus.find((m) => m.id === id)!.groups.some((g) => g.items.some((i) => i.href === path));
 const caret = `<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4 5 6.5 7.5 4"/></svg>`;
-const [individual, team] = plans;
 ---
 <header class="nav" data-nav>
   <a class="brand" href="/" aria-label="Ambulando home">
@@ -74,13 +71,10 @@ const [individual, team] = plans;
           )}
           {m.spotlight === "pricing" && (
             <a class="spot" href="/pricing">
-              <span class="k">Pricing</span>
-              <span class="plans">
-                <span><small>{individual.name}</small><b>{individual.price}</b></span>
-                <span><small>{team.name}</small><b><em>From</em> {team.price}</b></span>
-              </span>
-              <small>{individual.unit}. Increase your AI usage and storage as you need it.</small>
-              <span class="go">See pricing<span aria-hidden="true">→</span></span>
+              <span class="tile" set:html={icons.sliders} />
+              <b>Pricing</b>
+              <small>Start on your own or bring your team. Increase your AI usage and storage as you need it.</small>
+              <span class="go">See plans<span aria-hidden="true">→</span></span>
             </a>
           )}
           {m.spotlight === "repo" && (
@@ -350,13 +344,8 @@ const [individual, team] = plans;
   .spot > small { font-size: 13px; line-height: 1.45; color: var(--ink-3); }
   .spot .k { font: 500 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-4); }
   .app { width: 48px; height: 48px; margin-bottom: 6px; border-radius: 11px; box-shadow: 0 0 0 1px var(--border-strong), 0 10px 20px -12px rgba(0, 0, 0, .4); }
-  .tile { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 6px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-soft-ink); }
-  .tile :global(svg) { width: 18px; height: 18px; }
-  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin: 4px 0 2px; }
-  .plans span { display: grid; gap: 4px; }
-  .plans small { font-size: 12px; color: var(--ink-3); }
-  .plans b { font-size: 24px; font-weight: 600; letter-spacing: -.03em; line-height: 1; color: var(--ink); }
-  .plans em { font: 500 11px/1 var(--font-mono); font-style: normal; color: var(--ink-3); letter-spacing: 0; }
+  .tile { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 6px; border-radius: 11px; background: var(--accent-soft); color: var(--accent-soft-ink); }
+  .tile :global(svg) { width: 20px; height: 20px; }
   .spot dl { margin: 2px 0 0; display: grid; gap: 4px; width: 100%; font-size: 13px; }
   .spot dl div { display: flex; gap: 10px; }
   .spot dt { width: 52px; color: var(--ink-3); }
