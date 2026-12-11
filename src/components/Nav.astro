@@ -1,9 +1,11 @@
 ---
 // The header: the nav sits on the chrome like the app's title bar; content panels start below it. Product, Solutions,
-// Infrastructure and Learn open a mega menu, which is one more panel on the chrome: it drops from the nav, changes
-// height to fit each menu and slides its content across as you move between them, with a highlight that follows the
-// pointer along the nav. Each menu is its pages as rows (icon, title, one short line) and one spotlight drawn
-// from real data: the download, the next cohort (src/data/cohort.ts), the NStack repository, Pricing. Under 960px a menu button opens a full-height sheet with the same menus as sections.
+// Infrastructure and Learn open a mega menu, which is one more panel on the chrome: it drops from the nav, keeps one
+// height for every menu (Product's, the tallest) and slides its content across as you move between them, with a
+// highlight that follows the pointer along the nav. Each menu is its pages as rows (icon, title, one line; every row
+// the same height) and a spotlight of the same shape in every menu: a small piece of real UI on the plates' dot grid
+// above a caption (the app, the usage meter from Pricing, the NStack repository, the cohort's live call). Under 960px
+// a menu button opens a full-height sheet with the same menus as sections.
 // Menus live in src/data/nav.ts.
 import { menus, pricingLink } from "../data/nav";
 import { icons } from "./twin/icons";
@@ -63,37 +65,47 @@ const caret = `<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke
 
           {m.spotlight === "download" && (
             <a class="spot" href="/download">
-              <img class="app" src="/brand/passage-app.png" alt="" width="48" height="48" />
-              <b>Download Ambulando</b>
-              <small>Install it on your computer and follow the guided setup to start working with your own agent.</small>
-              <span class="go">macOS and Linux<span aria-hidden="true">→</span></span>
+              <span class="media">
+                <img class="app" src="/brand/passage-app.png" alt="" width="64" height="64" />
+                <span class="chip">macOS · Linux</span>
+              </span>
+              <span class="cap"><b>Download Ambulando</b><small>Install it and follow the guided setup.</small><span class="go">Download<span aria-hidden="true">→</span></span></span>
             </a>
           )}
           {m.spotlight === "pricing" && (
             <a class="spot" href="/pricing">
-              <span class="tile" set:html={icons.sliders} />
-              <b>Pricing</b>
-              <small>Start on your own or bring your team. Increase your AI usage and storage as you need it.</small>
-              <span class="go">See plans<span aria-hidden="true">→</span></span>
+              <span class="media">
+                <span class="mini meter-card">
+                  <span class="mh"><b>Private AI inference</b><em>Included</em></span>
+                  <span class="meter"><i></i></span>
+                  <span class="mh sub"><span>Used this month</span><span class="add">Add credits</span></span>
+                </span>
+              </span>
+              <span class="cap"><b>Pricing</b><small>Increase usage as you need it.</small><span class="go">See plans<span aria-hidden="true">→</span></span></span>
             </a>
           )}
           {m.spotlight === "repo" && (
             <a class="spot" href="https://github.com/humansinstitute/nostr-stack">
-              <span class="tile" set:html={icons.code} />
-              <b class="mono">humansinstitute/nostr-stack</b>
-              <small>NStack, the open-source foundation behind Ambulando. MIT licence.</small>
-              <span class="go">View on GitHub<span aria-hidden="true">→</span></span>
+              <span class="media">
+                <span class="mini repo-win">
+                  <span class="bar"><span class="lights"><i></i><i></i><i></i></span>nostr-stack</span>
+                  <span class="file"><span set:html={icons.folder} />docs</span>
+                  <span class="file"><span set:html={icons.doc} />LICENSE<em>MIT</em></span>
+                  <span class="file"><span set:html={icons.doc} />README.md</span>
+                </span>
+              </span>
+              <span class="cap"><b>Open source</b><small>NStack on GitHub, MIT licence.</small><span class="go">View on GitHub<span aria-hidden="true">→</span></span></span>
             </a>
           )}
           {m.spotlight === "cohort" && (
             <a class="spot" href="/learn/workshops">
-              <span class="k">{cohort.open ? "Next cohort" : "Course"}</span>
-              <b>Working with AI Agents</b>
-              <dl>
-                <div><dt>Format</dt><dd>{cohort.schedule}</dd></div>
-                {cohort.open && <div><dt>Starts</dt><dd>{cohort.starts}</dd></div>}
-              </dl>
-              <span class="go">{cohort.open ? "Explore the course" : "Register interest"}<span aria-hidden="true">→</span></span>
+              <span class="media">
+                <span class="mini call">
+                  <span class="cams">{["pete-photo.webp", "andy-photo.webp", "sam-cam.webp", "maya-cam.webp"].map((f, k) => <img class={k === 0 ? "talk" : ""} src={`/people/${f}`} alt="" />)}</span>
+                  <span class="onair"><span class="rec"></span>Live</span>
+                </span>
+              </span>
+              <span class="cap"><b>Working with AI Agents</b><small>{cohort.open ? `Next cohort starts ${cohort.starts}.` : "Our four-week live course."}</small><span class="go">{cohort.open ? "Explore the course" : "Register interest"}<span aria-hidden="true">→</span></span></span>
             </a>
           )}
         </section>
@@ -147,7 +159,15 @@ const caret = `<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke
       pill.style.width = `${el.offsetWidth}px`;
       pill.style.translate = `${el.offsetLeft}px 0`;
     };
-    const fit = () => { if (current) panel.style.height = `${menus.get(current)!.offsetHeight}px`; };
+    // Every menu takes the tallest one's height (Product's), so the panel keeps one size as you move between them.
+    const measure = () => {
+      panel.style.removeProperty("--mh");
+      const h = Math.max(...[...menus.values()].map((m) => m.offsetHeight));
+      panel.style.setProperty("--mh", `${h}px`);
+      return h;
+    };
+    let height = 0;
+    const fit = () => { height = measure(); if (current) panel.style.height = `${height}px`; };
 
     const open = (id: string) => {
       clearTimeout(closeTimer);
@@ -159,7 +179,7 @@ const caret = `<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke
         m.dataset.dir = from < 0 ? "" : k === id ? (to > from ? "right" : "left") : k === current ? (to > from ? "left" : "right") : "";
       });
       triggers.forEach((t) => t.setAttribute("aria-expanded", String(t.dataset.menu === id)));
-      if (!current) panel.style.height = `${menus.get(id)!.offsetHeight}px`;
+      if (!current) panel.style.height = `${height || measure()}px`;
       nav.dataset.open = id;
       current = id;
       fit();
@@ -197,7 +217,8 @@ const caret = `<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke
       if (current) { const t = triggers.find((x) => x.dataset.menu === current); close(); t?.focus(); }
       if (nav.dataset.sheet) toggleSheet(false);
     });
-    new ResizeObserver(fit).observe(panel.firstElementChild as HTMLElement);
+    fit();
+    document.fonts?.ready.then(fit);
     addEventListener("resize", () => { fit(); if (current) movePill(triggers[ids.indexOf(current)]); });
 
     // The sheet (phones and tablets).
@@ -292,6 +313,8 @@ const caret = `<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke
   .menu {
     position: absolute;
     inset: 0 0 auto;
+    height: var(--mh, auto);
+    box-sizing: border-box;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 280px;
     gap: clamp(32px, 4vw, 64px);
@@ -315,45 +338,77 @@ const caret = `<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke
      Infrastructure's principles take two columns. */
   .m-solutions .items, .m-learn .items { margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
   .m-learn .items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .m-solutions .groups, .m-learn .groups { align-content: stretch; }
   .m-solutions .group, .m-learn .group { display: flex; flex-direction: column; }
   .m-solutions .items, .m-learn .items { flex: 1; }
-  .m-solutions .item, .m-learn .item { height: 100%; box-sizing: border-box; flex-direction: column; gap: 14px; padding: 20px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--border); }
+  .m-solutions .item, .m-learn .item { height: 100%; box-sizing: border-box; flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--border); }
   .m-solutions .item:hover, .m-learn .item:hover { box-shadow: inset 0 0 0 1px var(--border-strong); }
   .m-solutions .t, .m-learn .t { gap: 6px; }
   .m-solutions .t b, .m-learn .t b { font-size: 15px; }
-  .m-solutions .t small, .m-learn .t small { font-size: 13.5px; line-height: 1.5; }
+  .m-solutions .t small, .m-learn .t small { font-size: 13.5px; line-height: 1.5; white-space: normal; }
   .arrow { margin-top: auto; font: 500 13px/1 var(--font-mono); color: var(--ink-3); transition: translate .3s var(--ease-spring), color .2s; }
   .item:hover .arrow { translate: 3px 0; color: var(--ink); }
   .m-infrastructure .groups { grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   .m-infrastructure .group:nth-child(2) .items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 32px; }
 
-  .item { display: flex; align-items: flex-start; gap: 12px; padding: 8px 10px; border-radius: 10px; text-decoration: none; color: inherit; transition: background-color .15s; }
+  .item { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 10px; text-decoration: none; color: inherit; transition: background-color .15s; }
   .item:hover, .item:focus-visible { background: var(--hover); outline: none; }
   .ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; flex: none; background: var(--muted); box-shadow: inset 0 0 0 1px var(--border); color: var(--ink-2); transition: background-color .15s, color .15s, box-shadow .15s; }
   .ic :global(svg) { width: 16px; height: 16px; }
   .item:hover .ic, .item:focus-visible .ic, .item[aria-current] .ic { background: var(--accent-soft); color: var(--accent-soft-ink); box-shadow: none; }
   .t { display: grid; gap: 1px; min-width: 0; }
   .t b { font-size: 14px; font-weight: 600; letter-spacing: -.005em; color: var(--ink); }
-  .t small { font-size: 13px; line-height: 1.4; color: var(--ink-3); text-wrap: pretty; }
+  .t small { font-size: 13px; line-height: 1.4; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  /* The spotlight: one real thing per menu, on a muted tile. */
-  .spot { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px; border-radius: 12px; background: var(--muted); box-shadow: inset 0 0 0 1px var(--border); text-decoration: none; color: inherit; transition: box-shadow .2s; }
-  .spot:hover { box-shadow: inset 0 0 0 1px var(--border-strong); }
-  .spot > b { font-size: 15px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
-  .spot > b.mono { font: 600 13.5px/1.3 var(--font-mono); }
-  .spot > small { font-size: 13px; line-height: 1.45; color: var(--ink-3); }
-  .spot .k { font: 500 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-4); }
-  .app { width: 48px; height: 48px; margin-bottom: 6px; border-radius: 11px; box-shadow: 0 0 0 1px var(--border-strong), 0 10px 20px -12px rgba(0, 0, 0, .4); }
-  .tile { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 6px; border-radius: 11px; background: var(--accent-soft); color: var(--accent-soft-ink); }
-  .tile :global(svg) { width: 20px; height: 20px; }
-  .spot dl { margin: 2px 0 0; display: grid; gap: 4px; width: 100%; font-size: 13px; }
-  .spot dl div { display: flex; gap: 10px; }
-  .spot dt { width: 52px; color: var(--ink-3); }
-  .spot dd { margin: 0; color: var(--ink); }
-  .go { margin-top: auto; padding-top: 10px; display: inline-flex; gap: 8px; font: 500 12.5px/1.4 var(--font-mono); color: var(--ink-2); }
+  /* The spotlight: one real thing per menu, the same shape in every menu: an art area (a small piece of real UI on
+     the plates' dot grid) above a caption, filling the menu's height. */
+  .spot { position: relative; display: flex; flex-direction: column; min-height: 0; border-radius: 12px; overflow: hidden; background: var(--muted); text-decoration: none; color: inherit; }
+  /* The edge sits above the art, so the art's background doesn't hide it. */
+  .spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--border); pointer-events: none; transition: box-shadow .2s; }
+  .spot:hover::after { box-shadow: inset 0 0 0 1px var(--border-strong); }
+  .media { flex: 1; min-height: 120px; display: grid; place-items: center; align-content: center; gap: 12px; padding: 16px; border-bottom: 1px solid var(--border); background: radial-gradient(circle, color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1.2px) 0 0 / 16px 16px, var(--page); }
+  .cap { display: grid; gap: 3px; padding: 14px 18px 16px; }
+  .cap b { font-size: 14px; font-weight: 600; letter-spacing: -.005em; color: var(--ink); }
+  .cap small { font-size: 13px; line-height: 1.4; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .go { margin-top: 8px; display: inline-flex; gap: 8px; font: 500 12.5px/1.4 var(--font-mono); color: var(--ink-2); }
   .go span { transition: translate .3s var(--ease-spring); }
   .spot:hover .go { color: var(--ink); }
   .spot:hover .go span { translate: 3px 0; }
+
+  .app { width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 0 0 1px var(--border-strong), 0 14px 26px -14px rgba(0, 0, 0, .5); transition: translate .4s var(--ease-spring); }
+  .spot:hover .app { translate: 0 -3px; }
+  .chip { padding: 3px 8px; border-radius: 6px; background: var(--muted); box-shadow: inset 0 0 0 1px var(--border); font: 500 11px/1.3 var(--font-mono); color: var(--ink-3); }
+  .mini { width: min(220px, 100%); box-sizing: border-box; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 14px 28px -18px rgba(0, 0, 0, .4); font-size: 11.5px; color: var(--ink); }
+
+  /* Pricing: the usage meter from the Pricing page. */
+  .meter-card { display: grid; gap: 9px; padding: 12px; }
+  .mh { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mh b { font-weight: 600; }
+  .mh em { padding: 2px 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent-soft-ink); font: 500 10px/1.2 var(--font-mono); font-style: normal; }
+  .mh.sub { color: var(--ink-3); font-size: 10.5px; }
+  .add { padding: 3px 7px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--ink); font: 500 10px/1.2 var(--font-mono); }
+  .meter { display: flex; height: 6px; border-radius: 3px; background: var(--muted); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
+  .meter i { width: 62%; background: var(--accent); transition: width .6s var(--ease-out); }
+  .spot:hover .meter i { width: 70%; }
+
+  /* Open source: a window on the repository. */
+  .repo-win { overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 10px; border-bottom: 1px solid var(--border); background: var(--chrome); font: 600 11px/1 var(--font-mono); }
+  .lights { display: flex; gap: 4px; }
+  .lights i { width: 7px; height: 7px; border-radius: 50%; background: var(--border-strong); }
+  .file { display: flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 11px; }
+  .bar + .file { border-top: 0; }
+  .file :global(svg) { width: 12px; height: 12px; color: var(--ink-3); display: block; }
+  .file em { margin-left: auto; font-style: normal; color: var(--accent-soft-ink); }
+
+  /* The course: the cohort on a live call (the workshops' photos). */
+  .call { position: relative; width: min(176px, 100%); padding: 5px; background: color-mix(in srgb, var(--ink) 6%, var(--chrome)); }
+  .cams { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .cams img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 22%; border-radius: 6px; display: block; }
+  .cams img.talk { box-shadow: 0 0 0 2px var(--accent); }
+  .onair { position: absolute; left: 10px; top: 10px; display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px; background: #E5484D; color: #fff; font: 600 9px/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .rec { width: 4px; height: 4px; border-radius: 50%; background: currentColor; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
 
   /* The page under an open menu dims a little. */
   .scrim { position: fixed; inset: 56px 0 0; z-index: -2; background: color-mix(in srgb, var(--chrome) 55%, transparent); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity .25s; }
@@ -387,6 +442,7 @@ const caret = `<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke
     .trigger, .signin { padding-inline: 9px; }
     .menu { grid-template-columns: minmax(0, 1fr) 260px; }
     .m-product .groups { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .m-infrastructure .groups { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 960px) {
     .nav { grid-template-columns: 1fr auto; padding-inline: calc(var(--gutter) + 12px); }
