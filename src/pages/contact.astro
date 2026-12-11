@@ -1,4 +1,234 @@
 ---
-import Shell from "../components/Shell.astro";
+// Contact and support: Pricing's format (an intro panel, then two equal panels), per Andy (Dec 2026), with the
+// revision's hierarchy (after verticalai.com.au/contact): the contact details on the left, separated by hairlines
+// rather than cards; the form on the right, under its own heading. Retains the form, its enquiry types and its handling, plus an optional Company field. The
+// address, the endpoint and the enquiry types live in src/data/contact.ts.
+//
+// Claims review (to confirm before publishing):
+// - hello@ambulando.io is from the revision brief: confirm it receives mail. No support address is confirmed, so
+//   Product support points to the form.
+// - Submission destination: none yet (contact.endpoint is null). Until it's set, a valid submission says the form
+//   can't send yet and offers the email; nothing claims delivery. Spam protection is a honeypot field ("website")
+//   and a minimum time on the page; a service may add its own (or need a captcha).
+// - "Contact details" (the left panel's heading) is ours. Location (Perth, Western Australia) is from the brief. No response times, availability or other channels.
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { route } from "../data/routes";
+import { contact } from "../data/contact";
+
+const r = route("/contact");
 ---
-<Shell path="/contact" />
+<Base
+  title="Contact and Support | Ambulando"
+  description="Get in touch with the Ambulando team for product support, billing enquiries, feedback or help introducing AI agents to your team."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <section class="contact" aria-labelledby="contact-title">
+      <header class="intro panel inset">
+        <span class="kicker rise" style="--i:0">Contact and support</span>
+        <h1 id="contact-title" class="rise" style="--i:1">Contact us.</h1>
+        <p class="lead rise" style="--i:2">Get help with Ambulando or talk to us about introducing AI agents to your team.</p>
+      </header>
+
+      <div class="cols">
+      <div class="details panel">
+        <h2 class="rise" style="--i:3">Contact details</h2>
+        <dl class="rise" style="--i:3">
+          <div>
+            <dt>General enquiries</dt>
+            <dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
+            <dd class="note">Business enquiries, partnerships and feedback.</dd>
+          </div>
+          <div>
+            <dt>Product support</dt>
+            <dd><a href="#message">Send us a message</a></dd>
+            <dd class="note">Help with your account, agents and subscriptions.</dd>
+          </div>
+          <div>
+            <dt>Location</dt>
+            <dd>Perth, Western Australia.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="message panel" id="message">
+        <div class="rise" style="--i:4">
+        <h2>Send us a message</h2>
+        <form data-contact data-endpoint={contact.endpoint ?? ""} data-email={contact.email} novalidate>
+          <div class="row">
+            <label for="c-name">Name</label>
+            <input id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-err" />
+            <span class="err" id="c-name-err" data-msg="Enter your name."></span>
+          </div>
+          <div class="row">
+            <label for="c-email">Email address</label>
+            <input id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-err" />
+            <span class="err" id="c-email-err" data-msg="Enter an email address we can reply to, like name@example.com."></span>
+          </div>
+          <div class="row">
+            <label for="c-company">Company <span class="opt">Optional</span></label>
+            <input id="c-company" name="company" autocomplete="organization" />
+          </div>
+          <div class="row">
+            <label for="c-topic">Enquiry type</label>
+            <span class="select">
+              <select id="c-topic" name="topic" required aria-describedby="c-topic-err">
+                <option value="" selected disabled>Choose one</option>
+                {contact.topics.map((t) => <option>{t}</option>)}
+              </select>
+            </span>
+            <span class="err" id="c-topic-err" data-msg="Choose what your message is about."></span>
+          </div>
+          <div class="row">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" name="message" rows="6" required aria-describedby="c-message-err"></textarea>
+            <span class="err" id="c-message-err" data-msg="Write your message."></span>
+          </div>
+          <!-- Spam protection: people never see this field; anything filled in here is dropped. -->
+          <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+          <div class="alert" role="alert" hidden></div>
+          <button type="submit">Send message</button>
+        </form>
+
+        <div class="sent" role="status" tabindex="-1" hidden>
+          <span class="ok" aria-hidden="true"></span>
+          <h3>Thanks<span data-name></span>. Your message has been sent.</h3>
+          <p>We'll reply to <b data-email></b>.</p>
+          <button type="button" class="again" data-again>Send another message</button>
+        </div>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  // Validation, spam protection and the sending / sent / error states. Posts JSON to data-endpoint; with no endpoint
+  // yet, a valid message gets the "can't send yet" error with the email address instead of a false confirmation.
+  const form = document.querySelector<HTMLFormElement>("[data-contact]");
+  const sent = document.querySelector<HTMLElement>(".sent");
+  const email = form?.dataset.email ?? "";
+  const opened = Date.now();
+  if (form && sent) {
+    const alert = form.querySelector<HTMLElement>(".alert")!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input[required], select, textarea")];
+
+    const check = (f: (typeof fields)[number]) => {
+      const err = document.getElementById(f.getAttribute("aria-describedby")!)!;
+      const ok = f.value.trim() !== "" && f.checkValidity();
+      f.toggleAttribute("aria-invalid", !ok);
+      err.textContent = ok ? "" : err.dataset.msg!;
+      return ok;
+    };
+    // Check a field once it's been left, then again as it's corrected. Not when leaving for the button: an error
+    // appearing then would move the button under the pointer and lose the click (submit checks everything anyway).
+    fields.forEach((f) => {
+      f.addEventListener("blur", (e) => { if (e.relatedTarget === button) return; if (f.value || f.hasAttribute("aria-invalid")) check(f); });
+      f.addEventListener("input", () => { if (f.hasAttribute("aria-invalid")) check(f); });
+    });
+
+    const fail = (html: string) => { alert.innerHTML = html; alert.hidden = false; };
+    const mailto = `<a href="mailto:${email}">${email}</a>`;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      alert.hidden = true;
+      const bad = fields.filter((f) => !check(f));
+      if (bad.length) { bad[0].focus(); return; }
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      // A filled honeypot or an instant submission is a bot: look sent, send nothing.
+      const bot = data.website || Date.now() - opened < 2500;
+      delete data.website;
+
+      button.disabled = true;
+      button.textContent = "Sending…";
+      try {
+        if (!bot) {
+          if (!form.dataset.endpoint) throw new Error("not-connected");
+          const res = await fetch(form.dataset.endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+          if (!res.ok) throw new Error(String(res.status));
+        }
+        sent.querySelector("[data-name]")!.textContent = data.name ? `, ${data.name.split(" ")[0]}` : "";
+        sent.querySelector("[data-email]")!.textContent = data.email;
+        form.hidden = true;
+        sent.hidden = false;
+        sent.focus();
+        form.reset();
+      } catch (err) {
+        fail((err as Error).message === "not-connected"
+          ? `The form can't send messages yet. Please email us at ${mailto}.`
+          : `Your message couldn't be sent. Please try again, or email us at ${mailto}.`);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Send message";
+      }
+    });
+
+    sent.querySelector("[data-again]")!.addEventListener("click", () => { sent.hidden = true; form.hidden = false; fields[0].focus(); });
+  }
+</script>
+<script src="../scripts/site.js"></script>
+
+<style>
+  /* Pricing's format: the intro panel, then two equal panels (details, form) with the intro's inset. */
+  .contact { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+  .intro { display: grid; justify-items: start; gap: 20px; padding-block: clamp(44px, 7vh, 72px) clamp(36px, 5vh, 56px); }
+  .kicker { font: 500 12px/1 var(--font-mono); color: var(--ink-4); letter-spacing: .04em; text-transform: uppercase; }
+  h1 { margin: 0; font-size: clamp(36px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; }
+  .lead { margin: 0; max-width: 520px; font-size: 17px; line-height: 1.5; color: var(--ink-3); text-wrap: pretty; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  .details, .message { padding: clamp(28px, 3.4vw, 48px) clamp(20px, 4.4vw, 64px) clamp(32px, 4vw, 56px); }
+
+  dl { margin: 28px 0 0; max-width: 480px; border-top: 1px solid var(--border); }
+  dl div { display: grid; gap: 4px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+  dt { margin-bottom: 4px; font: 500 12px/1.4 var(--font-mono); color: var(--ink-4); letter-spacing: .04em; text-transform: uppercase; }
+  dd { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ink); }
+  dd a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+  dd a:hover { text-decoration-color: var(--ink); }
+  dd.note { font-size: 14px; color: var(--ink-3); }
+
+  /* The form: the enrol form's fields and button. */
+  .message { scroll-margin-top: 80px; }
+  h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+  form { display: grid; gap: 18px; margin-top: 28px; }
+  .row { display: grid; gap: 7px; }
+  label { font-size: 14px; font-weight: 500; color: var(--ink); }
+  .opt { margin-left: 6px; font-weight: 400; color: var(--ink-4); }
+  input, select, textarea { box-sizing: border-box; width: 100%; padding: 0 12px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--page); font: inherit; font-size: 15px; font-weight: 400; color: var(--ink); }
+  input, select { height: 42px; }
+  textarea { padding-block: 10px; line-height: 1.5; resize: vertical; min-height: 140px; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .select { position: relative; }
+  select { appearance: none; padding-right: 36px; }
+  select:invalid { color: var(--ink-4); }
+  .select::after { content: ""; position: absolute; right: 14px; top: 50%; width: 7px; height: 7px; border: solid var(--ink-3); border-width: 0 1.5px 1.5px 0; translate: 0 -70%; rotate: 45deg; pointer-events: none; }
+  [aria-invalid] { border-color: var(--urgent); }
+  .err { font-size: 13px; color: var(--urgent); }
+  .err:empty { display: none; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .alert { padding: 12px 14px; border-radius: var(--radius-control); background: color-mix(in srgb, var(--urgent) 10%, var(--page)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--urgent) 35%, transparent); font-size: 14px; line-height: 1.5; color: var(--ink); }
+  .alert :global(a) { color: var(--ink); font-weight: 500; }
+  button { justify-self: start; margin-top: 4px; padding: 10px 18px; border: 0; border-radius: var(--radius-control); background: var(--accent); color: var(--accent-ink); font: 500 13px/1.4 var(--font-mono); cursor: pointer; transition: filter .15s; }
+  button:hover { filter: brightness(1.08); }
+  button:disabled { opacity: .6; cursor: progress; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* Sent. */
+  .sent { display: grid; justify-items: start; gap: 12px; margin-top: 28px; padding: 24px; border-radius: 12px; background: var(--muted); box-shadow: inset 0 0 0 1px var(--border); outline: none; }
+  .sent h3 { margin: 4px 0 0; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+  .sent p { margin: 0; font-size: 15px; color: var(--ink-3); }
+  .sent p b { font-weight: 500; color: var(--ink); }
+  .ok { width: 28px; height: 28px; border-radius: 8px; background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%237C6AE6' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.8 7.2l2 2 4.4-4.6'/%3E%3C/svg%3E") center / 18px no-repeat; }
+  .again { background: var(--page); color: var(--ink); box-shadow: inset 0 0 0 1px var(--border-strong); }
+  .again:hover { filter: none; background: var(--selected); }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); } dl { max-width: none; } }
+</style>
