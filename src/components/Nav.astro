@@ -336,7 +336,8 @@ const caret = `<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke
   .items { list-style: none; margin: 0 -10px; padding: 0; display: grid; gap: 2px; }
   /* Menus with one group (Solutions, Learn) show their pages as tiles across, with each page's fuller line;
      Infrastructure's principles take two columns. */
-  .m-solutions .items, .m-learn .items { margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  /* The tiles start where the rows' icons do: 24px below the label. */
+  .m-solutions .items, .m-learn .items { margin: 12px 0 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
   .m-learn .items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .m-solutions .groups, .m-learn .groups { align-content: stretch; }
   .m-solutions .group, .m-learn .group { display: flex; flex-direction: column; }
