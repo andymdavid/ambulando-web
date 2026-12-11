@@ -4,16 +4,18 @@ title: Founder, technical and legal review
 
 Shown in the development preview only, never with the published policy. Resolve every item before approving the policy for publication.
 
+### Resolved (Dec 2026)
+
+- Legal entity: Other Stuff Pty Ltd, ABN 20 682 110 970 (ACN 682 110 970), Western Australia, Australia (section 1).
+- Privacy contact: hello@ambulando.io (section 16).
+- Tinfoil is the default inference provider (section 7). Other pages keep private inference generic by choice.
+
 ### Conflicts with the rest of the site
 
-- **Tinfoil is named (section 7).** Elsewhere the site names private inference generically, because Tinfoil isn't confirmed as the default (Getting started's claims review).
 - **Encryption (section 13).** The Privacy page makes no encryption claims, because workspace encryption is still a pilot. Confirm what "encryption … as applicable" covers.
-- **hello@ambulando.io (section 16)** is the Contact page's address, still to be confirmed as receiving mail. Confirm it, or a dedicated privacy address.
 
 ### Company information
 
-- Registered legal entity and ABN.
-- Confirmed privacy contact email address.
 - Applicable Australian and international privacy obligations.
 - Age eligibility and handling of children's information.
 
@@ -34,7 +36,6 @@ Shown in the development preview only, never with the published policy. Resolve 
 
 ### Private inference
 
-- Confirm Tinfoil as the default provider.
 - Verify secure enclave attestation and encrypted connection handling.
 - Confirm inference metadata, logging and retention.
 - Verify the handling of prompts and responses throughout Ambulando's own infrastructure.

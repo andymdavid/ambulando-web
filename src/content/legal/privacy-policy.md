@@ -6,7 +6,7 @@ updated: ""
 
 ## 1. About this policy
 
-Ambulando is operated by <mark>[registered legal entity]</mark>, based in Western Australia.
+Ambulando is operated by Other Stuff Pty Ltd (ABN 20 682 110 970), based in Western Australia.
 
 This Privacy Policy explains how we collect, use, store and disclose personal information when you use Ambulando, visit our website or communicate with us.
 
