@@ -1,0 +1,56 @@
+/* Scene lighting for hero art on the product camera (from the Linear review, Dec 2026). One key light from the top
+   left: surfaces are lit across their face, raised ones catch it on the near edge, and they cast a layered shadow on
+   what's below. The scene fades out at its edges instead of ending as a hard object in empty space.
+   .sc-fade on the scene, .sc-plane on the surface lying on the ground, .sc-lift on anything raised above it. */
+
+:root {
+  --sc-plane-a: #F5F5F7;
+  --sc-plane-b: #EAEAED;
+  --sc-panel-a: #FFFFFF;
+  --sc-panel-b: #FBFBFC;
+  --sc-face-a: #FFFFFF;
+  --sc-face-b: #F9F9FA;
+  --sc-rim: rgba(255, 255, 255, 0);
+  --sc-edge: rgba(20, 20, 40, .12);
+  --sc-shadow:
+    0 1px 2px rgba(20, 20, 40, .08),
+    0 14px 28px -10px rgba(20, 20, 40, .16),
+    0 48px 80px -24px rgba(20, 20, 40, .24);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sc-plane-a: #17181B;
+    --sc-plane-b: #0C0D0E;
+    --sc-panel-a: #1C1D20;
+    --sc-panel-b: #111214;
+    --sc-face-a: #242428;
+    --sc-face-b: #1A1A1D;
+    --sc-rim: rgba(255, 255, 255, .2);
+    --sc-edge: rgba(255, 255, 255, .05);
+    --sc-shadow:
+      0 2px 4px rgba(0, 0, 0, .5),
+      0 20px 40px -8px rgba(0, 0, 0, .65),
+      0 60px 100px -20px rgba(0, 0, 0, .7);
+  }
+}
+
+.sc-fade {
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+/* The ground surface and, inside it, the app's content panel (--sc-panel-a / -b). */
+.sc-plane {
+  background: linear-gradient(135deg, var(--sc-plane-a), var(--sc-plane-b) 70%);
+  box-shadow: inset 0 0 0 1px var(--sc-edge);
+}
+
+.sc-lift {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(160deg, var(--sc-face-a), var(--sc-face-b)) padding-box,
+    linear-gradient(135deg, var(--sc-rim), var(--sc-edge) 40%) border-box;
+  box-shadow: var(--sc-shadow);
+}
