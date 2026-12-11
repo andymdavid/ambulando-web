@@ -1,7 +1,7 @@
 ---
-// Contact and support: one panel, two columns (Andy's layout revision, Dec 2026, after verticalai.com.au/contact):
-// the heading and contact details on the left, separated by hairlines rather than cards; the form on the right,
-// under its own heading. Retains the form, its enquiry types and its handling, plus an optional Company field. The
+// Contact and support: Pricing's format (an intro panel, then two equal panels), per Andy (Dec 2026), with the
+// revision's hierarchy (after verticalai.com.au/contact): the contact details on the left, separated by hairlines
+// rather than cards; the form on the right, under its own heading. Retains the form, its enquiry types and its handling, plus an optional Company field. The
 // address, the endpoint and the enquiry types live in src/data/contact.ts.
 //
 // Claims review (to confirm before publishing):
@@ -10,7 +10,7 @@
 // - Submission destination: none yet (contact.endpoint is null). Until it's set, a valid submission says the form
 //   can't send yet and offers the email; nothing claims delivery. Spam protection is a honeypot field ("website")
 //   and a minimum time on the page; a service may add its own (or need a captcha).
-// - Location (Perth, Western Australia) is from the brief. No response times, availability or other channels.
+// - "Contact details" (the left panel's heading) is ours. Location (Perth, Western Australia) is from the brief. No response times, availability or other channels.
 import Base from "../layouts/Base.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
@@ -26,12 +26,16 @@ const r = route("/contact");
 >
   <Nav />
   <main class="frame">
-    <section class="contact panel" aria-labelledby="contact-title">
-      <div class="details">
+    <section class="contact" aria-labelledby="contact-title">
+      <header class="intro panel inset">
         <span class="kicker rise" style="--i:0">Contact and support</span>
         <h1 id="contact-title" class="rise" style="--i:1">Contact us.</h1>
         <p class="lead rise" style="--i:2">Get help with Ambulando or talk to us about introducing AI agents to your team.</p>
+      </header>
 
+      <div class="cols">
+      <div class="details panel">
+        <h2 class="rise" style="--i:3">Contact details</h2>
         <dl class="rise" style="--i:3">
           <div>
             <dt>General enquiries</dt>
@@ -50,7 +54,8 @@ const r = route("/contact");
         </dl>
       </div>
 
-      <div class="message rise" id="message" style="--i:4">
+      <div class="message panel" id="message">
+        <div class="rise" style="--i:4">
         <h2>Send us a message</h2>
         <form data-contact data-endpoint={contact.endpoint ?? ""} data-email={contact.email} novalidate>
           <div class="row">
@@ -95,6 +100,8 @@ const r = route("/contact");
           <p>We'll reply to <b data-email></b>.</p>
           <button type="button" class="again" data-again>Send another message</button>
         </div>
+        </div>
+      </div>
       </div>
     </section>
   </main>
@@ -170,13 +177,16 @@ const r = route("/contact");
 <script src="../scripts/site.js"></script>
 
 <style>
-  /* One panel, two columns: the details on the left (hairlines, no cards), the form on the right. */
-  .contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 112px); padding: clamp(44px, 7vh, 80px) clamp(20px, 4.4vw, 64px) clamp(48px, 6vw, 88px); }
-  .kicker { display: block; font: 500 12px/1 var(--font-mono); color: var(--ink-4); letter-spacing: .04em; text-transform: uppercase; }
-  h1 { margin: 20px 0 0; font-size: clamp(36px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; }
-  .lead { margin: 20px 0 0; max-width: 440px; font-size: 17px; line-height: 1.5; color: var(--ink-3); text-wrap: pretty; }
+  /* Pricing's format: the intro panel, then two equal panels (details, form) with the intro's inset. */
+  .contact { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
+  .intro { display: grid; justify-items: start; gap: 20px; padding-block: clamp(44px, 7vh, 72px) clamp(36px, 5vh, 56px); }
+  .kicker { font: 500 12px/1 var(--font-mono); color: var(--ink-4); letter-spacing: .04em; text-transform: uppercase; }
+  h1 { margin: 0; font-size: clamp(36px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; }
+  .lead { margin: 0; max-width: 520px; font-size: 17px; line-height: 1.5; color: var(--ink-3); text-wrap: pretty; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  .details, .message { padding: clamp(28px, 3.4vw, 48px) clamp(20px, 4.4vw, 64px) clamp(32px, 4vw, 56px); }
 
-  dl { margin: 48px 0 0; max-width: 440px; border-top: 1px solid var(--border); }
+  dl { margin: 28px 0 0; max-width: 480px; border-top: 1px solid var(--border); }
   dl div { display: grid; gap: 4px; padding: 20px 0; border-bottom: 1px solid var(--border); }
   dt { margin-bottom: 4px; font: 500 12px/1.4 var(--font-mono); color: var(--ink-4); letter-spacing: .04em; text-transform: uppercase; }
   dd { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ink); }
@@ -220,5 +230,5 @@ const r = route("/contact");
   .again:hover { filter: none; background: var(--selected); }
   [hidden] { display: none !important; }
 
-  @media (max-width: 900px) { .contact { grid-template-columns: minmax(0, 1fr); } dl { max-width: none; } }
+  @media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); } dl { max-width: none; } }
 </style>
