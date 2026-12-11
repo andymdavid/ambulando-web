@@ -1,7 +1,7 @@
 ---
-// A thin strip above the nav, inverted from the chrome: one line of news and a link, dismissible (remembered per
-// message in this browser). It scrolls away with the page; the nav stays sticky below it. Copy in
-// src/data/announcement.ts.
+// A thin strip above the nav, inverted from the chrome: one line of news and a link. Dismissing it hides it for the
+// rest of the visit (per message, in this tab's session storage); it's back on the next visit. It scrolls away with
+// the page; the nav stays sticky below it. Copy in src/data/announcement.ts.
 import { announcement as a } from "../data/announcement";
 ---
 {a.show && (
@@ -19,14 +19,14 @@ import { announcement as a } from "../data/announcement";
 )}
 
 <script is:inline>
-  // Hide it before paint if this message was dismissed, so it never flashes in.
+  // Hide it before paint if this message was dismissed during this visit, so it never flashes in.
   (() => {
     const el = document.querySelector("[data-announce]");
     if (!el) return;
     const key = "announce:" + el.getAttribute("data-announce");
-    try { if (localStorage.getItem(key)) el.remove(); } catch {}
+    try { if (sessionStorage.getItem(key)) el.remove(); } catch {}
     el.querySelector(".x")?.addEventListener("click", () => {
-      try { localStorage.setItem(key, "1"); } catch {}
+      try { sessionStorage.setItem(key, "1"); } catch {}
       el.classList.add("out");
       setTimeout(() => el.remove(), 300);
     });
