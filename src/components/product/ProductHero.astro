@@ -29,8 +29,11 @@ const { heading, text, cta = { label: "Get started", href: "/learn/getting-start
   // Every product hero centres its scene the same way: measure what's actually drawn (the tilted window plus
   // anything floating above it) and move the scene so that box sits in the middle of the visual area.
   const centre = (visual: HTMLElement) => {
-    const scene = visual.firstElementChild as HTMLElement | null;
-    const parts = visual.querySelectorAll<HTMLElement>(".iso > *");
+    // The scene moves; a fade around it (scene.css .sc-fade) stays put with the frame.
+    const scene = (visual.querySelector(".scene") ?? visual.firstElementChild) as HTMLElement | null;
+    // A scene that bleeds past the frame (a close crop) marks the part to centre with data-frame.
+    const framed = visual.querySelectorAll<HTMLElement>(".iso > [data-frame]");
+    const parts = framed.length ? framed : visual.querySelectorAll<HTMLElement>(".iso > *");
     if (!scene || !parts.length) return;
     scene.style.translate = "0 0";
     const box = { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity };

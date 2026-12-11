@@ -1,41 +1,68 @@
 ---
-// AI agents hero: an agent as a participant, not a feature. The working environment lies flat (the app,
-// #pricing in the Ambulando scope, simplified from the twin window); above it floats Rick's identity: whose agent he is, his own key and
-// what he can reach. Linked to it, the things he works with: the brief, the interview files and his task.
-// The homepage's isometric camera, built from the twin rather than abstract plates.
-import MiniWindow from "../twin/MiniWindow.astro";
+// AI agents hero: Rick at work in Pete's #pricing thread, and who he is. A close crop on the product camera: the
+// app lies on the ground, bleeding past the frame and fading out (scene.css), and Rick's card is raised above it.
+// One 14s timeline: Pete's request is in focus, then Rick's activity as he reads the brief and the interviews,
+// then his reply arriving, then his card (whose agent he is, his own key, what he can and can't reach). Focus is
+// shallow: one thing sharp, the rest soft.
+// Claims review: the lab's agent list shows name, key, capabilities and Working / Idle; there's no profile card
+// as such, so the card is representative, built from those fields. "Reading …" activity lines follow the thread's
+// activity strip; the reply's wording is invented.
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
+import "../../styles/scene.css";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <MiniWindow place="#pricing" agent={{ name: "Rick", img: "/people/rick-agent-128.png" }} channels={["general", "pricing", "design"]} selected="pricing">
+    <span class="frame" data-frame></span>
+
+    <div class="base sc-plane">
+      <div class="bar">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <b>#pricing</b>
+      </div>
+      <nav class="side">
+        <span class="ws"><span class="ini">OS</span>Other Stuff</span>
+        <span class="it"><Fragment set:html={icons.home} />Home</span>
+        <span class="it"><Fragment set:html={icons.activity} />Activity</span>
+        <span class="lbl">Solo</span>
+        <span class="it"><img src={rick} alt="" />Rick</span>
+        <span class="lbl">Scopes</span>
+        <span class="it"><Fragment set:html={icons.scope} />Ambulando</span>
+        <span class="it ch"><i>#</i>general</span>
+        <span class="it ch sel"><i>#</i>pricing</span>
+        <span class="it ch"><i>#</i>design</span>
+      </nav>
+      <div class="panel">
         <div class="crumb">Ambulando <i>/</i> <b># pricing</b></div>
         <div class="th"><Fragment set:html={icons.back} /><b>Pricing research</b></div>
         <div class="msgs">
-          <div class="m">
-            <img src="/people/pete-profile-128.webp" alt="" />
-            <div><span class="n">Pete</span><span class="tm">10:02 am</span><p><span class="at">@Rick</span> can you research pricing for three comparable tools?</p></div>
+          <div class="m req">
+            <img class="p" src={pete} alt="" />
+            <div><span class="n">Pete</span><span class="tm">10:02 am</span><p><span class="at">@Rick</span> can you compare pricing for three tools like ours? The brief and the customer interviews are in this scope.</p></div>
           </div>
-          <div class="act"><span class="tw-spin"></span><b>Rick</b><span>Working…</span></div>
+          <div class="slot">
+            <div class="act"><span class="tw-spin"></span><b>Rick</b><span class="lines"><span class="a1">Reading Pricing brief…</span><span class="a2">Reading Customer interviews…</span></span></div>
+            <div class="m rep">
+              <img src={rick} alt="" />
+              <div><span class="n">Rick</span><span class="tm">10:19 am</span><p>Done. All three are compared in the doc, with what the interviews say about seat pricing.</p>
+                <span class="ref"><Fragment set:html={icons.doc} />Pricing comparison</span>
+              </div>
+            </div>
+          </div>
         </div>
-    </MiniWindow>
+      </div>
+    </div>
 
-    <span class="tether t1"></span>
-    <span class="tether t2"></span>
-    <span class="tether t3"></span>
-    <span class="tether t4"></span>
-
-    <div class="float f-task tw-task"><Fragment set:html={icons.task} /><span>Research pricing</span><span class="tw-status progress">In progress</span></div>
-    <div class="float f-doc tw-ref"><Fragment set:html={icons.doc} />Pricing brief</div>
-    <div class="float f-files tw-ref"><Fragment set:html={icons.folder} />Customer interviews</div>
-
-    <div class="float f-id tw-id">
+    <div class="card sc-lift">
       <div class="top">
-        <img class="tw-av agent" src="/people/rick-agent-128.png" alt="" />
+        <img src={rick} alt="" />
         <span><b>Rick</b><small>Agent · Pete's</small></span>
+        <span class="state"><i class="w">Working</i><i class="d">Idle</i></span>
       </div>
       <div class="key"><Fragment set:html={icons.key} />npub1r1ck…q7h4</div>
+      <span class="can">Can reach</span>
       <ul>
         <li>Ambulando scope</li>
         <li>Docs and files</li>
@@ -43,55 +70,121 @@ import "../../styles/twin.css";
       </ul>
     </div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
+  .scene :global(svg) { width: 14px; height: 14px; flex: none; }
   .iso {
-    --lift: 64px;
-    position: relative;
-    width: 540px;
-    height: 340px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
+    position: relative; width: 640px; height: 420px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.18));
     transform-style: preserve-3d;
   }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
-  .crumb { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--ink-2); }
+  .frame { position: absolute; left: 40px; top: 0; width: 640px; height: 560px; pointer-events: none; }
+
+  /* The app on the ground: bigger than the frame, so the crop runs off the edges and into the fade. */
+  .base {
+    position: absolute; left: 10px; top: -70px; width: 860px; height: 640px;
+    display: grid; grid-template-columns: 190px 1fr; grid-template-rows: 44px 1fr;
+    border-radius: 16px; overflow: hidden; font-size: 13.5px; line-height: 1.4; color: var(--ink);
+  }
+  .bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 0 16px; }
+  .lights { display: flex; gap: 6px; }
+  .lights i { width: 10px; height: 10px; border-radius: 50%; background: #FF5F57; }
+  .lights i:nth-child(2) { background: #FEBC2E; }
+  .lights i:nth-child(3) { background: #28C840; }
+  .bar b { font-size: 14px; }
+  .side { display: flex; flex-direction: column; gap: 2px; padding: 2px 10px; color: var(--ink-2); opacity: .7; }
+  .ws { display: flex; align-items: center; gap: 8px; height: 28px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .ini { width: 20px; height: 20px; border-radius: 5px; background: var(--selected); display: grid; place-items: center; font-size: 9px; color: var(--ink-2); }
+  .it { display: flex; align-items: center; gap: 9px; height: 27px; padding: 0 8px; border-radius: 6px; }
+  .it :global(svg) { color: var(--ink-3); }
+  .it img { width: 16px; height: 16px; border-radius: 4px; image-rendering: pixelated; }
+  .it i { font-style: normal; color: var(--ink-4); }
+  .lbl { margin: 10px 8px 2px; font-size: 12px; color: var(--ink-3); }
+  .ch { padding-left: 24px; }
+  .sel { background: var(--selected); color: var(--ink); font-weight: 600; }
+  .panel { margin: 0 8px 8px 0; border-radius: 10px; background: linear-gradient(135deg, var(--sc-panel-a), var(--sc-panel-b) 75%); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
+  .crumb { padding: 11px 18px; border-bottom: 1px solid var(--border); color: var(--ink-3); opacity: .75; }
   .crumb i { font-style: normal; color: var(--ink-4); }
-  .th { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-bottom: 1px solid var(--border); font-size: 12px; }
+  .crumb b { color: var(--ink-2); }
+  .th { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-bottom: 1px solid var(--border); font-size: 15px; }
   .th :global(svg) { color: var(--ink-3); }
-  .msgs { padding: 12px 28px; display: grid; gap: 10px; }
-  .m { display: flex; gap: 8px; }
-  .m img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex: none; }
-  .n { font-weight: 600; margin-right: 6px; }
-  .tm { color: var(--ink-3); font-size: 10px; }
-  .m p { margin: 2px 0 0; }
-  .at { color: var(--accent-soft-ink); background: var(--accent-soft); border-radius: 3px; padding: 0 2px; }
-  .act { margin-left: 30px; display: flex; align-items: center; gap: 5px; padding: 6px 8px; border-radius: 6px; background: color-mix(in srgb, var(--muted) 80%, transparent); }
-  .act span:last-child { color: var(--ink-3); }
-  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+  .msgs { display: grid; gap: 22px; padding: 22px 26px; width: 430px; }
+  .m { display: flex; gap: 12px; }
+  .m img { width: 30px; height: 30px; border-radius: 7px; flex: none; image-rendering: pixelated; }
+  .m img.p { border-radius: 50%; object-fit: cover; image-rendering: auto; }
+  .n { font-weight: 600; margin-right: 8px; }
+  .tm { color: var(--ink-4); font-size: 12px; }
+  .m p { margin: 3px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink); }
+  .at { color: var(--accent-soft-ink); background: var(--accent-soft); border-radius: 4px; padding: 0 3px; font-weight: 500; }
+  .ref { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; height: 30px; padding: 0 11px; border-radius: 8px; background: var(--card); box-shadow: inset 0 0 0 1px var(--border-strong); font-size: 13.5px; font-weight: 500; }
+  .ref :global(svg) { color: var(--accent); }
 
-  .float { position: absolute; transform: translateZ(var(--z, var(--lift))); background: var(--raised); border-color: var(--border-strong); font-size: 13.5px; }
-  .f-id :global(.top b) { font-size: 15.5px; }
-  .f-id :global(.top small), .f-id :global(.key) { font-size: 12.5px; }
-  .f-id { left: 372px; top: 6px; width: 210px; --z: 110px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 24px -4px color-mix(in srgb, var(--accent) 45%, transparent); animation: bob 6s ease-in-out infinite; }
-  .f-task { left: 286px; top: 300px; width: 250px; --z: 48px; white-space: nowrap; }
-  .f-doc { left: 372px; top: 232px; --z: 48px; }
-  .f-files { left: 168px; top: 250px; --z: 48px; }
-  .f-task :global(svg), .f-doc :global(svg), .f-files :global(svg) { width: 14px; height: 14px; color: var(--ink-3); }
-  .f-task .tw-status { margin-left: auto; }
+  /* Rick's activity and his reply share a slot: the reply replaces the activity when it arrives. */
+  .slot { display: grid; }
+  .slot > * { grid-area: 1 / 1; }
+  .act { align-self: start; display: flex; align-items: center; gap: 8px; margin-left: 42px; padding: 9px 12px; border-radius: 9px; background: var(--muted); font-size: 13.5px; }
+  .lines { display: grid; color: var(--ink-3); }
+  .lines span { grid-area: 1 / 1; }
 
-  /* Tethers: dashed violet lines standing up from the window to what floats above it. */
-  .tether { position: absolute; width: 0; height: var(--h); border-left: 1.5px dashed color-mix(in srgb, var(--accent) 70%, transparent); transform-origin: top; transform: rotateX(90deg); }
-  .t1 { left: 470px; top: 120px; --h: 110px; }
-  .t2 { left: 412px; top: 244px; --h: 48px; }
-  .t3 { left: 336px; top: 318px; --h: 48px; }
-  .t4 { left: 214px; top: 262px; --h: 48px; }
+  /* Rick's card, raised above the thread. */
+  .card {
+    position: absolute; left: 330px; top: 340px; width: 260px; box-sizing: border-box; padding: 18px;
+    border-radius: 16px; font-size: 13.5px; color: var(--ink);
+    transform: translateZ(70px);
+  }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .top img { width: 44px; height: 44px; border-radius: 10px; image-rendering: pixelated; }
+  .top b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+  .top small { display: block; margin-top: 1px; font-size: 12.5px; color: var(--ink-3); }
+  .state { margin-left: auto; align-self: start; display: grid; font-size: 11.5px; font-weight: 500; }
+  .state i { grid-area: 1 / 1; font-style: normal; padding: 3px 8px; border-radius: 99px; justify-self: end; }
+  .state .w { background: var(--accent-soft); color: var(--accent-soft-ink); }
+  .state .d { background: var(--muted); color: var(--ink-3); }
+  .key { display: flex; align-items: center; gap: 7px; margin-top: 14px; font: 500 12px/1 var(--font-mono); color: var(--ink-3); }
+  .key :global(svg) { color: var(--accent); }
+  .can { display: block; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--ink-3); }
+  ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 9px; }
+  li { display: flex; align-items: center; gap: 9px; }
+  li::before { content: ""; width: 16px; height: 16px; flex: none; border-radius: 5px; background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%237C6AE6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.8 7.2l2 2 4.4-4.6'/%3E%3C/svg%3E") center / 15px no-repeat; }
+  li.no { color: var(--ink-4); }
+  li.no::before { background: var(--muted) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%239A9CA3' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M4.5 4.5l5 5M9.5 4.5l-5 5'/%3E%3C/svg%3E") center / 15px no-repeat; }
+  /* Out of focus, a veil of the card's own face fades its contents; the card stays opaque over the thread. */
+  .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(160deg, var(--sc-face-a), var(--sc-face-b)); pointer-events: none; }
 
-  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 10px)); } }
+  /* The timeline: 14s, one clock for every part. 0–25% the request, 25–54% Rick reading, 54–76% his reply,
+     76–97% his card; then the thread clears and it starts again. */
+  .req, .act, .rep, .card, .card::after, .a1, .a2, .state .w, .state .d { animation: 14s var(--ease-out) infinite; }
+  .req { animation-name: req; }
+  .act { animation-name: act; }
+  .a1 { animation-name: a1; }
+  .a2 { animation-name: a2; }
+  .rep { animation-name: rep; }
+  .card { animation-name: card; }
+  .card::after { animation-name: veil; }
+  .state .w { animation-name: w; }
+  .state .d { animation-name: d; }
+  @keyframes req { 0%, 23% { filter: none; opacity: 1; } 27%, 96% { filter: blur(1.4px); opacity: .55; } 100% { filter: none; opacity: 1; } }
+  @keyframes act { 0%, 23% { opacity: 0; translate: 0 6px; } 27%, 52% { opacity: 1; translate: 0 0; } 55%, 100% { opacity: 0; translate: 0 0; } }
+  @keyframes a1 { 0%, 39% { opacity: 1; } 41%, 100% { opacity: 0; } }
+  @keyframes a2 { 0%, 39% { opacity: 0; } 41%, 100% { opacity: 1; } }
+  @keyframes rep { 0%, 54% { opacity: 0; translate: 0 8px; filter: none; } 58%, 74% { opacity: 1; translate: 0 0; filter: none; } 79%, 95% { opacity: .55; translate: 0 0; filter: blur(1.4px); } 99%, 100% { opacity: 0; translate: 0 0; filter: blur(1.4px); } }
+  @keyframes card { 0%, 75% { filter: blur(2.2px); transform: translateZ(56px); } 80%, 96% { filter: none; transform: translateZ(84px); } 100% { filter: blur(2.2px); transform: translateZ(56px); } }
+  @keyframes veil { 0%, 75% { opacity: .5; } 80%, 96% { opacity: 0; } 100% { opacity: .5; } }
+  @keyframes w { 0%, 56% { opacity: 1; } 58%, 98% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes d { 0%, 56% { opacity: 0; } 58%, 98% { opacity: 1; } 100% { opacity: 0; } }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
-  @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .f-id { animation: none; } }
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .86; } }
+  @media (max-width: 560px) { .iso { --k: .54; } }
+  @media (prefers-reduced-motion: reduce) {
+    .req, .act, .rep, .card, .card::after, .a1, .a2, .state .w, .state .d { animation: none; }
+    .req { filter: blur(1.4px); opacity: .55; }
+    .act, .a1, .state .w { opacity: 0; }
+    .card { transform: translateZ(84px); }
+    .card::after { opacity: 0; }
+  }
 </style>

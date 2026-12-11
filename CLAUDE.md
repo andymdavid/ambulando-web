@@ -49,10 +49,13 @@ subject is two people with their own agents; each person only ever directs their
 (`/product/workflows` redirects); its card treatment is `loops/LoopCard`. Copy the structure
 of `src/pages/product/agent-management.astro`. Each page brief arrives with copy; use it verbatim.
 
-1. **Hero**: `product/ProductHero` (kicker, heading, text, Get started) with an isometric scene on the right.
-   The scene is a conceptual showcase: `twin/MiniWindow` (simplified app: no search bar, no tabs) tilted with
-   `rotateX(48deg) rotateZ(-30deg)`, plus a few floating UI cards above it. Floats step in height, sit fully inside
-   the window, never overlap, and have even padding. ProductHero centres the scene automatically.
+1. **Hero**: `product/ProductHero` (kicker, heading, text, Get started) with a scene on the product camera
+   (`rotateX(48deg) rotateZ(-30deg)`). Being rebuilt hero by hero (Dec 2026, plan in `private/hero-plan.md`) to the
+   standard set by `/product/agents`: real product UI, cropped close (the app lies on the ground and bleeds into a
+   fade), one element lifted, and the story told by a state change in the UI on one timeline, with shallow focus.
+   Never abstract metaphors (floor plans, funnels, conveyors). Lighting comes from `src/styles/scene.css`
+   (`.sc-fade` wrapper, `.sc-plane` ground, `.sc-lift` raised cards); mark the part to centre with `data-frame`.
+   Heroes not yet rebuilt still use `twin/MiniWindow` plus floating cards.
 2. **How it works**: `product/StepDemo` (narrow column with heading and a clickable numbered rail; the app on
    the right). The app is `twin/AppWindow` at its real shape, in tab view (not modals), with the page's own views
    in `.tw-view` panels keyed to beats via `:global(.demo[data-step="N"])`. `beats` (ms) and `rail` (beat to
@@ -131,6 +134,8 @@ shared homepage components (Hero/Multiplayer, Why Ambulando).
 
 ## Gotchas
 
+- No static `filter: blur()` on parts of a tilted scene (it drew a magenta edge line in Andy's browser); soften with
+  opacity. Animated focus blur on whole cards and messages is fine.
 - The dev server sometimes serves stale component CSS. Check with
   `curl -s 'localhost:4380/src/components/<path>.astro?astro&type=style&index=0&lang.css' | grep <new rule>`;
   if missing, kill only the PID on 4380 (verify it's this project's `astro dev`), `rm -rf node_modules/.vite`,
