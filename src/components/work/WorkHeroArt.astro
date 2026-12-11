@@ -1,53 +1,71 @@
 ---
-// Work management hero: work taking shape from a brief. The Kestrel brief (the doc How it works uses) lies on the
-// ground in #kestrel; its Next steps become tasks that rise from it as a stack of cards, and the stack cycles as
-// the work moves: the case studies are done, Andy is pricing the pilot, and Lara's proposal draft reaches Review
-// with the proposal linked. One 14s timeline; the front card is sharp, the cards behind soft. The scene is flat
-// (document order), as every hero scene now is. A stack is this page's lift; no other hero uses one.
-// Claims review: tasks made from a doc's Next steps assume Lara can create tasks in #kestrel (see the page's claims
-// review); statuses, sizes and assignees are the app's. Kestrel, the pilot and the brief's content are invented,
-// as elsewhere on the page.
-import Ground from "../scene/Ground.astro";
+// Work management hero: ideas becoming work, on one canvas in #kestrel. Two of the canvas's own blocks: a board
+// (the whiteboard where Andy and Lara sketched the Kestrel pilot) and a task tree (the lab's TaskTreeNapletBody:
+// the channel, "Solid: subtasks · Dashed: dependencies", nodes outlined in their status colour, solid elbow lines to
+// subtasks, dashed lines to next tasks). One 14s timeline: the board's notes; the tree is selected and lifts off the
+// canvas; the root's subtasks grow out along their connectors; the proposal is added as the next task after both,
+// on dashed lines; the subtasks finish and the proposal starts, Lara working on it. Close crop, flat scene, clip
+// reveals, no outlines on raised surfaces (CLAUDE.md, scene.css).
+// Claims review: canvases holding boards and task trees, the tree's layout, connectors, status colours and adding a
+// subtask or next task are the app's (lab CanvasNaplets, docs/task-hierarchy.md). Lara creating the tasks from the
+// board assumes she can create tasks in #kestrel (see the page's claims review). Kestrel and all copy are invented.
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
 import "../../styles/scene.css";
 const andy = "/people/andy-profile-128.webp";
 const lara = "/people/lara-agent-128.png";
+// Tree geometry (graph coordinates inside the tree block): columns 230 apart, nodes 190 × 84.
+const W = 172, H = 84;
+const nodes = [
+  { id: "root", t: "Kestrel pilot", x: 14, y: 75 },
+  { id: "price", t: "Price the pilot", x: 220, y: 20 },
+  { id: "case", t: "Collect two case studies", x: 220, y: 130 },
+  { id: "draft", t: "Draft the proposal", x: 426, y: 75 },
+];
+const elbow = (a: { x: number; y: number }, b: { x: number; y: number }) => {
+  const x1 = a.x + W, y1 = a.y + H / 2, x2 = b.x, y2 = b.y + H / 2, mx = (x1 + x2) / 2;
+  return `M ${x1} ${y1} H ${mx} V ${y2} H ${x2}`;
+};
+const [root, price, kase, draft] = nodes;
 ---
 <div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
     <span class="frame" data-frame></span>
 
-    <Ground title="Kestrel brief" agent={{ name: "Lara", img: lara }} scope="Clients" channels={["kestrel", "fernhill"]} selected="kestrel" style="left: -60px; top: -90px; width: 920px; height: 700px;">
-      <div class="crumb">Clients <i>/</i> # kestrel <i>/</i> <b>Docs</b></div>
-      <div class="doc">
-        <h4>Kestrel brief</h4>
-        <span class="by"><img src={lara} alt="" />Lara · #kestrel · 10:12 am</span>
-        <div class="sec soft"><h5>Outcome</h5><p>Kestrel's ops team using agents for their weekly reporting within six weeks.</p></div>
-        <div class="sec soft"><h5>Decided</h5><ul><li>A six-week pilot, not a workshop.</li><li>Start with weekly reporting.</li></ul></div>
-        <div class="sec next"><h5>Next steps</h5><ul><li>Draft the proposal</li><li>Price the pilot</li><li>Collect two case studies</li></ul></div>
-      </div>
-    </Ground>
+    <!-- The canvas itself: the ground. -->
+    <div class="canvas sc-plane"></div>
 
-    <!-- The stack, in paint order; z-index on the timeline brings each card to the front in turn. -->
-    <div class="card sc-lift c-case">
-      <span class="where"><Fragment set:html={icons.task} /># kestrel</span>
-      <b>Collect two case studies</b>
-      <span class="st"><span class="s-a"><span class="tw-si progress"></span>In progress</span><span class="s-b"><span class="tw-si done"></span>Done</span></span>
-      <span class="who"><img class="a" src={lara} alt="" />Lara<i>·</i>Sand</span>
+    <!-- The board block: where the pilot was sketched. -->
+    <div class="board">
+      <div class="bt"><Fragment set:html={icons.board} /><b>Kestrel ideas</b><span class="faces"><img class="p" src={andy} alt="" /><img class="a" src={lara} alt="" /></span></div>
+      <div class="sheet">
+        <span class="title">Kestrel pilot</span>
+        <span class="note y" style="left: 26px; top: 70px; rotate: -2deg">Six weeks, not a workshop</span>
+        <span class="note v" style="left: 176px; top: 58px; rotate: 1.5deg">Per seat or flat fee?</span>
+        <span class="note g" style="left: 40px; top: 178px; rotate: 1deg">Show two clients like them</span>
+        <span class="note y" style="left: 190px; top: 170px; rotate: -1deg">Proposal by Friday</span>
+      </div>
     </div>
-    <div class="card sc-lift c-price">
-      <span class="where"><Fragment set:html={icons.task} /># kestrel</span>
-      <b>Price the pilot</b>
-      <span class="st"><span class="s-a"><span class="tw-si progress"></span>In progress</span></span>
-      <span class="who"><img class="p" src={andy} alt="" />Andy<i>·</i>Pebble</span>
-    </div>
-    <div class="card sc-lift c-draft">
-      <span class="where"><Fragment set:html={icons.task} /># kestrel</span>
-      <b>Draft the proposal</b>
-      <span class="st"><span class="s-a"><span class="tw-si progress"></span>In progress</span><span class="s-b"><span class="tw-si review"></span>Review</span></span>
-      <span class="who"><img class="a" src={lara} alt="" />Lara<i>·</i>Rock</span>
-      <span class="link"><Fragment set:html={icons.doc} />Kestrel proposal</span>
+
+    <!-- The task tree block: selected, it lifts off the canvas. -->
+    <div class="tree">
+      <div class="th"><span class="ch"># kestrel</span><span class="key">Solid: subtasks · Dashed: dependencies</span><span class="zoom">100%</span></div>
+      <div class="graph">
+        <svg class="links" viewBox="0 0 612 250">
+          <path class="l l-price" d={elbow(root, price)} />
+          <path class="l l-case" d={elbow(root, kase)} />
+          <path class="l dep d1" d={elbow(price, draft)} />
+          <path class="l dep d2" d={elbow(kase, draft)} />
+        </svg>
+        {nodes.map((n) => (
+          <div class={`node n-${n.id}`} style={`left:${n.x}px; top:${n.y}px; width:${W}px; height:${H}px`}>
+            <b>{n.t}</b>
+            {n.id === "root" && <span class="st"><span><span class="tw-si progress"></span>In progress</span></span>}
+            {(n.id === "price" || n.id === "case") && <span class="st"><span class="s1"><span class="tw-si ready"></span>Ready</span><span class="s2"><span class="tw-si done"></span>Done</span></span>}
+            {n.id === "draft" && <span class="st"><span class="s1"><span class="tw-si ready"></span>Ready</span><span class="s2"><span class="tw-si progress"></span><img src={lara} alt="" /><span class="tw-working">Agent working</span></span></span>}
+          </div>
+        ))}
+      </div>
     </div>
   </div>
 </div></div>
@@ -57,104 +75,105 @@ const lara = "/people/lara-agent-128.png";
   .scene { display: grid; place-items: center; }
   .scene :global(svg) { width: 14px; height: 14px; flex: none; }
   .iso {
-    position: relative; width: 620px; height: 440px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.1));
-    /* Flat: parts paint in document order (see CLAUDE.md). A lift of h is translate(h·0.555, −h·0.962). */
+    position: relative; width: 760px; height: 520px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .98));
+    /* Flat: parts paint in document order (CLAUDE.md). A lift of h is translate(h·0.555, −h·0.962). */
     transform-style: flat;
   }
-  .frame { position: absolute; left: 160px; top: 20px; width: 640px; height: 480px; pointer-events: none; }
+  .frame { position: absolute; left: 40px; top: -170px; width: 680px; height: 700px; pointer-events: none; }
 
-  .crumb { padding: 11px 18px; border-bottom: 1px solid var(--border); color: var(--ink-3); opacity: .75; }
-  .crumb i { font-style: normal; color: var(--ink-4); margin: 0 3px; }
-  .crumb b { color: var(--ink-2); }
-  .doc { padding: 26px 44px; width: 440px; }
-  h4 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
-  .by { display: flex; align-items: center; gap: 7px; margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
-  .by img { width: 16px; height: 16px; border-radius: 4px; image-rendering: pixelated; }
-  .sec { margin-top: 22px; }
-  h5 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
-  .sec p, li { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
-  .sec p { margin: 0; }
-  ul { margin: 0; padding-left: 18px; }
-  li + li { margin-top: 3px; }
-  .soft { opacity: .55; }
+  .canvas { position: absolute; left: -200px; top: -330px; width: 1160px; height: 1000px; border-radius: 18px; }
 
-  /* The task cards. */
-  .card {
-    position: absolute; left: 480px; top: 370px; width: 250px; box-sizing: border-box; padding: 16px 18px;
-    display: grid; gap: 10px; border-radius: 14px; font-size: 13.5px; color: var(--ink);
+  /* The board block. */
+  .board {
+    position: absolute; left: 170px; top: -170px; width: 360px; height: 340px; box-sizing: border-box;
+    border-radius: 14px; background: var(--card); color: var(--ink); overflow: hidden;
+    box-shadow: 0 0 0 1px var(--sc-edge), 0 1px 2px rgba(0, 0, 0, .12);
   }
-  .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(160deg, var(--sc-face-a), var(--sc-face-b)); pointer-events: none; opacity: 0; }
-  .where { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-3); }
-  .card b { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
-  .st { display: grid; }
-  .st > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 8px; font-weight: 500; }
-  .who { display: flex; align-items: center; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--ink-3); }
-  .who i { font-style: normal; color: var(--ink-4); }
-  .who img { width: 16px; height: 16px; border-radius: 4px; image-rendering: pixelated; }
-  .who img.p { border-radius: 50%; object-fit: cover; image-rendering: auto; }
-  .link { display: inline-flex; align-items: center; gap: 7px; justify-self: start; height: 28px; padding: 0 10px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--border-strong); font-size: 13px; font-weight: 500; }
-  .link :global(svg) { color: var(--accent); }
+  .bt { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .bt :global(svg) { color: var(--ink-3); }
+  .bt b { font-weight: 600; }
+  .faces { margin-left: auto; display: flex; }
+  .faces img { width: 20px; height: 20px; margin-left: -5px; box-shadow: 0 0 0 2px var(--card); }
+  img.p { border-radius: 50%; object-fit: cover; }
+  img.a { border-radius: 5px; image-rendering: pixelated; }
+  .sheet { position: relative; height: 300px; }
+  .title { position: absolute; left: 26px; top: 20px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+  .note { position: absolute; width: 124px; box-sizing: border-box; padding: 12px; border-radius: 6px; font-size: 13.5px; line-height: 1.35; font-weight: 500; color: var(--ink); }
+  .note.y { background: color-mix(in srgb, #F5C542 24%, var(--card)); }
+  .note.v { background: color-mix(in srgb, var(--accent) 22%, var(--card)); }
+  .note.g { background: color-mix(in srgb, #34D399 20%, var(--card)); }
 
-  /* The timeline: 14s, one clock. 0–21% the brief's Next steps; 21–41% the tasks rise as a stack, the case
-     studies in front (then Done); 41–59% Andy's pricing comes to the front; 59–97% Lara's draft comes to the
-     front and reaches Review with the proposal linked; then the stack clears. Slots: front (lift 84), middle
-     and back step up and to the right behind it. */
-  .next, .card, .card::after, .st > span, .link { animation: 14s var(--ease-out) infinite; }
-  .next { animation-name: next; }
-  .c-case { animation-name: case; }
-  .c-price { animation-name: price; }
-  .c-draft { animation-name: draft; }
-  .c-case::after { animation-name: v-case; }
-  .c-price::after { animation-name: v-price; }
-  .c-draft::after { animation-name: v-draft; }
-  .c-case .s-a { animation-name: case-a; } .c-case .s-b { animation-name: case-b; }
-  .c-draft .s-a { animation-name: draft-a; } .c-draft .s-b { animation-name: draft-b; }
-  .c-draft .link { animation-name: draft-link; }
-  @keyframes next { 0%, 19% { filter: none; opacity: 1; } 24%, 96% { filter: blur(1.3px); opacity: .55; } 100% { filter: none; opacity: 1; } }
-  /* Front: translate(47px, -81px), z 3. Middle: translate(80px, -110px), z 2. Back: translate(113px, -139px), z 1.
-     Hidden: clipped from the top, sitting on the doc. */
-  @keyframes case {
-    0%, 20% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(10px, -18px); z-index: 3; filter: none; }
-    25%, 40% { clip-path: inset(-80px); transform: translate(47px, -81px); z-index: 3; filter: none; }
-    44%, 58% { clip-path: inset(-80px); transform: translate(113px, -139px); z-index: 1; filter: blur(1.6px); }
-    62%, 96% { clip-path: inset(-80px); transform: translate(80px, -110px); z-index: 2; filter: blur(1.6px); }
-    100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(80px, -110px); z-index: 2; filter: blur(1.6px); }
+  /* The task tree block. Selected, it rises: no outline, a lit top edge, a layered shadow. */
+  .tree {
+    position: absolute; left: 40px; top: 210px; width: 642px; box-sizing: border-box; padding-bottom: 16px;
+    border-radius: 14px; color: var(--ink); font-size: 13.5px;
+    background: linear-gradient(180deg, var(--sc-face-a), var(--sc-face-b));
+    box-shadow: var(--sc-lift-shadow);
   }
-  @keyframes price {
-    0%, 21% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(33px, -38px); z-index: 2; filter: blur(1.6px); }
-    26%, 40% { clip-path: inset(-80px); transform: translate(80px, -110px); z-index: 2; filter: blur(1.6px); }
-    44%, 58% { clip-path: inset(-80px); transform: translate(47px, -81px); z-index: 3; filter: none; }
-    62%, 96% { clip-path: inset(-80px); transform: translate(113px, -139px); z-index: 1; filter: blur(1.6px); }
-    100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(113px, -139px); z-index: 1; filter: blur(1.6px); }
+  .th { display: flex; align-items: center; gap: 12px; height: 42px; padding: 0 16px; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+  .ch { font-weight: 600; color: var(--ink-2); }
+  .key { color: var(--ink-3); }
+  .zoom { margin-left: auto; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .graph { position: relative; height: 250px; margin: 14px 15px 0; }
+  .links { position: absolute; inset: 0; width: 100% !important; height: 100% !important; fill: none; stroke: color-mix(in srgb, var(--ink-3) 70%, transparent); stroke-width: 1.5; }
+  .dep { stroke-dasharray: 5 4; }
+  /* Nodes: the app outlines each in its status colour; kept thin and muted here. */
+  .node {
+    position: absolute; box-sizing: border-box; display: grid; align-content: space-between; padding: 12px 13px;
+    border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--s) 55%, transparent);
   }
-  @keyframes draft {
-    0%, 22% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(56px, -58px); z-index: 1; filter: blur(1.6px); }
-    27%, 40% { clip-path: inset(-80px); transform: translate(113px, -139px); z-index: 1; filter: blur(1.6px); }
-    44%, 58% { clip-path: inset(-80px); transform: translate(80px, -110px); z-index: 2; filter: blur(1.6px); }
-    62%, 96% { clip-path: inset(-80px); transform: translate(47px, -81px); z-index: 3; filter: none; }
-    100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(47px, -81px); z-index: 3; filter: none; }
+  .node b { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  .st { display: grid; font-size: 12.5px; color: var(--ink-2); }
+  .st > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 7px; }
+  .st img { width: 16px; height: 16px; border-radius: 4px; image-rendering: pixelated; }
+  .n-root { --s: #FB923C; }
+
+  /* The timeline: 14s, one clock. 0–18% the board's notes; 18–26% the tree is selected and lifts; 28–48% its
+     subtasks grow out along their connectors; 48–62% the proposal is added as the next task, on dashed lines;
+     62–97% the subtasks finish and the proposal starts. Then the canvas resets. Growth reveals left to right, as
+     a connector draws out to its node; a node's outline follows its status. */
+  .board, .tree, .l, .st > span { animation: 14s var(--ease-out) infinite; }
+  .board { animation-name: board; }
+  .tree { animation-name: tree; }
+  .l-price { animation-name: grow1; }
+  .l-case { animation-name: grow2; }
+  .d1, .d2 { animation-name: grow3; }
+  .n-price { animation: grow1 14s var(--ease-out) infinite, s-price 14s step-end infinite; }
+  .n-case { animation: grow2 14s var(--ease-out) infinite, s-case 14s step-end infinite; }
+  .n-draft { animation: grow3 14s var(--ease-out) infinite, s-draft 14s step-end infinite; }
+  .n-case .s1 { animation-name: off1; } .n-case .s2 { animation-name: on1; }
+  .n-price .s1 { animation-name: off2; } .n-price .s2 { animation-name: on2; }
+  .n-draft .s1 { animation-name: off3; } .n-draft .s2 { animation-name: on3; }
+  @keyframes board { 0%, 17% { filter: none; opacity: 1; } 23%, 96% { filter: blur(1.4px); opacity: .5; } 100% { filter: none; opacity: 1; } }
+  @keyframes tree {
+    0%, 17% { transform: translate(0, 0); filter: blur(1.2px); opacity: .7; }
+    24%, 96% { transform: translate(36px, -62px); filter: none; opacity: 1; }
+    100% { transform: translate(0, 0); filter: blur(1.2px); opacity: .7; }
   }
-  @keyframes v-case { 0%, 40% { opacity: 0; } 44%, 100% { opacity: .5; } }
-  @keyframes v-price { 0%, 40% { opacity: .5; } 44%, 58% { opacity: 0; } 62%, 100% { opacity: .5; } }
-  @keyframes v-draft { 0%, 58% { opacity: .5; } 62%, 100% { opacity: 0; } }
-  @keyframes case-a { 0%, 32% { opacity: 1; } 34%, 98% { opacity: 0; } 100% { opacity: 1; } }
-  @keyframes case-b { 0%, 32% { opacity: 0; } 34%, 98% { opacity: 1; } 100% { opacity: 0; } }
-  @keyframes draft-a { 0%, 76% { opacity: 1; } 78%, 98% { opacity: 0; } 100% { opacity: 1; } }
-  @keyframes draft-b { 0%, 76% { opacity: 0; } 78%, 98% { opacity: 1; } 100% { opacity: 0; } }
-  @keyframes draft-link { 0%, 77% { opacity: 0; } 81%, 98% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes grow1 { 0%, 28% { clip-path: inset(0 100% 0 0); } 34%, 98% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+  @keyframes grow2 { 0%, 36% { clip-path: inset(0 100% 0 0); } 42%, 98% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+  @keyframes grow3 { 0%, 48% { clip-path: inset(0 100% 0 0); } 56%, 98% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+  @keyframes s-case { 0%, 66% { --s: #F87171; } 67%, 98% { --s: #60A5FA; } 99%, 100% { --s: #F87171; } }
+  @keyframes s-price { 0%, 73% { --s: #F87171; } 74%, 98% { --s: #60A5FA; } 99%, 100% { --s: #F87171; } }
+  @keyframes s-draft { 0%, 80% { --s: #F87171; } 81%, 98% { --s: #FB923C; } 99%, 100% { --s: #F87171; } }
+  @keyframes off1 { 0%, 65% { opacity: 1; } 67%, 99% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes on1 { 0%, 65% { opacity: 0; } 67%, 99% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes off2 { 0%, 72% { opacity: 1; } 74%, 99% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes on2 { 0%, 72% { opacity: 0; } 74%, 99% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes off3 { 0%, 79% { opacity: 1; } 81%, 99% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes on3 { 0%, 79% { opacity: 0; } 81%, 99% { opacity: 1; } 100% { opacity: 0; } }
 
   @media (max-width: 1280px) { .iso { --k: .9; } }
   @media (max-width: 1100px) { .iso { --k: .8; } }
-  @media (max-width: 960px) { .iso { --k: .86; } }
-  @media (max-width: 560px) { .iso { --k: .54; } }
+  @media (max-width: 960px) { .iso { --k: .84; } }
+  @media (max-width: 560px) { .iso { --k: .52; } }
   @media (prefers-reduced-motion: reduce) {
-    .next, .card, .card::after, .st > span, .link { animation: none; }
-    .next { filter: blur(1.3px); opacity: .55; }
-    .c-draft { transform: translate(47px, -81px); z-index: 3; }
-    .c-case { transform: translate(80px, -110px); z-index: 2; filter: blur(1.6px); }
-    .c-price { transform: translate(113px, -139px); z-index: 1; filter: blur(1.6px); }
-    .c-case::after, .c-price::after { opacity: .5; }
-    .c-case .s-a, .c-draft .s-a { opacity: 0; }
+    .board, .tree, .l, .node, .st > span { animation: none !important; }
+    .board { filter: blur(1.4px); opacity: .5; }
+    .tree { transform: translate(36px, -62px); }
+    .st .s1 { opacity: 0; }
+    .n-case, .n-price { --s: #60A5FA; }
+    .n-draft { --s: #FB923C; }
   }
 </style>
