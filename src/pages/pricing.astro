@@ -25,6 +25,7 @@ import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import Start from "../components/Start.astro";
 import Faq from "../components/Faq.astro";
+import SectionHead from "../components/product/SectionHead.astro";
 import Plans from "../components/pricing/Plans.astro";
 import Usage from "../components/pricing/Usage.astro";
 import TeamFund from "../components/pricing/TeamFund.astro";
@@ -56,6 +57,13 @@ const faqs = [
 
     <TeamFund />
 
+    <section class="panel inset head-panel" aria-labelledby="selfhost-title">
+      <SectionHead n="04" id="selfhost-title">
+        <b>Prefer to run your own infrastructure?</b> Ambulando is built on open-source infrastructure. You can choose to operate your own NStack environment rather than using our hosted service.
+        <a slot="more" class="go" href="/infrastructure/self-hosting">Explore self-hosting<span aria-hidden="true">→</span></a>
+      </SectionHead>
+    </section>
+
     <Faq items={faqs} id="pricing-faq"><b>Questions.</b> About plans, usage and billing.</Faq>
 
     <Start />
@@ -64,3 +72,11 @@ const faqs = [
 </Base>
 
 <script src="../scripts/site.js"></script>
+
+<style>
+  /* 04's link: the blocks' link treatment (Characteristic, Editorial). */
+  .go { display: inline-flex; gap: 8px; margin-top: 6px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); text-decoration: none; transition: color .2s; }
+  .go span { transition: translate .3s var(--ease-spring); }
+  .go:hover { color: var(--ink); }
+  .go:hover span { translate: 4px 0; }
+</style>
