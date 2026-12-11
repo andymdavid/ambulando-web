@@ -11,6 +11,7 @@
   --sc-face-a: #FFFFFF;
   --sc-face-b: #F9F9FA;
   --sc-rim: rgba(255, 255, 255, 0);
+  --sc-sheen: rgba(255, 255, 255, .7);
   --sc-edge: rgba(20, 20, 40, .12);
   --sc-shadow:
     0 1px 2px rgba(20, 20, 40, .08),
@@ -26,6 +27,7 @@
     --sc-face-a: #242428;
     --sc-face-b: #1A1A1D;
     --sc-rim: rgba(255, 255, 255, .2);
+    --sc-sheen: rgba(255, 255, 255, .045);
     --sc-edge: rgba(255, 255, 255, .05);
     --sc-shadow:
       0 2px 4px rgba(0, 0, 0, .5),
@@ -47,9 +49,14 @@
   box-shadow: inset 0 0 0 1px var(--sc-edge);
 }
 
+/* Raised surfaces are solid; they read as glass through light, not transparency: a soft sheen across the top
+   and the lit edge. (Safari doesn't apply backdrop-filter in a 3D scene, so any translucency shows what's
+   underneath sharp.) Reveal them without fading where you can (a menu drops open with clip-path): a fade is
+   see-through while it runs. */
 .sc-lift {
   border: 1px solid transparent;
   background:
+    linear-gradient(180deg, var(--sc-sheen), transparent 38%) padding-box,
     linear-gradient(160deg, var(--sc-face-a), var(--sc-face-b)) padding-box,
     linear-gradient(135deg, var(--sc-rim), var(--sc-edge) 40%) border-box;
   box-shadow: var(--sc-shadow);

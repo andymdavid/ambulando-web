@@ -1,70 +1,159 @@
 ---
-// AI chief of staff hero: one commitment on its way from Pete's head to his week. The app lies flat on his Solo
-// chat with Rick; above it three cards step up: what Pete said on Monday (lowest), the task Rick filed in
-// #clients, and Rick bringing it back on Wednesday (highest, lit). Same camera and simplified window as the
-// other product heroes, with Pete and Rick.
-import MiniWindow from "../twin/MiniWindow.astro";
+// AI chief of staff hero: a commitment Pete made in passing, kept track of, told on the task itself. A close crop
+// on the product camera of the task detail page (the lab's MacTaskDetail: title, description, Activity, and the
+// Properties rail), with no chat or sidebar; its Status menu opens above the page. One 14s timeline: the task Rick
+// filed from Pete's Monday chat, with his note; on Wednesday Rick's comment arrives with a draft; the Status menu
+// opens and Review is chosen; the rail shows Review and the new Updated time. Focus is shallow: one part sharp.
+// A different shot from the AI agents hero by design (Andy, Dec 2026: each hero its own surface, crop and lift).
+// Claims review: Rick commenting unprompted on Wednesday isn't in the lab (see the page's claims review); tasks
+// have no due date in the app, so the day is in the title; Rick filing a task in #clients assumes his runtime can.
+// Statuses, the Properties rail and "created the task" follow the lab. Marta, the workshop and the comments are
+// invented.
+import { icons } from "../twin/icons";
 import "../../styles/twin.css";
+import "../../styles/scene.css";
 const pete = "/people/pete-profile-128.webp";
 const rick = "/people/rick-agent-128.png";
+const states = [
+  { s: "new", l: "New" }, { s: "ready", l: "Ready" }, { s: "progress", l: "In progress" },
+  { s: "review", l: "Review" }, { s: "blocked", l: "Blocked" }, { s: "done", l: "Done" },
+];
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <MiniWindow place="Chat" scope="Studio" agent={{ name: "Rick", img: rick }} channels={["clients", "writing", "ideas"]} selected="Rick">
-      <div class="th">Solo <i>/</i> <b>Rick</b></div>
-    </MiniWindow>
+    <span class="frame" data-frame></span>
 
-    <div class="float card f-said">
-      <span class="col">Pete · Monday</span>
-      <div class="row"><img class="p" src={pete} alt="" /><span>I told Marta I'd send her the workshop agenda by Thursday…</span></div>
+    <div class="page sc-plane">
+      <div class="crumb">Studio <i>/</i> # clients <i>/</i> <b>Task</b></div>
+      <div class="main">
+        <div class="top">
+          <h4>Marta's workshop agenda (Thu)</h4>
+          <p class="desc">From Pete's call with Marta on Monday: he told her she'd have the workshop agenda by Thursday.</p>
+        </div>
+        <div class="act">
+          <div class="ah"><b>Activity</b><span class="cc"><i class="c1">1 comment</i><i class="c2">2 comments</i></span></div>
+          <div class="ev first">
+            <span class="line"><img class="a" src={rick} alt="" />Rick created the task · Mon 4:11 pm</span>
+            <div class="cm"><img class="a" src={rick} alt="" /><div><span class="n">Rick</span><span class="tm">Mon 4:11 pm</span><p>Filed from Pete's chat. I'll check in before it's due.</p></div></div>
+          </div>
+          <div class="ev wed">
+            <div class="cm"><img class="a" src={rick} alt="" /><div><span class="n">Rick</span><span class="tm">Wed 9:02 am</span><p>Due tomorrow. I've drafted it from Monday's notes.</p>
+              <span class="ref"><Fragment set:html={icons.doc} />Workshop agenda</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="rail">
+        <span class="rh">Properties</span>
+        <span class="k">Status</span><span class="v st"><span class="s1"><span class="tw-si ready"></span>Ready</span><span class="s2"><span class="tw-si review"></span>Review</span></span>
+        <span class="k">Size</span><span class="v">Pebble</span>
+        <span class="k">Assignee</span><span class="v"><img class="p" src={pete} alt="" />Pete</span>
+        <span class="k">Channel</span><span class="v">#clients</span>
+        <span class="k">Created by</span><span class="v"><img class="a" src={rick} alt="" />Rick</span>
+        <span class="k">Created</span><span class="v">Mon 4:11 pm</span>
+        <span class="k">Updated</span><span class="v up"><span class="u1">Mon 4:11 pm</span><span class="u2">Wed 9:03 am</span></span>
+      </div>
     </div>
-    <div class="float card f-task">
-      <span class="col">Task in #clients</span>
-      <div class="row"><span class="tw-si ready"></span><span><b>Send Marta the workshop agenda</b><small>Pete · Ready</small></span></div>
-    </div>
-    <div class="float card f-back">
-      <span class="col">Rick · Wednesday</span>
-      <div class="row"><img class="a" src={rick} alt="" /><span>Marta's agenda is due tomorrow. Draft's ready.</span></div>
+
+    <div class="menu sc-lift">
+      {states.map((x) => <span class={`mi${x.s === "review" ? " on" : ""}`}><span class={`tw-si ${x.s}`}></span>{x.l}</span>)}
+      <span class="sep"></span>
+      <span class="mi"><span class="tw-si backlog"></span>Backlog</span>
     </div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
+  .scene :global(svg) { width: 14px; height: 14px; flex: none; }
   .iso {
-    position: relative;
-    width: 540px;
-    height: 380px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
-    transform-style: preserve-3d;
+    position: relative; width: 620px; height: 420px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.06));
+    /* Flat, not preserve-3d: parts paint in document order, so the menu is always over the page. Some browsers
+       mis-order 3D layers when one has a filter and drew the blurred rail over the menu. The lift is a plane
+       offset that matches translateZ(70px) on this camera (70 × tan 48° along the screen's up direction). */
+    transform-style: flat;
   }
-  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+  .frame { position: absolute; left: 30px; top: -40px; width: 700px; height: 460px; pointer-events: none; }
 
-  .th { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--ink-2); }
-  .th i { font-style: normal; color: var(--ink-4); }
-  .th b { font-weight: 600; }
+  /* The task page on the ground: wider and taller than the frame, so it runs off into the fade. */
+  .page {
+    position: absolute; left: -20px; top: -60px; width: 800px; height: 640px; box-sizing: border-box;
+    display: grid; grid-template-columns: 1fr 230px; grid-template-rows: auto 1fr; gap: 0 44px; padding: 0 40px;
+    border-radius: 16px; overflow: hidden; font-size: 13.5px; line-height: 1.4; color: var(--ink);
+  }
+  .crumb { grid-column: 1 / -1; padding: 16px 0; color: var(--ink-3); opacity: .75; }
+  .crumb i { font-style: normal; color: var(--ink-4); margin: 0 4px; }
+  .crumb b { color: var(--ink-2); }
+  h4 { margin: 18px 0 0; font-size: 24px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+  .desc { margin: 12px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .act { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--border); display: grid; gap: 16px; }
+  .ah { display: flex; align-items: baseline; gap: 8px; }
+  .ah b { font-size: 15px; font-weight: 600; }
+  .cc { display: grid; font-size: 12px; color: var(--ink-3); }
+  .cc i { grid-area: 1 / 1; font-style: normal; }
+  .ev { display: grid; gap: 14px; }
+  .line { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-3); }
+  img.a { width: 18px; height: 18px; border-radius: 5px; image-rendering: pixelated; flex: none; }
+  img.p { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; flex: none; }
+  .cm { display: flex; gap: 10px; }
+  .cm img.a { width: 26px; height: 26px; border-radius: 7px; }
+  .n { font-weight: 600; margin-right: 8px; }
+  .tm { font-size: 12px; color: var(--ink-4); }
+  .cm p { margin: 3px 0 0; font-size: 14.5px; line-height: 1.45; }
+  .ref { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; height: 30px; padding: 0 11px; border-radius: 8px; background: var(--card); box-shadow: inset 0 0 0 1px var(--border-strong); font-size: 13.5px; font-weight: 500; }
+  .ref :global(svg) { color: var(--accent); }
 
-  /* Three cards, stepping up from what Pete said to Rick bringing it back. */
-  .float { position: absolute; transform: translateZ(var(--z)); }
-  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; }
-  .col { display: block; font-size: 11px; font-weight: 600; color: var(--ink-3); margin-bottom: 6px; }
-  .row { display: flex; gap: 8px; align-items: flex-start; color: var(--ink); line-height: 1.35; }
-  .row .tw-si { margin-top: 3px; }
-  .row b { display: block; font-weight: 600; }
-  .row small { display: block; margin-top: 3px; font-size: 11.5px; color: var(--ink-3); }
-  .row img { width: 18px; height: 18px; flex: none; margin-top: 1px; }
-  .row img.p { border-radius: 50%; object-fit: cover; }
-  .row img.a { border-radius: 5px; image-rendering: pixelated; }
-  .f-said { left: 226px; top: 274px; --z: 18px; }
-  .f-said .row span { color: var(--ink-2); }
-  .f-task { left: 226px; top: 176px; --z: 38px; }
-  .f-back { left: 226px; top: 78px; --z: 58px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
+  /* The Properties rail, as in the lab: names in a fixed column, values beside them. */
+  .rail { align-self: start; margin-top: 18px; display: grid; grid-template-columns: 90px 1fr; gap: 15px 10px; align-items: center; font-size: 13px; }
+  .rh { grid-column: 1 / -1; font-weight: 600; color: var(--ink-3); }
+  .k { color: var(--ink-3); }
+  .v { display: flex; align-items: center; gap: 7px; color: var(--ink-2); }
+  .st, .up { display: grid; }
+  .st > span, .up > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 7px; }
+  .st > span { color: var(--ink); font-weight: 500; }
 
-  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+  /* The Status menu, opened over the page beside the rail's Status. */
+  .menu {
+    position: absolute; left: 510px; top: 96px; width: 200px; box-sizing: border-box; padding: 6px;
+    display: grid; gap: 1px; border-radius: 12px; font-size: 13.5px; color: var(--ink);
+  }
+  .mi { display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 10px; border-radius: 7px; }
+  .mi.on { background: var(--selected); font-weight: 600; }
+  .mi.on::after { content: "✓"; margin-left: auto; font-size: 12px; color: var(--ink-2); }
+  .sep { height: 1px; margin: 4px 6px; background: var(--border); }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
-  @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .f-back { animation: none; } }
+  /* The timeline: 14s, one clock. 0–30% the task as Rick filed it; 30–58% his Wednesday comment arrives;
+     58–84% the Status menu drops open (a clip reveal, not a fade) and Review is chosen; 84–97% the rail shows Review; then the page resets. */
+  .top, .first, .wed, .rail, .menu, .cc i, .st > span, .up > span { animation: 14s var(--ease-out) infinite; }
+  .top { animation-name: top; }
+  .first { animation-name: first; }
+  .wed { animation-name: wed; }
+  .rail { animation-name: rail; }
+  .menu { animation-name: menu; }
+  .cc .c1, .st .s1, .up .u1 { animation-name: one; }
+  .cc .c2, .st .s2, .up .u2 { animation-name: two; }
+  @keyframes top { 0%, 28% { filter: none; opacity: 1; } 33%, 96% { filter: blur(1.3px); opacity: .55; } 100% { filter: none; opacity: 1; } }
+  @keyframes first { 0%, 28% { filter: none; opacity: 1; } 33%, 96% { filter: blur(1.3px); opacity: .55; } 100% { filter: none; opacity: 1; } }
+  @keyframes wed { 0%, 30% { opacity: 0; translate: 0 8px; filter: none; } 34%, 56% { opacity: 1; translate: 0 0; filter: none; } 61%, 96% { opacity: .55; translate: 0 0; filter: blur(1.3px); } 99%, 100% { opacity: 0; filter: blur(1.3px); } }
+  @keyframes rail { 0%, 82% { filter: blur(1.3px); opacity: .55; } 87%, 96% { filter: none; opacity: 1; } 100% { filter: blur(1.3px); opacity: .55; } }
+  @keyframes menu { 0%, 58% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(39px, -67px); } 63%, 81% { clip-path: inset(-80px); transform: translate(39px, -67px); } 85%, 100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(39px, -67px); } }
+  @keyframes one { 0%, 33% { opacity: 1; } 35%, 98% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes two { 0%, 33% { opacity: 0; } 35%, 98% { opacity: 1; } 100% { opacity: 0; } }
+  /* Status and Updated change when Review is chosen, later than the comment count. */
+  .st .s1, .up .u1 { animation-name: one-late; }
+  .st .s2, .up .u2 { animation-name: two-late; }
+  @keyframes one-late { 0%, 82% { opacity: 1; } 84%, 98% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes two-late { 0%, 82% { opacity: 0; } 84%, 98% { opacity: 1; } 100% { opacity: 0; } }
+
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .86; } }
+  @media (max-width: 560px) { .iso { --k: .54; } }
+  @media (prefers-reduced-motion: reduce) {
+    .top, .first, .wed, .rail, .menu, .cc i, .st > span, .up > span { animation: none; }
+    .top, .first, .wed { filter: blur(1.3px); opacity: .55; }
+    .menu { clip-path: inset(-80px -80px calc(100% + 1px) -80px); }
+    .cc .c1, .st .s1, .up .u1 { opacity: 0; }
+  }
 </style>

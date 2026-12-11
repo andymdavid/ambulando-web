@@ -175,7 +175,9 @@
 
 /* Task status marks, in the app's colours: ready (ring), in progress (half), review (three-quarters), done (filled). */
 .tw-si { flex: none; width: 13px; height: 13px; border-radius: 50%; border: 1.6px solid var(--c); box-sizing: border-box; background: conic-gradient(var(--c) var(--f, 0), transparent 0); background-clip: content-box; padding: 1.6px; }
+.tw-si.new, .tw-si.backlog { --c: #9CA3AF; }
 .tw-si.ready { --c: #F87171; }
+.tw-si.blocked { --c: #C026D3; --f: 50%; }
 .tw-si.progress { --c: #FB923C; --f: 50%; }
 .tw-si.review { --c: #34D399; --f: 75%; }
 .tw-si.done { --c: #60A5FA; --f: 100%; }

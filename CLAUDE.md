@@ -54,7 +54,8 @@ of `src/pages/product/agent-management.astro`. Each page brief arrives with copy
    standard set by `/product/agents`: real product UI, cropped close (the app lies on the ground and bleeds into a
    fade), one element lifted, and the story told by a state change in the UI on one timeline, with shallow focus.
    Never abstract metaphors (floor plans, funnels, conveyors). Lighting comes from `src/styles/scene.css`
-   (`.sc-fade` wrapper, `.sc-plane` ground, `.sc-lift` raised cards); mark the part to centre with `data-frame`.
+   (`.sc-fade` wrapper, `.sc-plane` ground, `.sc-lift` raised cards) and `scene/Ground.astro` (the app on the ground);
+   mark the part to centre with `data-frame`. Each hero is its own shot: a different surface, crop and kind of lift.
    Heroes not yet rebuilt still use `twin/MiniWindow` plus floating cards.
 2. **How it works**: `product/StepDemo` (narrow column with heading and a clickable numbered rail; the app on
    the right). The app is `twin/AppWindow` at its real shape, in tab view (not modals), with the page's own views
@@ -136,6 +137,11 @@ shared homepage components (Hero/Multiplayer, Why Ambulando).
 
 - No static `filter: blur()` on parts of a tilted scene (it drew a magenta edge line in Andy's browser); soften with
   opacity. Animated focus blur on whole cards and messages is fine.
+- Hero scenes are flat (`transform-style: flat`), not `preserve-3d`: some browsers drew a blurred part over a raised
+  one. Parts paint in document order; a lift of h is `translate(h·0.555, −h·0.962)` on the product camera.
+- Raised surfaces in tilted scenes stay opaque: Safari ignores `backdrop-filter` in 3D, so translucency shows what's
+  underneath sharp. Reveal them without fading where possible (clip-path), and check heroes in WebKit too
+  (Playwright `webkit`), not only Chrome.
 - The dev server sometimes serves stale component CSS. Check with
   `curl -s 'localhost:4380/src/components/<path>.astro?astro&type=style&index=0&lang.css' | grep <new rule>`;
   if missing, kill only the PID on 4380 (verify it's this project's `astro dev`), `rm -rf node_modules/.vite`,

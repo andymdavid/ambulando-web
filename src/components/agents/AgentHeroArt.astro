@@ -10,6 +10,7 @@
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
 import "../../styles/scene.css";
+import Ground from "../scene/Ground.astro";
 const pete = "/people/pete-profile-128.webp";
 const rick = "/people/rick-agent-128.png";
 ---
@@ -17,24 +18,7 @@ const rick = "/people/rick-agent-128.png";
   <div class="iso">
     <span class="frame" data-frame></span>
 
-    <div class="base sc-plane">
-      <div class="bar">
-        <span class="lights"><i></i><i></i><i></i></span>
-        <b>#pricing</b>
-      </div>
-      <nav class="side">
-        <span class="ws"><span class="ini">OS</span>Other Stuff</span>
-        <span class="it"><Fragment set:html={icons.home} />Home</span>
-        <span class="it"><Fragment set:html={icons.activity} />Activity</span>
-        <span class="lbl">Solo</span>
-        <span class="it"><img src={rick} alt="" />Rick</span>
-        <span class="lbl">Scopes</span>
-        <span class="it"><Fragment set:html={icons.scope} />Ambulando</span>
-        <span class="it ch"><i>#</i>general</span>
-        <span class="it ch sel"><i>#</i>pricing</span>
-        <span class="it ch"><i>#</i>design</span>
-      </nav>
-      <div class="panel">
+    <Ground title="#pricing" agent={{ name: "Rick", img: rick }} channels={["general", "pricing", "design"]} selected="pricing" style="left: 10px; top: -70px; width: 860px; height: 640px;">
         <div class="crumb">Ambulando <i>/</i> <b># pricing</b></div>
         <div class="th"><Fragment set:html={icons.back} /><b>Pricing research</b></div>
         <div class="msgs">
@@ -52,8 +36,7 @@ const rick = "/people/rick-agent-128.png";
             </div>
           </div>
         </div>
-      </div>
-    </div>
+    </Ground>
 
     <div class="card sc-lift">
       <div class="top">
@@ -79,33 +62,12 @@ const rick = "/people/rick-agent-128.png";
   .iso {
     position: relative; width: 640px; height: 420px;
     transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.18));
-    transform-style: preserve-3d;
+    /* Flat, not preserve-3d: parts paint in document order, so a raised part is always over the app. Some browsers
+       mis-order 3D layers when one has a filter. A lift of h is translate(h·0.555, −h·0.962) on this camera. */
+    transform-style: flat;
   }
   .frame { position: absolute; left: 40px; top: 0; width: 640px; height: 560px; pointer-events: none; }
 
-  /* The app on the ground: bigger than the frame, so the crop runs off the edges and into the fade. */
-  .base {
-    position: absolute; left: 10px; top: -70px; width: 860px; height: 640px;
-    display: grid; grid-template-columns: 190px 1fr; grid-template-rows: 44px 1fr;
-    border-radius: 16px; overflow: hidden; font-size: 13.5px; line-height: 1.4; color: var(--ink);
-  }
-  .bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 0 16px; }
-  .lights { display: flex; gap: 6px; }
-  .lights i { width: 10px; height: 10px; border-radius: 50%; background: #FF5F57; }
-  .lights i:nth-child(2) { background: #FEBC2E; }
-  .lights i:nth-child(3) { background: #28C840; }
-  .bar b { font-size: 14px; }
-  .side { display: flex; flex-direction: column; gap: 2px; padding: 2px 10px; color: var(--ink-2); opacity: .7; }
-  .ws { display: flex; align-items: center; gap: 8px; height: 28px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
-  .ini { width: 20px; height: 20px; border-radius: 5px; background: var(--selected); display: grid; place-items: center; font-size: 9px; color: var(--ink-2); }
-  .it { display: flex; align-items: center; gap: 9px; height: 27px; padding: 0 8px; border-radius: 6px; }
-  .it :global(svg) { color: var(--ink-3); }
-  .it img { width: 16px; height: 16px; border-radius: 4px; image-rendering: pixelated; }
-  .it i { font-style: normal; color: var(--ink-4); }
-  .lbl { margin: 10px 8px 2px; font-size: 12px; color: var(--ink-3); }
-  .ch { padding-left: 24px; }
-  .sel { background: var(--selected); color: var(--ink); font-weight: 600; }
-  .panel { margin: 0 8px 8px 0; border-radius: 10px; background: linear-gradient(135deg, var(--sc-panel-a), var(--sc-panel-b) 75%); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
   .crumb { padding: 11px 18px; border-bottom: 1px solid var(--border); color: var(--ink-3); opacity: .75; }
   .crumb i { font-style: normal; color: var(--ink-4); }
   .crumb b { color: var(--ink-2); }
@@ -133,7 +95,7 @@ const rick = "/people/rick-agent-128.png";
   .card {
     position: absolute; left: 330px; top: 340px; width: 260px; box-sizing: border-box; padding: 18px;
     border-radius: 16px; font-size: 13.5px; color: var(--ink);
-    transform: translateZ(70px);
+    transform: translate(39px, -67px);
   }
   .top { display: flex; align-items: center; gap: 12px; }
   .top img { width: 44px; height: 44px; border-radius: 10px; image-rendering: pixelated; }
@@ -171,7 +133,7 @@ const rick = "/people/rick-agent-128.png";
   @keyframes a1 { 0%, 39% { opacity: 1; } 41%, 100% { opacity: 0; } }
   @keyframes a2 { 0%, 39% { opacity: 0; } 41%, 100% { opacity: 1; } }
   @keyframes rep { 0%, 54% { opacity: 0; translate: 0 8px; filter: none; } 58%, 74% { opacity: 1; translate: 0 0; filter: none; } 79%, 95% { opacity: .55; translate: 0 0; filter: blur(1.4px); } 99%, 100% { opacity: 0; translate: 0 0; filter: blur(1.4px); } }
-  @keyframes card { 0%, 75% { filter: blur(2.2px); transform: translateZ(56px); } 80%, 96% { filter: none; transform: translateZ(84px); } 100% { filter: blur(2.2px); transform: translateZ(56px); } }
+  @keyframes card { 0%, 75% { filter: blur(2.2px); transform: translate(31px, -54px); } 80%, 96% { filter: none; transform: translate(47px, -81px); } 100% { filter: blur(2.2px); transform: translate(31px, -54px); } }
   @keyframes veil { 0%, 75% { opacity: .5; } 80%, 96% { opacity: 0; } 100% { opacity: .5; } }
   @keyframes w { 0%, 56% { opacity: 1; } 58%, 98% { opacity: 0; } 100% { opacity: 1; } }
   @keyframes d { 0%, 56% { opacity: 0; } 58%, 98% { opacity: 1; } 100% { opacity: 0; } }
@@ -184,7 +146,7 @@ const rick = "/people/rick-agent-128.png";
     .req, .act, .rep, .card, .card::after, .a1, .a2, .state .w, .state .d { animation: none; }
     .req { filter: blur(1.4px); opacity: .55; }
     .act, .a1, .state .w { opacity: 0; }
-    .card { transform: translateZ(84px); }
+    .card { transform: translate(47px, -81px); }
     .card::after { opacity: 0; }
   }
 </style>
