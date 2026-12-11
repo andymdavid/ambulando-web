@@ -180,6 +180,7 @@ const caret = `<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke
       });
       triggers.forEach((t) => t.setAttribute("aria-expanded", String(t.dataset.menu === id)));
       if (!current) panel.style.height = `${height || measure()}px`;
+      below();
       nav.dataset.open = id;
       current = id;
       fit();
@@ -194,6 +195,9 @@ const caret = `<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke
       current = null;
       movePill(null);
     };
+    // Where the nav ends on screen (lower while an announcement strip sits above it), for the scrim and the sheet.
+    const below = () => nav.style.setProperty("--below", `${Math.round(nav.getBoundingClientRect().bottom)}px`);
+    addEventListener("scroll", () => { if (current) below(); }, { passive: true });
     const closeSoon = () => { clearTimeout(closeTimer); closeTimer = window.setTimeout(close, 160); };
 
     triggers.forEach((t) => {
@@ -225,7 +229,7 @@ const caret = `<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke
     const burger = nav.querySelector<HTMLButtonElement>(".burger")!;
     const toggleSheet = (on: boolean) => {
       burger.setAttribute("aria-expanded", String(on));
-      if (on) nav.dataset.sheet = ""; else delete nav.dataset.sheet;
+      if (on) { below(); nav.dataset.sheet = ""; } else delete nav.dataset.sheet;
       document.documentElement.style.overflow = on ? "hidden" : "";
     };
     burger.addEventListener("click", () => toggleSheet(!("sheet" in nav.dataset)));
@@ -412,7 +416,7 @@ const caret = `<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke
   @keyframes pulse { 50% { opacity: .35; } }
 
   /* The page under an open menu dims a little. */
-  .scrim { position: fixed; inset: 56px 0 0; z-index: -2; background: color-mix(in srgb, var(--chrome) 55%, transparent); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .scrim { position: fixed; inset: var(--below, 56px) 0 0; z-index: -2; background: color-mix(in srgb, var(--chrome) 55%, transparent); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity .25s; }
   .nav[data-open] .scrim { opacity: 1; pointer-events: auto; }
 
   /* The menu button and the sheet. */
@@ -423,7 +427,7 @@ const caret = `<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke
   .nav[data-sheet] .burger i:first-child { translate: 0 3px; rotate: 45deg; }
   .nav[data-sheet] .burger i:last-child { translate: 0 -3px; rotate: -45deg; }
 
-  .sheet { position: fixed; inset: 56px 0 0; padding: 0 var(--gutter) var(--gutter); background: var(--chrome); overflow: auto; overscroll-behavior: contain; opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+  .sheet { position: fixed; inset: var(--below, 56px) 0 0; padding: 0 var(--gutter) var(--gutter); background: var(--chrome); overflow: auto; overscroll-behavior: contain; opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
   .nav[data-sheet] .sheet { opacity: 1; visibility: visible; transition: opacity .2s; }
   .sheet-panel { min-height: 100%; box-sizing: border-box; padding: 8px clamp(12px, 4.4vw, 32px) 24px; border-radius: var(--radius-panel); background: var(--page); translate: 0 -8px; transition: translate .35s var(--ease-out); }
   .nav[data-sheet] .sheet-panel { translate: 0 0; }
