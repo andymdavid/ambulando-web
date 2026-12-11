@@ -1,4 +1,40 @@
 ---
+// Privacy Policy: the first page on the legal document template (legal/LegalDoc; Terms of Service will use it too).
+// The policy is Markdown in src/content/legal/privacy-policy.md; the founder, technical and legal review checklist
+// is kept apart in privacy-policy.review.md and shown only in the development preview. A working draft from the page
+// brief (Dec 2026), on the intended launch architecture: not to be published until reviewed and approved. Until
+// `published` is set in src/data/routes.ts, a production build serves the unpublished shell, so the draft and its
+// placeholders appear in the development preview only.
+//
+// Claims review: the checklist file is the full list (including where the draft conflicts with the rest of the site:
+// Tinfoil named, encryption, the contact address). No privacy practices or commitments were added beyond the brief.
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
 import Shell from "../components/Shell.astro";
+import LegalDoc from "../components/legal/LegalDoc.astro";
+import * as policy from "../content/legal/privacy-policy.md";
+import * as review from "../content/legal/privacy-policy.review.md";
+import { route } from "../data/routes";
+
+const r = route("/privacy-policy");
+const draft = !r.published && import.meta.env.PROD;
 ---
-<Shell path="/privacy-policy" />
+{draft ? <Shell path="/privacy-policy" /> : (
+<Base
+  title="Privacy Policy | Ambulando"
+  description="Learn how Ambulando collects, uses, stores and protects personal information."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <LegalDoc title={policy.frontmatter.title} updated={policy.frontmatter.updated} headings={policy.getHeadings()}>
+      <policy.Content />
+      <review.Content slot="review" />
+    </LegalDoc>
+  </main>
+  <Footer />
+</Base>
+)}
+
+<script src="../scripts/site.js"></script>
