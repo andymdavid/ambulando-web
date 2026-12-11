@@ -71,7 +71,9 @@ const lara = "/people/lara-agent-128.png";
   .iso {
     position: relative; width: 640px; height: 420px;
     transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
-    transform-style: preserve-3d;
+    /* Flat, not preserve-3d: parts paint in document order, so a raised part is always over the app. Some browsers
+       mis-order 3D layers when one has a filter. A lift of h is translate(h·0.555, −h·0.962) on this camera. */
+    transform-style: flat;
   }
   .frame { position: absolute; left: 110px; top: 90px; width: 810px; height: 300px; pointer-events: none; }
 
@@ -127,7 +129,7 @@ const lara = "/people/lara-agent-128.png";
   @keyframes in1 { 0%, 27% { height: 0; opacity: 0; border-bottom-width: 0; } 30% { height: 92px; opacity: 0; border-bottom-width: 1px; } 32%, 97% { height: 92px; opacity: 1; border-bottom-width: 1px; } 100% { height: 0; opacity: 0; border-bottom-width: 0; } }
   @keyframes out2 { 0%, 52% { height: 92px; opacity: 1; border-bottom-width: 1px; } 54% { height: 92px; opacity: 0; border-bottom-width: 1px; } 57%, 97% { height: 0; opacity: 0; border-bottom-width: 0; } 100% { height: 92px; opacity: 1; border-bottom-width: 1px; } }
   @keyframes in2 { 0%, 54% { height: 0; border-bottom-width: 0; } 58%, 97% { height: 92px; border-bottom-width: 1px; } 100% { height: 0; border-bottom-width: 0; } }
-  @keyframes card { 0%, 56% { opacity: 0; transform: translateZ(10px); } 61%, 96% { opacity: 1; transform: translateZ(64px); } 100% { opacity: 0; transform: translateZ(64px); } }
+  @keyframes card { 0%, 56% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(6px, -10px); } 61%, 96% { clip-path: inset(-80px); transform: translate(36px, -62px); } 99%, 100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); transform: translate(36px, -62px); } }
   @keyframes n1 { 0%, 56% { opacity: 1; } 58%, 98% { opacity: 0; } 100% { opacity: 1; } }
   @keyframes n2 { 0%, 56% { opacity: 0; } 58%, 98% { opacity: 1; } 100% { opacity: 0; } }
   @keyframes p3 { 0%, 27% { opacity: 1; } 29%, 98% { opacity: 0; } 100% { opacity: 1; } }
@@ -144,7 +146,7 @@ const lara = "/people/lara-agent-128.png";
     .cp, .cf, .cn, .r-price, .r-done, .r-draft, .slot-n, .card, .ct i, :global(.tw-working)::before { animation: none; }
     .cp, .cf, .cn { filter: blur(1.3px); opacity: .5; }
     .r-price, .r-draft { height: 0; opacity: 0; border-bottom-width: 0; }
-    .card { transform: translateZ(64px); }
+    .card { transform: translate(36px, -62px); clip-path: none; }
     .ct .n1, .ct .p3, .ct .p2, .ct .f1 { opacity: 0; }
   }
 </style>
