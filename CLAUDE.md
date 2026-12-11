@@ -136,6 +136,9 @@ shared homepage components (Hero/Multiplayer, Why Ambulando).
 
 - No static `filter: blur()` on parts of a tilted scene (it drew a magenta edge line in Andy's browser); soften with
   opacity. Animated focus blur on whole cards and messages is fine.
+- Raised surfaces in tilted scenes stay opaque: Safari ignores `backdrop-filter` in 3D, so translucency shows what's
+  underneath sharp. Reveal them without fading where possible (clip-path), and check heroes in WebKit too
+  (Playwright `webkit`), not only Chrome.
 - The dev server sometimes serves stale component CSS. Check with
   `curl -s 'localhost:4380/src/components/<path>.astro?astro&type=style&index=0&lang.css' | grep <new rule>`;
   if missing, kill only the PID on 4380 (verify it's this project's `astro dev`), `rm -rf node_modules/.vite`,
