@@ -5,10 +5,12 @@
 // style's deck form (github.com/andymdavid/ambulando-artefacts: a 16:9 slide on a grey page, a lilac cover, paper and
 // ink slides with a run line, a pager under the stage). The slide is the one raised part, shadowed where it sits.
 // One 14s timeline on the product camera: Andy asks for a short deck for Kestrel; Lara replies; the deck opens on its
-// cover and pages to the offer, then what's included; the pager counts with it.
+// cover and pages to the offer, then what's included; the pager counts with it. Three small charts in the kit's
+// data colours: a share bar for what the fee covers, a meter for the hours (the line is the pilot's average), a run of months,
+// and on the last slide the pilot's weekly hours against the cap.
 // Claims review: artifacts beside the chat are production's (the lab lags); a deck paging assumes artifacts run
 // scripts (see Malleable software's claims review). The offer's terms ($5,000 a month, 16 hours, three months) match
-// the page's demo; the slides' copy is invented.
+// the page's demo; the slides' copy, the fee's split and the pilot's hours are invented.
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
 import "../../styles/scene.css";
@@ -35,22 +37,25 @@ const lara = "/people/lara-agent-128.png";
             <div class="stage sc-lift">
               <section class="slide cover s1">
                 <div class="run"><span>Studio, for Kestrel</span><span>December 2026</span></div>
-                <h4>After the pilot: a monthly retainer</h4>
-                <p>What we'd keep doing for Kestrel each month, and what it costs.</p>
+                <h4>We'd like to keep working with Kestrel after the pilot.</h4>
+                <p>A monthly retainer: what it includes, and what it costs.</p>
               </section>
               <section class="slide paper s2">
                 <div class="run"><span>The offer</span><span>2</span></div>
                 <h5>One fixed fee for a capped month of work.</h5>
                 <div class="stats">
-                  <div><b>$5,000</b><small>a month</small></div>
-                  <div><b>16 h</b><small>included each month</small></div>
-                  <div><b>3 months</b><small>minimum</small></div>
+                  <div><b>$5,000</b><small>a month</small><span class="share"><i style="--w:60%"></i><i style="--w:25%"></i><i style="--w:15%"></i></span><span class="key">Reporting, changes, review</span></div>
+                  <div><b>16 h</b><small>included each month</small><span class="meter"><i></i><em style="--at:.7"></em></span></div>
+                  <div><b>3 months</b><small>minimum</small><span class="months"><i>Jan</i><i>Feb</i><i>Mar</i></span></div>
                 </div>
               </section>
               <section class="slide ink s3">
                 <div class="run"><span>What's included</span><span>3</span></div>
                 <h5>The reporting you had in the pilot, every week.</h5>
-                <ul><li>Weekly reporting pack</li><li>A monthly review with Andy</li><li>Changes within the 16 hours</li></ul>
+                <div class="split">
+                  <ul><li>Weekly reporting pack</li><li>A monthly review with Andy</li><li>Changes within the 16 hours</li></ul>
+                  <figure class="cols"><figcaption>Pilot hours each week</figcaption><div class="plot"><span class="cap"><b>4 h</b></span><i style="--h:0.533"><em>W1</em></i><i style="--h:0.750"><em>W2</em></i><i style="--h:0.600"><em>W3</em></i><i style="--h:0.683"><em>W4</em></i><i style="--h:0.433"><em>W5</em></i><i style="--h:0.633"><em>W6</em></i></div></figure>
+                </div>
               </section>
             </div>
             <div class="pager"><span class="btn"><Fragment set:html={icons.back} /></span><span class="cnt"><i class="p1">1 / 5</i><i class="p2">2 / 5</i><i class="p3">3 / 5</i></span><span class="btn fwd"><Fragment set:html={icons.back} /></span></div>
@@ -67,11 +72,11 @@ const lara = "/people/lara-agent-128.png";
   .scene :global(svg) { width: 14px; height: 14px; flex: none; }
   .iso {
     position: relative; width: 900px; height: 600px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .82));
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .76));
     /* Flat: parts paint in document order (CLAUDE.md). The slide is raised where it sits, not moved. */
     transform-style: flat;
   }
-  .frame { position: absolute; left: -130px; top: -40px; width: 1040px; height: 620px; pointer-events: none; }
+  .frame { position: absolute; left: -110px; top: -40px; width: 1110px; height: 620px; pointer-events: none; }
 
   .win {
     position: absolute; left: -80px; top: -60px; width: 1060px; height: 720px; box-sizing: border-box;
@@ -117,12 +122,32 @@ const lara = "/people/lara-agent-128.png";
   .ink { background: #141414; color: #F4F4F5; }
   .ink .run { color: rgba(244, 244, 245, .6); }
   h5 { margin: 34px 0 0; max-width: 480px; font-size: 32px; line-height: 1.08; font-weight: 600; letter-spacing: -.03em; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: auto; }
-  .stats div { display: grid; gap: 4px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: auto; }
+  .stats div { display: grid; align-content: start; gap: 4px; min-width: 0; padding-top: 12px; border-top: 1px solid var(--border); }
   .stats b { font-size: 30px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
   .stats div:first-child b { color: var(--accent); }
   .stats small { font-size: 13px; color: var(--ink-3); }
-  .ink ul { margin: auto 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 18px; color: rgba(244, 244, 245, .85); }
+  /* Small charts under the figures, in the kit's data colours: a share bar, a meter, a run of months. */
+  .share { display: flex; gap: 2px; height: 10px; margin-top: 12px; border-radius: 3px; overflow: hidden; }
+  .share i { width: var(--w); background: #CDB4FF; }
+  .share i:nth-child(2) { background: #A98BF5; }
+  .share i:nth-child(3) { background: #7C5CE6; }
+  .key { font-size: 11px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meter { position: relative; display: block; height: 10px; margin: 12px 0 0; border-radius: 99px; background: var(--muted); }
+  .meter i { position: absolute; inset: 0 20% 0 0; border-radius: 99px; background: #CDB4FF; box-shadow: inset -2px 0 0 #8B6CF0; }
+  .meter em { position: absolute; left: calc(var(--at) * 100%); top: -4px; height: 16px; border-left: 1.5px solid var(--ink); font-style: normal; }
+  .months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 12px; }
+  .months i { display: grid; place-items: center; height: 20px; border-radius: 4px; background: #CDB4FF; font-style: normal; font-size: 11px; font-weight: 500; color: #2A1F4D; }
+  .ink .split { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 28px; align-items: end; margin-top: auto; }
+  .ink ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 16px; color: rgba(244, 244, 245, .85); }
+  /* The kit's columns chart, small: lilac columns with a violet cap, the monthly cap as a weekly level line. */
+  .cols { margin: 0; display: grid; gap: 8px; }
+  .cols figcaption { font-size: 12px; color: rgba(244, 244, 245, .6); }
+  .plot { position: relative; height: 96px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: end; border-bottom: 1px solid rgba(244, 244, 245, .2); }
+  .plot i { position: relative; height: calc(var(--h) * 100%); border-radius: 3px 3px 0 0; background: #CDB4FF; box-shadow: inset 0 2px 0 #8B6CF0; }
+  .plot i em { position: absolute; top: calc(100% + 5px); left: 50%; translate: -50% 0; font-style: normal; font-size: 10px; color: rgba(244, 244, 245, .5); }
+  .cap { position: absolute; left: 0; right: 0; bottom: 66.7%; border-top: 1px dashed rgba(244, 244, 245, .45); }
+  .cap b { position: absolute; right: 0; bottom: 3px; font-size: 10.5px; font-weight: 500; color: rgba(244, 244, 245, .7); }
   .ink li::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 12px; border-radius: 2px; background: #CDB4FF; vertical-align: middle; }
 
   /* Under the slide's left edge (the kit centres it): on this camera a centred pager reads as sitting on the slide. */
