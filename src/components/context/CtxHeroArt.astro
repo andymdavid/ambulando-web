@@ -137,38 +137,38 @@ const word = [..."margins"];
      grows to fit. The selection steps down to Rick's October message (≈46%, 60%). 76% it opens: the menu closes,
      the window brightens on the October thread with Rick's message picked out. 97% back to the start. */
   .scrim, .menu, .ch, .ph, .go, .res, .s1, .s2, .s3, .now, .then, .hit, .caret { animation: 14s var(--ease-out) infinite; }
-  .scrim { animation-name: scrim; }
-  .menu { animation-name: menu; }
-  .ph { animation-name: ph; animation-timing-function: steps(1, end); }
-  .ch { animation-name: ch; animation-timing-function: steps(1, end); animation-delay: calc(var(--i) * .16s); }
-  .caret { animation-name: blink; animation-duration: 1s; animation-timing-function: steps(1, end); }
-  .go { animation-name: go; }
-  .res { animation-name: res; }
-  .menu .s1 { animation-name: s1; }
-  .menu .s2 { animation-name: s2; }
-  .menu .s3 { animation-name: s3; }
-  .now { animation-name: now; }
-  .then { animation-name: then; }
-  .then .hit { animation-name: hit; }
-  @keyframes scrim { 0%, 8% { opacity: 0; } 12%, 76% { opacity: 1; } 81%, 100% { opacity: 0; } }
-  @keyframes menu {
+  .scrim { animation-name: ctxh-scrim; }
+  .menu { animation-name: ctxh-menu; }
+  .ph { animation-name: ctxh-ph; animation-timing-function: steps(1, end); }
+  .ch { animation-name: ctxh-ch; animation-timing-function: steps(1, end); animation-delay: calc(var(--i) * .16s); }
+  .caret { animation-name: ctxh-blink; animation-duration: 1s; animation-timing-function: steps(1, end); }
+  .go { animation-name: ctxh-go; }
+  .res { animation-name: ctxh-res; }
+  .menu .s1 { animation-name: ctxh-s1; }
+  .menu .s2 { animation-name: ctxh-s2; }
+  .menu .s3 { animation-name: ctxh-s3; }
+  .now { animation-name: ctxh-now; }
+  .then { animation-name: ctxh-then; }
+  .then .hit { animation-name: ctxh-hit; }
+  @keyframes ctxh-scrim { 0%, 8% { opacity: 0; } 12%, 76% { opacity: 1; } 81%, 100% { opacity: 0; } }
+  @keyframes ctxh-menu {
     0%, 9% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); height: 233px; }
     14%, 29% { clip-path: inset(-80px); height: 233px; }
     32%, 75% { clip-path: inset(-80px); height: 365px; }
     79%, 100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); height: 365px; }
   }
   /* Each letter appears at 20% plus its delay, and stays until the menu has closed. */
-  @keyframes ch { 0%, 20% { max-width: 0; } 20.01%, 79% { max-width: 1em; } 79.01%, 100% { max-width: 0; } }
-  @keyframes ph { 0%, 20% { opacity: 1; } 20.01%, 100% { opacity: 0; } }
-  @keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
-  @keyframes go { 0%, 28% { opacity: 1; } 29%, 100% { opacity: 0; } }
-  @keyframes res { 0%, 29% { opacity: 0; } 31%, 100% { opacity: 1; } }
-  @keyframes s1 { 0%, 30% { background: transparent; } 31%, 45% { background: var(--selected); } 46%, 100% { background: transparent; } }
-  @keyframes s2 { 0%, 45% { background: transparent; } 46%, 59% { background: var(--selected); } 60%, 100% { background: transparent; } }
-  @keyframes s3 { 0%, 59% { background: transparent; } 60%, 79% { background: var(--selected); } 80%, 100% { background: transparent; } }
-  @keyframes now { 0%, 76% { opacity: 1; } 77%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
-  @keyframes then { 0%, 76% { opacity: 0; } 77%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
-  @keyframes hit { 0%, 79% { background: transparent; } 82%, 94% { background: var(--accent-soft); } 97%, 100% { background: transparent; } }
+  @keyframes ctxh-ch { 0%, 20% { max-width: 0; } 20.01%, 79% { max-width: 1em; } 79.01%, 100% { max-width: 0; } }
+  @keyframes ctxh-ph { 0%, 20% { opacity: 1; } 20.01%, 100% { opacity: 0; } }
+  @keyframes ctxh-blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+  @keyframes ctxh-go { 0%, 28% { opacity: 1; } 29%, 100% { opacity: 0; } }
+  @keyframes ctxh-res { 0%, 29% { opacity: 0; } 31%, 100% { opacity: 1; } }
+  @keyframes ctxh-s1 { 0%, 30% { background: transparent; } 31%, 45% { background: var(--selected); } 46%, 100% { background: transparent; } }
+  @keyframes ctxh-s2 { 0%, 45% { background: transparent; } 46%, 59% { background: var(--selected); } 60%, 100% { background: transparent; } }
+  @keyframes ctxh-s3 { 0%, 59% { background: transparent; } 60%, 79% { background: var(--selected); } 80%, 100% { background: transparent; } }
+  @keyframes ctxh-now { 0%, 76% { opacity: 1; } 77%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
+  @keyframes ctxh-then { 0%, 76% { opacity: 0; } 77%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes ctxh-hit { 0%, 79% { background: transparent; } 82%, 94% { background: var(--accent-soft); } 97%, 100% { background: transparent; } }
 
   @media (max-width: 1280px) { .iso { --k: .9; } }
   @media (max-width: 1100px) { .iso { --k: .8; } }
