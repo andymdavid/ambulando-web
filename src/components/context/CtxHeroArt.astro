@@ -1,78 +1,184 @@
 ---
-// Shared context hero: what a piece of work leaves behind, and someone building on it. The app lies flat on
-// #brightwater; above it three cards step up: October's conversation (lowest), the records it produced (a
-// table of margins by channel, read by Rick and by Pete's Pipeline app), and Rick in November drawing on both (highest, lit). Same camera and simplified
-// window as the other product heroes, with Pete and Rick.
-import MiniWindow from "../twin/MiniWindow.astro";
+// Shared context hero: everything the work has left behind, found from one place. A wide crop, on a lower and
+// flatter camera than the other product heroes, of the Mac app on #brightwater with its command menu open (the
+// lab's MacCommandMenu: one field over the window, which dims behind it; "Go to" before you type, then the matching
+// Tasks, Documents, Files and Messages, each row with its icon, label, hint and channel). The menu is the one raised
+// part, dropping from the title bar's search field (MacTitleBarSearch, ⌘K). One 14s timeline: Pete, asked about the
+// supermarket offer, opens the menu and types "margins"; a task, the plan, a file and Rick's October message come
+// up; the selection moves to Rick's message and it opens in its October thread. Flat scene, clip reveal (CLAUDE.md).
+// Claims review: the command menu, its groups and rows, and the dimmed window are the lab's (Mac, Dec 2026; still a
+// lab design). Search covers what's stored on this device for the workspace. Brightwater, Sam, the margins, the
+// task, the plan and the file are invented, matching the page's scenario.
+import Ground from "../scene/Ground.astro";
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
+import "../../styles/scene.css";
 const pete = "/people/pete-profile-128.webp";
 const rick = "/people/rick-agent-128.png";
+const word = [..."margins"];
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <MiniWindow place="Chat" scope="Clients" agent={{ name: "Rick", img: rick }} channels={["general", "brightwater", "fernhill"]} selected="brightwater">
-      <div class="th"><b># brightwater</b></div>
-    </MiniWindow>
+    <span class="frame" data-frame></span>
 
-    <div class="float card f-then">
-      <span class="col"><Fragment set:html={icons.chat} />Wholesale strategy<em>October</em></span>
-      <span class="pair"><img class="p" src={pete} alt="" /><img class="a" src={rick} alt="" />Pete and Rick</span>
-    </div>
-    <div class="float card f-data">
-      <span class="col"><Fragment set:html={icons.apps} />Margins by channel</span>
-      <span class="tbl"><span>Cafés</span><b>34%</b><i></i><span>Supermarkets</span><b>18%</b></span>
-      <span class="used">Read by <img class="a" src={rick} alt="" />Rick and <span class="app"><Fragment set:html={icons.apps} /></span>Pipeline</span>
-    </div>
-    <div class="float card f-now">
-      <span class="col"><img class="a" src={rick} alt="" />Rick<em>November</em></span>
-      <span class="txt">Building on October's recommendation…</span>
+    <Ground search title="#brightwater" agent={{ name: "Rick", img: rick }} scope="Clients" channels={["general", "brightwater", "fernhill", "finance"]} selected="brightwater" style="left: -60px; top: -40px; width: 1000px; height: 640px;">
+      <div class="crumb">Clients <i>/</i> <b># brightwater</b></div>
+      <div class="views">
+        <div class="v now">
+          <div class="th"><b>Supermarket offer</b></div>
+          <div class="msgs">
+            <div class="m"><img class="p" src={pete} alt="" /><div><span class="n">Pete</span><span class="tm">Tue 9:40 am</span><p>Sam's asking whether the supermarket offer still makes sense. We worked through the margins in October.</p></div></div>
+          </div>
+        </div>
+        <div class="v then">
+          <div class="th"><Fragment set:html={icons.back} /><b>Wholesale strategy</b><span class="when">October</span></div>
+          <div class="msgs">
+            <div class="m"><img class="p" src={pete} alt="" /><div><span class="n">Pete</span><span class="tm">Oct 14, 2:05 pm</span><p>Where do we actually make the most per order?</p></div></div>
+            <div class="m hit"><img src={rick} alt="" /><div><span class="n">Rick</span><span class="tm">Oct 14, 2:11 pm</span><p>Cafés hold 34% margins, supermarkets 18% once the offer's discount is in. The table is in the Wholesale plan.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </Ground>
+
+    <!-- The window dims behind the menu, as in the app. -->
+    <div class="scrim"></div>
+
+    <div class="menu sc-lift">
+      <div class="field">
+        <Fragment set:html={icons.search} />
+        <span class="q"><span class="ph">Type a command or search…</span>{word.map((c, i) => <span class="ch" style={`--i:${i}`}>{c}</span>)}<i class="caret"></i></span>
+      </div>
+      <div class="lists">
+        <div class="go">
+          <span class="gh">Go to</span>
+          <span class="r sel"><Fragment set:html={icons.activity} />Activity<em>What needs you, and work in progress</em></span>
+          <span class="r"><Fragment set:html={icons.chat} />Chat<kbd>⌘</kbd><kbd>1</kbd></span>
+          <span class="r"><Fragment set:html={icons.task} />Tasks<kbd>⌘</kbd><kbd>2</kbd></span>
+          <span class="r"><Fragment set:html={icons.doc} />Docs<kbd>⌘</kbd><kbd>3</kbd></span>
+        </div>
+        <div class="res">
+          <span class="gh">Tasks</span>
+          <span class="r s1"><Fragment set:html={icons.task} />Check supermarket offer margins<em>Before the Brightwater call</em><small>#brightwater</small></span>
+          <span class="gh">Documents</span>
+          <span class="r s2"><Fragment set:html={icons.doc} />Wholesale plan<em>Margins by channel: cafés, supermarkets…</em><small>#brightwater</small></span>
+          <span class="gh">Files</span>
+          <span class="r"><Fragment set:html={icons.clip} />Supplier price list.pdf<small>#finance</small></span>
+          <span class="gh">Messages</span>
+          <span class="r s3"><Fragment set:html={icons.chat} />Cafés hold 34% margins, supermarkets 18%…<em>Wholesale strategy</em><small>#brightwater</small></span>
+        </div>
+      </div>
     </div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
+  .scene :global(svg) { width: 14px; height: 14px; flex: none; }
   .iso {
-    position: relative;
-    width: 540px;
-    height: 380px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
-    transform-style: preserve-3d;
+    position: relative; width: 880px; height: 560px;
+    /* A lower, flatter camera than the other product heroes: the menu reads almost face-on. */
+    transform: rotateX(40deg) rotateZ(-24deg) scale(calc(var(--k, 1) * .94));
+    /* Flat: parts paint in document order (CLAUDE.md). On this camera a lift of h is translate(h·0.341, −h·0.767). */
+    transform-style: flat;
   }
-  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+  .frame { position: absolute; left: 110px; top: -40px; width: 700px; height: 460px; pointer-events: none; }
 
-  .th { display: flex; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); }
-  .th b { font-weight: 600; }
+  .crumb { padding: 11px 18px; border-bottom: 1px solid var(--border); color: var(--ink-3); opacity: .75; }
+  .crumb i { font-style: normal; color: var(--ink-4); }
+  .crumb b { color: var(--ink-2); }
+  .views { display: grid; }
+  .v { grid-area: 1 / 1; }
+  .th { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .th :global(svg) { color: var(--ink-3); }
+  .when { font-size: 12px; color: var(--ink-3); }
+  .msgs { display: grid; gap: 22px; padding: 24px 26px; width: 520px; }
+  .m { display: flex; gap: 12px; padding: 8px 10px; margin: -8px -10px; border-radius: 10px; }
+  .m img { width: 30px; height: 30px; border-radius: 7px; flex: none; image-rendering: pixelated; }
+  .m img.p { border-radius: 50%; object-fit: cover; image-rendering: auto; }
+  .n { font-weight: 600; margin-right: 8px; }
+  .tm { color: var(--ink-4); font-size: 12px; }
+  .m p { margin: 3px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink); }
 
-  /* Three cards stepping up: the conversation, the records, the return. */
-  .float { position: absolute; transform: translateZ(var(--z)); }
-  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
-  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
-  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
-  .pair { display: flex; align-items: center; font-size: 11.5px; color: var(--ink-3); }
-  .pair img { width: 18px; height: 18px; box-shadow: 0 0 0 2px var(--raised); }
-  .pair img + img { margin-left: -4px; margin-right: 8px; }
-  img.p { border-radius: 50%; object-fit: cover; }
-  img.a { border-radius: 5px; image-rendering: pixelated; }
-  .col img { width: 18px; height: 18px; }
-  .tbl { display: grid; grid-template-columns: auto auto 1fr auto auto; column-gap: 6px; font-size: 12px; color: var(--ink-2); }
-  .tbl b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .used { display: flex; align-items: center; gap: 5px; padding-top: 6px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--ink-3); }
-  .used img { width: 15px; height: 15px; }
-  .app { display: grid; place-items: center; width: 15px; height: 15px; border-radius: 4px; background: var(--accent-soft); }
-  .app :global(svg) { width: 10px; height: 10px; color: var(--accent-soft-ink); }
-  .txt { font-size: 12.5px; color: var(--ink-2); }
-  .f-then { left: 226px; top: 287px; --z: 18px; }
-  .f-data { left: 226px; top: 163px; --z: 38px; }
-  .f-now { left: 226px; top: 52px; --z: 58px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
+  /* The app's scrim is black at 40%; on the light page that reads as a grey cloud, so it's lighter there. */
+  .scrim { position: absolute; left: -60px; top: -40px; width: 1000px; height: 640px; border-radius: 16px; background: rgba(20, 20, 40, .16); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .scrim { background: rgba(0, 0, 0, .4); } }
+  :global(:root[data-theme="dark"]) .scrim { background: rgba(0, 0, 0, .4); }
 
-  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+  /* The command menu: 620 wide, centred under the title bar, as in the app. */
+  .menu {
+    position: absolute; left: 130px; top: 40px; width: 620px; box-sizing: border-box; overflow: hidden;
+    border-radius: 12px; font-size: 13.5px; color: var(--ink);
+    transform: translate(22px, -49px);
+  }
+  /* Over the dimmed window in dark, the menu's face sits a step lighter than other raised parts. */
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .menu { background: linear-gradient(180deg, #27272B, #1F1F23); } }
+  :global(:root[data-theme="dark"]) .menu { background: linear-gradient(180deg, #27272B, #1F1F23); }
+  .field { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border-bottom: 1px solid var(--border); font-size: 15px; }
+  .field :global(svg) { width: 16px; height: 16px; color: var(--ink-3); }
+  .q { display: flex; align-items: center; position: relative; }
+  .ph { position: absolute; left: 0; white-space: nowrap; color: var(--ink-4); }
+  .ch { display: inline-block; overflow: hidden; max-width: 0; vertical-align: bottom; }
+  .caret { width: 1.5px; height: 18px; margin-left: 1px; background: var(--accent); }
+  .lists { display: grid; padding: 6px; }
+  .go, .res { grid-area: 1 / 1; align-self: start; display: grid; }
+  .gh { padding: 8px 8px 4px; font-size: 12px; font-weight: 500; color: var(--ink-4); }
+  .r { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border-radius: 7px; white-space: nowrap; }
+  .r :global(svg) { width: 16px; color: var(--ink-3); }
+  .r em { font-style: normal; font-size: 12.5px; color: var(--ink-4); overflow: hidden; text-overflow: ellipsis; }
+  .r small { margin-left: auto; padding-left: 8px; font-size: 12.5px; color: var(--ink-4); }
+  .r kbd:first-of-type { margin-left: auto; }
+  .r kbd { min-width: 18px; height: 18px; display: grid; place-items: center; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--border); font: 500 11px/1 var(--font-sans); color: var(--ink-3); }
+  .sel { background: var(--selected); }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
-  @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .f-now { animation: none; } }
+  /* The timeline: 14s, one clock.
+     0–8% #brightwater, Pete's note. 8–14% the window dims and the menu drops from the search field (a clip reveal).
+     20–31% "margins" is typed; Go to gives way to results across Tasks, Documents, Files and Messages, and the menu
+     grows to fit. The selection steps down to Rick's October message (≈46%, 60%). 76% it opens: the menu closes,
+     the window brightens on the October thread with Rick's message picked out. 97% back to the start. */
+  .scrim, .menu, .ch, .ph, .go, .res, .s1, .s2, .s3, .now, .then, .hit, .caret { animation: 14s var(--ease-out) infinite; }
+  .scrim { animation-name: scrim; }
+  .menu { animation-name: menu; }
+  .ph { animation-name: ph; animation-timing-function: steps(1, end); }
+  .ch { animation-name: ch; animation-timing-function: steps(1, end); animation-delay: calc(var(--i) * .16s); }
+  .caret { animation-name: blink; animation-duration: 1s; animation-timing-function: steps(1, end); }
+  .go { animation-name: go; }
+  .res { animation-name: res; }
+  .menu .s1 { animation-name: s1; }
+  .menu .s2 { animation-name: s2; }
+  .menu .s3 { animation-name: s3; }
+  .now { animation-name: now; }
+  .then { animation-name: then; }
+  .then .hit { animation-name: hit; }
+  @keyframes scrim { 0%, 8% { opacity: 0; } 12%, 76% { opacity: 1; } 81%, 100% { opacity: 0; } }
+  @keyframes menu {
+    0%, 9% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); height: 233px; }
+    14%, 29% { clip-path: inset(-80px); height: 233px; }
+    32%, 75% { clip-path: inset(-80px); height: 365px; }
+    79%, 100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); height: 365px; }
+  }
+  /* Each letter appears at 20% plus its delay, and stays until the menu has closed. */
+  @keyframes ch { 0%, 20% { max-width: 0; } 20.01%, 79% { max-width: 1em; } 79.01%, 100% { max-width: 0; } }
+  @keyframes ph { 0%, 20% { opacity: 1; } 20.01%, 100% { opacity: 0; } }
+  @keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+  @keyframes go { 0%, 28% { opacity: 1; } 29%, 100% { opacity: 0; } }
+  @keyframes res { 0%, 29% { opacity: 0; } 31%, 100% { opacity: 1; } }
+  @keyframes s1 { 0%, 30% { background: transparent; } 31%, 45% { background: var(--selected); } 46%, 100% { background: transparent; } }
+  @keyframes s2 { 0%, 45% { background: transparent; } 46%, 59% { background: var(--selected); } 60%, 100% { background: transparent; } }
+  @keyframes s3 { 0%, 59% { background: transparent; } 60%, 79% { background: var(--selected); } 80%, 100% { background: transparent; } }
+  @keyframes now { 0%, 76% { opacity: 1; } 77%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
+  @keyframes then { 0%, 76% { opacity: 0; } 77%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes hit { 0%, 79% { background: transparent; } 82%, 94% { background: var(--accent-soft); } 97%, 100% { background: transparent; } }
+
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .82; } }
+  @media (max-width: 560px) { .iso { --k: .5; } }
+  @media (prefers-reduced-motion: reduce) {
+    .scrim, .menu, .ch, .ph, .go, .res, .s1, .s2, .s3, .now, .then, .hit, .caret { animation: none; }
+    .menu { height: 365px; }
+    .ch { max-width: 1em; }
+    .ph, .go, .then { opacity: 0; }
+    .menu .s3 { background: var(--selected); }
+  }
 </style>
