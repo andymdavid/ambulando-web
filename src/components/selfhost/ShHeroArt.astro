@@ -1,6 +1,6 @@
 ---
 // Self-hosting hero: Pete's infrastructure is his; what connects to it can live elsewhere. Not an app window: on the
-// ground, Pete's server as a tonal zone (no dashed line) holding his NStack, its storage and backups, and the server's
+// ground, Pete's server as a tonal zone raised a little off it (no dashed line) holding his NStack, its storage and backups, and the server's
 // log; outside it, Ambulando lying flat and Rick, the one raised part, each with a line into NStack. Product camera,
 // flat scene. One 14s timeline: the log fills in: Ambulando connects; Rick connects and reads the Kestrel records
 // (his card rises, a clip reveal, as he does); a backup is taken and sent off the host.
@@ -61,7 +61,10 @@ const log = [
   .frame { position: absolute; left: -70px; top: -30px; width: 800px; height: 450px; pointer-events: none; }
 
   .ground { position: absolute; left: -20px; top: -20px; width: 760px; height: 430px; border-radius: 20px; color: var(--ink); font-size: 13px; }
-  .srv { position: absolute; left: 22px; top: 22px; width: 464px; bottom: 22px; box-sizing: border-box; padding: 20px 22px; border-radius: 16px; background: color-mix(in srgb, var(--accent) 7%, transparent); display: grid; align-content: start; gap: 16px; }
+  .srv { position: absolute; left: 22px; top: 22px; width: 464px; bottom: 22px; box-sizing: border-box; padding: 20px 22px; border-radius: 16px; display: grid;
+    /* Raised where it sits (per Andy): an opaque face with the violet tint, and the layered lift shadow. */
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 8%, var(--sc-face-a)), color-mix(in srgb, var(--accent) 8%, var(--sc-face-b)));
+    box-shadow: var(--sc-lift-shadow); align-content: start; gap: 16px; }
   .sh { display: flex; align-items: center; gap: 9px; font-size: 14px; }
   .sh img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
   .sh em { font-style: normal; font-size: 12.5px; color: var(--accent-soft-ink); }
