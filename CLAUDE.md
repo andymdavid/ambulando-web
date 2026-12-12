@@ -125,10 +125,13 @@ parts laid flat, fine rounded connection lines, the active route carrying a flow
 than product pages, never technical documentation. NStack: MIT, github.com/humansinstitute/nostr-stack. Also built: `/infrastructure/privacy` (both pairs, as on Identity and permissions; no encryption claims, since workspace encryption is still a pilot), `/infrastructure/data-ownership` (Pete + Rick), `/infrastructure/independence` (Andy + Lara), `/infrastructure/self-hosting` (Pete + Rick; `Faq` takes `items` and a lead slot), `/infrastructure/open-source` (Andy + Lara; its hero is the one exception, a code viewer open on real NStack source). Infrastructure-page heroes use the product heroes' camera on a plain base (no app window), per Andy, and follow
 Hero art directions (lighting, one raised part, a timeline); `/infrastructure` is rebuilt: the stack as flat plates
 lifted by the camera's offset, focus passing down it with one request; `/infrastructure/privacy` is rebuilt: NStack's
-records on a mirrored camera, Q4 finance's access raised where it opens (pills beside names, not at the row's end); `/infrastructure/data-ownership` is rebuilt: Pete's knowledge as
-large counts that tick, the ownership chip raised in the header; `/infrastructure/independence` is rebuilt: Andy's
+records as a table on a mirrored camera, Q4 finance's panel raised beside its row with access levels and an access log
+(pills beside names, not at the row's end); `/infrastructure/data-ownership` is rebuilt: Pete's knowledge as
+large counts with a year of growth bars and an arriving feed, the ownership card raised in the header; `/infrastructure/independence` is rebuilt: Andy's
 work on a mirrored camera, Lara's model card raised as the provider changes; `/infrastructure/self-hosting` is rebuilt: Pete's server as a
-violet zone raised off the ground (per Andy), its log filling in, Rick raised outside it.
+violet zone raised off the ground (per Andy), its log filling in, Rick raised outside it; `/infrastructure/open-source`
+is rebuilt: NStack's auth.ts read in the source view, then the MIT licence raised from the tree's LICENSE row. Andy
+wants infrastructure heroes as detailed as the product ones (Privacy and Data ownership had a second pass for it).
 
 ## Solutions pages (`/solutions/*`)
 
