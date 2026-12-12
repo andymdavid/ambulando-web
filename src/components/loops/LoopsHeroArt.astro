@@ -42,7 +42,7 @@ const edges = [
       </div>
       <div class="graph">
         <svg class="wires" viewBox="0 0 1200 560" width="1200" height="560">
-          {edges.map((e) => <g><path class="base" d={e.d} /><path class={`flow ${e.id}`} d={e.d} pathLength="1" /></g>)}
+          {edges.map((e) => <path class={`wire ${e.id}`} d={e.d} />)}
         </svg>
         {edges.map((e) => <span class={`cnt ${e.id}`} style={`left:${e.lx}px; top:${e.ly}px`}>{e.l}</span>)}
         {nodes.map((n) => (
@@ -62,7 +62,6 @@ const edges = [
       <span class="lbl">2 strong fits this week</span>
       <span class="row"><b>Halden &amp; Moore</b><small>Accounting · 64 staff</small><em>Strong</em></span>
       <span class="row"><b>Oakrow Legal</b><small>Legal · 41 staff</small><em>Strong</em></span>
-      <span class="go">Open in Pipeline</span>
     </div>
   </div>
 </div></div>
@@ -77,7 +76,7 @@ const edges = [
     /* Flat: parts paint in document order (CLAUDE.md). On this camera a lift of h is translate(h·0.288, −h·1.156). */
     transform-style: flat;
   }
-  .frame { position: absolute; left: 660px; top: 60px; width: 840px; height: 640px; pointer-events: none; }
+  .frame { position: absolute; left: 700px; top: -20px; width: 840px; height: 600px; pointer-events: none; }
 
   /* The editor: a dot grid under a slim bar, wider than the frame so it runs into the fade. */
   .canvas {
@@ -103,8 +102,7 @@ const edges = [
   .graph { position: absolute; left: 60px; top: 60px; width: 1200px; height: 560px; }
   .graph svg.wires { position: absolute; left: 0; top: 0; width: 1200px; height: 560px; overflow: visible; }
   .wires path { fill: none; stroke-width: 1.5; }
-  .base { stroke: color-mix(in srgb, var(--ink) 20%, transparent); }
-  .flow { stroke: var(--accent); stroke-width: 2px; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .wire { stroke: color-mix(in srgb, var(--ink) 20%, transparent); }
   .cnt { position: absolute; transform: translate(-50%, -50%); padding: 1px 7px; border-radius: 99px; background: var(--sc-panel-a); box-shadow: inset 0 0 0 1px var(--border); font-size: 11.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
 
   .node {
@@ -143,13 +141,12 @@ const edges = [
   .row { display: grid; grid-template-columns: 1fr auto; padding: 8px 0; border-top: 1px solid var(--border); }
   .row small { grid-column: 1; font-size: 12px; color: var(--ink-3); }
   .row em { grid-column: 2; grid-row: 1 / 3; align-self: center; font-style: normal; font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 99px; background: var(--muted); color: var(--ink-2); }
-  .go { display: grid; place-items: center; height: 32px; margin-top: 8px; border-radius: 8px; background: var(--muted); font-size: 12.5px; font-weight: 500; }
 
   /* The timeline: 14s, one clock. 0–6% the Loop as it stands (Next run Monday). 6% the run starts and passes along:
-     each node spins, then shows Done, and its outgoing wire fills with the count on it (n1 6–10%, n2 10–20%, n3
+     each node spins, then shows Done, and its outgoing wire turns lilac with the count on it (n1 6–10%, n2 10–20%, n3
      20–34%, n4 34–46%, then both branches; n5 46–54%). Andy's node waits; 56–61% its panel opens (clip reveal) and
      the canvas softens; 92% it closes; 97% the run clears. */
-  .state i, .st > *, .flow, .cnt, .panel, .graph { animation: 14s var(--ease-out) infinite; }
+  .state i, .st > *, .wire, .cnt, .panel, .graph { animation: 14s var(--ease-out) infinite; }
   .panel { animation-name: lph-panel; }
   .graph { animation-name: lph-soft; }
   .state .s0 { animation-name: lph-s0; }
@@ -178,18 +175,18 @@ const edges = [
   @keyframes lph-sp5 { 0%, 48% { opacity: 0; } 48.5%, 53.5% { opacity: 1; } 54%, 100% { opacity: 0; } }
   @keyframes lph-ok5 { 0%, 53.5% { opacity: 0; } 54%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
   /* Per wire: the accent fills along it, then its count appears. */
-  .flow.e1 { animation-name: lph-w1; } .cnt.e1 { animation-name: lph-c1; }
-  .flow.e2 { animation-name: lph-w2; } .cnt.e2 { animation-name: lph-c2; }
-  .flow.e3 { animation-name: lph-w3; } .cnt.e3 { animation-name: lph-c3; }
-  .flow.e4 { animation-name: lph-w4; } .cnt.e4 { animation-name: lph-c4; }
-  .flow.e5 { animation-name: lph-w4; } .cnt.e5 { animation-name: lph-c4; }
-  @keyframes lph-w1 { 0%, 10% { stroke-dashoffset: 1; } 12%, 97% { stroke-dashoffset: 0; } 99%, 100% { stroke-dashoffset: 1; opacity: 0; } }
+  .wire.e1 { animation-name: lph-w1; } .cnt.e1 { animation-name: lph-c1; }
+  .wire.e2 { animation-name: lph-w2; } .cnt.e2 { animation-name: lph-c2; }
+  .wire.e3 { animation-name: lph-w3; } .cnt.e3 { animation-name: lph-c3; }
+  .wire.e4 { animation-name: lph-w4; } .cnt.e4 { animation-name: lph-c4; }
+  .wire.e5 { animation-name: lph-w4; } .cnt.e5 { animation-name: lph-c4; }
+  @keyframes lph-w1 { 0%, 10% { stroke: color-mix(in srgb, var(--ink) 20%, transparent); } 12%, 97% { stroke: var(--accent); } 99%, 100% { stroke: color-mix(in srgb, var(--ink) 20%, transparent); } }
   @keyframes lph-c1 { 0%, 10% { opacity: 0; } 11%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
-  @keyframes lph-w2 { 0%, 20% { stroke-dashoffset: 1; } 22%, 97% { stroke-dashoffset: 0; } 99%, 100% { stroke-dashoffset: 1; opacity: 0; } }
+  @keyframes lph-w2 { 0%, 20% { stroke: color-mix(in srgb, var(--ink) 20%, transparent); } 22%, 97% { stroke: var(--accent); } 99%, 100% { stroke: color-mix(in srgb, var(--ink) 20%, transparent); } }
   @keyframes lph-c2 { 0%, 20% { opacity: 0; } 21%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
-  @keyframes lph-w3 { 0%, 34% { stroke-dashoffset: 1; } 36%, 97% { stroke-dashoffset: 0; } 99%, 100% { stroke-dashoffset: 1; opacity: 0; } }
+  @keyframes lph-w3 { 0%, 34% { stroke: color-mix(in srgb, var(--ink) 20%, transparent); } 36%, 97% { stroke: var(--accent); } 99%, 100% { stroke: color-mix(in srgb, var(--ink) 20%, transparent); } }
   @keyframes lph-c3 { 0%, 34% { opacity: 0; } 35%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
-  @keyframes lph-w4 { 0%, 46% { stroke-dashoffset: 1; } 48.5%, 97% { stroke-dashoffset: 0; } 99%, 100% { stroke-dashoffset: 1; opacity: 0; } }
+  @keyframes lph-w4 { 0%, 46% { stroke: color-mix(in srgb, var(--ink) 20%, transparent); } 48.5%, 97% { stroke: var(--accent); } 99%, 100% { stroke: color-mix(in srgb, var(--ink) 20%, transparent); } }
   @keyframes lph-c4 { 0%, 46% { opacity: 0; } 47.5%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
 
   @media (max-width: 1280px) { .iso { --k: .9; } }
@@ -197,10 +194,10 @@ const edges = [
   @media (max-width: 960px) { .iso { --k: .82; } }
   @media (max-width: 560px) { .iso { --k: .46; } }
   @media (prefers-reduced-motion: reduce) {
-    .state i, .st > *, .flow, .cnt, .panel, .graph { animation: none; }
+    .state i, .st > *, .wire, .cnt, .panel, .graph { animation: none; }
     .state .s0, .state .s1, .st .sp { opacity: 0; }
     .st .tw-si, .cnt { opacity: 1; }
-    .flow { stroke-dashoffset: 0; }
+    .wire { stroke: var(--accent); }
     .graph { opacity: .55; }
   }
 </style>
