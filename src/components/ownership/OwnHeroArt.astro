@@ -1,87 +1,117 @@
 ---
-// Data ownership hero: the product heroes' camera, but the base is Pete's body of knowledge in NStack, not an app
-// window: tiles for each kind of information, with counts that have built up over the years. Three cards step up:
-// who it belongs to (lowest, lit), Rick working from it (middle), and Pipeline built on it (highest). The agent and
-// the app connect to the knowledge; neither holds it.
+// Data ownership hero: what working with AI leaves behind, and whose it is. Not an app window: Pete's body of
+// knowledge in NStack on the ground, a close crop on the product camera (flat scene), each kind of information a tile
+// with its count set large. One 14s timeline: the counts tick as work happens (a Kestrel call, a proposal, Pipeline's
+// new records, a method Rick wrote down), each tile lit as it changes; then the one raised part, the ownership chip in
+// the base's header, raised where it sits: all of it belongs to Pete's studio, in its NStack.
+// Claims review: knowledge kept in the workspace's NStack and owned by the workspace are the page's claims; the kinds,
+// counts and changes are invented.
 import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+import "../../styles/scene.css";
 const pete = "/people/pete-profile-128.webp";
-const rick = "/people/rick-agent-128.png";
 const kinds = [
-  { i: "chat", t: "Conversations", n: "1,240" },
-  { i: "doc", t: "Documents", n: "312" },
-  { i: "search", t: "Research", n: "86" },
-  { i: "apps", t: "Records", n: "2,410" },
-  { i: "skill", t: "Methods", n: "14" },
-  { i: "folder", t: "Files", n: "530" },
+  { i: "chat", t: "Conversations", a: "1,240", b: "1,241", w: "Kestrel call notes" },
+  { i: "doc", t: "Documents", a: "312", b: "313", w: "Kestrel proposal" },
+  { i: "apps", t: "Records", a: "2,410", b: "2,413", w: "3 from Pipeline" },
+  { i: "skill", t: "Methods", a: "14", b: "15", w: "Rick's review steps" },
+  { i: "search", t: "Research", a: "86", b: "86" },
+  { i: "folder", t: "Files", a: "530", b: "530" },
 ] as const;
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <div class="base">
-      <span class="bh"><Fragment set:html={icons.folder} />Pete's knowledge<em>Since 2024</em></span>
-      <span class="kinds">{kinds.map((k) => <i><Fragment set:html={icons[k.i]} /><span>{k.t}<b>{k.n}</b></span></i>)}</span>
+    <span class="frame" data-frame></span>
+
+    <div class="base sc-plane">
+      <div class="bh"><Fragment set:html={icons.folder} /><b>Pete's knowledge</b><em>Since 2024</em></div>
+      <div class="kinds">
+        {kinds.map((k, i) => (
+          <div class={`k k${i}${k.w ? " ch" : ""}`}>
+            <span class="kt"><Fragment set:html={icons[k.i]} />{k.t}</span>
+            <span class="kn"><i class="a">{k.a}</i>{k.w && <i class="b">{k.b}</i>}</span>
+            {k.w && <small>+ {k.w}</small>}
+          </div>
+        ))}
+      </div>
     </div>
 
-    <div class="float card f-own">
-      <span class="col"><img class="p" src={pete} alt="" />Belongs to Pete's studio<em>Owner</em></span>
-      <span class="where"><span class="dot"></span>Kept in NStack, not in any one tool</span>
-    </div>
-    <div class="float card f-agent">
-      <span class="col"><img class="a" src={rick} alt="" />Rick<em>Works from it</em></span>
-      <span class="act">Reading 3 Kestrel decisions</span>
-    </div>
-    <div class="float card f-app">
-      <span class="col"><span class="ic"><Fragment set:html={icons.apps} /></span>Pipeline<em>Built on it</em></span>
-      <span class="act">38 opportunities from the records</span>
-    </div>
+    <!-- Whose it is: the header's ownership chip, raised where it sits. -->
+    <div class="own sc-lift"><img src={pete} alt="" /><span><b>Belongs to Pete's studio</b><small>In your NStack, not in any one tool</small></span></div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
+  .scene :global(svg) { width: 15px; height: 15px; flex: none; }
   .iso {
-    position: relative;
-    width: 540px;
-    height: 380px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
-    transform-style: preserve-3d;
+    position: relative; width: 600px; height: 400px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.12));
+    /* Flat: parts paint in document order. The chip is raised where it sits, not moved. */
+    transform-style: flat;
   }
-  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+  .frame { position: absolute; left: -60px; top: -30px; width: 620px; height: 420px; pointer-events: none; }
 
-  /* The base: Pete's knowledge, by kind, in the left half (clear of the cards on the right). */
-  .base { position: absolute; inset: 0; box-sizing: border-box; padding: 18px 20px; border-radius: 12px; background: var(--chrome); box-shadow: 0 0 0 1px var(--border-strong); display: grid; align-content: start; gap: 14px; font-size: 12px; color: var(--ink); }
-  .bh { display: flex; align-items: center; gap: 7px; width: 230px; font-weight: 600; font-size: 13px; }
-  .bh :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .bh em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
-  .kinds { display: grid; grid-template-columns: repeat(2, 110px); gap: 10px; }
-  .kinds i { height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 9px; background: var(--card); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); font-style: normal; animation: grow 9s infinite; }
-  .kinds i:nth-child(2) { animation-delay: .3s; } .kinds i:nth-child(3) { animation-delay: .6s; } .kinds i:nth-child(4) { animation-delay: .9s; } .kinds i:nth-child(5) { animation-delay: 1.2s; } .kinds i:nth-child(6) { animation-delay: 1.5s; }
-  @keyframes grow { 0%, 70%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); } 76%, 84% { box-shadow: 0 0 0 1.5px var(--accent); } }
-  .kinds i :global(svg) { color: var(--accent); }
-  .kinds span { display: grid; gap: 2px; font-size: 10.5px; color: var(--ink-3); }
-  .kinds b { font-size: 13px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .base { position: absolute; left: -40px; top: -40px; width: 680px; height: 480px; box-sizing: border-box; padding: 28px 32px; border-radius: 18px; color: var(--ink); }
+  .bh { display: flex; align-items: center; gap: 9px; height: 46px; font-size: 15px; }
+  .bh :global(svg) { color: var(--ink-3); }
+  .bh em { font-style: normal; font-size: 13px; color: var(--ink-3); margin-left: 4px; }
+  .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+  .k { display: grid; align-content: start; gap: 8px; height: 132px; box-sizing: border-box; padding: 16px 18px; border-radius: 14px; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+  .kt { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }
+  .kt :global(svg) { color: var(--ink-3); }
+  .kn { display: grid; font-size: 34px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kn i { grid-area: 1 / 1; font-style: normal; }
+  .k small { font-size: 12px; color: var(--accent-soft-ink); }
 
-  /* Three cards stepping up: who owns it, an agent working from it, an app built on it. */
-  .float { position: absolute; left: 266px; transform: translateZ(var(--z)); }
-  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
-  .col { display: flex; align-items: center; gap: 7px; font-weight: 600; color: var(--ink); }
-  .col img { width: 18px; height: 18px; }
-  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
-  img.p { border-radius: 50%; object-fit: cover; }
-  img.a { border-radius: 5px; image-rendering: pixelated; }
-  .ic { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: var(--accent-soft); }
-  .ic :global(svg) { width: 11px; height: 11px; color: var(--accent-soft-ink); }
-  .where { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink-2); }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
-  .act { font-size: 11.5px; color: var(--accent-soft-ink); }
-  .f-own { top: 254px; --z: 18px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); }
-  .f-agent { top: 146px; --z: 38px; }
-  .f-app { top: 38px; --z: 58px; animation: bob 6s ease-in-out infinite; }
-  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+  /* The chip: in the header's right end, raised in place. */
+  .own { position: absolute; left: 318px; top: -18px; display: flex; align-items: center; gap: 10px; padding: 9px 16px 9px 10px; border-radius: 12px; font-size: 13px; color: var(--ink); }
+  .own img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+  .own span { display: grid; gap: 1px; }
+  .own small { font-size: 12px; color: var(--ink-3); }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
-  @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .f-app, .kinds i { animation: none; } }
+  /* The timeline: 14s, one clock. Counts tick at 12%, 26%, 40% and 54%, each tile lit for a moment with what
+     arrived. 68–74% the ownership chip rises (a clip reveal) and the tiles soften; 92% it settles; 97% it clears. */
+  .k, .kn i, .k small, .own { animation: 14s var(--ease-out) infinite; }
+  .kinds .k { animation-name: owh-soft; }
+  .kinds .k0 { animation-name: owh-lit0; } .kinds .k1 { animation-name: owh-lit1; } .kinds .k2 { animation-name: owh-lit2; } .kinds .k3 { animation-name: owh-lit3; }
+  .k0 .a { animation-name: owh-a0; } .k0 .b { animation-name: owh-b0; } .k0 small { animation-name: owh-s0; }
+  .k1 .a { animation-name: owh-a1; } .k1 .b { animation-name: owh-b1; } .k1 small { animation-name: owh-s1; }
+  .k2 .a { animation-name: owh-a2; } .k2 .b { animation-name: owh-b2; } .k2 small { animation-name: owh-s2; }
+  .k3 .a { animation-name: owh-a3; } .k3 .b { animation-name: owh-b3; } .k3 small { animation-name: owh-s3; }
+  .kn i:only-child { animation-name: none; }
+  .iso .own { animation-name: owh-own; }
+  @keyframes owh-own {
+    0%, 68% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); }
+    74%, 92% { clip-path: inset(-60px); }
+    96%, 100% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); }
+  }
+  @keyframes owh-soft { 0%, 70% { opacity: 1; filter: none; } 76%, 90% { opacity: .5; filter: blur(.8px); } 95%, 100% { opacity: 1; filter: none; } }
+  /* One changed tile: lit while its count turns, then back, softening with the rest when the chip rises. */
+  @keyframes owh-lit0 { 0%, 11% { background: color-mix(in srgb, var(--ink) 5%, transparent); } 13%, 22% { background: var(--accent-soft); } 26%, 70% { background: color-mix(in srgb, var(--ink) 5%, transparent); opacity: 1; filter: none; } 76%, 90% { opacity: .5; filter: blur(.8px); } 95%, 100% { opacity: 1; filter: none; } }
+  @keyframes owh-lit1 { 0%, 25% { background: color-mix(in srgb, var(--ink) 5%, transparent); } 27%, 36% { background: var(--accent-soft); } 40%, 70% { background: color-mix(in srgb, var(--ink) 5%, transparent); opacity: 1; filter: none; } 76%, 90% { opacity: .5; filter: blur(.8px); } 95%, 100% { opacity: 1; filter: none; } }
+  @keyframes owh-lit2 { 0%, 39% { background: color-mix(in srgb, var(--ink) 5%, transparent); } 41%, 50% { background: var(--accent-soft); } 54%, 70% { background: color-mix(in srgb, var(--ink) 5%, transparent); opacity: 1; filter: none; } 76%, 90% { opacity: .5; filter: blur(.8px); } 95%, 100% { opacity: 1; filter: none; } }
+  @keyframes owh-lit3 { 0%, 53% { background: color-mix(in srgb, var(--ink) 5%, transparent); } 55%, 64% { background: var(--accent-soft); } 68%, 70% { background: color-mix(in srgb, var(--ink) 5%, transparent); opacity: 1; filter: none; } 76%, 90% { opacity: .5; filter: blur(.8px); } 95%, 100% { opacity: 1; filter: none; } }
+  @keyframes owh-a0 { 0%, 12% { opacity: 1; } 13%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
+  @keyframes owh-b0 { 0%, 12% { opacity: 0; } 13%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes owh-s0 { 0%, 12% { opacity: 0; } 14%, 24% { opacity: 1; } 28%, 100% { opacity: 0; } }
+  @keyframes owh-a1 { 0%, 26% { opacity: 1; } 27%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
+  @keyframes owh-b1 { 0%, 26% { opacity: 0; } 27%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes owh-s1 { 0%, 26% { opacity: 0; } 28%, 38% { opacity: 1; } 42%, 100% { opacity: 0; } }
+  @keyframes owh-a2 { 0%, 40% { opacity: 1; } 41%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
+  @keyframes owh-b2 { 0%, 40% { opacity: 0; } 41%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes owh-s2 { 0%, 40% { opacity: 0; } 42%, 52% { opacity: 1; } 56%, 100% { opacity: 0; } }
+  @keyframes owh-a3 { 0%, 54% { opacity: 1; } 55%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
+  @keyframes owh-b3 { 0%, 54% { opacity: 0; } 55%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes owh-s3 { 0%, 54% { opacity: 0; } 56%, 66% { opacity: 1; } 70%, 100% { opacity: 0; } }
+
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .84; } }
+  @media (max-width: 560px) { .iso { --k: .54; } }
+  @media (prefers-reduced-motion: reduce) {
+    .k, .kn i, .k small, .own { animation: none; }
+    .kn .a:not(:only-child), .k small { opacity: 0; }
+  }
 </style>
