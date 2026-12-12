@@ -1,80 +1,166 @@
 ---
-// Custom apps hero: apps the studio built, on the workspace's own records. The app lies flat on #new-business;
-// above it three cards step up: the records themselves, with Rick updating them (lowest), Cash flow, an app on the
-// invoices (middle), and Pipeline, the CRM, with Pete using it (highest, lit). Each app names the records it
-// works from, so they read as parts of one workspace rather than separate systems. Same camera and simplified
-// window as the other product heroes, with Pete and Rick.
-import MiniWindow from "../twin/MiniWindow.astro";
-import { icons } from "../twin/icons";
+// Custom apps hero: an app built with your agent, shown as its source rather than its interface (Andy, Dec 2026: an
+// app's UI would read as something Ambulando ships; rendered code leaves it open). A tall crop on the product camera
+// of one file, client-tracker.html, set in our type (Geist Mono, greys and the violet accent), with no editor chrome
+// borrowed from any product: a slim header naming the file, who wrote it and its version. The one raised part is the
+// change Rick is writing, a block of added lines, raised where it sits. One 14s timeline: version 1 as it stands;
+// Rick's change writes in line by line (adding when each client was last contacted, and sorting by it); the header
+// moves to version 2. Flat scene, clip reveals (CLAUDE.md).
+// Claims review: Ambulando has no code view; this is a representation. Workspace apps are single HTML files that
+// receive the workspace's records through the host (lab installed-napplets: window.nappletSession and message events
+// with records grouped by type key); the code is illustrative, not the bridge's exact API. Rick writing and
+// publishing a version assumes he holds publish rights (see the page's claims review). The file and its fields are
+// invented.
 import "../../styles/twin.css";
-const pete = "/people/pete-profile-128.webp";
+import "../../styles/scene.css";
 const rick = "/people/rick-agent-128.png";
+// Lines of the file: [kind, html]. Tokens: k keyword, s string, c comment, f function, p property.
+const before: string[] = [
+  `<span class="c">&lt;!-- Client tracker: a workspace app for the studio --&gt;</span>`,
+  `<span class="t">&lt;ul</span> <span class="p">id</span>=<span class="s">"clients"</span><span class="t">&gt;&lt;/ul&gt;</span>`,
+  ``,
+  `<span class="t">&lt;script</span> <span class="p">type</span>=<span class="s">"module"</span><span class="t">&gt;</span>`,
+  `  <span class="c">// The workspace's Client records, read with the viewer's access.</span>`,
+  `  <span class="k">addEventListener</span>(<span class="s">'message'</span>, ({ <span class="p">data</span> }) =&gt; {`,
+  `    <span class="k">if</span> (data.<span class="p">type</span> !== <span class="s">'records'</span>) <span class="k">return</span>;`,
+  `    <span class="f">render</span>(data.<span class="p">records</span>.<span class="p">client</span> ?? []);`,
+  `  });`,
+  ``,
+  `  <span class="k">function</span> <span class="f">render</span>(clients) {`,
+];
+const added: string[] = [
+  `    clients.<span class="f">sort</span>((a, b) =&gt; <span class="f">since</span>(b.<span class="p">lastContacted</span>) - <span class="f">since</span>(a.<span class="p">lastContacted</span>));`,
+];
+const middle: string[] = [
+  `    list.<span class="f">replaceChildren</span>(...clients.<span class="f">map</span>(row));`,
+  `  }`,
+  ``,
+  `  <span class="k">function</span> <span class="f">row</span>(c) {`,
+  `    <span class="k">return</span> <span class="f">h</span>(<span class="s">'li'</span>, [`,
+  `      <span class="f">h</span>(<span class="s">'b'</span>, c.<span class="p">name</span>),`,
+  `      <span class="f">h</span>(<span class="s">'span'</span>, c.<span class="p">stage</span>),`,
+];
+const added2: string[] = [
+  `      <span class="f">h</span>(<span class="s">'time'</span>, <span class="f">ago</span>(c.<span class="p">lastContacted</span>)),`,
+];
+const after: string[] = [
+  `    ]);`,
+  `  }`,
+  `<span class="t">&lt;/script&gt;</span>`,
+];
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <MiniWindow place="Pipeline" scope="Studio" agent={{ name: "Rick", img: rick }} channels={["finance", "new-business"]} selected="new-business">
-      <div class="th"><b># new-business</b></div>
-    </MiniWindow>
+    <span class="frame" data-frame></span>
 
-    <div class="float card f-recs">
-      <span class="col"><Fragment set:html={icons.folder} />Workspace records<em>NStack</em></span>
-      <span class="chips"><i>Opportunities</i><i>Contacts</i><i>Invoices</i></span>
-      <span class="who"><img class="a" src={rick} alt="" />Rick updated 3 opportunities</span>
+    <div class="file sc-plane">
+      <div class="head">
+        <span class="name">client-tracker.html</span>
+        <span class="by"><img src={rick} alt="" />Rick</span>
+        <span class="ver"><i class="v1">Version 1</i><i class="v2">Version 2</i></span>
+        <span class="state"><i class="w"><span class="tw-spin"></span>Writing</i><i class="d">Ready to install</i></span>
+      </div>
+      <div class="code">
+        {before.map((l) => <div class="row"><b></b><code set:html={l || " "} /></div>)}
+        <div class="hunk h1"><div class="row add a1"><b></b><code set:html={added[0]} /></div></div>
+        {middle.map((l) => <div class="row"><b></b><code set:html={l || " "} /></div>)}
+        <div class="hunk h2"><div class="row add a2"><b></b><code set:html={added2[0]} /></div></div>
+        {after.map((l) => <div class="row"><b></b><code set:html={l || " "} /></div>)}
+      </div>
     </div>
-    <div class="float card f-cash">
-      <span class="col"><Fragment set:html={icons.apps} />Cash flow<em>App · Invoices</em></span>
-      <span class="bars"><i style="--v:70%"></i><i style="--v:55%"></i><i style="--v:38%"></i><i class="lo" style="--v:20%"></i><i style="--v:48%"></i><i style="--v:62%"></i></span>
-    </div>
-    <div class="float card f-pipe">
-      <span class="col"><Fragment set:html={icons.apps} />Pipeline<em>App · Opportunities</em></span>
-      <span class="stages"><i>Found<b>2</b></i><i class="on">Qualified<b>2</b></i><i>Proposal<b>1</b></i></span>
-      <span class="who"><img class="p" src={pete} alt="" />Pete · Halden &amp; Moore</span>
+
+    <!-- Rick's change, raised where it sits: the lines he's adding, with his note. -->
+    <div class="change sc-lift">
+      <div class="ch"><img src={rick} alt="" /><b>Rick</b><span>Show when each client was last contacted, oldest first</span></div>
+      <div class="row add"><b>12</b><code set:html={added[0]} /></div>
     </div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
   .iso {
-    position: relative;
-    width: 540px;
-    height: 380px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
-    transform-style: preserve-3d;
+    position: relative; width: 640px; height: 620px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .96));
+    /* Flat: parts paint in document order (CLAUDE.md). The change is raised where it sits, not moved. */
+    transform-style: flat;
   }
-  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+  .frame { position: absolute; left: -90px; top: -80px; width: 720px; height: 600px; pointer-events: none; }
 
-  .th { display: flex; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); }
-  .th b { font-weight: 600; }
+  .file {
+    position: absolute; left: -40px; top: -60px; width: 820px; height: 760px; box-sizing: border-box;
+    border-radius: 16px; overflow: hidden; color: var(--ink);
+  }
+  .head { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 22px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+  .name { font: 500 13.5px/1 var(--font-mono); }
+  .by { display: flex; align-items: center; gap: 6px; color: var(--ink-3); }
+  .by img, .ch img { width: 18px; height: 18px; border-radius: 5px; image-rendering: pixelated; }
+  .ver, .state { display: grid; }
+  .ver i, .state i { grid-area: 1 / 1; font-style: normal; white-space: nowrap; }
+  .ver { color: var(--ink-3); }
+  .state { margin-left: auto; font-size: 12px; font-weight: 500; }
+  .state i { display: flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 99px; }
+  .state .w { background: var(--muted); color: var(--ink-2); }
+  .state .d { background: var(--accent-soft); color: var(--accent-soft-ink); }
 
-  /* Three cards stepping up: the records, then two apps on them. */
-  .float { position: absolute; left: 226px; transform: translateZ(var(--z)); }
-  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
-  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
-  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11px; color: var(--ink-3); }
-  .chips { display: flex; gap: 5px; }
-  .chips i { padding: 3px 7px; border-radius: 5px; background: var(--muted); font-style: normal; font-size: 10.5px; color: var(--ink-2); }
-  .who { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink-3); }
-  .who img { width: 18px; height: 18px; }
-  img.p { border-radius: 50%; object-fit: cover; }
-  img.a { border-radius: 5px; image-rendering: pixelated; }
-  .bars { display: flex; align-items: flex-end; gap: 6px; height: 30px; border-bottom: 1px solid var(--border-strong); }
-  .bars i { flex: 1; height: var(--v); border-radius: 2px 2px 0 0; background: color-mix(in srgb, var(--accent) 50%, transparent); }
-  .bars i.lo { background: var(--accent); }
-  .stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-  .stages i { display: flex; justify-content: space-between; padding: 4px 6px; border-radius: 5px; background: var(--muted); font-style: normal; font-size: 10.5px; color: var(--ink-2); }
-  .stages i.on { background: var(--accent-soft); color: var(--accent-soft-ink); }
-  .stages b { font-weight: 600; }
-  .f-recs { top: 256px; --z: 18px; }
-  .f-cash { top: 150px; --z: 38px; }
-  .f-pipe { top: 25px; --z: 58px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
+  .code { counter-reset: line; padding: 16px 0; font: 400 13.5px/24px var(--font-mono); }
+  .row { display: grid; grid-template-columns: 52px 1fr; white-space: pre; }
+  .code .row { counter-increment: line; }
+  .code .row b::before { content: counter(line); }
+  .row b { padding-right: 18px; text-align: right; font-weight: 400; color: var(--ink-4); opacity: .7; }
+  .row code { font: inherit; color: var(--ink-2); }
+  /* Tokens arrive as set:html, which scoped styles don't reach. */
+  .row code :global(.c) { color: var(--ink-4); }
+  .row code :global(.k), .row code :global(.t) { color: var(--accent); }
+  .row code :global(.s) { color: color-mix(in srgb, var(--accent) 55%, var(--ink-2)); }
+  .row code :global(.f) { color: var(--ink); font-weight: 500; }
+  .row code :global(.p) { color: var(--ink-2); }
+  .add { background: color-mix(in srgb, var(--accent) 8%, transparent); box-shadow: inset 2px 0 0 var(--accent); }
+  .add b { color: var(--accent); opacity: 1; }
+  .hunk { display: grid; }
 
-  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+  /* Rick's change: the added line and his note, on the face, laid exactly over line 12. */
+  .change { position: absolute; left: -40px; top: 231px; width: 820px; box-sizing: border-box; padding: 10px 0 6px; border-radius: 12px; }
+  .ch { display: flex; align-items: center; gap: 8px; padding: 0 22px 8px; font-size: 12.5px; }
+  .change .row { font: 400 13.5px/24px var(--font-mono); }
+  .ch span { color: var(--ink-3); }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
-  @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .f-pipe { animation: none; } }
+  /* The timeline: 14s, one clock. 0–14% version 1, as it stands. 14% Rick starts writing: 16–21% his change is
+     revealed (a clip reveal), and the rest of the file softens; 30% the first line has written in, 44% the second.
+     62% the header moves to Version 2 and Ready to install; 92% it clears. */
+  .hunk, .change, .code, .ver i, .state i { animation: 14s var(--ease-out) infinite; }
+  .code .h1 { animation-name: aph-h1; }
+  .code .h2 { animation-name: aph-h2; }
+  .change { animation-name: aph-change; }
+  .code { animation-name: aph-soft; }
+  .ver .v1, .state .w { animation-name: aph-one; }
+  .ver .v2, .state .d { animation-name: aph-two; }
+  .state .w { animation-name: aph-w; }
+  @keyframes aph-h1 { 0%, 16% { grid-template-rows: 0fr; opacity: 0; } 20%, 95% { grid-template-rows: 1fr; opacity: 1; } 99%, 100% { grid-template-rows: 0fr; opacity: 0; } }
+  @keyframes aph-h2 { 0%, 42% { grid-template-rows: 0fr; opacity: 0; } 46%, 95% { grid-template-rows: 1fr; opacity: 1; } 99%, 100% { grid-template-rows: 0fr; opacity: 0; } }
+  @keyframes aph-change {
+    0%, 18% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); }
+    24%, 90% { clip-path: inset(-80px); }
+    95%, 100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); }
+  }
+  @keyframes aph-soft { 0%, 20% { opacity: 1; filter: none; } 26%, 90% { opacity: .55; filter: blur(1.1px); } 96%, 100% { opacity: 1; filter: none; } }
+  @keyframes aph-one { 0%, 61% { opacity: 1; } 62%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
+  @keyframes aph-two { 0%, 61% { opacity: 0; } 62%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes aph-w { 0%, 13% { opacity: 0; } 14%, 61% { opacity: 1; } 62%, 100% { opacity: 0; } }
+  .hunk > .row { min-height: 0; overflow: hidden; }
+  .code .h1 > .row { animation: 14s infinite aph-n1; }
+  .code .h2 > .row { animation: 14s infinite aph-n2; }
+  @keyframes aph-n1 { 0%, 17% { counter-increment: none; } 17.01%, 98% { counter-increment: line; } 98.01%, 100% { counter-increment: none; } }
+  @keyframes aph-n2 { 0%, 43% { counter-increment: none; } 43.01%, 98% { counter-increment: line; } 98.01%, 100% { counter-increment: none; } }
+
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .84; } }
+  @media (max-width: 560px) { .iso { --k: .52; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hunk, .change, .code, .ver i, .state i { animation: none; }
+    .ver .v1, .state .w { opacity: 0; }
+    .code { opacity: .55; }
+  }
 </style>
