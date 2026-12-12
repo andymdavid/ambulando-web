@@ -1,84 +1,195 @@
 ---
-// Malleable software hero: one working environment, three kinds of interface. The app lies flat on #finance;
-// above it three cards step up: Rick's answer in the conversation (lowest), the cash-flow chart he made for it, an
-// HTML artifact with a scenario switch, and Cash flow, the app it became (highest, lit). Each says it works from the
-// same Invoices records. Same camera and simplified window as the other product heroes, with Pete and Rick.
-import MiniWindow from "../twin/MiniWindow.astro";
+// Malleable software hero: software that changes when you ask. #finance in the Mac app with the sidebar closed:
+// the chat as a narrow left column and Rick's Cash flow artifact taking most of the window (artifacts open beside
+// the chat; production, per Andy). The artifact follows the house artefact style (github.com/andymdavid/
+// ambulando-artefacts: title and meta line, a tool's segmented switch, stat tiles with one lilac tile, a line chart
+// in lilac and violet with a dashed baseline). One 14s timeline on the product camera: Pete asks what a hire from
+// February does; Rick replies; the artifact gains a Scenario switch (the one raised part, shadowed where it sits);
+// it flips to "With a hire", the line redraws below the old one (now the dashed baseline) and the tiles change.
+// Claims review: artifacts beside the chat are production's (the lab lags); an artifact's scripts running (the
+// switch) assumes sandboxed artifacts allow scripts, as the page's claims review notes. Figures follow the page's
+// demo (twelve weeks of cash, $k); the hire's cost and all copy are invented.
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
+import "../../styles/scene.css";
 const pete = "/people/pete-profile-128.webp";
 const rick = "/people/rick-agent-128.png";
-const bars = [31, 28, 22, 18, 14, 10, 6, 17, 20, 22];
+// Cash at the end of each of the next twelve weeks ($k), as in the demo; with a hire costing $7,500 a month from week 6.
+const base = [31, 28, 34, 30, 26, 22, 19, 24, 27, 25, 29, 32];
+const hire = base.map((v, i) => (i < 5 ? v : +(v - 1.73 * (i - 4)).toFixed(1)));
+const W = 540, H = 190;
+const x = (i: number) => Math.round((i * W) / 11);
+const y = (v: number) => Math.round(H - (v / 40) * H);
+const path = (vs: number[]) => vs.map((v, i) => `${i ? "L" : "M"}${x(i)} ${y(v)}`).join(" ");
+const area = (vs: number[]) => `${path(vs)} L${W} ${H} L0 ${H} Z`;
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <MiniWindow place="Chat" scope="Studio" agent={{ name: "Rick", img: rick }} channels={["general", "finance"]} selected="finance">
-      <div class="th"><b># finance</b></div>
-    </MiniWindow>
+    <span class="frame" data-frame></span>
 
-    <div class="float card f-chat">
-      <span class="col"><Fragment set:html={icons.chat} />Cash this quarter<em>Conversation</em></span>
-      <span class="pair"><img class="p" src={pete} alt="" /><img class="a" src={rick} alt="" />4 invoices outstanding</span>
+    <div class="win sc-plane">
+      <div class="bar"><span class="lights"><i></i><i></i><i></i></span><b># finance</b></div>
+      <div class="body">
+        <!-- The chat, as a narrow column. -->
+        <div class="chat">
+          <div class="m"><img class="p" src={pete} alt="" /><div><span class="n">Pete</span><span class="tm">10:02 am</span><p>Can you add a way to see what hiring a designer from February does to this?</p></div></div>
+          <div class="m rep"><img src={rick} alt="" /><div><span class="n">Rick</span><span class="tm">10:05 am</span><p>Added a Scenario switch. The hire costs $7,500 a month from week 6.</p>
+            <span class="chip"><Fragment set:html={icons.doc} />Cash flow</span></div></div>
+          <div class="composer">Reply…</div>
+        </div>
+
+        <!-- The artifact, taking the rest of the window. -->
+        <div class="art">
+          <div class="ah"><Fragment set:html={icons.doc} /><b>Cash flow</b><span class="kind">HTML · Rick</span><span class="x"><Fragment set:html={icons.close} /></span></div>
+          <div class="page">
+            <h4>Cash for the next 12 weeks</h4>
+            <dl class="meta"><dt>Channel</dt><dd>#finance</dd><dt>By</dt><dd>Rick (agent)</dd><dt>Updated</dt><dd class="sw"><i class="a">Mon 4:40 pm</i><i class="b">Tue 10:05 am</i></dd></dl>
+            <div class="seg"><span class="lbl">Scenario</span><span class="ctl"><i class="knob"></i><span>Current</span><span>With a hire</span></span></div>
+            <div class="tiles">
+              <div class="tile hi"><small>Cash in week 12</small><b class="sw"><i class="a">$32,000</i><i class="b">$19,900</i></b><span class="sw"><i class="a">as things stand</i><i class="b">−$12,100 with the hire</i></span></div>
+              <div class="tile"><small>Lowest week</small><b class="sw"><i class="a">$19,000</i><i class="b">$15,500</i></b><span>week 7</span></div>
+              <div class="tile"><small>Hire from week 6</small><b class="sw"><i class="a">—</i><i class="b">$7,500</i></b><span class="sw"><i class="a">not included</i><i class="b">a month</i></span></div>
+            </div>
+            <div class="chart">
+              <svg viewBox={`-4 -8 ${W + 60} ${H + 30}`} width={W + 64} height={H + 38}>
+                <line class="grid" x1="0" x2={W} y1={y(20)} y2={y(20)} /><line class="grid" x1="0" x2={W} y1={y(0)} y2={y(0)} />
+                <text class="ax" x={W + 8} y={y(20) + 4}>$20k</text>
+                <path class="area" d={area(base)} />
+                <path class="cur" d={path(base)} />
+                <path class="was" d={path(base)} />
+                <g class="new"><path class="area2" d={area(hire)} /><path class="hl" d={path(hire)} /><circle cx={x(11)} cy={y(hire[11])} r="4" /></g>
+                <circle class="end" cx={x(11)} cy={y(base[11])} r="4" />
+                {base.map((_, i) => (i % 2 === 0 ? <text class="wk" x={x(i)} y={H + 20}>Wk {i + 1}</text> : null))}
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="float card f-chart">
-      <span class="col"><Fragment set:html={icons.code} />Cash flow, 12 weeks<em>Artifact</em></span>
-      <span class="bars">{bars.map((b, i) => <i class={i === 6 ? "lo" : ""} style={`--v:${b}`}></i>)}</span>
-      <span class="sw"><i></i>Brightwater pay late</span>
-    </div>
-    <div class="float card f-app">
-      <span class="col"><Fragment set:html={icons.apps} />Cash flow<em>App · v2</em></span>
-      <span class="rows"><span>Brightwater #1042<b class="late">Overdue</b></span></span>
-      <span class="data"><span class="dot"></span>Reads the Invoices records</span>
-    </div>
+
+    <!-- The new Scenario switch, raised out of the page where it sits. -->
+    <div class="lift sc-lift"><span class="ctl"><i class="knob"></i><span>Current</span><span>With a hire</span></span></div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
+  .scene :global(svg) { width: 14px; height: 14px; flex: none; }
   .iso {
-    position: relative;
-    width: 540px;
-    height: 380px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
-    transform-style: preserve-3d;
+    position: relative; width: 900px; height: 600px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .8));
+    /* Flat: parts paint in document order (CLAUDE.md). The switch is raised in place: shadowed, not moved (per Andy). */
+    transform-style: flat;
   }
-  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+  .frame { position: absolute; left: -150px; top: -70px; width: 1040px; height: 680px; pointer-events: none; }
 
-  .th { display: flex; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); }
-  .th b { font-weight: 600; }
+  .win {
+    position: absolute; left: -80px; top: -60px; width: 1000px; height: 760px; box-sizing: border-box;
+    display: grid; grid-template-rows: 44px 1fr; border-radius: 16px; overflow: hidden;
+    font-size: 13.5px; line-height: 1.4; color: var(--ink);
+  }
+  .bar { display: flex; align-items: center; gap: 14px; padding: 0 16px; }
+  .lights { display: flex; gap: 6px; }
+  .lights i { width: 10px; height: 10px; border-radius: 50%; background: #FF5F57; }
+  .lights i:nth-child(2) { background: #FEBC2E; }
+  .lights i:nth-child(3) { background: #28C840; }
+  .bar b { font-size: 14px; }
+  .body { display: grid; grid-template-columns: 270px 1fr; gap: 8px; padding: 0 8px 8px; min-height: 0; }
 
-  /* Three cards stepping up: the conversation, the artifact, the app. */
-  .float { position: absolute; left: 226px; transform: translateZ(var(--z)); }
-  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
-  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
-  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
-  .pair { display: flex; align-items: center; font-size: 11.5px; color: var(--ink-3); }
-  .pair img { width: 18px; height: 18px; box-shadow: 0 0 0 2px var(--raised); }
-  .pair img + img { margin-left: -4px; margin-right: 8px; }
-  img.p { border-radius: 50%; object-fit: cover; }
-  img.a { border-radius: 5px; image-rendering: pixelated; }
-  .bars { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); align-items: end; gap: 4px; height: 30px; border-bottom: 1px solid var(--border-strong); }
-  .bars i { height: calc(var(--v) / 32 * 100%); border-radius: 2px 2px 0 0; background: color-mix(in srgb, var(--accent) 50%, transparent); }
-  .bars i.lo { background: var(--accent); }
-  .sw { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink-2); }
-  .sw i { position: relative; width: 22px; height: 13px; border-radius: 999px; background: var(--accent); }
-  .sw i::after { content: ""; position: absolute; right: 2px; top: 2px; width: 9px; height: 9px; border-radius: 50%; background: #fff; }
-  .rows { display: grid; gap: 4px; }
-  .rows span { display: flex; justify-content: space-between; padding: 4px 8px; border-radius: 6px; background: var(--muted); font-size: 11.5px; color: var(--ink); }
-  .rows b { font-weight: 500; color: var(--ink-3); }
-  .rows b.late { color: var(--urgent); }
-  .data { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink-3); }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: #34D399; box-shadow: 0 0 0 3px color-mix(in srgb, #34D399 22%, transparent); }
-  .f-chat { top: 283px; --z: 18px; }
-  .f-chart { top: 152px; --z: 38px; }
-  .f-app { top: 26px; --z: 58px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
+  .chat { display: flex; flex-direction: column; gap: 20px; padding: 22px 18px; border-radius: 10px; background: linear-gradient(135deg, var(--sc-panel-a), var(--sc-panel-b) 75%); box-shadow: inset 0 0 0 1px var(--border); }
+  .m { display: flex; gap: 10px; }
+  .m img { width: 26px; height: 26px; border-radius: 7px; flex: none; image-rendering: pixelated; }
+  .m img.p { border-radius: 50%; object-fit: cover; image-rendering: auto; }
+  .n { font-weight: 600; margin-right: 6px; }
+  .tm { color: var(--ink-4); font-size: 11.5px; }
+  .m p { margin: 3px 0 0; font-size: 14px; line-height: 1.45; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; height: 28px; padding: 0 10px; border-radius: 8px; background: var(--muted); font-size: 13px; font-weight: 500; }
+  .chip :global(svg) { color: var(--accent); }
+  .composer { margin-top: auto; height: 40px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--border); color: var(--ink-4); }
 
-  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+  .art { display: grid; grid-template-rows: 42px 1fr; border-radius: 10px; overflow: hidden; background: var(--sc-panel-a); box-shadow: inset 0 0 0 1px var(--border); }
+  .ah { display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid var(--border); }
+  .ah :global(svg) { color: var(--ink-3); }
+  .kind { color: var(--ink-3); font-size: 12.5px; }
+  .x { margin-left: auto; display: grid; }
+  .page { padding: 30px 36px; }
+  h4 { margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+  .meta { display: flex; gap: 6px 8px; margin: 10px 0 0; font-size: 13px; }
+  .meta dt { color: var(--ink-3); }
+  .meta dd { margin: 0 14px 0 0; }
+  .sw { display: inline-grid; }
+  .sw i { grid-area: 1 / 1; font-style: normal; }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
-  @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .f-app { animation: none; } }
+  .seg { display: flex; align-items: center; gap: 12px; height: 34px; margin-top: 32px; }
+  .seg .lbl { font-size: 13.5px; font-weight: 600; }
+  .ctl { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 8px; background: var(--muted); font-size: 13px; }
+  .ctl span { position: relative; padding: 4px 14px; text-align: center; color: var(--ink-2); white-space: nowrap; }
+  .knob { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 6px; background: var(--sc-face-a); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+  .seg .ctl { visibility: hidden; }
+
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+  .tile { display: grid; gap: 3px; padding: 14px 16px; border-radius: 12px; background: var(--muted); }
+  .tile.hi { background: color-mix(in srgb, var(--accent) 30%, var(--sc-panel-a)); }
+  .tile small { font-size: 12.5px; color: var(--ink-3); }
+  .tile.hi small, .tile.hi span { color: var(--ink-2); }
+  .tile b { font-size: 24px; font-weight: 500; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .tile span { font-size: 12px; color: var(--ink-3); }
+
+  .chart { margin-top: 22px; }
+  .chart svg { width: auto; height: auto; overflow: visible; }
+  .grid { stroke: var(--border); stroke-width: 1; }
+  .ax, .wk { font-size: 11px; fill: var(--ink-3); font-family: inherit; }
+  .area { fill: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .area2 { fill: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .cur, .hl { fill: none; stroke: var(--accent); stroke-width: 2.25; stroke-linejoin: round; }
+  .was { fill: none; stroke: var(--ink-4); stroke-width: 1.5; stroke-dasharray: 4 4; opacity: 0; }
+  .new circle, .end { fill: var(--accent); }
+
+  /* The raised switch sits exactly over the page's own (which stays hidden): shadowed, not moved. */
+  .lift { position: absolute; left: 307px; top: 148px; padding: 4px; border-radius: 11px; font-size: 13px; color: var(--ink); }
+  .lift .ctl { background: var(--muted); }
+
+  /* The timeline: 14s, one clock. 0–14% Pete's question, the artifact as it was. 16% Rick's reply; 20–25% the
+     Scenario switch appears, raised (a clip reveal), and Updated changes. 36% it flips to With a hire; 38–46% the
+     new line draws under the old one, which turns into the dashed baseline, and the tiles change. 92% it clears. */
+  .rep, .lift, .knob, .sw i, .cur, .was, .new, .end, .area, .chat { animation: 14s var(--ease-out) infinite; }
+  .rep { animation-name: malh-rep; }
+  .chat { animation-name: malh-soft; }
+  .lift { animation-name: malh-lift; }
+  .lift .knob { animation-name: malh-knob; }
+  .sw .a { animation-name: malh-a; }
+  .sw .b { animation-name: malh-b; }
+  .meta .sw .a { animation-name: malh-ua; }
+  .meta .sw .b { animation-name: malh-ub; }
+  .cur, .end { animation-name: malh-cur; }
+  .area { animation-name: malh-cur; }
+  .was { animation-name: malh-was; }
+  .new { animation-name: malh-new; }
+  @keyframes malh-rep { 0%, 15% { opacity: 0; translate: 0 6px; } 18%, 96% { opacity: 1; translate: 0 0; } 99%, 100% { opacity: 0; } }
+  @keyframes malh-soft { 0%, 22% { opacity: 1; filter: none; } 27%, 92% { opacity: .5; filter: blur(1.2px); } 97%, 100% { opacity: 1; filter: none; } }
+  @keyframes malh-lift {
+    0%, 20% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); }
+    25%, 90% { clip-path: inset(-60px); }
+    95%, 100% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); }
+  }
+  @keyframes malh-knob { 0%, 36% { translate: 0 0; } 39%, 100% { translate: 100% 0; } }
+  @keyframes malh-ua { 0%, 18% { opacity: 1; } 19%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
+  @keyframes malh-ub { 0%, 18% { opacity: 0; } 19%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes malh-a { 0%, 38% { opacity: 1; } 41%, 95% { opacity: 0; } 98%, 100% { opacity: 1; } }
+  @keyframes malh-b { 0%, 38% { opacity: 0; } 41%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
+  @keyframes malh-cur { 0%, 38% { opacity: 1; } 42%, 95% { opacity: 0; } 98%, 100% { opacity: 1; } }
+  @keyframes malh-was { 0%, 38% { opacity: 0; } 42%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
+  @keyframes malh-new { 0%, 38% { clip-path: inset(-10px 100% -10px -10px); } 46%, 95% { clip-path: inset(-10px -10px -10px -10px); } 98%, 100% { clip-path: inset(-10px 100% -10px -10px); } }
+
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .82; } }
+  @media (max-width: 560px) { .iso { --k: .5; } }
+  @media (prefers-reduced-motion: reduce) {
+    .rep, .lift, .knob, .sw i, .cur, .was, .new, .end, .area, .chat { animation: none; }
+    .lift .knob { translate: 100% 0; }
+    .sw .a, .cur, .end, .area { opacity: 0; }
+    .was { opacity: 1; }
+  }
 </style>
