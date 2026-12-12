@@ -1,71 +1,203 @@
 ---
-// Loops hero: a conversation becoming a Loop. The app lies flat on #new-business; above it three cards step up:
-// the ideal client profile, worked out with Lara (lowest), the Loop it became (code collects new firms, Lara
-// researches and qualifies them, Andy decides; lit, a pass running down it), and this week's strong fits in
-// Pipeline, the studio's own app, ready for Andy (highest). Same camera and simplified window as the other product heroes, with Andy and Lara.
-import MiniWindow from "../twin/MiniWindow.astro";
-import LoopCard from "./LoopCard.astro";
+// Loops hero: a process defined once, running again this week. The one hero on an invented surface (Andy, Dec
+// 2026: the product has no Loops screen yet, so a node editor in the style of n8n, drawn in our UI): a dot-grid
+// canvas with the New business Loop's nodes left to right, each saying who or what does the step (code, Lara,
+// Andy), and its schedule. One 14s timeline on the product camera: Monday's run passes along the nodes (a spinner,
+// then the app's Done mark), counts appear on the connections, Qualify branches to Pipeline and to Andy, and
+// Andy's node opens its panel with this week's two strong fits, the one raised part. Flat scene, clip reveal.
+// Claims review: the whole surface is invented (see the page's claims review: no Loops, schedules or runs in the
+// lab or NStack). Status marks, avatars and type are the app's. Firms and counts are invented, matching the page.
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
+import "../../styles/scene.css";
 const andy = "/people/andy-profile-128.webp";
 const lara = "/people/lara-agent-128.png";
+// Nodes in canvas coordinates (210 × 60).
+const nodes = [
+  { id: "n1", x: 40, y: 250, kind: "Schedule", t: "Every Monday", icon: "refresh" },
+  { id: "n2", x: 290, y: 250, kind: "Code", t: "Collect new firms", icon: "code" },
+  { id: "n3", x: 540, y: 250, kind: "Agent · Lara", t: "Research each firm", img: lara },
+  { id: "n4", x: 790, y: 250, kind: "Agent · Lara", t: "Qualify each firm", img: lara },
+  { id: "n5", x: 1080, y: 130, kind: "Code", t: "Record in Pipeline", icon: "code" },
+  { id: "n6", x: 1080, y: 370, kind: "Person · Andy", t: "Decide who to pursue", img: andy, person: true },
+];
+const edges = [
+  { id: "e1", d: "M250 280 H290", lx: 270, ly: 262, l: "7:00 am" },
+  { id: "e2", d: "M500 280 H540", lx: 520, ly: 262, l: "19 new" },
+  { id: "e3", d: "M750 280 H790", lx: 770, ly: 262, l: "19" },
+  { id: "e4", d: "M1000 280 C 1045 280, 1035 160, 1080 160", lx: 1040, ly: 206, l: "19 records" },
+  { id: "e5", d: "M1000 280 C 1045 280, 1035 400, 1080 400", lx: 1040, ly: 362, l: "2 strong fits" },
+];
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <MiniWindow place="Chat" scope="Studio" agent={{ name: "Lara", img: lara }} channels={["general", "new-business"]} selected="new-business">
-      <div class="th"><b># new-business</b></div>
-    </MiniWindow>
+    <span class="frame" data-frame></span>
 
-    <div class="float card f-conv">
-      <span class="col"><Fragment set:html={icons.doc} />Ideal client profile<em>November</em></span>
-      <span class="pair"><img class="p" src={andy} alt="" /><img class="a" src={lara} alt="" />Worked out with Lara</span>
+    <div class="canvas sc-plane">
+      <div class="bar">
+        <span class="mark"><Fragment set:html={icons.loop} /></span><b>New business</b><span class="where">Loop · #new-business</span>
+        <span class="tabs"><span class="on">Editor</span><span>Runs</span></span>
+        <span class="sched"><Fragment set:html={icons.refresh} />Every Monday, 7:00 am</span>
+        <span class="state"><i class="s0">Next run Monday</i><i class="s1"><span class="tw-spin"></span>Running</i><i class="s2">Waiting for Andy</i></span>
+      </div>
+      <div class="graph">
+        <svg class="wires" viewBox="0 0 1200 560" width="1200" height="560">
+          {edges.map((e) => <path class={`wire ${e.id}`} d={e.d} />)}
+        </svg>
+        {edges.map((e) => <span class={`cnt ${e.id}`} style={`left:${e.lx}px; top:${e.ly}px`}>{e.l}</span>)}
+        {nodes.map((n) => (
+          <div class={`node ${n.id}`} style={`left:${n.x}px; top:${n.y}px`}>
+            <span class="ic">{n.img ? <img class={n.person ? "p" : "a"} src={n.img} alt="" /> : <Fragment set:html={icons[n.icon as keyof typeof icons]} />}</span>
+            <span class="tx"><b>{n.t}</b><small>{n.kind}</small></span>
+            <span class="st"><span class="sp"><span class="tw-spin"></span></span><span class="tw-si done"></span></span>
+            <span class="port in"></span><span class="port out"></span>
+          </div>
+        ))}
+      </div>
     </div>
-    <div class="float f-loop">
-      <LoopCard name="New business" meta="Each week" width={244} compact lit run steps={[
-        { kind: "code", label: "Collect new firms" },
-        { kind: "agent", label: "Research and qualify", img: lara },
-        { kind: "person", label: "Decide who to pursue", img: andy },
-      ]} />
-    </div>
-    <div class="float card f-out">
-      <span class="col"><Fragment set:html={icons.apps} />Pipeline<em>2 strong fits</em></span>
-      <span class="pair"><span class="tw-si review"></span>Ready for Andy to review</span>
+
+    <!-- Andy's node, opened: this week's strong fits, waiting for him. -->
+    <div class="panel sc-lift">
+      <div class="ph"><img class="p" src={andy} alt="" /><b>Decide who to pursue</b><span class="wait">Waiting</span></div>
+      <span class="lbl">2 strong fits this week</span>
+      <span class="row"><b>Halden &amp; Moore</b><small>Accounting · 64 staff</small><em>Strong</em></span>
+      <span class="row"><b>Oakrow Legal</b><small>Legal · 41 staff</small><em>Strong</em></span>
     </div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
+  .scene :global(svg) { width: 14px; height: 14px; flex: none; }
   .iso {
-    position: relative;
-    width: 540px;
-    height: 380px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
-    transform-style: preserve-3d;
+    position: relative; width: 1000px; height: 520px;
+    transform: rotateX(50deg) rotateZ(-14deg) scale(calc(var(--k, 1) * .98));
+    /* Flat: parts paint in document order (CLAUDE.md). On this camera a lift of h is translate(h·0.288, −h·1.156). */
+    transform-style: flat;
   }
-  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+  .frame { position: absolute; left: 700px; top: -20px; width: 840px; height: 600px; pointer-events: none; }
 
-  .th { display: flex; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); }
-  .th b { font-weight: 600; }
+  /* The editor: a dot grid under a slim bar, wider than the frame so it runs into the fade. */
+  .canvas {
+    position: absolute; left: -40px; top: -40px; width: 1480px; height: 840px; box-sizing: border-box;
+    border-radius: 16px; overflow: hidden; font-size: 13.5px; line-height: 1.4; color: var(--ink);
+  }
+  .canvas::before { content: ""; position: absolute; inset: 52px 0 0; background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.3px); background-size: 22px 22px; }
+  .bar { position: relative; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px 0 60px; border-bottom: 1px solid var(--border); }
+  .mark { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--accent-soft); }
+  .mark :global(svg) { color: var(--accent-soft-ink); }
+  .bar b { font-size: 15px; }
+  .where { color: var(--ink-3); }
+  .tabs { display: flex; gap: 2px; margin-left: 18px; padding: 3px; border-radius: 8px; background: var(--muted); font-size: 12.5px; }
+  .tabs span { padding: 3px 10px; border-radius: 6px; color: var(--ink-3); }
+  .tabs .on { background: var(--sc-panel-a); color: var(--ink); font-weight: 500; }
+  .sched { display: flex; align-items: center; gap: 6px; margin-left: auto; font-size: 12.5px; color: var(--ink-3); }
+  .state { display: grid; margin-left: 14px; margin-right: 120px; font-size: 12.5px; font-weight: 500; }
+  .state i { grid-area: 1 / 1; display: flex; align-items: center; gap: 6px; font-style: normal; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+  .state .s0 { background: var(--muted); color: var(--ink-3); }
+  .state .s1 { background: var(--muted); color: var(--ink-2); }
+  .state .s2 { background: var(--accent-soft); color: var(--accent-soft-ink); }
 
-  /* Three cards stepping up: the profile, the Loop, this week's results. */
-  .float { position: absolute; left: 226px; transform: translateZ(var(--z)); }
-  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
-  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
-  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
-  .pair { display: flex; align-items: center; gap: 0; font-size: 11.5px; color: var(--ink-3); }
-  .pair img { width: 18px; height: 18px; box-shadow: 0 0 0 2px var(--raised); }
-  .pair img + img { margin-left: -4px; margin-right: 8px; }
-  .pair .tw-si { margin-right: 7px; }
+  .graph { position: absolute; left: 60px; top: 60px; width: 1200px; height: 560px; }
+  .graph svg.wires { position: absolute; left: 0; top: 0; width: 1200px; height: 560px; overflow: visible; }
+  .wires path { fill: none; stroke-width: 1.5; }
+  .wire { stroke: color-mix(in srgb, var(--ink) 20%, transparent); }
+  .cnt { position: absolute; transform: translate(-50%, -50%); padding: 1px 7px; border-radius: 99px; background: var(--sc-panel-a); box-shadow: inset 0 0 0 1px var(--border); font-size: 11.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+
+  .node {
+    position: absolute; width: 210px; height: 60px; box-sizing: border-box; display: flex; align-items: center; gap: 10px;
+    padding: 0 10px; border-radius: 12px; background: linear-gradient(180deg, var(--sc-face-a), var(--sc-face-b));
+    box-shadow: inset 0 1px 0 var(--sc-rim), inset 0 0 0 1px var(--border), 0 1px 2px rgba(0, 0, 0, .12), 0 6px 14px -8px rgba(0, 0, 0, .3);
+  }
+  .ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--muted); flex: none; }
+  .ic :global(svg) { width: 16px; height: 16px; color: var(--ink-2); }
+  .ic img { width: 32px; height: 32px; }
+  img.a { border-radius: 9px; image-rendering: pixelated; }
   img.p { border-radius: 50%; object-fit: cover; }
-  img.a { border-radius: 5px; image-rendering: pixelated; }
-  .f-conv { top: 291px; --z: 18px; }
-  .f-loop { top: 137px; --z: 38px; }
-  .f-out { top: 40px; --z: 58px; }
+  .tx { display: grid; min-width: 0; }
+  .tx b { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tx small { font-size: 11.5px; color: var(--ink-3); }
+  .st { position: absolute; top: -7px; right: -7px; display: grid; }
+  .st > * { grid-area: 1 / 1; opacity: 0; }
+  .st .tw-si { width: 14px; height: 14px; }
+  .sp { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--sc-panel-a); }
+  .port { position: absolute; top: 25px; width: 8px; height: 8px; border-radius: 50%; background: var(--sc-panel-a); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 28%, transparent); }
+  .port.in { left: -4px; }
+  .port.out { right: -4px; }
+  .n1 .port.in, .n5 .port.out, .n6 .port.out { display: none; }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
-  @media (max-width: 560px) { .iso { --k: .56; } }
+  /* Andy's node panel, opened under the node. */
+  .panel {
+    position: absolute; left: 1100px; top: 470px; width: 280px; box-sizing: border-box; padding: 14px;
+    border-radius: 14px; font-size: 13px; color: var(--ink);
+    transform: translate(18px, -74px);
+  }
+  .ph { display: flex; align-items: center; gap: 8px; }
+  .ph img { width: 22px; height: 22px; }
+  .ph b { font-size: 14px; font-weight: 600; }
+  .wait { margin-left: auto; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-soft-ink); font-size: 11.5px; font-weight: 500; }
+  .lbl { display: block; margin: 12px 0 4px; font-size: 12px; color: var(--ink-3); }
+  .row { display: grid; grid-template-columns: 1fr auto; padding: 8px 0; border-top: 1px solid var(--border); }
+  .row small { grid-column: 1; font-size: 12px; color: var(--ink-3); }
+  .row em { grid-column: 2; grid-row: 1 / 3; align-self: center; font-style: normal; font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 99px; background: var(--muted); color: var(--ink-2); }
+
+  /* The timeline: 14s, one clock. 0–6% the Loop as it stands (Next run Monday). 6% the run starts and passes along:
+     each node spins, then shows Done, and its outgoing wire turns lilac with the count on it (n1 6–10%, n2 10–20%, n3
+     20–34%, n4 34–46%, then both branches; n5 46–54%). Andy's node waits; 56–61% its panel opens (clip reveal) and
+     the canvas softens; 92% it closes; 97% the run clears. */
+  .state i, .st > *, .wire, .cnt, .panel, .graph { animation: 14s var(--ease-out) infinite; }
+  .panel { animation-name: lph-panel; }
+  .graph { animation-name: lph-soft; }
+  .state .s0 { animation-name: lph-s0; }
+  .state .s1 { animation-name: lph-s1; }
+  .state .s2 { animation-name: lph-s2; }
+  @keyframes lph-panel { 0%, 56% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); } 61%, 91% { clip-path: inset(-80px); } 95%, 100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); } }
+  @keyframes lph-soft { 0%, 56% { opacity: 1; filter: none; } 61%, 91% { opacity: .55; filter: blur(1.2px); } 95%, 100% { opacity: 1; filter: none; } }
+  @keyframes lph-s0 { 0%, 5% { opacity: 1; } 6%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
+  @keyframes lph-s1 { 0%, 5% { opacity: 0; } 6%, 53% { opacity: 1; } 54%, 100% { opacity: 0; } }
+  @keyframes lph-s2 { 0%, 53% { opacity: 0; } 54%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  /* Per node: spinner on, then Done. */
+  .n1 .sp { animation-name: lph-sp1; } .n1 .tw-si { animation-name: lph-ok1; }
+  .n2 .sp { animation-name: lph-sp2; } .n2 .tw-si { animation-name: lph-ok2; }
+  .n3 .sp { animation-name: lph-sp3; } .n3 .tw-si { animation-name: lph-ok3; }
+  .n4 .sp { animation-name: lph-sp4; } .n4 .tw-si { animation-name: lph-ok4; }
+  .n5 .sp { animation-name: lph-sp5; } .n5 .tw-si { animation-name: lph-ok5; }
+  .n6 .tw-si { display: none; }
+  @keyframes lph-sp1 { 0%, 6% { opacity: 0; } 6.5%, 9.5% { opacity: 1; } 10%, 100% { opacity: 0; } }
+  @keyframes lph-ok1 { 0%, 9.5% { opacity: 0; } 10%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes lph-sp2 { 0%, 12% { opacity: 0; } 12.5%, 19.5% { opacity: 1; } 20%, 100% { opacity: 0; } }
+  @keyframes lph-ok2 { 0%, 19.5% { opacity: 0; } 20%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes lph-sp3 { 0%, 22% { opacity: 0; } 22.5%, 33.5% { opacity: 1; } 34%, 100% { opacity: 0; } }
+  @keyframes lph-ok3 { 0%, 33.5% { opacity: 0; } 34%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes lph-sp4 { 0%, 36% { opacity: 0; } 36.5%, 45.5% { opacity: 1; } 46%, 100% { opacity: 0; } }
+  @keyframes lph-ok4 { 0%, 45.5% { opacity: 0; } 46%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes lph-sp5 { 0%, 48% { opacity: 0; } 48.5%, 53.5% { opacity: 1; } 54%, 100% { opacity: 0; } }
+  @keyframes lph-ok5 { 0%, 53.5% { opacity: 0; } 54%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  /* Per wire: the accent fills along it, then its count appears. */
+  .wire.e1 { animation-name: lph-w1; } .cnt.e1 { animation-name: lph-c1; }
+  .wire.e2 { animation-name: lph-w2; } .cnt.e2 { animation-name: lph-c2; }
+  .wire.e3 { animation-name: lph-w3; } .cnt.e3 { animation-name: lph-c3; }
+  .wire.e4 { animation-name: lph-w4; } .cnt.e4 { animation-name: lph-c4; }
+  .wire.e5 { animation-name: lph-w4; } .cnt.e5 { animation-name: lph-c4; }
+  @keyframes lph-w1 { 0%, 10% { stroke: color-mix(in srgb, var(--ink) 20%, transparent); } 12%, 97% { stroke: var(--accent); } 99%, 100% { stroke: color-mix(in srgb, var(--ink) 20%, transparent); } }
+  @keyframes lph-c1 { 0%, 10% { opacity: 0; } 11%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes lph-w2 { 0%, 20% { stroke: color-mix(in srgb, var(--ink) 20%, transparent); } 22%, 97% { stroke: var(--accent); } 99%, 100% { stroke: color-mix(in srgb, var(--ink) 20%, transparent); } }
+  @keyframes lph-c2 { 0%, 20% { opacity: 0; } 21%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes lph-w3 { 0%, 34% { stroke: color-mix(in srgb, var(--ink) 20%, transparent); } 36%, 97% { stroke: var(--accent); } 99%, 100% { stroke: color-mix(in srgb, var(--ink) 20%, transparent); } }
+  @keyframes lph-c3 { 0%, 34% { opacity: 0; } 35%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes lph-w4 { 0%, 46% { stroke: color-mix(in srgb, var(--ink) 20%, transparent); } 48.5%, 97% { stroke: var(--accent); } 99%, 100% { stroke: color-mix(in srgb, var(--ink) 20%, transparent); } }
+  @keyframes lph-c4 { 0%, 46% { opacity: 0; } 47.5%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .82; } }
+  @media (max-width: 560px) { .iso { --k: .46; } }
+  @media (prefers-reduced-motion: reduce) {
+    .state i, .st > *, .wire, .cnt, .panel, .graph { animation: none; }
+    .state .s0, .state .s1, .st .sp { opacity: 0; }
+    .st .tw-si, .cnt { opacity: 1; }
+    .wire { stroke: var(--accent); }
+    .graph { opacity: .55; }
+  }
 </style>

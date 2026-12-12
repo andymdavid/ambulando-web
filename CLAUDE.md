@@ -76,7 +76,8 @@ Add new shared pieces there rather than per page.
 ## Hero art directions (Andy, Dec 2026; read before building or changing any hero)
 
 Reference: the Linear shots (premium lighting, close crops, one real control lifted). Plan in `private/hero-plan.md`;
-rebuilt so far: Agents, Agent management, Chief of staff, Multiplayer, Work management, Shared context, Identity and permissions.
+rebuilt so far: Agents, Agent management, Chief of staff, Multiplayer, Work management, Shared context, Identity and permissions, Loops (the one invented surface, per Andy: a node editor in
+our style, since the product has no Loops screen).
 
 **What a scene is**
 - The real product, never invented components. Open the lab view first and copy its anatomy. Not a generic card or
