@@ -126,7 +126,8 @@ than product pages, never technical documentation. NStack: MIT, github.com/human
 Hero art directions (lighting, one raised part, a timeline); `/infrastructure` is rebuilt: the stack as flat plates
 lifted by the camera's offset, focus passing down it with one request; `/infrastructure/privacy` is rebuilt: NStack's
 records on a mirrored camera, Q4 finance's access raised where it opens (pills beside names, not at the row's end); `/infrastructure/data-ownership` is rebuilt: Pete's knowledge as
-large counts that tick, the ownership chip raised in the header.
+large counts that tick, the ownership chip raised in the header; `/infrastructure/independence` is rebuilt: Andy's
+work on a mirrored camera, Lara's model card raised as the provider changes.
 
 ## Solutions pages (`/solutions/*`)
 

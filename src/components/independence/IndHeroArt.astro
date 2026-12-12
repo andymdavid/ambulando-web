@@ -1,13 +1,18 @@
 ---
-// Independence hero: providers change, the work doesn't. A different composition from the other heroes: no
-// stepping cards. A rail of model providers runs across the top and steps along every few seconds; whichever sits in
-// the "Lara's model" slot is the one in use, linked down to Andy's work, a wide lit slab below that never moves.
-// Swapping the provider is a step along the rail, not a move of the work.
+// Independence hero: providers change, the work doesn't. Not an app window: Andy's work in NStack on the ground, on a
+// mirrored product camera (flat scene): what it holds as tiles, Pipeline built on the same records, and the Kestrel
+// history Lara is working from, lit throughout. The one raised part is Lara's model, a card raised where it sits,
+// its provider's mark set large. One 14s timeline: the model steps Claude, GPT, Gemini, Qwen; each change slides in
+// on the card while everything on the ground stays exactly where it was.
+// Claims review: an agent switching models assumes its runtime allows it (as on /product/integrations); the four
+// providers are examples, not a supported list. The work's contents are invented.
 import { icons } from "../twin/icons";
 import claude from "../../assets/models/claude.svg?raw";
 import openai from "../../assets/models/openai.svg?raw";
 import gemini from "../../assets/models/gemini.svg?raw";
 import qwen from "../../assets/models/qwen.svg?raw";
+import "../../styles/twin.css";
+import "../../styles/scene.css";
 const lara = "/people/lara-agent-128.png";
 const models = [
   { n: "Claude", by: "Anthropic", svg: claude },
@@ -15,77 +20,92 @@ const models = [
   { n: "Gemini", by: "Google", svg: gemini },
   { n: "Qwen", by: "Alibaba", svg: qwen },
 ];
-// The rail holds the four twice so it can loop without a jump.
-const rail = [...models, ...models];
-const work = [["people", "Kestrel history"], ["search", "Research"], ["doc", "Proposals"], ["apps", "Records"], ["skill", "Methods"], ["folder", "Files"]] as const;
+const work = [
+  ["people", "Kestrel history", true], ["search", "Research"], ["doc", "Proposals"],
+  ["apps", "Records"], ["skill", "Methods"], ["folder", "Files"],
+] as const;
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <div class="work">
-      <span class="wh"><Fragment set:html={icons.folder} />Andy's work<em>Stays where it is · NStack</em></span>
-      <span class="items">{work.map(([i, t]) => <i><Fragment set:html={icons[i]} />{t}</i>)}</span>
-      <span class="app"><span class="ic"><Fragment set:html={icons.apps} /></span>Pipeline<small>App on the same records</small></span>
+    <span class="frame" data-frame></span>
+
+    <div class="base sc-plane">
+      <div class="bh"><Fragment set:html={icons.folder} /><b>Andy's work</b><em>Stays in NStack</em></div>
+      <div class="items">
+        {work.map(([i, t, on]) => (
+          <div class={`it${on ? " on" : ""}`}><Fragment set:html={icons[i]} /><span><b>{t}</b>{on && <small><img src={lara} alt="" />Lara is working from it</small>}</span></div>
+        ))}
+      </div>
+      <div class="app"><span class="ic"><Fragment set:html={icons.apps} /></span><b>Pipeline</b><small>App on the same records</small></div>
     </div>
 
-    <span class="beam"></span>
-
-    <div class="track">
-      <span class="tl">Model providers</span>
-      <div class="win"><div class="belt">{rail.map((m) => <span class="m"><span class="mk" set:html={m.svg} /><b>{m.n}</b><small>{m.by}</small></span>)}</div></div>
-      <span class="slot"><span class="who"><img src={lara} alt="" />Lara's model</span></span>
+    <!-- Lara's model, raised where it sits. -->
+    <div class="model sc-lift">
+      <div class="mh"><img src={lara} alt="" /><b>Lara's model</b></div>
+      <div class="ms">
+        {models.map((m, i) => <div class={`m m${i}`}><span class="mk" set:html={m.svg} /><span><b>{m.n}</b><small>{m.by}</small></span></div>)}
+      </div>
     </div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
+  .scene :global(svg) { width: 15px; height: 15px; flex: none; }
   .iso {
-    position: relative;
-    width: 540px;
-    height: 380px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
-    transform-style: preserve-3d;
+    position: relative; width: 580px; height: 400px;
+    /* Mirrored, alternating with Data ownership. */
+    transform: rotateX(48deg) rotateZ(30deg) scale(calc(var(--k, 1) * 1.05));
+    transform-style: flat;
   }
+  .frame { position: absolute; left: -30px; top: -30px; width: 640px; height: 360px; pointer-events: none; }
 
-  /* The work: a wide slab on the ground, lit, never moving. */
-  .work { position: absolute; left: 0; top: 120px; width: 540px; height: 260px; box-sizing: border-box; padding: 64px 20px 18px; border-radius: 14px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 40px -10px color-mix(in srgb, var(--accent) 55%, transparent); display: grid; align-content: start; gap: 12px; font-size: 12px; color: var(--ink); }
-  .wh { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
-  .wh :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .wh em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--accent-soft-ink); }
-  .items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .items i { display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 11px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--border); font-style: normal; font-size: 11.5px; color: var(--ink-2); }
-  .items :global(svg) { color: var(--accent); }
-  .app { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 11px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--border); font-size: 12px; font-weight: 600; }
-  .app small { font-size: 11px; font-weight: 400; color: var(--ink-3); }
-  .ic { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: var(--accent-soft); }
-  .ic :global(svg) { width: 11px; height: 11px; color: var(--accent-soft-ink); }
+  .base { position: absolute; left: -30px; top: -30px; width: 640px; height: 360px; box-sizing: border-box; padding: 26px 30px; border-radius: 18px; color: var(--ink); font-size: 13px; }
+  .bh { display: flex; align-items: center; gap: 9px; height: 34px; font-size: 15px; }
+  .bh :global(svg) { color: var(--ink-3); }
+  .bh em { font-style: normal; font-size: 13px; color: var(--ink-3); margin-left: 4px; }
+  .items { display: grid; grid-template-columns: repeat(2, 196px); gap: 12px; margin-top: 18px; }
+  .it { display: flex; align-items: center; gap: 11px; height: 56px; padding: 0 14px; border-radius: 11px; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+  .it :global(svg) { color: var(--ink-3); }
+  .it span { display: grid; gap: 3px; }
+  .it b { font-weight: 500; }
+  .it.on { background: var(--accent-soft); }
+  .it.on :global(svg) { color: var(--accent-soft-ink); }
+  .it small { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--accent-soft-ink); }
+  .it small img { width: 13px; height: 13px; border-radius: 3px; image-rendering: pixelated; }
+  .app { display: flex; align-items: center; gap: 9px; width: 404px; box-sizing: border-box; height: 48px; margin-top: 12px; padding: 0 14px; border-radius: 11px; box-shadow: inset 0 0 0 1px var(--border); }
+  .app small { font-size: 12px; color: var(--ink-3); }
+  .ic { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--muted); }
+  .ic :global(svg) { width: 13px; height: 13px; color: var(--ink-2); }
 
-  /* The link from the slot down to the work: a standing strip, with a pulse each time a new provider arrives. */
-  .beam { position: absolute; left: 269px; top: 134px; width: 2px; height: 66px; background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 30%, transparent)); transform-origin: top; transform: translateZ(66px) rotateX(-90deg); animation: pulse 3s ease-in-out infinite; }
-  @keyframes pulse { 0%, 30% { opacity: .35; } 45%, 90% { opacity: 1; } 100% { opacity: .35; } }
+  /* The model card: in the base's right column, raised where it sits; the provider changes inside it. */
+  .model { position: absolute; left: 418px; top: 40px; width: 160px; box-sizing: border-box; padding: 14px; border-radius: 14px; color: var(--ink); }
+  .mh { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); }
+  .mh img { width: 18px; height: 18px; border-radius: 5px; image-rendering: pixelated; }
+  .mh b { font-weight: 500; }
+  .ms { display: grid; margin-top: 14px; overflow: hidden; }
+  .m { grid-area: 1 / 1; display: grid; gap: 10px; }
+  .mk { line-height: 0; }
+  .mk :global(svg) { width: 40px; height: 40px; }
+  .m span { display: grid; gap: 1px; }
+  .m b { font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
+  .m small { font-size: 12.5px; color: var(--ink-3); }
 
-  /* The rail: providers on a belt that steps one place every 3s. Tiles are 116 wide, 14 apart (a step of 130). */
-  .track { position: absolute; left: 0; top: 0; width: 540px; height: 150px; transform: translateZ(66px); box-sizing: border-box; border-radius: 14px; border: 1.3px dashed var(--ink-4); background: color-mix(in srgb, var(--chrome) 85%, transparent); }
-  .tl { position: absolute; left: 16px; top: 12px; font: 500 10.5px/1 var(--font-mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
-  /* A window exactly three tiles wide (x 70–470): the neighbours slide in and out under soft edges, never half-cut. */
-  .win { position: absolute; left: 70px; right: 70px; top: 36px; height: 76px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-  /* Starts two tiles early so providers sit either side of the slot. */
-  .belt { position: absolute; left: -118px; top: 6px; display: flex; gap: 14px; animation: step 12s infinite; }
-  @keyframes step {
-    0%, 20% { translate: 0 0; } 25%, 45% { translate: -130px 0; } 50%, 70% { translate: -260px 0; }
-    75%, 95% { translate: -390px 0; } 100% { translate: -520px 0; }
+  /* The timeline: 14s, one clock. Each provider holds a quarter; the next slides up into the card. */
+  .m { animation: 14s var(--ease-out) infinite; }
+  .ms .m0 { animation-name: inph-0; } .ms .m1 { animation-name: inph-1; } .ms .m2 { animation-name: inph-2; } .ms .m3 { animation-name: inph-3; }
+  @keyframes inph-0 { 0%, 22% { translate: 0 0; opacity: 1; } 25%, 97% { translate: 0 -24px; opacity: 0; } 97.01% { translate: 0 24px; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
+  @keyframes inph-1 { 0%, 22% { translate: 0 24px; opacity: 0; } 25%, 47% { translate: 0 0; opacity: 1; } 50%, 100% { translate: 0 -24px; opacity: 0; } }
+  @keyframes inph-2 { 0%, 47% { translate: 0 24px; opacity: 0; } 50%, 72% { translate: 0 0; opacity: 1; } 75%, 100% { translate: 0 -24px; opacity: 0; } }
+  @keyframes inph-3 { 0%, 72% { translate: 0 24px; opacity: 0; } 75%, 97% { translate: 0 0; opacity: 1; } 100% { translate: 0 -24px; opacity: 0; } }
+
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .84; } }
+  @media (max-width: 560px) { .iso { --k: .54; } }
+  @media (prefers-reduced-motion: reduce) {
+    .m { animation: none; }
+    .ms .m:not(.m0) { opacity: 0; }
   }
-  .m { flex: none; width: 116px; height: 64px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 9px; align-content: center; color: var(--ink); }
-  .mk { grid-row: 1 / 3; align-self: center; line-height: 0; } .mk :global(svg) { width: 20px; height: 20px; }
-  .m b { font-size: 13px; font-weight: 600; } .m small { font-size: 10.5px; color: var(--ink-3); }
-  /* The slot: a fixed frame in the middle of the rail; whatever is in it is in use. */
-  .slot { position: absolute; left: 204px; top: 34px; width: 132px; height: 80px; box-sizing: border-box; border-radius: 13px; box-shadow: 0 0 0 1.5px var(--accent), 0 0 30px -6px color-mix(in srgb, var(--accent) 60%, transparent); pointer-events: none; }
-  .who { position: absolute; left: 50%; bottom: -22px; translate: -50% 0; display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 11px; font-weight: 600; color: var(--accent-soft-ink); }
-  .who img { width: 16px; height: 16px; border-radius: 4px; image-rendering: pixelated; }
-
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
-  @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .belt, .beam { animation: none; } }
 </style>
