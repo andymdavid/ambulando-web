@@ -91,7 +91,7 @@ with its folder).
   with shallow focus: one thing sharp, the rest soft. No metaphors (floor plans, funnels, conveyors, stacks of cards).
 - Each hero is its own shot: a different surface, crop, height and kind of lift from the heroes before it. Check the
   new one side by side with the built ones. Don't carry the last hero's layout into the next.
-- Vary height and framing; tall crops are fine. Fill the frame; don't drift into thin strips.
+- Vary height and framing; mirror the camera on some (rotateZ(+30deg), as Identity and Skills). Tall crops are fine. Fill the frame; don't drift into thin strips.
 
 **What lifts**
 - At most one raised element, and it must be a real product control or popover, anchored to where it comes from
