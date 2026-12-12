@@ -76,7 +76,7 @@ Add new shared pieces there rather than per page.
 ## Hero art directions (Andy, Dec 2026; read before building or changing any hero)
 
 Reference: the Linear shots (premium lighting, close crops, one real control lifted). Plan in `private/hero-plan.md`;
-rebuilt so far: Agents, Agent management, Chief of staff, Multiplayer, Work management, Shared context.
+rebuilt so far: Agents, Agent management, Chief of staff, Multiplayer, Work management, Shared context, Identity and permissions.
 
 **What a scene is**
 - The real product, never invented components. Open the lab view first and copy its anatomy. Not a generic card or
@@ -176,6 +176,8 @@ shared homepage components (Hero/Multiplayer, Why Ambulando).
   `curl -s 'localhost:4380/src/components/<path>.astro?astro&type=style&index=0&lang.css' | grep <new rule>`;
   if missing, kill only the PID on 4380 (verify it's this project's `astro dev`), `rm -rf node_modules/.vite`,
   restart.
+- Keyframe names are global across a page (Astro doesn't scope them): prefix a component's keyframes (e.g. `idh-`), or a
+  same-named animation elsewhere on the page wins.
 - Elements inside `.rise` lose filter-based hovers (the animation fixes `filter`); animate a wrapper instead.
 - Grids of fixed-width cards need `minmax(0, 1fr)` columns to avoid horizontal overflow.
 - Unpublished pages are noindex shells; `src/data/routes.ts` holds titles and the `published` flag that also

@@ -1,71 +1,187 @@
 ---
-// Identity and permissions hero: three areas of Andy's work, each with its own people. The app lies flat on
-// #kestrel; above it three cards step up: Andy's Solo chats with Lara (lowest), #finance (Andy alone), and the
-// Kestrel client project, where Pete and his agent Rick join Andy and Lara (highest, lit). Who's in each area
-// is the point; no one has everything. Same camera and simplified window as the other product heroes.
-import MiniWindow from "../twin/MiniWindow.astro";
+// Identity and permissions hero: bringing two people's work together, one grant at a time. An extreme close-up,
+// on a mirrored camera (tilted the other way from the other product heroes), of #kestrel's channel header in the
+// Mac app: the member faces and count beside New thread (the lab's ChannelMembersButton) and the Members popover
+// tethered under them (ChannelMembersPopover: "Members · N with access to #kestrel", the add field with its "as can
+// post" chooser, matching members with ↵, then one row per member with their access). The popover is the one
+// raised part, held low against the header. One 14s timeline: Andy opens Members (Andy and Lara); types "Pe" and
+// adds Pete, who can post; switches the chooser to "can view", types "Ri" and adds Rick, Pete's agent; the faces
+// and count in the header follow. Flat scene, clip reveal (CLAUDE.md).
+// Claims review: the button, popover, add field, chooser, access levels and ordering (managers, then posters, then
+// viewers) are the lab's (Mac, Dec 2026). Pete and Rick being in the workspace already is assumed (the popover adds
+// workspace members; new people are added in Workspace settings first). Kestrel and the messages are invented.
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
+import "../../styles/scene.css";
 const andy = "/people/andy-profile-128.webp";
 const lara = "/people/lara-agent-128.png";
 const pete = "/people/pete-profile-128.webp";
 const rick = "/people/rick-agent-128.png";
-const areas = [
-  { cls: "f-solo", icon: "chat", n: "Andy · Solo", d: "Private chats", who: [[andy, 0], [lara, 1]] },
-  { cls: "f-fin", icon: "scope", n: "# finance", d: "Studio", who: [[andy, 0]] },
-  { cls: "f-client", icon: "scope", n: "# kestrel", d: "Client project", who: [[andy, 0], [lara, 1], [pete, 0], [rick, 1]] },
-] as const;
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <MiniWindow place="Chat" scope="Clients" agent={{ name: "Lara", img: lara }} channels={["general", "kestrel", "fernhill"]} selected="kestrel">
-      <div class="th"><b># kestrel</b></div>
-    </MiniWindow>
+    <span class="frame" data-frame></span>
 
-    {areas.map((a) => (
-      <div class={`float card ${a.cls}`}>
-        <span class="col"><Fragment set:html={icons[a.icon]} />{a.n}<em>{a.d}</em></span>
-        <span class="who">{a.who.map(([img, agent]) => <img class={agent ? "a" : "p"} src={img} alt="" />)}<small>{a.who.length === 1 ? "Only Andy" : `${a.who.length} people and agents`}</small></span>
+    <div class="chan sc-plane">
+      <div class="head">
+        <b># kestrel</b>
+        <span class="faces">
+          <span class="stack"><img class="p" src={andy} alt="" /><img class="a" src={lara} alt="" /><img class="p f3" src={pete} alt="" /></span>
+          <span class="cnt"><i class="n2">2</i><i class="n3">3</i><i class="n4">4</i></span>
+        </span>
+        <span class="new"><Fragment set:html={icons.compose} />New thread</span>
       </div>
-    ))}
+      <div class="msgs">
+        <div class="m"><img class="p" src={andy} alt="" /><div><span class="n">Andy</span><span class="tm">9:12 am</span><p>Pete's joining for the weekly reporting work from Monday, with his agent.</p></div></div>
+        <div class="m"><img src={lara} alt="" /><div><span class="n">Lara</span><span class="tm">9:20 am</span><p>The pilot brief and last week's figures are pinned here for them.</p></div></div>
+        <div class="m"><img class="p" src={andy} alt="" /><div><span class="n">Andy</span><span class="tm">9:31 am</span><p>Thanks. Finance stays in #finance.</p></div></div>
+      </div>
+    </div>
+
+    <!-- The Members popover, tethered under the faces. -->
+    <div class="pop sc-lift">
+      <span class="arrow"></span>
+      <div class="ph"><b>Members</b><span class="cc"><i class="n2">2 with access to #kestrel</i><i class="n3">3 with access to #kestrel</i><i class="n4">4 with access to #kestrel</i></span></div>
+      <div class="add">
+        <Fragment set:html={icons.plus} />
+        <span class="q"><span class="hint">Add people, agents or a group…</span><span class="ch c1">P</span><span class="ch c2">e</span><span class="ch c3">R</span><span class="ch c4">i</span><i class="caret"></i></span>
+        <span class="as"><i class="post">as can post</i><i class="view">as can view</i></span>
+      </div>
+      <div class="body">
+        <div class="list">
+          <span class="r"><img class="p" src={andy} alt="" /><b>Andy</b><small>you</small><em>Can manage<i>⌄</i></em></span>
+          <span class="r"><img class="a" src={lara} alt="" /><b>Lara</b><small>agent</small><em>Can post<i>⌄</i></em></span>
+          <span class="r grow g1"><img class="p" src={pete} alt="" /><b>Pete</b><em>Can post<i>⌄</i></em></span>
+          <span class="r grow g2"><img class="a" src={rick} alt="" /><b>Rick</b><small>agent</small><em>Can view<i>⌄</i></em></span>
+        </div>
+        <div class="sug s1"><span class="r on"><img class="p" src={pete} alt="" /><b>Pete</b><small>member</small><kbd>↵</kbd></span><span class="from">From this workspace</span></div>
+        <div class="sug s2"><span class="r on"><img class="a" src={rick} alt="" /><b>Rick</b><small>agent</small><kbd>↵</kbd></span><span class="from">From this workspace</span></div>
+      </div>
+    </div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
+  .scene :global(svg) { width: 14px; height: 14px; flex: none; }
   .iso {
-    position: relative;
-    width: 540px;
-    height: 380px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
-    transform-style: preserve-3d;
+    position: relative; width: 520px; height: 560px;
+    /* Mirrored: tilted the other way from the other product heroes. */
+    transform: rotateX(48deg) rotateZ(30deg) scale(calc(var(--k, 1) * 1.12));
+    /* Flat: parts paint in document order (CLAUDE.md). On this camera a lift of h is translate(−h·0.555, −h·0.962). */
+    transform-style: flat;
   }
-  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+  .frame { position: absolute; left: 250px; top: -60px; width: 480px; height: 330px; pointer-events: none; }
 
-  .th { display: flex; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); }
-  .th b { font-weight: 600; }
+  /* The channel, cropped to its header's right end and the first messages. */
+  .chan {
+    position: absolute; left: 20px; top: -60px; width: 720px; height: 760px; box-sizing: border-box;
+    border-radius: 16px; overflow: hidden; font-size: 13.5px; line-height: 1.4; color: var(--ink);
+  }
+  .head { display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 18px 0 24px; border-bottom: 1px solid var(--border); }
+  .head b { font-size: 15px; }
+  .sub { color: var(--ink-3); }
+  .faces { margin-left: auto; display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 7px; border-radius: 7px; background: var(--muted); }
+  .stack { display: flex; }
+  .stack img { width: 22px; height: 22px; box-shadow: 0 0 0 1.5px var(--sc-plane-a); }
+  .stack img + img { margin-left: -6px; }
+  .cnt, .cc { display: grid; }
+  .cnt i, .cc i { grid-area: 1 / 1; font-style: normal; }
+  .cnt { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+  .new { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 7px; background: var(--muted); font-size: 13px; font-weight: 500; color: var(--ink-2); }
+  img.p { border-radius: 50%; object-fit: cover; flex: none; }
+  img.a { border-radius: 6px; image-rendering: pixelated; flex: none; }
 
-  /* Three areas stepping up, each with the people and agents in it. */
-  .float { position: absolute; transform: translateZ(var(--z)); }
-  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
-  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
-  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
-  .who { display: flex; align-items: center; font-size: 11.5px; color: var(--ink-3); }
-  .who img { width: 18px; height: 18px; box-shadow: 0 0 0 2px var(--raised); }
-  .who img + img { margin-left: -4px; }
-  .who small { margin-left: 8px; font-size: 11.5px; }
-  img.p { border-radius: 50%; object-fit: cover; }
-  img.a { border-radius: 5px; image-rendering: pixelated; }
-  .f-solo { left: 226px; top: 274px; --z: 18px; }
-  .f-fin { left: 226px; top: 176px; --z: 38px; }
-  .f-client { left: 226px; top: 78px; --z: 58px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
+  .msgs { display: grid; gap: 22px; padding: 26px 24px; width: 560px; margin-left: auto; margin-right: 60px; }
+  .m { display: flex; gap: 12px; }
+  .m img { width: 30px; height: 30px; border-radius: 7px; flex: none; image-rendering: pixelated; }
+  .m img.p { border-radius: 50%; image-rendering: auto; }
+  .n { font-weight: 600; margin-right: 8px; }
+  .tm { color: var(--ink-4); font-size: 12px; }
+  .m p { margin: 3px 0 0; font-size: 15px; line-height: 1.45; }
 
-  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+  /* The popover: 380 wide, under the faces, its arrow pointing at them. */
+  .pop {
+    position: absolute; left: 330px; top: 4px; width: 380px; box-sizing: border-box;
+    border-radius: 12px; font-size: 13.5px; color: var(--ink);
+    transform: translate(-17px, -29px);
+  }
+  .arrow { position: absolute; top: -6px; left: 272px; width: 14px; height: 14px; transform: rotate(45deg); border-radius: 3px 0 0 0; background: var(--sc-face-a); }
+  .ph { display: flex; align-items: baseline; gap: 8px; padding: 12px 14px 10px; }
+  .ph b { font-size: 15px; font-weight: 600; }
+  .cc { font-size: 12.5px; color: var(--ink-3); }
+  .add { display: flex; align-items: center; gap: 8px; height: 30px; margin: 0 14px 10px; padding: 0 10px; border-radius: 7px; box-shadow: inset 0 0 0 1px var(--border); font-size: 13px; }
+  .add :global(svg) { width: 12px; height: 12px; color: var(--ink-3); }
+  .q { display: flex; align-items: center; position: relative; flex: 1; }
+  .hint { position: absolute; left: 0; white-space: nowrap; color: var(--ink-4); }
+  .ch { display: inline-block; overflow: hidden; max-width: 0; }
+  .caret { width: 1.5px; height: 15px; margin-left: 1px; background: var(--accent); }
+  .as { display: grid; justify-items: end; font-size: 12.5px; color: var(--ink-3); }
+  .as i { grid-area: 1 / 1; font-style: normal; white-space: nowrap; }
+  .body { position: relative; border-top: 1px solid var(--border); padding: 6px 0; }
+  .r { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 14px; overflow: hidden; }
+  .r img { width: 24px; height: 24px; }
+  .r b { font-weight: 400; font-size: 14px; }
+  .r small { font-size: 12px; color: var(--ink-4); }
+  .r em { margin-left: auto; font-style: normal; font-size: 13px; color: var(--ink-2); }
+  .r em i { font-style: normal; margin-left: 4px; font-size: 10px; color: var(--ink-3); }
+  .r kbd { margin-left: auto; min-width: 18px; height: 18px; display: grid; place-items: center; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--border); font: 500 11px/1 var(--font-sans); color: var(--ink-3); }
+  .r.on { background: var(--selected); }
+  .grow { max-height: 0; }
+  .sug { position: absolute; inset: 0; padding: 6px 0; background: linear-gradient(180deg, var(--sc-face-a), var(--sc-face-b)); }
+  .from { display: block; padding: 6px 14px 0; font-size: 12px; color: var(--ink-4); }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
+  /* The timeline: 14s, one clock.
+     6–11% the popover opens under the faces (a clip reveal). 13–16% "Pe"; Pete is offered; 26% he's added (3).
+     34% the chooser becomes "as can view". 40–43% "Ri"; Rick is offered; 53% he's added (4). The header's faces
+     follow each add. 82% the popover closes; the header holds four; 98% back to the start. */
+  .pop, .msgs, .ch, .hint, .as i, .grow, .sug, .cnt i, .cc i, .f3, .caret { animation: 14s var(--ease-out) infinite; }
+  .pop { animation-name: idh-pop; }
+  .msgs { animation-name: idh-soft; }
+  .hint { animation-name: idh-hint; animation-timing-function: steps(1, end); }
+  .add .c1 { animation-name: idh-c1; animation-timing-function: steps(1, end); }
+  .add .c2 { animation-name: idh-c2; animation-timing-function: steps(1, end); }
+  .add .c3 { animation-name: idh-c3; animation-timing-function: steps(1, end); }
+  .add .c4 { animation-name: idh-c4; animation-timing-function: steps(1, end); }
+  .caret { animation-name: idh-blink; animation-duration: 1s; animation-timing-function: steps(1, end); }
+  .as .post { animation-name: idh-post; }
+  .as .view { animation-name: idh-view; }
+  .list .g1 { animation-name: idh-g1; }
+  .list .g2 { animation-name: idh-g2; }
+  .body .s1 { animation-name: idh-s1; }
+  .body .s2 { animation-name: idh-s2; }
+  .stack .f3 { animation-name: idh-f3; }
+  .cnt .n2, .cc .n2 { animation-name: idh-n2; }
+  .cnt .n3, .cc .n3 { animation-name: idh-n3; }
+  .cnt .n4, .cc .n4 { animation-name: idh-n4; }
+  @keyframes idh-pop { 0%, 6% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); } 11%, 81% { clip-path: inset(-80px); } 85%, 100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); } }
+  @keyframes idh-soft { 0%, 5% { opacity: 1; filter: none; } 10%, 83% { opacity: .5; filter: blur(1.3px); } 88%, 100% { opacity: 1; filter: none; } }
+  @keyframes idh-hint { 0%, 13% { opacity: 1; } 13.01%, 25.99% { opacity: 0; } 26%, 39.99% { opacity: 1; } 40%, 52.99% { opacity: 0; } 53%, 100% { opacity: 1; } }
+  @keyframes idh-c1 { 0%, 13% { max-width: 0; } 13.01%, 25.99% { max-width: 1em; } 26%, 100% { max-width: 0; } }
+  @keyframes idh-c2 { 0%, 15% { max-width: 0; } 15.01%, 25.99% { max-width: 1em; } 26%, 100% { max-width: 0; } }
+  @keyframes idh-c3 { 0%, 40% { max-width: 0; } 40.01%, 52.99% { max-width: 1em; } 53%, 100% { max-width: 0; } }
+  @keyframes idh-c4 { 0%, 42% { max-width: 0; } 42.01%, 52.99% { max-width: 1em; } 53%, 100% { max-width: 0; } }
+  @keyframes idh-blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+  @keyframes idh-post { 0%, 33% { opacity: 1; } 35%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
+  @keyframes idh-view { 0%, 33% { opacity: 0; } 35%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes idh-s1 { 0%, 16% { opacity: 0; } 17%, 25.5% { opacity: 1; } 26%, 100% { opacity: 0; } }
+  @keyframes idh-s2 { 0%, 43% { opacity: 0; } 44%, 52.5% { opacity: 1; } 53%, 100% { opacity: 0; } }
+  @keyframes idh-g1 { 0%, 26% { max-height: 0; opacity: 0; } 28% { max-height: 38px; opacity: 0; } 31%, 97% { max-height: 38px; opacity: 1; } 99%, 100% { max-height: 0; opacity: 0; } }
+  @keyframes idh-g2 { 0%, 53% { max-height: 0; opacity: 0; } 55% { max-height: 38px; opacity: 0; } 58%, 97% { max-height: 38px; opacity: 1; } 99%, 100% { max-height: 0; opacity: 0; } }
+  @keyframes idh-f3 { 0%, 27% { opacity: 0; } 30%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes idh-n2 { 0%, 26% { opacity: 1; } 27%, 98% { opacity: 0; } 99%, 100% { opacity: 1; } }
+  @keyframes idh-n3 { 0%, 26% { opacity: 0; } 27%, 53% { opacity: 1; } 54%, 100% { opacity: 0; } }
+  @keyframes idh-n4 { 0%, 53% { opacity: 0; } 54%, 98% { opacity: 1; } 99%, 100% { opacity: 0; } }
+
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .86; } }
   @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .f-client { animation: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .pop, .msgs, .ch, .hint, .as i, .grow, .sug, .cnt i, .cc i, .f3, .caret { animation: none; }
+    .msgs { opacity: .5; }
+    .as .post, .sug, .cnt .n2, .cnt .n3, .cc .n2, .cc .n3 { opacity: 0; }
+    .grow { max-height: 38px; }
+  }
 </style>
