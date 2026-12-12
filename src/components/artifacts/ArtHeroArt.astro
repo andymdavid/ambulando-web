@@ -1,82 +1,197 @@
 ---
-// Artifacts hero: the Retainer offer canvas in #retainer, the conversation at its centre. The app lies flat on the
-// canvas; above it three cards step up: the whiteboard Lara drew (lowest), the conversation it all comes from
-// (middle, lit), and the pricing model (highest). Each card names the canvas it sits on, so they read as one piece
-// of work rather than separate apps. Same camera and simplified window as the other product heroes, with Andy and Lara.
-import MiniWindow from "../twin/MiniWindow.astro";
+// Artifacts hero: work beyond the chat, here a presentation. #retainer in the Mac app with the sidebar closed: the
+// chat as a narrow left column and Lara's deck open beside it (artifacts open beside the chat; production, per Andy),
+// cropped closer on the deck than the Malleable software hero crops its artifact. The deck follows the house artefact
+// style's deck form (github.com/andymdavid/ambulando-artefacts: a 16:9 slide on a grey page, a lilac cover, paper and
+// ink slides with a run line, a pager under the stage). The slide is the one raised part, shadowed where it sits.
+// One 14s timeline on the product camera: Andy asks for a short deck for Kestrel; Lara replies; the deck opens on its
+// cover and pages to the offer, then what's included; the pager counts with it. Three small charts in the kit's
+// data colours: a share bar for what the fee covers, a meter for the hours (the line is the pilot's average), a run of months,
+// and on the last slide the pilot's weekly hours against the cap.
+// Claims review: artifacts beside the chat are production's (the lab lags); a deck paging assumes artifacts run
+// scripts (see Malleable software's claims review). The offer's terms ($5,000 a month, 16 hours, three months) match
+// the page's demo; the slides' copy, the fee's split and the pilot's hours are invented.
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
+import "../../styles/scene.css";
 const andy = "/people/andy-profile-128.webp";
 const lara = "/people/lara-agent-128.png";
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <MiniWindow place="Canvas" scope="Studio" agent={{ name: "Lara", img: lara }} channels={["general", "retainer"]} selected="retainer">
-      <div class="th"><b>Retainer offer</b><span>Canvas</span></div>
-    </MiniWindow>
+    <span class="frame" data-frame></span>
 
-    <div class="float card f-wb">
-      <span class="col"><Fragment set:html={icons.board} />Who it's for<em>Whiteboard</em></span>
-      <span class="notes"><i class="on">After a pilot</i><i>Ops teams</i><i class="off">Agencies</i></span>
-    </div>
-    <div class="float card f-conv">
-      <span class="col"><Fragment set:html={icons.chat} />Retainer offer<em>Conversation</em></span>
-      <span class="pair"><img class="p" src={andy} alt="" /><img class="a" src={lara} alt="" />"At $5,000 we'd cap the hours."</span>
-    </div>
-    <div class="float card f-mdl">
-      <span class="col"><Fragment set:html={icons.code} />Retainer model<em>HTML</em></span>
-      <span class="slider"><small>$5,000 a month</small><span class="track"><i></i></span></span>
-      <span class="mg">Margin<b>60%</b></span>
+    <div class="win sc-plane">
+      <div class="bar"><span class="lights"><i></i><i></i><i></i></span><b># retainer</b></div>
+      <div class="body">
+        <div class="chat">
+          <div class="m"><img class="p" src={andy} alt="" /><div><span class="n">Andy</span><span class="tm">3:20 pm</span><p>Can you turn the retainer into a short deck for Kestrel on Thursday?</p></div></div>
+          <div class="m rep"><img src={lara} alt="" /><div><span class="n">Lara</span><span class="tm">3:31 pm</span><p>Done: five slides, from the pilot to the offer.</p>
+            <span class="chip"><Fragment set:html={icons.doc} />Kestrel retainer</span></div></div>
+          <div class="composer">Reply…</div>
+        </div>
+
+        <div class="art">
+          <div class="ah"><Fragment set:html={icons.doc} /><b>Kestrel retainer</b><span class="kind">HTML · Lara</span><span class="x"><Fragment set:html={icons.close} /></span></div>
+          <div class="page">
+            <div class="stage sc-lift">
+              <section class="slide cover s1">
+                <div class="run"><span>Studio, for Kestrel</span><span>December 2026</span></div>
+                <h4>We'd like to keep working with Kestrel after the pilot.</h4>
+                <p>A monthly retainer: what it includes, and what it costs.</p>
+              </section>
+              <section class="slide paper s2">
+                <div class="run"><span>The offer</span><span>2</span></div>
+                <h5>One fixed fee for a capped month of work.</h5>
+                <div class="stats">
+                  <div><b>$5,000</b><small>a month</small><span class="share"><i style="--w:60%"></i><i style="--w:25%"></i><i style="--w:15%"></i></span><span class="key">Reporting, changes, review</span></div>
+                  <div><b>16 h</b><small>included each month</small><span class="meter"><i></i><em style="--at:.7"></em></span></div>
+                  <div><b>3 months</b><small>minimum</small><span class="months"><i>Jan</i><i>Feb</i><i>Mar</i></span></div>
+                </div>
+              </section>
+              <section class="slide ink s3">
+                <div class="run"><span>What's included</span><span>3</span></div>
+                <h5>The reporting you had in the pilot, every week.</h5>
+                <div class="split">
+                  <ul><li>Weekly reporting pack</li><li>A monthly review with Andy</li><li>Changes within the 16 hours</li></ul>
+                  <figure class="cols"><figcaption>Pilot hours each week</figcaption><div class="plot"><span class="cap"><b>4 h</b></span><i style="--h:0.533"><em>W1</em></i><i style="--h:0.750"><em>W2</em></i><i style="--h:0.600"><em>W3</em></i><i style="--h:0.683"><em>W4</em></i><i style="--h:0.433"><em>W5</em></i><i style="--h:0.633"><em>W6</em></i></div></figure>
+                </div>
+              </section>
+            </div>
+            <div class="pager"><span class="btn"><Fragment set:html={icons.back} /></span><span class="cnt"><i class="p1">1 / 5</i><i class="p2">2 / 5</i><i class="p3">3 / 5</i></span><span class="btn fwd"><Fragment set:html={icons.back} /></span></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
+  .scene :global(svg) { width: 14px; height: 14px; flex: none; }
   .iso {
-    position: relative;
-    width: 540px;
-    height: 380px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
-    transform-style: preserve-3d;
+    position: relative; width: 900px; height: 600px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .76));
+    /* Flat: parts paint in document order (CLAUDE.md). The slide is raised where it sits, not moved. */
+    transform-style: flat;
   }
-  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+  .frame { position: absolute; left: -110px; top: -40px; width: 1110px; height: 620px; pointer-events: none; }
 
-  .th { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
-  .th b { font-weight: 600; }
-  .th span { color: var(--ink-3); }
+  .win {
+    position: absolute; left: -80px; top: -60px; width: 1060px; height: 720px; box-sizing: border-box;
+    display: grid; grid-template-rows: 44px 1fr; border-radius: 16px; overflow: hidden;
+    font-size: 13.5px; line-height: 1.4; color: var(--ink);
+  }
+  .bar { display: flex; align-items: center; gap: 14px; padding: 0 16px; }
+  .lights { display: flex; gap: 6px; }
+  .lights i { width: 10px; height: 10px; border-radius: 50%; background: #FF5F57; }
+  .lights i:nth-child(2) { background: #FEBC2E; }
+  .lights i:nth-child(3) { background: #28C840; }
+  .bar b { font-size: 14px; }
+  .body { display: grid; grid-template-columns: 260px 1fr; gap: 8px; padding: 0 8px 8px; min-height: 0; }
 
-  /* Three cards stepping up: the whiteboard, the conversation, the model. */
-  .float { position: absolute; left: 226px; transform: translateZ(var(--z)); }
-  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
-  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
-  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
-  .notes { display: flex; gap: 5px; }
-  .notes i { flex: 1; padding: 4px 6px; border-radius: 4px; border: 1.2px solid var(--ink-4); font-style: normal; font-size: 10.5px; color: var(--ink-2); white-space: nowrap; text-align: center; }
-  .notes .on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-soft-ink); }
-  .notes .off { border-style: dashed; color: var(--ink-4); text-decoration: line-through; }
-  .pair { display: flex; align-items: center; font-size: 11.5px; color: var(--ink-2); }
-  .pair img { width: 18px; height: 18px; box-shadow: 0 0 0 2px var(--raised); }
-  .pair img + img { margin-left: -4px; margin-right: 8px; }
-  img.p { border-radius: 50%; object-fit: cover; }
-  img.a { border-radius: 5px; image-rendering: pixelated; }
-  .slider { display: grid; gap: 6px; }
-  .slider small { font-size: 11.5px; color: var(--ink-2); }
-  .track { position: relative; height: 4px; border-radius: 2px; background: var(--muted); }
-  .track::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 60%; border-radius: 2px; background: var(--accent); }
-  .track i { position: absolute; left: 60%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--raised); box-shadow: 0 0 0 1.5px var(--accent); }
-  .mg { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-3); }
-  .mg b { font-weight: 600; color: var(--ink); }
-  .f-wb { top: 266px; --z: 18px; }
-  .f-conv { top: 168px; --z: 38px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); }
-  .f-mdl { top: 36px; --z: 58px; animation: bob 6s ease-in-out infinite; }
+  .chat { display: flex; flex-direction: column; gap: 20px; padding: 22px 18px; border-radius: 10px; background: linear-gradient(135deg, var(--sc-panel-a), var(--sc-panel-b) 75%); box-shadow: inset 0 0 0 1px var(--border); }
+  .m { display: flex; gap: 10px; }
+  .m img { width: 26px; height: 26px; border-radius: 7px; flex: none; image-rendering: pixelated; }
+  .m img.p { border-radius: 50%; object-fit: cover; image-rendering: auto; }
+  .n { font-weight: 600; margin-right: 6px; }
+  .tm { color: var(--ink-4); font-size: 11.5px; }
+  .m p { margin: 3px 0 0; font-size: 14px; line-height: 1.45; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; height: 28px; padding: 0 10px; border-radius: 8px; background: var(--muted); font-size: 13px; font-weight: 500; }
+  .chip :global(svg) { color: var(--accent); }
+  .composer { margin-top: auto; height: 40px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--border); color: var(--ink-4); }
 
-  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+  /* The artifact: a deck on the grey page, as the artefact kit draws one. */
+  .art { display: grid; grid-template-rows: 42px 1fr; border-radius: 10px; overflow: hidden; background: var(--sc-panel-b); box-shadow: inset 0 0 0 1px var(--border); }
+  .ah { display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid var(--border); background: var(--sc-panel-a); }
+  .ah :global(svg) { color: var(--ink-3); }
+  .kind { color: var(--ink-3); font-size: 12.5px; }
+  .x { margin-left: auto; display: grid; }
+  .page { display: grid; justify-items: center; align-content: start; gap: 40px; padding: 34px 34px 0; background: color-mix(in srgb, var(--ink) 4%, var(--sc-panel-a)); }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
-  @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .f-mdl { animation: none; } }
+  .stage { position: relative; width: 640px; height: 360px; border-radius: 10px; overflow: hidden; }
+  .slide { position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 34px 40px; }
+  .run { display: flex; justify-content: space-between; font-size: 12px; font-weight: 500; }
+  .cover { background: #CDB4FF; color: #111; }
+  .cover .run span + span { color: rgba(17, 17, 17, .6); }
+  .cover h4 { margin: auto 0 0; max-width: 460px; font-size: 44px; line-height: 1.02; font-weight: 600; letter-spacing: -.035em; }
+  .cover p { margin: 14px 0 0; max-width: 400px; font-size: 16px; line-height: 1.4; }
+  .paper { background: var(--sc-face-a); color: var(--ink); }
+  .paper .run { color: var(--ink-3); }
+  .ink { background: #141414; color: #F4F4F5; }
+  .ink .run { color: rgba(244, 244, 245, .6); }
+  h5 { margin: 34px 0 0; max-width: 480px; font-size: 32px; line-height: 1.08; font-weight: 600; letter-spacing: -.03em; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: auto; }
+  .stats div { display: grid; align-content: start; gap: 4px; min-width: 0; padding-top: 12px; border-top: 1px solid var(--border); }
+  .stats b { font-size: 30px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stats div:first-child b { color: var(--accent); }
+  .stats small { font-size: 13px; color: var(--ink-3); }
+  /* Small charts under the figures, in the kit's data colours: a share bar, a meter, a run of months. */
+  .share { display: flex; gap: 2px; height: 10px; margin-top: 12px; border-radius: 3px; overflow: hidden; }
+  .share i { width: var(--w); background: #CDB4FF; }
+  .share i:nth-child(2) { background: #A98BF5; }
+  .share i:nth-child(3) { background: #7C5CE6; }
+  .key { font-size: 11px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meter { position: relative; display: block; height: 10px; margin: 12px 0 0; border-radius: 99px; background: var(--muted); }
+  .meter i { position: absolute; inset: 0 20% 0 0; border-radius: 99px; background: #CDB4FF; box-shadow: inset -2px 0 0 #8B6CF0; }
+  .meter em { position: absolute; left: calc(var(--at) * 100%); top: -4px; height: 16px; border-left: 1.5px solid var(--ink); font-style: normal; }
+  .months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 12px; }
+  .months i { display: grid; place-items: center; height: 20px; border-radius: 4px; background: #CDB4FF; font-style: normal; font-size: 11px; font-weight: 500; color: #2A1F4D; }
+  .ink .split { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 28px; align-items: end; margin-top: auto; }
+  .ink ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 16px; color: rgba(244, 244, 245, .85); }
+  /* The kit's columns chart, small: lilac columns with a violet cap, the monthly cap as a weekly level line. */
+  .cols { margin: 0; display: grid; gap: 8px; }
+  .cols figcaption { font-size: 12px; color: rgba(244, 244, 245, .6); }
+  .plot { position: relative; height: 96px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: end; border-bottom: 1px solid rgba(244, 244, 245, .2); }
+  .plot i { position: relative; height: calc(var(--h) * 100%); border-radius: 3px 3px 0 0; background: #CDB4FF; box-shadow: inset 0 2px 0 #8B6CF0; }
+  .plot i em { position: absolute; top: calc(100% + 5px); left: 50%; translate: -50% 0; font-style: normal; font-size: 10px; color: rgba(244, 244, 245, .5); }
+  .cap { position: absolute; left: 0; right: 0; bottom: 66.7%; border-top: 1px dashed rgba(244, 244, 245, .45); }
+  .cap b { position: absolute; right: 0; bottom: 3px; font-size: 10.5px; font-weight: 500; color: rgba(244, 244, 245, .7); }
+  .ink li::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 12px; border-radius: 2px; background: #CDB4FF; vertical-align: middle; }
+
+  /* Under the slide's left edge (the kit centres it): on this camera a centred pager reads as sitting on the slide. */
+  .pager { justify-self: start; margin-left: calc(50% - 320px); display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink-3); }
+  .btn { display: grid; place-items: center; width: 30px; height: 28px; border-radius: 7px; background: var(--sc-face-a); box-shadow: inset 0 0 0 1px var(--border); color: var(--ink-2); }
+  .fwd :global(svg) { rotate: 180deg; }
+  .cnt { display: grid; min-width: 40px; text-align: center; font-variant-numeric: tabular-nums; }
+  .cnt i { grid-area: 1 / 1; font-style: normal; }
+
+  /* The timeline: 14s, one clock. 0–13% Andy's question. 14% Lara's reply; 15–20% the deck opens on its cover (a
+     clip reveal); the chat softens. 42% it pages to the offer, 68% to what's included (each slide in from the right);
+     the pager counts. 94% it clears. */
+  .rep, .chat, .stage, .slide, .cnt i, .pager { animation: 14s var(--ease-out) infinite; }
+  .rep { animation-name: arth-rep; }
+  .chat { animation-name: arth-soft; }
+  .stage { animation-name: arth-stage; }
+  .pager { animation-name: arth-pager; }
+  .stage .s1 { animation-name: arth-s1; }
+  .stage .s2 { animation-name: arth-s2; }
+  .stage .s3 { animation-name: arth-s3; }
+  .cnt .p1 { animation-name: arth-p1; }
+  .cnt .p2 { animation-name: arth-p2; }
+  .cnt .p3 { animation-name: arth-p3; }
+  @keyframes arth-rep { 0%, 13% { opacity: 0; translate: 0 6px; } 16%, 96% { opacity: 1; translate: 0 0; } 99%, 100% { opacity: 0; } }
+  @keyframes arth-soft { 0%, 20% { opacity: 1; filter: none; } 25%, 92% { opacity: .5; filter: blur(1.2px); } 97%, 100% { opacity: 1; filter: none; } }
+  @keyframes arth-stage {
+    0%, 15% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); }
+    20%, 93% { clip-path: inset(-80px); }
+    97%, 100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); }
+  }
+  @keyframes arth-pager { 0%, 18% { opacity: 0; } 21%, 94% { opacity: 1; } 97%, 100% { opacity: 0; } }
+  @keyframes arth-s1 { 0%, 42% { opacity: 1; translate: 0 0; } 45%, 100% { opacity: 0; translate: -30px 0; } }
+  @keyframes arth-s2 { 0%, 42% { opacity: 0; translate: 30px 0; } 45%, 68% { opacity: 1; translate: 0 0; } 71%, 100% { opacity: 0; translate: -30px 0; } }
+  @keyframes arth-s3 { 0%, 68% { opacity: 0; translate: 30px 0; } 71%, 95% { opacity: 1; translate: 0 0; } 98%, 100% { opacity: 0; translate: 0 0; } }
+  @keyframes arth-p1 { 0%, 42% { opacity: 1; } 43%, 99% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes arth-p2 { 0%, 42% { opacity: 0; } 43%, 68% { opacity: 1; } 69%, 100% { opacity: 0; } }
+  @keyframes arth-p3 { 0%, 68% { opacity: 0; } 69%, 99% { opacity: 1; } 100% { opacity: 0; } }
+
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .82; } }
+  @media (max-width: 560px) { .iso { --k: .5; } }
+  @media (prefers-reduced-motion: reduce) {
+    .rep, .chat, .stage, .slide, .cnt i, .pager { animation: none; }
+    .s2, .s3, .cnt .p2, .cnt .p3 { opacity: 0; }
+  }
 </style>
