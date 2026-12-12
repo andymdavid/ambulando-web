@@ -80,7 +80,7 @@ rebuilt so far: Agents, Agent management, Chief of staff, Multiplayer, Work mana
 our style, since the product has no Loops screen), Malleable software (an artifact beside the chat, styled by
 the artefact skill at github.com/andymdavid/ambulando-artefacts), Artifacts (a deck beside the chat, in the same kit's deck form), Custom apps (an app's source, not its UI: an app's
 interface would read as something Ambulando ships), Skills (the artefacts skill's SKILL.md in the same source view,
-with its folder).
+with its folder), Integrations (an agent's activity, expanded into the tools it reaches).
 
 **What a scene is**
 - The real product, never invented components. Open the lab view first and copy its anatomy. Not a generic card or
@@ -184,6 +184,8 @@ shared homepage components (Hero/Multiplayer, Why Ambulando).
   same-named animation elsewhere on the page wins.
 - Markup injected with `set:html` doesn't get the component's scoped styles: style it with `:global()` under a
   scoped parent. Shared stylesheets already use some short class names (`.ln` in mock.css): check before reusing one.
+- A shared `animation:` shorthand on a deep selector (`.a .b > *`) can outrank later per-item `animation-name`
+  rules once Astro adds its scope attributes; keep the shared rule shallow and check names with getComputedStyle.
 - Elements inside `.rise` lose filter-based hovers (the animation fixes `filter`); animate a wrapper instead.
 - Grids of fixed-width cards need `minmax(0, 1fr)` columns to avoid horizontal overflow.
 - Unpublished pages are noindex shells; `src/data/routes.ts` holds titles and the `published` flag that also

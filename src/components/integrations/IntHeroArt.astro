@@ -1,74 +1,146 @@
 ---
-// Integrations hero: Ambulando with what extends it stacked above. The app lies flat on #kestrel; above it three
-// cards step up: NStack with a custom app on it (lowest), Rick with his runtime and model (middle, lit), and the
-// tools and services he reaches with his own credentials (highest). Layers of one working environment rather than
-// a hub of logos. Same camera and simplified window as the other product heroes, with Pete and Rick.
-import MiniWindow from "../twin/MiniWindow.astro";
+// Integrations hero: an agent reaching the tools your work already uses, with its own access. A tight crop on the
+// product camera of #kestrel, with no sidebar: Pete asks Rick for this week's hours; Rick's activity strip carries
+// his model; its detail opens under it as the one raised part (anchored to the strip), listing his steps, each to a
+// tool outside Ambulando and how he reaches it (API, MCP, command line); the steps tick; the detail closes and his
+// reply arrives with the report. One 14s timeline. Flat scene, clip reveal (CLAUDE.md).
+// Claims review: the activity strip is the app's; its expanded step list assumes the runtime reports its steps and
+// tools. Which tools an agent can reach (APIs, MCP servers, CLIs) is the runtime's, with credentials Pete gave Rick
+// (see the page's claims review). "Claude" is one of the page's candidate model families, unverified, as is choosing
+// a model per agent. The timesheet service, the contract, the hours and the export are invented.
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
+import "../../styles/scene.css";
 const pete = "/people/pete-profile-128.webp";
 const rick = "/people/rick-agent-128.png";
+const steps = [
+  { t: "Fetch this week's hours", s: "Timesheet service", via: "API" },
+  { t: "Check them against the contract", s: "Shared drive", via: "MCP" },
+  { t: "Export the report", s: "Accounting export", via: "CLI" },
+];
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <MiniWindow place="Chat" scope="Clients" agent={{ name: "Rick", img: rick }} channels={["kestrel", "fernhill"]} selected="kestrel">
-      <div class="th"><b># kestrel</b></div>
-    </MiniWindow>
+    <span class="frame" data-frame></span>
 
-    <div class="float card f-base">
-      <span class="col"><Fragment set:html={icons.folder} />NStack<em>Foundation</em></span>
-      <span class="chips"><i>Records</i><i>Files</i><i>Identity</i><i class="app">Projects app</i></span>
+    <div class="page sc-plane">
+      <div class="th"><b># kestrel</b><i>/</i><span>Weekly hours</span></div>
+      <div class="msgs">
+        <div class="m"><img class="p" src={pete} alt="" /><div><span class="n">Pete</span><span class="tm">Fri 4:02 pm</span><p><span class="at">@Rick</span> can you pull this week's hours for Kestrel and check them against the contract?</p></div></div>
+        <div class="slot">
+          <div class="act"><span class="tw-spin"></span><b>Rick</b><span class="doing">is working</span><span class="model">Claude</span></div>
+          <div class="m rep"><img src={rick} alt="" /><div><span class="n">Rick</span><span class="tm">Fri 4:06 pm</span><p>Done: 38.5 hours this week, inside the contract's 40. The report is attached.</p>
+            <span class="ref"><Fragment set:html={icons.doc} />Kestrel hours, week 50</span></div></div>
+        </div>
+      </div>
     </div>
-    <div class="float card f-agent">
-      <span class="col"><img class="a" src={rick} alt="" />Rick<em>Pete's agent</em></span>
-      <span class="kv"><i>Runtime</i>Your server</span>
-      <span class="kv"><i>Model</i>Chosen per agent</span>
-    </div>
-    <div class="float card f-tools">
-      <span class="col"><Fragment set:html={icons.code} />Tools and services</span>
-      <span class="chips mono"><i>API</i><i>MCP</i><i>CLI</i><i class="key"><Fragment set:html={icons.key} />Rick's keys</i></span>
+
+    <!-- The strip's detail: Rick's steps, opened under the strip. -->
+    <div class="detail sc-lift">
+      <div class="dh"><img src={rick} alt="" /><b>Rick's steps</b><em>3 tools</em></div>
+      {steps.map((x, i) => (
+        <div class={`st st${i + 1}`}>
+          <span class="mk"><span class="sp"><span class="tw-spin"></span></span><span class="ok"></span><span class="wait"></span></span>
+          <span class="tx"><b>{x.t}</b><small>{x.s}</small></span>
+          <span class="via">{x.via}</span>
+        </div>
+      ))}
     </div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
+  .scene :global(svg) { width: 14px; height: 14px; flex: none; }
   .iso {
-    position: relative;
-    width: 540px;
-    height: 380px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
-    transform-style: preserve-3d;
+    position: relative; width: 560px; height: 520px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.14));
+    /* Flat: parts paint in document order (CLAUDE.md). The detail opens where it sits, under the strip. */
+    transform-style: flat;
   }
-  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+  .frame { position: absolute; left: -60px; top: -30px; width: 600px; height: 480px; pointer-events: none; }
 
-  .th { display: flex; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); }
-  .th b { font-weight: 600; }
+  .page {
+    position: absolute; left: -60px; top: -60px; width: 760px; height: 680px; box-sizing: border-box;
+    border-radius: 16px; overflow: hidden; font-size: 13.5px; line-height: 1.4; color: var(--ink);
+  }
+  .th { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 26px; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--ink-3); }
+  .th b { color: var(--ink); }
+  .th i { font-style: normal; color: var(--ink-4); }
+  .msgs { display: grid; gap: 22px; padding: 26px 26px; width: 520px; }
+  .m { display: flex; gap: 12px; }
+  .m img { width: 30px; height: 30px; border-radius: 7px; flex: none; image-rendering: pixelated; }
+  .m img.p { border-radius: 50%; object-fit: cover; image-rendering: auto; }
+  .n { font-weight: 600; margin-right: 8px; }
+  .tm { color: var(--ink-4); font-size: 12px; }
+  .m p { margin: 3px 0 0; font-size: 15px; line-height: 1.45; }
+  .at { color: var(--accent-soft-ink); background: var(--accent-soft); border-radius: 4px; padding: 0 3px; font-weight: 500; }
+  .ref { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; height: 30px; padding: 0 11px; border-radius: 8px; background: var(--muted); font-size: 13.5px; font-weight: 500; }
+  .ref :global(svg) { color: var(--accent); }
+  .slot { display: grid; }
+  .slot > * { grid-area: 1 / 1; }
+  .act { align-self: start; justify-self: start; display: flex; align-items: center; gap: 8px; margin-left: 42px; padding: 8px 12px; border-radius: 9px; background: var(--muted); font-size: 13.5px; }
+  .doing { color: var(--ink-3); }
+  .model { padding: 1px 7px; border-radius: 99px; background: var(--sc-panel-a); box-shadow: inset 0 0 0 1px var(--border); font-size: 11.5px; font-weight: 500; color: var(--ink-2); }
 
-  /* Three cards stepping up: the foundation, the agent, what the agent reaches. */
-  .float { position: absolute; left: 226px; transform: translateZ(var(--z)); }
-  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
-  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
-  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .col img { width: 18px; height: 18px; }
-  img.a { border-radius: 5px; image-rendering: pixelated; }
-  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
-  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
-  .chips i { display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; border-radius: 5px; background: var(--muted); font-style: normal; font-size: 10.5px; color: var(--ink-2); }
-  .chips .app { background: var(--accent-soft); color: var(--accent-soft-ink); }
-  .mono i:not(.key) { font-family: var(--font-mono); font-weight: 600; color: var(--accent-soft-ink); background: transparent; box-shadow: 0 0 0 1px var(--border-strong); }
-  .chips .key :global(svg) { width: 10px; height: 10px; }
-  .kv { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-2); }
-  .kv i { font-style: normal; color: var(--ink-3); }
-  .f-base { top: 248px; --z: 18px; }
-  .f-agent { top: 130px; --z: 38px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); }
-  .f-tools { top: 33px; --z: 58px; animation: bob 6s ease-in-out infinite; }
+  /* The detail, opened from the strip (its top sits just under the strip). */
+  .detail { position: absolute; left: 22px; top: 152px; width: 380px; box-sizing: border-box; padding: 12px 8px 8px; border-radius: 12px; font-size: 13.5px; color: var(--ink); }
+  .dh { display: flex; align-items: center; gap: 8px; padding: 0 8px 10px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+  .dh img { width: 20px; height: 20px; border-radius: 5px; image-rendering: pixelated; }
+  .dh em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--ink-3); }
+  .st { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; }
+  .mk { display: grid; place-items: center; }
+  .mk > * { grid-area: 1 / 1; }
+  .ok { width: 16px; height: 16px; border-radius: 50%; background: var(--accent-soft); }
+  .ok::after { content: ""; display: block; width: 4px; height: 7px; margin: 3px 0 0 6px; border: solid var(--accent); border-width: 0 1.6px 1.6px 0; rotate: 45deg; }
+  .wait { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 22%, transparent); }
+  .tx { display: grid; }
+  .tx b { font-weight: 500; }
+  .tx small { font-size: 12px; color: var(--ink-3); }
+  .via { padding: 2px 8px; border-radius: 6px; background: var(--muted); font: 500 11.5px/1.4 var(--font-mono); color: var(--ink-2); }
 
-  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+  /* The timeline: 14s, one clock. 0–10% Pete's ask. 11% Rick's strip appears; 15–20% its detail opens under it (a
+     clip reveal) and the thread softens. Steps run 20–36%, 36–52%, 52–66% (waiting, working, done). 72% the detail
+     closes, 74% the strip gives way to his reply with the report. 96% it clears. */
+  .act, .rep, .detail, .msgs > .m:first-child, .mk > *, .st { animation: 14s var(--ease-out) infinite; }
+  .act { animation-name: inth-act; }
+  .rep { animation-name: inth-rep; }
+  .detail { animation-name: inth-detail; }
+  .msgs > .m:first-child { animation-name: inth-soft; }
+  @keyframes inth-act { 0%, 10% { opacity: 0; translate: 0 6px; } 13%, 73% { opacity: 1; translate: 0 0; } 76%, 100% { opacity: 0; } }
+  @keyframes inth-rep { 0%, 74% { opacity: 0; translate: 0 6px; } 78%, 96% { opacity: 1; translate: 0 0; } 99%, 100% { opacity: 0; } }
+  @keyframes inth-detail {
+    0%, 15% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); }
+    20%, 70% { clip-path: inset(-80px); }
+    74%, 100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); }
+  }
+  @keyframes inth-soft { 0%, 18% { opacity: 1; filter: none; } 23%, 70% { opacity: .5; filter: blur(1.2px); } 76%, 100% { opacity: 1; filter: none; } }
+  /* Each step: waiting, then a spinner while it runs (the row lit), then Done. */
+  .st1 .wait { animation-name: inth-w1; } .st1 .sp { animation-name: inth-s1; } .st1 .ok { animation-name: inth-d1; } .detail .st1 { animation-name: inth-r1; }
+  .st2 .wait { animation-name: inth-w2; } .st2 .sp { animation-name: inth-s2; } .st2 .ok { animation-name: inth-d2; } .detail .st2 { animation-name: inth-r2; }
+  .st3 .wait { animation-name: inth-w3; } .st3 .sp { animation-name: inth-s3; } .st3 .ok { animation-name: inth-d3; } .detail .st3 { animation-name: inth-r3; }
+  .sp { display: grid; }
+  @keyframes inth-w1 { 0%, 20% { opacity: 1; } 21%, 100% { opacity: 0; } }
+  @keyframes inth-s1 { 0%, 20% { opacity: 0; } 21%, 35% { opacity: 1; } 36%, 100% { opacity: 0; } }
+  @keyframes inth-d1 { 0%, 35% { opacity: 0; } 36%, 100% { opacity: 1; } }
+  @keyframes inth-r1 { 0%, 20% { background: transparent; } 21%, 35% { background: var(--selected); } 36%, 100% { background: transparent; } }
+  @keyframes inth-w2 { 0%, 36% { opacity: 1; } 37%, 100% { opacity: 0; } }
+  @keyframes inth-s2 { 0%, 36% { opacity: 0; } 37%, 51% { opacity: 1; } 52%, 100% { opacity: 0; } }
+  @keyframes inth-d2 { 0%, 51% { opacity: 0; } 52%, 100% { opacity: 1; } }
+  @keyframes inth-r2 { 0%, 36% { background: transparent; } 37%, 51% { background: var(--selected); } 52%, 100% { background: transparent; } }
+  @keyframes inth-w3 { 0%, 52% { opacity: 1; } 53%, 100% { opacity: 0; } }
+  @keyframes inth-s3 { 0%, 52% { opacity: 0; } 53%, 65% { opacity: 1; } 66%, 100% { opacity: 0; } }
+  @keyframes inth-d3 { 0%, 65% { opacity: 0; } 66%, 100% { opacity: 1; } }
+  @keyframes inth-r3 { 0%, 52% { background: transparent; } 53%, 65% { background: var(--selected); } 66%, 100% { background: transparent; } }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .86; } }
   @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .f-tools { animation: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .act, .rep, .detail, .msgs > .m:first-child, .mk > *, .st { animation: none; }
+    .act, .detail, .st .wait, .st .sp { opacity: 0; }
+    .detail { clip-path: inset(-80px -80px calc(100% + 1px) -80px); }
+  }
 </style>
