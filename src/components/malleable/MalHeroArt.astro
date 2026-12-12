@@ -4,7 +4,7 @@
 // the chat; production, per Andy). The artifact follows the house artefact style (github.com/andymdavid/
 // ambulando-artefacts: title and meta line, a tool's segmented switch, stat tiles with one lilac tile, a line chart
 // in lilac and violet with a dashed baseline). One 14s timeline on the product camera: Pete asks what a hire from
-// February does; Rick replies; the artifact gains a Scenario switch (the one raised part, lifting out of the page);
+// February does; Rick replies; the artifact gains a Scenario switch (the one raised part, shadowed where it sits);
 // it flips to "With a hire", the line redraws below the old one (now the dashed baseline) and the tiles change.
 // Claims review: artifacts beside the chat are production's (the lab lags); an artifact's scripts running (the
 // switch) assumes sandboxed artifacts allow scripts, as the page's claims review notes. Figures follow the page's
@@ -79,7 +79,7 @@ const area = (vs: number[]) => `${path(vs)} L${W} ${H} L0 ${H} Z`;
   .iso {
     position: relative; width: 900px; height: 600px;
     transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .8));
-    /* Flat: parts paint in document order (CLAUDE.md). A lift of h is translate(h·0.555, −h·0.962). */
+    /* Flat: parts paint in document order (CLAUDE.md). The switch is raised in place: shadowed, not moved (per Andy). */
     transform-style: flat;
   }
   .frame { position: absolute; left: -150px; top: -70px; width: 1040px; height: 680px; pointer-events: none; }
@@ -146,7 +146,7 @@ const area = (vs: number[]) => `${path(vs)} L${W} ${H} L0 ${H} Z`;
   .was { fill: none; stroke: var(--ink-4); stroke-width: 1.5; stroke-dasharray: 4 4; opacity: 0; }
   .new circle, .end { fill: var(--accent); }
 
-  /* The raised switch sits over the page's own (which stays hidden), lifted toward the camera. */
+  /* The raised switch sits exactly over the page's own (which stays hidden): shadowed, not moved. */
   .lift { position: absolute; left: 307px; top: 148px; padding: 4px; border-radius: 11px; font-size: 13px; color: var(--ink); }
   .lift .ctl { background: var(--muted); }
 
@@ -169,10 +169,9 @@ const area = (vs: number[]) => `${path(vs)} L${W} ${H} L0 ${H} Z`;
   @keyframes malh-rep { 0%, 15% { opacity: 0; translate: 0 6px; } 18%, 96% { opacity: 1; translate: 0 0; } 99%, 100% { opacity: 0; } }
   @keyframes malh-soft { 0%, 22% { opacity: 1; filter: none; } 27%, 92% { opacity: .5; filter: blur(1.2px); } 97%, 100% { opacity: 1; filter: none; } }
   @keyframes malh-lift {
-    0%, 20% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); transform: translate(0, 0); }
-    25%, 30% { clip-path: inset(-60px); transform: translate(0, 0); }
-    34%, 90% { clip-path: inset(-60px); transform: translate(12px, -21px); }
-    95%, 100% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); transform: translate(0, 0); }
+    0%, 20% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); }
+    25%, 90% { clip-path: inset(-60px); }
+    95%, 100% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); }
   }
   @keyframes malh-knob { 0%, 36% { translate: 0 0; } 39%, 100% { translate: 100% 0; } }
   @keyframes malh-ua { 0%, 18% { opacity: 1; } 19%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
@@ -189,7 +188,6 @@ const area = (vs: number[]) => `${path(vs)} L${W} ${H} L0 ${H} Z`;
   @media (max-width: 560px) { .iso { --k: .5; } }
   @media (prefers-reduced-motion: reduce) {
     .rep, .lift, .knob, .sw i, .cur, .was, .new, .end, .area, .chat { animation: none; }
-    .lift { transform: translate(12px, -21px); }
     .lift .knob { translate: 100% 0; }
     .sw .a, .cur, .end, .area { opacity: 0; }
     .was { opacity: 1; }
