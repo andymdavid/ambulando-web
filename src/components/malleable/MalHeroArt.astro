@@ -3,7 +3,7 @@
 // the chat as a narrow left column and Rick's Cash flow artifact taking most of the window (artifacts open beside
 // the chat; production, per Andy). The artifact follows the house artefact style (github.com/andymdavid/
 // ambulando-artefacts: title and meta line, a tool's segmented switch, stat tiles with one lilac tile, a line chart
-// in lilac and violet with a dashed baseline). One 14s timeline on a nearly face-on camera: Pete asks what a hire from
+// in lilac and violet with a dashed baseline). One 14s timeline on a camera tipped back less than the others: Pete asks what a hire from
 // February does; Rick replies; the artifact gains a Scenario switch (the one raised part, lifting out of the page);
 // it flips to "With a hire", the line redraws below the old one (now the dashed baseline) and the tiles change.
 // Claims review: artifacts beside the chat are production's (the lab lags); an artifact's scripts running (the
@@ -78,9 +78,9 @@ const area = (vs: number[]) => `${path(vs)} L${W} ${H} L0 ${H} Z`;
   .scene :global(svg) { width: 14px; height: 14px; flex: none; }
   .iso {
     position: relative; width: 900px; height: 600px;
-    /* Nearly face-on, tipped back a little: the artifact reads like a page, unlike the other heroes' tilts. */
-    transform: rotateX(30deg) rotateZ(-12deg) scale(calc(var(--k, 1) * .7));
-    /* Flat: parts paint in document order (CLAUDE.md). On this camera a lift of h is translate(h·0.120, −h·0.565). */
+    /* Tipped back less than the other heroes, so the chart stays readable. */
+    transform: rotateX(40deg) rotateZ(-20deg) scale(calc(var(--k, 1) * .74));
+    /* Flat: parts paint in document order (CLAUDE.md). On this camera a lift of h is translate(h·0.287, −h·0.789). */
     transform-style: flat;
   }
   .frame { position: absolute; left: -90px; top: -70px; width: 1020px; height: 680px; pointer-events: none; }
@@ -172,7 +172,7 @@ const area = (vs: number[]) => `${path(vs)} L${W} ${H} L0 ${H} Z`;
   @keyframes malh-lift {
     0%, 20% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); transform: translate(0, 0); }
     25%, 30% { clip-path: inset(-60px); transform: translate(0, 0); }
-    34%, 90% { clip-path: inset(-60px); transform: translate(2px, -10px); }
+    34%, 90% { clip-path: inset(-60px); transform: translate(7px, -19px); }
     95%, 100% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); transform: translate(0, 0); }
   }
   @keyframes malh-knob { 0%, 36% { translate: 0 0; } 39%, 100% { translate: 100% 0; } }
@@ -190,7 +190,7 @@ const area = (vs: number[]) => `${path(vs)} L${W} ${H} L0 ${H} Z`;
   @media (max-width: 560px) { .iso { --k: .5; } }
   @media (prefers-reduced-motion: reduce) {
     .rep, .lift, .knob, .sw i, .cur, .was, .new, .end, .area, .chat { animation: none; }
-    .lift { transform: translate(2px, -10px); }
+    .lift { transform: translate(7px, -19px); }
     .lift .knob { translate: 100% 0; }
     .sw .a, .cur, .end, .area { opacity: 0; }
     .was { opacity: 1; }
