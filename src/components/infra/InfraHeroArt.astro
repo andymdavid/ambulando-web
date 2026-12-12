@@ -8,16 +8,13 @@
 // Claims review: the four layers and NStack's parts follow the page; the path of one request through them is
 // illustrative, not a trace of the runtime. The faces besides Rick and Lara are made up.
 import { pixelFace } from "./pixelFaces";
-import { icons } from "../twin/icons";
 import "../../styles/twin.css";
 import "../../styles/scene.css";
 const pete = "/people/pete-profile-128.webp";
 const rick = "/people/rick-agent-128.png";
 const lara = "/people/lara-agent-128.png";
 const faces = [0, 1, 2, 3].map((n) => pixelFace(n));
-const parts = [
-  { n: "Identity", i: icons.key }, { n: "Records", i: icons.apps }, { n: "Files", i: icons.folder }, { n: "Access", i: icons.people },
-];
+const parts = [{ n: "Identity" }, { n: "Records" }, { n: "Files" }, { n: "Access" }];
 ---
 <div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
@@ -27,7 +24,7 @@ const parts = [
     <div class="plate p0 sc-plane">
       <div class="edge">
         <b class="name">NStack</b>
-        <span class="row">{parts.map((p, i) => <span class={`chip k${i}`}><Fragment set:html={p.i} />{p.n}</span>)}</span>
+        <span class="row">{parts.map((p, i) => <span class={`chip k${i}`}>{p.n}</span>)}</span>
       </div>
     </div>
 
@@ -35,7 +32,7 @@ const parts = [
     <div class="plate p1 sc-lift">
       <div class="edge">
         <b class="name">Apps</b>
-        <span class="row"><span class="chip pipe"><Fragment set:html={icons.apps} />Pipeline</span><span class="chip"><Fragment set:html={icons.apps} />Cash flow</span><span class="chip"><Fragment set:html={icons.apps} />Projects</span></span>
+        <span class="row"><span class="chip pipe">Pipeline</span><span class="chip">Cash flow</span><span class="chip">Projects</span></span>
       </div>
     </div>
 
@@ -84,8 +81,7 @@ const parts = [
   .edge { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 10px; padding: 0 22px 20px; }
   .name { font: 500 12px/1 var(--font-mono); color: var(--ink-3); }
   .row { display: flex; gap: 8px; }
-  .chip { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 8px; background: var(--muted); font-size: 12.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
-  .chip svg { color: var(--ink-3); }
+  .chip { display: flex; align-items: center; justify-content: center; height: 30px; padding: 0 12px; border-radius: 8px; background: var(--muted); font-size: 12.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
   .p0 .chip { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 
   .faces { gap: 6px; }
