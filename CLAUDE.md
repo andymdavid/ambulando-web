@@ -79,7 +79,8 @@ Reference: the Linear shots (premium lighting, close crops, one real control lif
 rebuilt so far: Agents, Agent management, Chief of staff, Multiplayer, Work management, Shared context, Identity and permissions, Loops (the one invented surface, per Andy: a node editor in
 our style, since the product has no Loops screen), Malleable software (an artifact beside the chat, styled by
 the artefact skill at github.com/andymdavid/ambulando-artefacts), Artifacts (a deck beside the chat, in the same kit's deck form), Custom apps (an app's source, not its UI: an app's
-interface would read as something Ambulando ships).
+interface would read as something Ambulando ships), Skills (the artefacts skill's SKILL.md in the same source view,
+with its folder).
 
 **What a scene is**
 - The real product, never invented components. Open the lab view first and copy its anatomy. Not a generic card or
@@ -90,7 +91,7 @@ interface would read as something Ambulando ships).
   with shallow focus: one thing sharp, the rest soft. No metaphors (floor plans, funnels, conveyors, stacks of cards).
 - Each hero is its own shot: a different surface, crop, height and kind of lift from the heroes before it. Check the
   new one side by side with the built ones. Don't carry the last hero's layout into the next.
-- Vary height and framing; tall crops are fine. Fill the frame; don't drift into thin strips.
+- Vary height and framing; mirror the camera on some (rotateZ(+30deg), as Identity and Skills). Tall crops are fine. Fill the frame; don't drift into thin strips.
 
 **What lifts**
 - At most one raised element, and it must be a real product control or popover, anchored to where it comes from

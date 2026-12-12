@@ -1,78 +1,160 @@
 ---
-// Skills hero: an agent's skills, what one contains, and the work it shapes. The app lies flat on Andy's Solo chat
-// with Lara; above it three cards step up: Lara's skills (lowest), Research method opened, its method and
-// resources (middle, lit), and the report it produced, done that way (highest). Guidance and resources the agent
-// follows, not a retrained model. Same camera and simplified window as the other product heroes, with Andy and Lara.
-import MiniWindow from "../twin/MiniWindow.astro";
-import { icons } from "../twin/icons";
+// Skills hero: a skill is something you write down and your agent follows. A representation (the app has no skills
+// screen): the ambulando-artefacts skill open on its SKILL.md, set in our type like the Custom apps hero's source
+// view (Andy, Dec 2026: close to that one on purpose), with the skill's folder beside it so it reads as a skill, not
+// an app. The text is the skill's own (github.com/andymdavid/ambulando-artefacts), cut to fit. The one raised part is
+// the change Lara is writing, raised where it sits: one of Andy's standards added to the steps. One 14s timeline on
+// a mirrored camera (per Andy; the Custom apps hero isn't), wide enough that the folder shows: the skill as it stands; Lara writes the new step; the header moves
+// to Updated. Flat scene, clip reveal (CLAUDE.md).
+// Claims review: no skills UI in the app (see the page's claims review); Lara editing a skill when Andy asks assumes
+// Wingman lets an agent edit its skills. The added step paraphrases the skill's own craft notes.
 import "../../styles/twin.css";
+import "../../styles/scene.css";
 const lara = "/people/lara-agent-128.png";
+const tree = [
+  { n: "SKILL.md", sel: true }, { n: "references/" }, { n: "charts.md", in: true }, { n: "craft.md", in: true },
+  { n: "decks.md", in: true }, { n: "system.md", in: true }, { n: "scripts/" }, { n: "check.py", in: true },
+  { n: "starters/" }, { n: "specimens/" },
+];
+// SKILL.md. Tokens: m markup (---, #, -, 1.), k key, h heading, b bold, c code, d dim.
+const before: string[] = [
+  `<span class="m">---</span>`,
+  `<span class="k">name:</span> ambulando-artefacts`,
+  `<span class="k">description:</span> Design HTML artefacts for Ambulando threads in the`,
+  `  house style. Use whenever you save an HTML file to a channel.`,
+  `<span class="m">---</span>`,
+  ``,
+  `<span class="m">#</span> <span class="h">Ambulando artefacts</span>`,
+  ``,
+  `This skill is about how an artefact looks, not what it says.`,
+  ``,
+  `<span class="m">##</span> <span class="h">Steps</span>`,
+  ``,
+  `<span class="m">1.</span> <span class="b">**Write the content**</span> however the job needs it.`,
+  `<span class="m">2.</span> <span class="b">**Pick the form**</span> and start from its starter.`,
+  `<span class="m">3.</span> <span class="b">**Build it from the kit.**</span> <span class="c">\`references/system.md\`</span>`,
+  `<span class="m">4.</span> <span class="b">**Avoid the generated look**</span> <span class="c">\`references/craft.md\`</span>`,
+];
+const added = `<span class="m">5.</span> <span class="b">**One thing loud.**</span> The key figure, set large.`;
+const after: string[] = [
+  `<span class="m">6.</span> <span class="b">**Assemble.**</span> <span class="c">\`scripts/assemble.py\`</span>`,
+  `<span class="m">7.</span> <span class="b">**Check, look, then save.**</span> <span class="c">\`scripts/check.py\`</span>`,
+];
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <MiniWindow place="Chat" scope="Clients" agent={{ name: "Lara", img: lara }} channels={["kestrel", "fernhill"]} selected="Lara">
-      <div class="th"><b>Lara</b><span>Solo</span></div>
-    </MiniWindow>
+    <span class="frame" data-frame></span>
 
-    <div class="float card f-list">
-      <span class="col"><img class="a" src={lara} alt="" />Lara's skills<em>4</em></span>
-      <span class="chips"><i class="on">Research</i><i>Editing</i><i>Charts</i><i>Planning</i></span>
+    <div class="file sc-plane">
+      <div class="head">
+        <span class="name">ambulando-artefacts <i>/</i> <b>SKILL.md</b></span>
+        <span class="by"><img src={lara} alt="" />Lara's skill</span>
+        <span class="state"><i class="w"><span class="tw-spin"></span>Lara is editing</i><i class="d">Updated just now</i></span>
+      </div>
+      <div class="body">
+        <ul class="tree">
+          {tree.map((t) => <li class={`${t.in ? "in" : ""}${t.sel ? " sel" : ""}${t.n.endsWith("/") ? " dir" : ""}`}>{t.n}</li>)}
+        </ul>
+        <div class="code">
+          {before.map((l) => <div class="row"><b></b><code set:html={l || " "} /></div>)}
+          <div class="hunk"><div class="row add a1"><b></b><code set:html={added} /></div></div>
+          {after.map((l) => <div class="row"><b></b><code set:html={l} /></div>)}
+        </div>
+      </div>
     </div>
-    <div class="float card f-skill">
-      <span class="col"><Fragment set:html={icons.skill} />Research method<em>Skill</em></span>
-      <span class="step"><b>1</b>Mark evidence and claims</span>
-      <span class="res"><i>Checklist</i><i>Template</i><i>Example</i></span>
-    </div>
-    <div class="float card f-work">
-      <span class="col"><Fragment set:html={icons.doc} />Trade e-commerce<em>Report</em></span>
-      <span class="tags"><i class="ev">Evidence</i><i class="cl">Claim</i><small>Following Research method</small></span>
+
+    <!-- Lara's change, raised where it sits: the new step and Andy's ask. -->
+    <div class="change sc-lift">
+      <div class="ch"><img src={lara} alt="" /><b>Lara</b><span>From Andy: only one thing stands out on a page</span></div>
+      <div class="row add"><b>17</b><code set:html={added} /></div>
     </div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
   .iso {
-    position: relative;
-    width: 540px;
-    height: 380px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
-    transform-style: preserve-3d;
+    position: relative; width: 680px; height: 600px;
+    /* Mirrored, as on Identity and permissions: tilted the other way from the Custom apps hero. */
+    transform: rotateX(48deg) rotateZ(30deg) scale(calc(var(--k, 1) * .86));
+    /* Flat: parts paint in document order (CLAUDE.md). The change is raised where it sits, not moved. */
+    transform-style: flat;
   }
-  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+  .frame { position: absolute; left: -60px; top: -60px; width: 820px; height: 560px; pointer-events: none; }
 
-  .th { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
-  .th b { font-weight: 600; }
-  .th span { color: var(--ink-3); }
+  .file {
+    position: absolute; left: -60px; top: -60px; width: 900px; height: 760px; box-sizing: border-box;
+    display: grid; grid-template-rows: 48px 1fr; border-radius: 16px; overflow: hidden; color: var(--ink);
+  }
+  .head { display: flex; align-items: center; gap: 14px; padding: 0 22px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+  .name { font: 400 13.5px/1 var(--font-mono); color: var(--ink-3); }
+  .name i { font-style: normal; color: var(--ink-4); margin: 0 2px; }
+  .name b { font-weight: 500; color: var(--ink); }
+  .by { display: flex; align-items: center; gap: 6px; color: var(--ink-3); }
+  .by img, .ch img { width: 18px; height: 18px; border-radius: 5px; image-rendering: pixelated; }
+  .state { display: grid; margin-left: auto; font-size: 12px; font-weight: 500; }
+  .state i { grid-area: 1 / 1; display: flex; align-items: center; gap: 6px; justify-self: end; padding: 3px 9px; border-radius: 99px; font-style: normal; white-space: nowrap; }
+  .state .w { background: var(--muted); color: var(--ink-2); }
+  .state .d { background: var(--accent-soft); color: var(--accent-soft-ink); }
 
-  /* Three cards stepping up: the skills, one skill, the work. */
-  .float { position: absolute; left: 226px; transform: translateZ(var(--z)); }
-  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 7px; }
-  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
-  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .col img { width: 18px; height: 18px; }
-  img.a { border-radius: 5px; image-rendering: pixelated; }
-  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
-  .chips, .res, .tags { display: flex; flex-wrap: wrap; gap: 4px; }
-  .chips i, .res i { padding: 3px 6px; border-radius: 5px; background: var(--muted); font-style: normal; font-size: 10.5px; color: var(--ink-2); }
-  .chips i.on { background: var(--accent-soft); color: var(--accent-soft-ink); }
-  .res i { box-shadow: 0 0 0 1px var(--border-strong); background: transparent; }
-  .step { display: flex; gap: 7px; font-size: 11.5px; color: var(--ink-2); }
-  .step b { color: var(--accent-soft-ink); font-weight: 600; }
-  .tags { align-items: center; }
-  .tags i { padding: 1px 6px; border-radius: 4px; font-style: normal; font-size: 10.5px; font-weight: 600; }
-  .tags .ev { background: color-mix(in srgb, #34D399 16%, transparent); color: #2FB585; }
-  .tags .cl { background: color-mix(in srgb, #FB923C 16%, transparent); color: #EA8A3C; }
-  .tags small { margin-left: auto; font-size: 10.5px; color: var(--ink-3); }
-  .f-list { top: 275px; --z: 18px; }
-  .f-skill { top: 150px; --z: 38px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); }
-  .f-work { top: 34px; --z: 58px; animation: bob 6s ease-in-out infinite; }
+  .body { display: grid; grid-template-columns: 190px 1fr; min-height: 0; }
+  .tree { margin: 0; padding: 14px 10px; list-style: none; border-right: 1px solid var(--border); font: 400 13px/1 var(--font-mono); color: var(--ink-2); }
+  .tree li { display: flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 6px; }
+  .tree li.in { padding-left: 26px; color: var(--ink-3); }
+  .tree li.dir { color: var(--ink-3); }
+  .tree li.sel { background: var(--selected); color: var(--ink); font-weight: 500; }
 
-  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+  .code { counter-reset: line; padding: 14px 0; font: 400 13.5px/24px var(--font-mono); }
+  .row { display: grid; grid-template-columns: 50px 1fr; white-space: pre; }
+  .code .row { counter-increment: line; }
+  .code .row b::before { content: counter(line); }
+  .row b { padding-right: 16px; text-align: right; font-weight: 400; color: var(--ink-4); opacity: .7; }
+  .row code { font: inherit; color: var(--ink-2); }
+  /* Tokens arrive as set:html, which scoped styles don't reach. */
+  .row code :global(.m) { color: var(--accent); }
+  .row code :global(.k) { color: color-mix(in srgb, var(--accent) 60%, var(--ink-2)); }
+  .row code :global(.h) { color: var(--ink); font-weight: 600; }
+  .row code :global(.b) { color: var(--ink); font-weight: 500; }
+  .row code :global(.c) { color: var(--ink-3); }
+  .add { background: color-mix(in srgb, var(--accent) 8%, transparent); box-shadow: inset 2px 0 0 var(--accent); }
+  .add b { color: var(--accent); opacity: 1; }
+  .hunk { display: grid; }
+  .hunk > .row { min-height: 0; overflow: hidden; }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
-  @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .f-work { animation: none; } }
+  /* Lara's change, laid exactly over line 17 of the file (measured in the browser). */
+  .change { position: absolute; left: 130px; top: 349px; width: 710px; box-sizing: border-box; padding: 10px 0 6px; border-radius: 12px; }
+  .ch { display: flex; align-items: center; gap: 8px; padding: 0 20px 8px; font-size: 12.5px; }
+  .ch span { color: var(--ink-3); }
+  .change .row { font: 400 13.5px/24px var(--font-mono); }
+
+  /* The timeline: 14s, one clock. 0–14% the skill as it stands. 14% Lara starts editing; 16–20% the new step opens
+     in the file and her change is revealed, raised (a clip reveal); the rest softens. 62% Updated just now. */
+  .hunk, .change, .code, .tree, .state i, .a1 { animation: 14s var(--ease-out) infinite; }
+  .code .hunk { animation-name: skh-hunk; }
+  .code .a1 { animation-name: skh-n; }
+  .change { animation-name: skh-change; }
+  .code, .tree { animation-name: skh-soft; }
+  .state .w { animation-name: skh-w; }
+  .state .d { animation-name: skh-d; }
+  @keyframes skh-hunk { 0%, 16% { grid-template-rows: 0fr; opacity: 0; } 20%, 95% { grid-template-rows: 1fr; opacity: 1; } 99%, 100% { grid-template-rows: 0fr; opacity: 0; } }
+  @keyframes skh-n { 0%, 16% { counter-increment: none; } 16.01%, 98% { counter-increment: line; } 98.01%, 100% { counter-increment: none; } }
+  @keyframes skh-change {
+    0%, 18% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); }
+    24%, 90% { clip-path: inset(-80px); }
+    95%, 100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); }
+  }
+  @keyframes skh-soft { 0%, 20% { opacity: 1; filter: none; } 26%, 90% { opacity: .55; filter: blur(1.1px); } 96%, 100% { opacity: 1; filter: none; } }
+  @keyframes skh-w { 0%, 13% { opacity: 0; } 14%, 61% { opacity: 1; } 62%, 100% { opacity: 0; } }
+  @keyframes skh-d { 0%, 61% { opacity: 0; } 62%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .84; } }
+  @media (max-width: 560px) { .iso { --k: .52; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hunk, .change, .code, .tree, .state i, .a1 { animation: none; }
+    .state .w { opacity: 0; }
+    .code, .tree { opacity: .55; }
+  }
 </style>
