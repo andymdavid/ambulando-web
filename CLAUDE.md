@@ -132,6 +132,8 @@ work on a mirrored camera, Lara's model card raised as the provider changes; `/i
 violet zone raised off the ground (per Andy), its log filling in, Rick raised outside it; `/infrastructure/open-source`
 is rebuilt: NStack's auth.ts read in the source view, then the MIT licence raised from the tree's LICENSE row. Andy
 wants infrastructure heroes as detailed as the product ones (Privacy and Data ownership had a second pass for it).
+`/learn/workshops`' hero is rebuilt too: the live session's screen share on the product camera, Rick's reply raised;
+no green in the call (lilac for Sharing, no border on the shared screen), per Andy.
 
 ## Solutions pages (`/solutions/*`)
 

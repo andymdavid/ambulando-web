@@ -1,25 +1,28 @@
 ---
-// Workshops hero: the week's live session, as a video call with a shared screen. The call bar names the course and
-// the week; Pete shares his Ambulando window (the twin AppWindow at its real shape, with the How it works demos'
-// views), and the filmstrip beside it holds Pete (speaking) and Andy, who facilitate, then participants Sam, Maya and
-// Elin, each tile badged with that person's agent. A week every 5s, with one change inside each: Direction (a Solo
-// chat; Rick's reply arrives with the brief he's written), Delegation (the Ambulando scope's Tasks; the pricing copy
-// moves from In progress to Review), Memory (a doc; Rick adds what he learned from Pete's edits and says so in a
-// comment), Rhythm (Home: Deck across the workspace). Reduced motion holds on week 1, reply shown.
+// Workshops hero: the week's live session, a screen share in a video call, rebuilt to the hero art directions. On the
+// product camera (flat scene): the call lies on the ground with Pete sharing his Ambulando window (the twin AppWindow,
+// on a Solo chat with Rick: week 1, Direction) and the filmstrip beside it (Pete speaking, Andy, then participants Sam,
+// Maya and Elin, each badged with their agent). The call's chrome stays neutral (live label, mic, camera, share,
+// leave) so it doesn't read as an Ambulando feature. One 14s timeline: Pete gives Rick his priorities; Rick's activity
+// shows; his reply, with the brief he's written, is the one raised part, raised where it sits on the shared screen;
+// the rest of the call softens; it settles.
+// Claims review: the course runs as live sessions with screen sharing (the page's format); the call software is
+// generic and unnamed. The exchange with Rick is week 1's practice, invented; the participants are the page's cast.
 import AppWindow from "../twin/AppWindow.astro";
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
+import "../../styles/scene.css";
 const pete = "/people/pete-profile-128.webp";
 const rick = "/people/rick-agent-128.png";
-const cam = { pete: "/people/pete-photo.webp", andy: "/people/andy-photo.webp", sam: "/people/sam-cam.webp", maya: "/people/maya-cam.webp", elin: "/people/cohort-a-cam.webp" };
 const lara = "/people/lara-agent-128.png";
 const ivy = "/people/ivy-agent.svg";
 const juno = "/people/juno-agent.svg";
-const weeks = [
-  { n: 1, t: "Direction", d: "Tue 2 Feb" },
-  { n: 2, t: "Delegation", d: "Tue 9 Feb" },
-  { n: 3, t: "Memory", d: "Tue 16 Feb" },
-  { n: 4, t: "Rhythm", d: "Tue 23 Feb" },
+const cams = [
+  { img: "/people/pete-photo.webp", n: "Pete", ag: rick, talk: true },
+  { img: "/people/andy-photo.webp", n: "Andy", ag: lara },
+  { img: "/people/sam-cam.webp", n: "Sam", ag: ivy },
+  { img: "/people/maya-cam.webp", n: "Maya", ag: juno },
+  { img: "/people/cohort-a-cam.webp", n: "Elin" },
 ];
 const ic = {
   mic: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="5.5" y="1.8" width="5" height="8" rx="2.5"/><path d="M3.2 7.6a4.8 4.8 0 0 0 9.6 0M8 12.4v2"/></svg>',
@@ -29,281 +32,165 @@ const ic = {
 };
 const composer = `<div class="tw-composer"><span class="tw-ph">Reply</span><span class="tw-c-acts">${icons.image}${icons.clip}${icons.at}<span class="tw-send">${icons.send}</span></span></div>`;
 ---
-<div class="ws-scene" aria-hidden="true" data-wk="1" data-ws-hero>
-  <div class="call">
-    <div class="bar">
-      <span class="live"><span class="rec"></span>Live</span>
-      <b>Working with AI Agents</b>
-      <span class="titles">{weeks.map((w) => <span class={`tt k${w.n}`}><span>Week {w.n} · {w.t}</span><em>{w.d}</em></span>)}</span>
-      <span class="steps">{weeks.map((w) => <i class={`k${w.n}`}></i>)}</span>
-    </div>
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
+  <div class="iso">
+    <span class="frame" data-frame></span>
 
-    <div class="room">
-      <div class="share">
-        <span class="sharing"><Fragment set:html={ic.share} />Pete's screen</span>
-        <div class="screen">
-          <AppWindow
-            title="Rick"
-            width={920}
-            height={575}
-            workspace={{ initials: "OS", name: "Other Stuff" }}
-            user={{ name: "Pete", img: pete }}
-            activity={1}
-            solo={[{ name: "Rick", img: rick, agent: true }, { name: "Notes to self", icon: "note" }]}
-            scopes={[
-              { name: "Ambulando", open: true, channels: [{ name: "pricing" }, { name: "launch" }, { name: "design" }] },
-              { name: "Side projects" },
-            ]}
-          >
-            <Fragment slot="title"><span class="k1">Rick</span><span class="k2">Ambulando</span><span class="k3"># pricing</span><span class="k4">Home</span></Fragment>
+    <div class="call sc-plane">
+      <div class="bar">
+        <span class="live"><span class="rec"></span>Live</span>
+        <b>Working with AI Agents</b><span class="wk">Week 1 · Direction</span><em>Tue 2 Feb</em>
+      </div>
 
-            <div class="tw-views">
-              <!-- Direction: a Solo chat with Rick. -->
-              <div class="tw-view k1">
+      <div class="room">
+        <div class="share">
+          <span class="sharing"><Fragment set:html={ic.share} />Pete's screen</span>
+          <div class="screen">
+            <AppWindow
+              title="Rick"
+              width={920}
+              height={575}
+              workspace={{ initials: "OS", name: "Other Stuff" }}
+              user={{ name: "Pete", img: pete }}
+              activity={1}
+              solo={[{ name: "Rick", img: rick, agent: true }, { name: "Notes to self", icon: "note" }]}
+              scopes={[
+                { name: "Ambulando", open: true, channels: [{ name: "pricing" }, { name: "launch" }, { name: "design" }] },
+                { name: "Side projects" },
+              ]}
+            >
+              <div class="tw-views"><div class="tw-view on">
                 <div class="tw-v-head">
                   <Fragment set:html={icons.back} /><b>What matters this month</b><span class="tw-sub">Rick</span>
                   <span class="tw-v-acts"><span class="tw-faces"><img src={pete} alt="" /><img class="agent" src={rick} alt="" /></span><Fragment set:html={icons.more} /></span>
                 </div>
                 <div class="tw-col thread">
                   <div class="tw-day"><span>Today</span></div>
-                  <div class="tw-m">
+                  <div class="tw-m ask">
                     <img src={pete} alt="" />
                     <div><span class="tw-n">Pete</span><span class="tw-tm">9:12 am</span><p>Three things matter this month: the launch, the pricing page and getting my mornings back for writing. Keep everything you pick up pointed at those.</p></div>
                   </div>
-                  <div class="tw-m late">
-                    <img class="agent" src={rick} alt="" />
-                    <div>
-                      <span class="tw-n">Rick</span><span class="tw-tm">9:13 am</span>
-                      <p>Got it. I've written them up as a brief I'll work from, and I'll check new requests against it.</p>
-                      <div class="tw-links"><span class="tw-link doc"><Fragment set:html={icons.doc} /><span>What matters this month<small>Doc</small></span></span></div>
+                  <div class="slot">
+                    <div class="act"><span class="tw-spin"></span><b>Rick</b><span>is writing a brief</span></div>
+                    <div class="tw-m rep">
+                      <img class="agent" src={rick} alt="" />
+                      <div>
+                        <span class="tw-n">Rick</span><span class="tw-tm">9:13 am</span>
+                        <p>Got it. I've written them up as a brief I'll work from, and I'll check new requests against it.</p>
+                        <div class="tw-links"><span class="tw-link doc"><Fragment set:html={icons.doc} /><span>What matters this month<small>Doc</small></span></span></div>
+                      </div>
                     </div>
                   </div>
                 </div>
                 <Fragment set:html={composer} />
-              </div>
+              </div></div>
+            </AppWindow>
+          </div>
+        </div>
 
-              <!-- Delegation: the Ambulando scope's Tasks, grouped by status. -->
-              <div class="tw-view k2">
-                <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb"><b>Ambulando</b></span><Fragment set:html={icons.refresh} /></div>
-                <div class="tw-tabs"><span>Deck</span><span>Chat</span><span class="tw-tab on">Tasks</span><span>Docs</span><span>Files</span></div>
-                <div class="tasks">
-                  <div class="thead"><span>Task</span><span>Assignee</span><span>Channel</span></div>
-                  <div class="tw-tgroup"><span class="tw-si ready"></span>Ready<em>2</em></div>
-                  <div class="tw-trow"><span>Decide the plan names</span><span class="a"><img class="p" src={pete} alt="" />Pete</span><span class="chn">#pricing</span></div>
-                  <div class="tw-trow"><span>Write the launch announcement</span><span class="a"><img class="p" src={pete} alt="" />Pete</span><span class="chn">#launch</span></div>
-                  <div class="tw-tgroup"><span class="tw-si progress"></span>In progress<em><span class="early">1</span><span class="late">0</span></em></div>
-                  <div class="tw-trow early"><span>Draft the pricing page copy</span><span class="a"><img src={rick} alt="" />Rick</span><span class="chn">#pricing</span></div>
-                  <div class="tw-tgroup"><span class="tw-si review"></span>Review<em><span class="early">0</span><span class="late">1</span></em></div>
-                  <div class="tw-trow late lit"><span>Draft the pricing page copy</span><span class="a"><img src={rick} alt="" />Rick</span><span class="chn">#pricing</span></div>
-                  <div class="tw-tgroup"><span class="tw-si done"></span>Done<em>1</em></div>
-                  <div class="tw-trow done"><span>Collect competitor prices</span><span class="a"><img src={rick} alt="" />Rick</span><span class="chn">#pricing</span></div>
-                </div>
-              </div>
-
-              <!-- Memory: a doc in #pricing; Rick adds what he learned from Pete's edits. -->
-              <div class="tw-view k3">
-                <div class="tw-p-head"><Fragment set:html={icons.sidebar} /><span class="tw-crumb">Ambulando <i>/</i> <b># pricing</b></span><Fragment set:html={icons.refresh} /></div>
-                <div class="tw-tabs"><span>Deck</span><span>Chat</span><span>Tasks</span><span class="tw-tab on">Docs</span><span>Files</span></div>
-                <div class="doc-body">
-                  <div class="tw-page">
-                    <h4>How I like copy written</h4>
-                    <span class="tw-by">Ambulando · #pricing · Mon</span>
-                    <h5>Voice</h5>
-                    <p>Short sentences and plain words. No "unlock", "supercharge" or "seamless".</p>
-                    <h5>Pricing</h5>
-                    <p>Prices in US dollars, with what's included beside each one. <mark class="late">Lead with what it costs, then what you get.</mark></p>
-                  </div>
-                  <aside class="comment">
-                    <div class="cm late"><img class="agent" src={rick} alt="" /><div><b>Rick</b><span>2:05 pm</span><p>Added from your edits to the pricing page draft.</p></div></div>
-                  </aside>
-                </div>
-              </div>
-
-              <!-- Rhythm: Home, Deck across the workspace. -->
-              <div class="tw-view k4">
-                <div class="tw-deck">
-                  <h4>Good afternoon, Pete</h4>
-                  <div class="sub">Tuesday 23 February · 2 things need you</div>
-                  <div class="tw-drawers">
-                    <div class="tw-drawer"><span>Agents</span><div><img src={rick} alt="" /><span><b>Rick</b><small>1 task</small></span></div></div>
-                    <div class="tw-drawer"><span>Apps</span><div><span class="ic"><Fragment set:html={icons.apps} /></span><span><b>Launch list</b><small>App</small></span></div></div>
-                    <div class="tw-drawer"><span>Canvases</span><div><span class="ic"><Fragment set:html={icons.board} /></span><span><b>Launch plan</b><small>Updated today</small></span></div></div>
-                    <div class="tw-drawer"><span>Pinned</span><div><span class="ic"><Fragment set:html={icons.doc} /></span><span><b>What matters</b><small>Doc</small></span></div></div>
-                  </div>
-                  <div class="tw-cols">
-                    <div class="tw-dcol needs">
-                      <h5>Needs you<em>2</em></h5>
-                      <div class="tw-di"><span class="tw-si review"></span><div><b>Pricing page copy</b><span>Rick · in Review</span><small><span class="tw-st review">Review</span> · Ambulando · #pricing</small></div></div>
-                      <div class="tw-di"><span class="tw-si review"></span><div><b>Launch email draft</b><span>Rick · in Review</span><small><span class="tw-st review">Review</span> · Ambulando · #launch</small></div></div>
-                    </div>
-                    <div class="tw-dcol">
-                      <h5>In progress<em>1</em></h5>
-                      <div class="tw-di"><span class="tw-si progress"></span><div><b>Launch FAQ</b><span>Rick</span><small><span class="tw-working">Agent working</span> · Ambulando · #launch</small></div></div>
-                    </div>
-                    <div class="tw-dcol">
-                      <h5>Just finished<em>1</em></h5>
-                      <div class="tw-di"><span class="tw-si done"></span><div><b>Collect competitor prices</b><span>Rick</span><small>Done · Ambulando · #pricing</small></div></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </AppWindow>
+        <div class="strip">
+          {cams.map((c) => (
+            <figure class={`cam${c.talk ? " talk" : ""}`}>
+              <img src={c.img} alt="" />
+              {c.ag && <span class="ag"><img class={c.ag.endsWith(".png") ? "px" : ""} src={c.ag} alt="" /></span>}
+              <figcaption>{c.talk && <span class="eq"><i></i><i></i><i></i></span>}{c.n}</figcaption>
+            </figure>
+          ))}
         </div>
       </div>
 
-      <div class="strip">
-        <figure class="cam talk"><img src={cam.pete} alt="" /><span class="ag"><img class="px" src={rick} alt="" /></span><figcaption><span class="eq"><i></i><i></i><i></i></span>Pete</figcaption></figure>
-        <figure class="cam"><img src={cam.andy} alt="" /><span class="ag"><img class="px" src={lara} alt="" /></span><figcaption>Andy</figcaption></figure>
-        <figure class="cam"><img src={cam.sam} alt="" /><span class="ag"><img src={ivy} alt="" /></span><figcaption>Sam</figcaption></figure>
-        <figure class="cam"><img src={cam.maya} alt="" /><span class="ag"><img src={juno} alt="" /></span><figcaption>Maya</figcaption></figure>
-        <figure class="cam"><img src={cam.elin} alt="" /><figcaption>Elin</figcaption></figure>
+      <div class="ctrl">
+        <span class="btn"><Fragment set:html={ic.mic} /></span>
+        <span class="btn"><Fragment set:html={ic.cam} /></span>
+        <span class="mid"><span class="btn on"><Fragment set:html={ic.share} />Sharing</span></span>
+        <span class="btn leave"><Fragment set:html={ic.leave} />Leave</span>
       </div>
     </div>
-
-    <div class="ctrl">
-      <span class="btn"><Fragment set:html={ic.mic} /></span>
-      <span class="btn"><Fragment set:html={ic.cam} /></span>
-      <span class="mid">
-        <span class="btn on"><Fragment set:html={ic.share} /><span class="lb">Sharing</span></span>
-        <span class="btn"><Fragment set:html={icons.people} /><span class="lb">Cohort</span></span>
-        <span class="btn"><Fragment set:html={icons.chat} /><span class="lb">Chat</span></span>
-      </span>
-      <span class="btn leave"><Fragment set:html={ic.leave} /><span class="lb">Leave</span></span>
-    </div>
   </div>
-</div>
-
-<script>
-  // A week every 5s; 1.8s into each, its one change lands (data-late). Reduced motion holds on week 1, landed.
-  document.querySelectorAll<HTMLElement>("[data-ws-hero]").forEach((el) => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.dataset.late = ""; return; }
-    let wk = 1;
-    const run = () => {
-      el.dataset.wk = String(wk);
-      delete el.dataset.late;
-      setTimeout(() => { el.dataset.late = ""; }, 1800);
-      wk = wk % 4 + 1;
-    };
-    run();
-    setInterval(run, 5000);
-  });
-</script>
+</div></div>
 
 <style>
-  .ws-scene { position: absolute; inset: 0; display: grid; place-items: center; padding: 32px clamp(16px, 3vw, 48px); }
-  .call {
-    width: min(690px, 100%); border-radius: 14px; overflow: hidden; background: var(--chrome);
-    box-shadow: 0 0 0 1px var(--border-strong), 0 40px 80px -40px rgba(0, 0, 0, .55);
-    font-size: 12px; color: var(--ink);
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
+  .iso {
+    position: relative; width: 1150px; height: 720px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .8));
+    /* Flat: parts paint in document order. Rick's reply is raised where it sits. */
+    transform-style: flat;
   }
-  .bar :global(svg), .ctrl :global(svg), .sharing :global(svg) { width: 14px; height: 14px; flex: none; }
+  /* A close crop: the shared thread and the filmstrip. */
+  .frame { position: absolute; left: 290px; top: 90px; width: 880px; height: 540px; pointer-events: none; }
 
-  /* The call bar: live, the course, this week, and where it falls in the four. */
-  .bar { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-bottom: 1px solid var(--border); }
-  .live { display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 8px 0 7px; border-radius: 5px; background: #E5484D; color: #fff; font: 600 10.5px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
-  .rec { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 1.6s ease-in-out infinite; }
-  .bar > b { font-weight: 600; font-size: 13px; white-space: nowrap; }
-  .titles { display: inline-grid; min-width: 0; color: var(--ink-3); }
-  .tt { grid-area: 1 / 1; display: flex; gap: 10px; white-space: nowrap; opacity: 0; transition: opacity .4s; }
-  .tt::before { content: ""; width: 1px; height: 14px; align-self: center; background: var(--border-strong); }
-  .tt em { font-style: normal; color: var(--ink-4); }
-  .steps { margin-left: auto; display: flex; gap: 4px; }
-  .steps i { width: 18px; height: 4px; border-radius: 2px; background: var(--border-strong); transition: background-color .4s; }
+  .call { position: absolute; inset: 0; display: grid; grid-template-rows: 48px 1fr 58px; border-radius: 18px; overflow: hidden; color: var(--ink); }
+  .call :global(svg) { width: 15px; height: 15px; flex: none; }
+  .bar { display: flex; align-items: center; gap: 12px; padding: 0 18px; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .live { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px 0 8px; border-radius: 6px; background: #E5484D; color: #fff; font: 600 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .rec { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+  .bar b { font-weight: 600; }
+  .wk { color: var(--ink-2); }
+  .bar em { font-style: normal; color: var(--ink-3); }
 
-  /* The current week: its title, step, window title and view. */
-  [data-wk="1"] .k1, [data-wk="2"] .k2, [data-wk="3"] .k3, [data-wk="4"] .k4 { opacity: 1; }
-  [data-wk="1"] .steps .k1, [data-wk="2"] .steps .k2, [data-wk="3"] .steps .k3, [data-wk="4"] .steps .k4 { background: var(--accent); }
-  .screen :global([slot="title"]) span, .screen :global(.place) > span { display: none; }
-  [data-wk="1"] :global(.place) .k1, [data-wk="2"] :global(.place) .k2, [data-wk="3"] :global(.place) .k3, [data-wk="4"] :global(.place) .k4 { display: inline; }
-  [data-wk="1"] .tw-view.k1, [data-wk="2"] .tw-view.k2, [data-wk="3"] .tw-view.k3, [data-wk="4"] .tw-view.k4 { opacity: 1; translate: 0 0; }
-  /* The sidebar follows: Rick under Solo, the Ambulando scope, #pricing, Home. */
-  [data-wk="1"] :global([data-solo="Rick"]), [data-wk="2"] :global([data-scope="Ambulando"]),
-  [data-wk="3"] :global([data-ch="pricing"]), [data-wk="4"] :global([data-home]) { background: var(--selected); font-weight: 600; }
-  /* Within a week: .early until the change lands, then .late. */
-  .late { display: none; }
-  [data-late] .early { display: none; }
-  [data-late] .late { display: revert; animation: land .6s var(--ease-out) both; }
-  [data-late] .tw-trow.late { display: grid; }
-  [data-late] .tw-m.late { display: flex; }
-  [data-late] .cm.late { display: flex; }
-  @keyframes land { from { opacity: 0; translate: 0 6px; } }
+  .room { display: grid; grid-template-columns: 920px 1fr; gap: 16px; padding: 12px 16px 12px; min-height: 0; }
+  .share { position: relative; display: grid; grid-template-rows: 30px auto; gap: 6px; }
+  .sharing { display: inline-flex; align-items: center; gap: 7px; justify-self: start; height: 26px; padding: 0 10px; border-radius: 7px; background: var(--accent-soft); color: var(--accent-soft-ink); font-size: 13px; font-weight: 500; }
+  .screen { width: 920px; border-radius: 13px; }
+  /* The window lies on the call: no drop shadow of its own (scene rule). */
+  .screen :global(.aw) { box-shadow: 0 0 0 1px var(--border); }
 
-  /* The room: the shared screen, and the people on the call beside it. */
-  .room { display: grid; grid-template-columns: minmax(0, 1fr) 80px; gap: 8px; padding: 8px; background: color-mix(in srgb, var(--ink) 6%, var(--chrome)); }
-  .share { position: relative; display: grid; gap: 6px; align-content: start; }
-  .sharing { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 6px; background: color-mix(in srgb, #2FB585 16%, transparent); color: #2FB585; font-size: 11px; font-weight: 600; }
-  .sharing :global(svg) { width: 12px; height: 12px; }
-  .screen { position: relative; border-radius: 12px; box-shadow: 0 0 0 2px color-mix(in srgb, #2FB585 60%, transparent); }
-  .screen :global(.aw) { box-shadow: none; }
+  /* One view, always shown (twin views are hidden until a demo selects one). */
+  .tw-view.on { opacity: 1; translate: 0 0; }
 
-  /* Pete's window: the How it works demos' views, laid out for a 920px window. */
-  .thread { justify-content: flex-end; }
-  .screen :global(.tw-col) { width: auto; margin: 0 48px; }
-  .screen :global(.tw-composer) { width: auto; margin: 0 48px 16px; }
-  .tw-m img.agent, .cm img.agent { border-radius: 9px; image-rendering: pixelated; }
-  .tw-tab.on { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
-  .tasks { flex: 1; min-height: 0; overflow: hidden; padding-top: 6px; }
-  .thead, .tasks .tw-trow { grid-template-columns: 1fr 120px 100px; }
-  .thead { display: grid; gap: 12px; height: 34px; align-items: center; padding: 0 16px 0 40px; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--ink-3); }
-  .tasks .tw-tgroup { padding-left: 18px; }
-  .tw-tgroup em span { font-style: normal; }
-  .chn { font-size: 12.5px; color: var(--ink-2); }
-  .tasks .a img.p { border-radius: 50%; object-fit: cover; image-rendering: auto; }
-  [data-late] .tw-trow.lit { animation: lit 1.8s var(--ease-out) both; }
-  @keyframes lit { from { opacity: 0; background: var(--accent-soft); } 30% { opacity: 1; background: var(--accent-soft); } }
-  .doc-body { flex: 1; display: grid; grid-template-columns: 1fr 220px; min-height: 0; }
-  .doc-body .tw-page { width: auto; margin: 0; padding: 28px 36px 28px 48px; }
-  .tw-page mark { background: color-mix(in srgb, #F5C542 30%, transparent); color: inherit; border-radius: 3px; box-shadow: 0 2px 0 color-mix(in srgb, #E0A800 70%, transparent); }
-  [data-late] .tw-page mark.late { display: inline; }
-  .comment { border-left: 1px solid var(--border); background: var(--chrome); padding: 150px 12px 12px; }
-  .cm { gap: 8px; padding: 10px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--border); font-size: 12.5px; line-height: 1.45; }
-  .cm img { width: 20px; height: 20px; flex: none; }
-  .cm b { font-weight: 600; margin-right: 6px; }
-  .cm span { font-size: 11px; color: var(--ink-4); }
-  .cm p { margin: 2px 0 0; color: var(--ink-2); }
-  .tw-deck { padding: 24px 32px; }
-  .tw-deck .tw-cols { margin-top: 24px; }
+  /* The exchange. */
+  .thread { gap: 18px; }
+  .slot { display: grid; }
+  .slot > * { grid-area: 1 / 1; }
+  .act { align-self: start; justify-self: start; display: flex; align-items: center; gap: 8px; margin-left: 42px; padding: 7px 12px; border-radius: 9px; background: var(--muted); font-size: 13px; }
+  .act span:last-child { color: var(--ink-3); }
+  /* Rick's reply: raised where it sits, a lit face under it and the layered shadow. */
+  .rep { position: relative; justify-self: start; max-width: 520px; }
+  .rep::before { content: ""; position: absolute; inset: -12px -14px; border-radius: 14px; background: linear-gradient(180deg, var(--sc-face-a), var(--sc-face-b)); box-shadow: var(--sc-lift-shadow); }
+  .rep > * { position: relative; }
 
   /* The filmstrip. */
-  .strip { display: grid; grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 6px; padding-top: 28px; }
-  .cam { position: relative; margin: 0; border-radius: 8px; overflow: hidden; background: var(--muted); }
+  .strip { display: grid; grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 8px; padding-top: 36px; }
+  .cam { position: relative; margin: 0; border-radius: 10px; overflow: hidden; background: var(--muted); }
   .cam > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-  .talk { box-shadow: 0 0 0 2px var(--accent); }
-  .ag { position: absolute; right: 5px; top: 5px; }
-  .ag img { display: block; width: 16px; height: 16px; border-radius: 4px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9); }
+  .talk { box-shadow: 0 0 0 2.5px var(--accent); }
+  .ag { position: absolute; right: 6px; top: 6px; }
+  .ag img { display: block; width: 20px; height: 20px; border-radius: 5px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9); }
   .ag img.px { image-rendering: pixelated; }
-  figcaption { position: absolute; left: 5px; bottom: 5px; display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px; background: rgba(0, 0, 0, .55); color: #fff; font-size: 10px; font-weight: 500; line-height: 1.3; }
-  .eq { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 8px; }
-  .eq i { width: 2px; height: 100%; border-radius: 1px; background: #7DE2B5; animation: eq .9s ease-in-out infinite; transform-origin: bottom; }
+  figcaption { position: absolute; left: 6px; bottom: 6px; display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border-radius: 5px; background: rgba(0, 0, 0, .55); color: #fff; font-size: 12px; font-weight: 500; line-height: 1.3; }
+  .eq { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 9px; }
+  .eq i { width: 2px; height: 100%; border-radius: 1px; background: #fff; animation: wsh-eq .9s ease-in-out infinite; transform-origin: bottom; }
   .eq i:nth-child(2) { animation-delay: -.3s; } .eq i:nth-child(3) { animation-delay: -.6s; }
 
-  /* The call's controls. */
-  .ctrl { display: flex; align-items: center; gap: 4px; height: 46px; padding: 0 10px; border-top: 1px solid var(--border); color: var(--ink-2); }
-  .mid { display: flex; gap: 4px; margin: 0 auto; }
-  .btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 9px; border-radius: 7px; font: 500 11px/1 var(--font-mono); }
-  .btn.on { background: color-mix(in srgb, #2FB585 14%, transparent); color: #2FB585; }
+  .ctrl { display: flex; align-items: center; gap: 6px; padding: 0 16px; border-top: 1px solid var(--border); color: var(--ink-2); }
+  .mid { display: flex; margin: 0 auto; }
+  .btn { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 11px; border-radius: 8px; font: 500 12.5px/1 var(--font-mono); }
+  .btn.on { background: var(--accent-soft); color: var(--accent-soft-ink); }
   .btn.leave { background: color-mix(in srgb, #E5484D 14%, transparent); color: #E5484D; }
 
-  @keyframes pulse { 50% { opacity: .35; } }
-  @keyframes eq { 0%, 100% { scale: 1 .35; } 50% { scale: 1 1; } }
+  /* The timeline: 14s, one clock. 0–14% Pete's ask. 16% Rick's activity. 34–40% his reply rises in its place (a clip
+     reveal) and the rest of the call softens. 90% it settles; 97% it clears. */
+  .act, .rep, .ask, .strip, :global(.aw-side) { animation: 14s var(--ease-out) infinite; }
+  .slot .act { animation-name: wsh-act; }
+  .slot .rep { animation-name: wsh-rep; }
+  .thread .ask, .room .strip, .screen :global(.aw-side) { animation-name: wsh-soft; }
+  @keyframes wsh-act { 0%, 14% { opacity: 0; translate: 0 6px; } 17%, 33% { opacity: 1; translate: 0 0; } 36%, 100% { opacity: 0; } }
+  @keyframes wsh-rep {
+    0%, 34% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); }
+    40%, 92% { clip-path: inset(-60px); }
+    96%, 100% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); }
+  }
+  @keyframes wsh-soft { 0%, 36% { opacity: 1; filter: none; } 42%, 88% { opacity: .5; filter: blur(1px); } 94%, 100% { opacity: 1; filter: none; } }
+  @keyframes wsh-eq { 0%, 100% { scale: 1 .35; } 50% { scale: 1 1; } }
 
-  @media (max-width: 1100px) {
-    .strip { grid-template-rows: repeat(4, minmax(0, 1fr)); }
-    .strip .cam:nth-child(5) { display: none; }
-  }
-  @media (max-width: 640px) {
-    .bar > b, .tt::before, .tt em { display: none; }
-    .room { grid-template-columns: minmax(0, 1fr); }
-    .strip { grid-template-rows: none; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-top: 0; }
-    .strip .cam:nth-child(5) { display: block; }
-    .cam { aspect-ratio: 1; }
-    figcaption { font-size: 9px; padding: 1px 4px; left: 3px; bottom: 3px; }
-    .ag { right: 3px; top: 3px; } .ag img { width: 12px; height: 12px; }
-    .lb { display: none; }
-  }
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .84; } }
+  @media (max-width: 560px) { .iso { --k: .52; } }
   @media (prefers-reduced-motion: reduce) {
-    .rec, .eq i { animation: none; }
-    [data-late] .late, [data-late] .tw-trow.lit { animation: none; }
+    .act, .rep, .ask, .strip, .eq i, .screen :global(.aw-side) { animation: none; }
+    .slot .act { opacity: 0; }
   }
 </style>
