@@ -49,14 +49,8 @@ subject is two people with their own agents; each person only ever directs their
 (`/product/workflows` redirects); its card treatment is `loops/LoopCard`. Copy the structure
 of `src/pages/product/agent-management.astro`. Each page brief arrives with copy; use it verbatim.
 
-1. **Hero**: `product/ProductHero` (kicker, heading, text, Get started) with a scene on the product camera
-   (`rotateX(48deg) rotateZ(-30deg)`). Being rebuilt hero by hero (Dec 2026, plan in `private/hero-plan.md`) to the
-   standard set by `/product/agents`: real product UI, cropped close (the app lies on the ground and bleeds into a
-   fade), one element lifted, and the story told by a state change in the UI on one timeline, with shallow focus.
-   Never abstract metaphors (floor plans, funnels, conveyors). Lighting comes from `src/styles/scene.css`
-   (`.sc-fade` wrapper, `.sc-plane` ground, `.sc-lift` raised cards) and `scene/Ground.astro` (the app on the ground);
-   mark the part to centre with `data-frame`. Each hero is its own shot: a different surface, crop and kind of lift.
-   Heroes not yet rebuilt still use `twin/MiniWindow` plus floating cards.
+1. **Hero**: `product/ProductHero` (kicker, heading, text, Get started) with a scene on the product camera. Every
+   hero follows **Hero art directions** below (read it before touching any hero).
 2. **How it works**: `product/StepDemo` (narrow column with heading and a clickable numbered rail; the app on
    the right). The app is `twin/AppWindow` at its real shape, in tab view (not modals), with the page's own views
    in `.tw-view` panels keyed to beats via `:global(.demo[data-step="N"])`. `beats` (ms) and `rail` (beat to
@@ -78,6 +72,40 @@ of `src/pages/product/agent-management.astro`. Each page brief arrives with copy
 Page-specific pieces go in `src/components/<page>/`. Shared app styles are in `src/styles/twin.css` (prefix
 `tw-`): thread, activity strip, composer, doc page, Deck columns, task rows, status marks, message menu.
 Add new shared pieces there rather than per page.
+
+## Hero art directions (Andy, Dec 2026; read before building or changing any hero)
+
+Reference: the Linear shots (premium lighting, close crops, one real control lifted). Plan in `private/hero-plan.md`;
+rebuilt so far: Agents, Agent management, Chief of staff, Multiplayer.
+
+**What a scene is**
+- The real product, never invented components. Open the lab view first and copy its anatomy. Not a generic card or
+  panel with product-ish content: if the app doesn't have it, it doesn't go in.
+- One working environment per scene (a doc, a canvas, a board, a thread, a task). Never two environments stacked
+  (no doc with a board on top).
+- The story is a state change in that UI on one timeline (a reply arriving, a status changing, a mention picked),
+  with shallow focus: one thing sharp, the rest soft. No metaphors (floor plans, funnels, conveyors, stacks of cards).
+- Each hero is its own shot: a different surface, crop, height and kind of lift from the heroes before it. Check the
+  new one side by side with the built ones. Don't carry the last hero's layout into the next.
+- Vary height and framing; tall crops are fine. Fill the frame; don't drift into thin strips.
+
+**What lifts**
+- At most one raised element, and it must be a real product control or popover, anchored to where it comes from
+  (the mention picker from a reply field, the Status menu from Status). Not a floating info card.
+- A busy ground can take an opaque raised surface; a quiet ground doesn't need one.
+
+**How raised surfaces look** (`scene.css` `.sc-lift` / `--sc-lift-shadow`)
+- No outlines. The face is one shade lighter than the ground; a faint highlight on the top edge only.
+- Depth from layered shadow: tight and dark at contact, wide and faint further out. Borders inside are hairlines in
+  `--border`, never `--border-strong`. Chips and buttons are tonal fills, not strokes.
+- Opaque (Safari ignores backdrop-filter in 3D). Reveal with clip-path, not a fade.
+
+**Mechanics** (see Gotchas): flat scenes (`transform-style: flat`; lift h = `translate(h·0.555, −h·0.962)`), `.sc-fade`
+overlay (no masks), `data-frame` marks what ProductHero centres, check dark/light, 1440/1024/390, 1x and 2x, Chrome
+and WebKit, and confirm the dev server is serving the new CSS before judging a screenshot.
+
+**Product notes**: artifacts open beside the chat, not on a canvas (production; the lab lags). Canvases hold
+Excalidraw boards (brainstorming) and other blocks. The app's Home screen is being redesigned: don't depict it.
 
 ## Infrastructure and principles pages (`/infrastructure/*`)
 

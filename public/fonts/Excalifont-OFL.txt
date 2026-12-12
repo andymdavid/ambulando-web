@@ -1,0 +1,5 @@
+Excalifont (Latin subset), from @excalidraw/excalidraw 0.18.1, used to draw the Excalidraw board in the Work
+management hero. Copyright (c) Excalidraw contributors.
+
+Licensed under the SIL Open Font License, Version 1.1. The full licence text is in Caveat-OFL.txt (identical OFL 1.1
+terms) and at https://openfontlicense.org.
