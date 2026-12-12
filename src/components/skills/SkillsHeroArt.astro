@@ -4,7 +4,7 @@
 // view (Andy, Dec 2026: close to that one on purpose), with the skill's folder beside it so it reads as a skill, not
 // an app. The text is the skill's own (github.com/andymdavid/ambulando-artefacts), cut to fit. The one raised part is
 // the change Lara is writing, raised where it sits: one of Andy's standards added to the steps. One 14s timeline on
-// the product camera, wider than Custom apps' crop so the folder shows: the skill as it stands; Lara writes the new step; the header moves
+// a mirrored camera (per Andy; the Custom apps hero isn't), wide enough that the folder shows: the skill as it stands; Lara writes the new step; the header moves
 // to Updated. Flat scene, clip reveal (CLAUDE.md).
 // Claims review: no skills UI in the app (see the page's claims review); Lara editing a skill when Andy asks assumes
 // Wingman lets an agent edit its skills. The added step paraphrases the skill's own craft notes.
@@ -76,11 +76,12 @@ const after: string[] = [
   .scene { display: grid; place-items: center; }
   .iso {
     position: relative; width: 680px; height: 600px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .9));
+    /* Mirrored, as on Identity and permissions: tilted the other way from the Custom apps hero. */
+    transform: rotateX(48deg) rotateZ(30deg) scale(calc(var(--k, 1) * .86));
     /* Flat: parts paint in document order (CLAUDE.md). The change is raised where it sits, not moved. */
     transform-style: flat;
   }
-  .frame { position: absolute; left: -80px; top: -80px; width: 780px; height: 600px; pointer-events: none; }
+  .frame { position: absolute; left: -60px; top: -60px; width: 820px; height: 560px; pointer-events: none; }
 
   .file {
     position: absolute; left: -60px; top: -60px; width: 900px; height: 760px; box-sizing: border-box;
