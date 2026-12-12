@@ -75,14 +75,11 @@ Add new shared pieces there rather than per page.
 
 ## Hero art directions (Andy, Dec 2026; read before building or changing any hero)
 
-Reference: the Linear shots (premium lighting, close crops, one real control lifted). Plan in `private/hero-plan.md`;
-rebuilt so far: Agents, Agent management, Chief of staff, Multiplayer, Work management, Shared context, Identity and permissions, Loops (the one invented surface, per Andy: a node editor in
-our style, since the product has no Loops screen), Malleable software (an artifact beside the chat, styled by
-the artefact skill at github.com/andymdavid/ambulando-artefacts), Artifacts (a deck beside the chat, in the same kit's deck form), Custom apps (an app's source, not its UI: an app's
-interface would read as something Ambulando ships), Skills (the artefacts skill's SKILL.md in the same source view,
-with its folder), Integrations (an agent's activity, expanded into the tools it reaches), Individuals (an extreme close-up of
-the Mac sidebar, its Activity row raised, unread arriving across three scopes), Teams (a scope's Tasks grouped by assignee, the bulk bar raised as Sam hands two
-tasks to Ivy).
+The full standard, with mechanics, checks and a catalogue of every hero, is `private/hero-standards.md` (not committed):
+read it before building or changing any hero, and use it for other graphics brought up to this bar later. Reference:
+the Linear shots (premium lighting, close crops, one real control lifted). Every hero on the site has been rebuilt to
+it (Dec 2026) except the two original baselines, Getting started and Ways of working, which are due a pass. Capture
+tools: `private/tools/hero/` (README in `private/tools/`).
 
 **What a scene is**
 - The real product, never invented components. Open the lab view first and copy its anatomy. Not a generic card or
@@ -101,6 +98,9 @@ tasks to Ivy).
 - At most one raised element, and it must be a real product control or popover, anchored to where it comes from
   (the mention picker from a reply field, the Status menu from Status). Not a floating info card.
 - A busy ground can take an opaque raised surface; a quiet ground doesn't need one.
+- Raised in place: it stays over its source and doesn't move; the lit face and layered shadow do the raising.
+- Detail: scenes carry real working detail (rows, names, counts, small charts), infrastructure ones included.
+- Colour: greys plus the lilac accent only; no glows, coloured outlines or green.
 
 **How raised surfaces look** (`scene.css` `.sc-lift` / `--sc-lift-shadow`)
 - No outlines. The face is one shade lighter than the ground; a faint highlight on the top edge only.
@@ -201,6 +201,8 @@ shared homepage components (Hero/Multiplayer, Why Ambulando).
   scoped parent. Shared stylesheets already use some short class names (`.ln` in mock.css): check before reusing one.
 - A shared `animation:` shorthand on a deep selector (`.a .b > *`) can outrank later per-item `animation-name`
   rules once Astro adds its scope attributes; keep the shared rule shallow and check names with getComputedStyle.
+- Shared stylesheets own some generic class names (`.new`, `.on`, `.ln`): a scene's arriving row turned purple from a
+  `.new` collision. Prefix or pick distinct names in scene components.
 - Elements inside `.rise` lose filter-based hovers (the animation fixes `filter`); animate a wrapper instead.
 - Grids of fixed-width cards need `minmax(0, 1fr)` columns to avoid horizontal overflow.
 - Unpublished pages are noindex shells; `src/data/routes.ts` holds titles and the `published` flag that also
