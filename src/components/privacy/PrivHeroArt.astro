@@ -1,11 +1,17 @@
 ---
-// Privacy hero: one sensitive document and the page's three questions about it. The product heroes' camera, but the
-// base is NStack (the studio's records, the Q4 finance one lit), not an app window. Three cards step up: where the
-// document is stored (lowest), who can access it (Andy and Lara yes, Pete and Rick no; middle, lit), and what's sent
-// for processing (only the figures, to Claude; highest). Naming Claude makes it concrete; it claims nothing about
-// Anthropic's data handling, and support is unverified (see the page's claims review). Storage, access, processing: the page's structure.
+// Privacy hero: one sensitive record, and who can reach it. Not an app window: the studio's NStack on the ground, its
+// records as tiles with the channel each lives in, on a mirrored product camera (flat scene). The one raised part
+// opens from the Q4 finance record, where it sits: who can access it (Andy the owner, Lara can read, Pete and Rick no
+// access) and, at its foot, what went to a model and why. One 14s timeline: the records; Q4 finance is picked and its
+// access opens; the four rows settle in turn; Lara reads it for Andy and the one line on processing appears; it
+// closes. Storage, access, processing: the page's structure, in one place.
+// Claims review: records in the workspace's NStack and per-record access are the page's claims. Naming Claude makes
+// processing concrete; it claims nothing about Anthropic's data handling, and support is unverified (see the page's
+// claims review). Records, channels and the question are invented.
 import { icons } from "../twin/icons";
 import claude from "../../assets/models/claude.svg?raw";
+import "../../styles/twin.css";
+import "../../styles/scene.css";
 const andy = "/people/andy-profile-128.webp";
 const lara = "/people/lara-agent-128.png";
 const pete = "/people/pete-profile-128.webp";
@@ -16,77 +22,106 @@ const access = [
   { img: pete, n: "Pete", s: "No access", ok: false, ag: false },
   { img: rick, n: "Rick", s: "No access", ok: false, ag: true },
 ];
-const records = ["Kestrel brief", "Pilot report", "Q4 finance", "Fernhill site", "Proposals", "Timesheets"];
+const records = [
+  { t: "Kestrel brief", c: "kestrel" }, { t: "Pilot report", c: "launch" }, { t: "Q4 finance", c: "finance", on: true },
+  { t: "Fernhill site", c: "fernhill" }, { t: "Proposals", c: "sales" }, { t: "Timesheets", c: "ops" },
+];
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <div class="base">
-      <span class="bh"><Fragment set:html={icons.folder} />Your NStack</span>
-      <span class="recs">{records.map((r) => <i class={r === "Q4 finance" ? "on" : ""}>{r}</i>)}</span>
+    <span class="frame" data-frame></span>
+
+    <div class="base sc-plane">
+      <div class="bh"><Fragment set:html={icons.folder} /><b>Your NStack</b><em>Other Stuff · 6 records</em></div>
+      <div class="recs">
+        {records.map((r) => (
+          <div class={`rec${r.on ? " on" : " soft"}`}><Fragment set:html={icons.doc} /><span><b>{r.t}</b><small># {r.c}</small></span></div>
+        ))}
+      </div>
     </div>
 
-    <div class="float card f-doc">
-      <span class="col"><Fragment set:html={icons.doc} />Q4 finance<em>Stored</em></span>
-      <span class="where"><span class="dot"></span>In your NStack · # finance</span>
-    </div>
-    <div class="float card f-access">
-      <span class="col"><Fragment set:html={icons.key} />Who can access<em>Own keys</em></span>
-      {access.map((a) => <span class={`row${a.ok ? "" : " no"}`}><img class={a.ag ? "a" : "p"} src={a.img} alt="" /><b>{a.n}</b><small>{a.ok ? "✓ " : ""}{a.s}</small></span>)}
-    </div>
-    <div class="float card f-proc">
-      <span class="col"><span class="mk" set:html={claude} />Processed<em>Claude · Anthropic</em></span>
-      <span class="sent">Sent: Q4 figures and the question</span>
+    <!-- Who can access Q4 finance, opened from the record where it sits. -->
+    <div class="acc sc-lift">
+      <div class="ah"><Fragment set:html={icons.key} /><b>Who can access</b><em>Q4 finance</em></div>
+      {access.map((a, i) => (
+        <div class={`row r${i}${a.ok ? "" : " no"}`}><img class={a.ag ? "a" : "p"} src={a.img} alt="" /><b>{a.n}</b><small>{a.s}</small></div>
+      ))}
+      <div class="proc"><span class="mk" set:html={claude} /><span>Lara sent the figures to Claude</span></div>
     </div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
+  .scene :global(svg) { width: 15px; height: 15px; flex: none; }
   .iso {
-    position: relative;
-    width: 540px;
-    height: 380px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
-    transform-style: preserve-3d;
+    position: relative; width: 620px; height: 420px;
+    /* Mirrored, as on Identity and Skills; Infrastructure is on the standard turn. */
+    transform: rotateX(48deg) rotateZ(30deg) scale(calc(var(--k, 1) * 1.2));
+    /* Flat: parts paint in document order. The access panel is raised where it opens, not moved. */
+    transform-style: flat;
   }
-  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+  .frame { position: absolute; left: -30px; top: -30px; width: 560px; height: 380px; pointer-events: none; }
 
-  /* The base: NStack, the studio's records, the one in question lit. */
-  .base { position: absolute; inset: 0; box-sizing: border-box; padding: 18px 20px; border-radius: 12px; background: var(--chrome); box-shadow: 0 0 0 1px var(--border-strong); display: grid; align-content: start; gap: 14px; font-size: 12px; color: var(--ink); }
-  .bh { display: flex; align-items: center; gap: 7px; width: 230px; font-weight: 600; font-size: 13px; }
-  .bh :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .bh em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
-  /* Records in the left half, clear of the cards stepping up on the right. */
-  .recs { display: grid; grid-template-columns: repeat(2, 110px); gap: 10px; }
-  .recs i { height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 9px; background: var(--card); box-shadow: 0 0 0 1px var(--border); font-style: normal; font-size: 11.5px; color: var(--ink-3); }
-  .recs i.on { color: var(--accent-soft-ink); background: var(--accent-soft); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); font-weight: 600; }
+  .base { position: absolute; left: -30px; top: -30px; width: 560px; height: 380px; box-sizing: border-box; padding: 26px 28px; border-radius: 18px; color: var(--ink); font-size: 13px; }
+  .bh { display: flex; align-items: center; gap: 8px; height: 30px; font-size: 14px; }
+  .bh :global(svg) { color: var(--ink-3); }
+  .bh em { margin-left: 8px; font-style: normal; font-size: 12.5px; color: var(--ink-3); }
+  .recs { display: grid; grid-template-columns: repeat(2, 200px); gap: 12px; margin-top: 18px; }
+  .rec { display: flex; align-items: center; gap: 11px; height: 58px; padding: 0 14px; border-radius: 11px; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+  .rec :global(svg) { color: var(--ink-3); }
+  .rec span { display: grid; gap: 2px; }
+  .rec b { font-weight: 500; }
+  .rec small { font-size: 12px; color: var(--ink-3); }
 
-  /* Three cards stepping up: stored, who can access, processed. */
-  .float { position: absolute; left: 266px; transform: translateZ(var(--z)); }
-  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 7px; }
-  .col { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
-  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
-  .where { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink-2); }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-  .row { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink); }
-  .row img { width: 18px; height: 18px; flex: none; }
+  /* The panel: opened beside the record, overlapping the base's right half. */
+  .acc { position: absolute; left: 236px; top: 104px; width: 250px; box-sizing: border-box; padding: 14px 8px 8px; border-radius: 14px; color: var(--ink); font-size: 13.5px; }
+  .ah { display: flex; align-items: center; gap: 8px; padding: 0 10px 12px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+  .ah :global(svg) { color: var(--ink-3); }
+  .ah em { display: none; margin-left: auto; font-style: normal; font-size: 12.5px; color: var(--ink-3); }
+  .row { display: grid; grid-template-columns: 24px auto auto; justify-content: start; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border-radius: 8px; }
+  .row img { width: 24px; height: 24px; }
+  .row img.p { border-radius: 50%; object-fit: cover; }
+  .row img.a { border-radius: 6px; image-rendering: pixelated; }
   .row b { font-weight: 500; }
-  .row small { margin-left: auto; font-size: 11px; color: var(--accent-soft-ink); }
-  .row.no { color: var(--ink-4); } .row.no img { opacity: .45; } .row.no small { color: var(--ink-4); }
-  img.p { border-radius: 50%; object-fit: cover; }
-  img.a { border-radius: 5px; image-rendering: pixelated; }
-  .mk { display: block; line-height: 0; color: var(--ink); }
-  .mk :global(svg) { width: 14px; height: 14px; }
-  .sent { padding: 5px 8px; border-radius: 6px; background: var(--accent-soft); font-size: 11px; color: var(--accent-soft-ink); }
-  .f-doc { top: 290px; --z: 18px; }
-  .f-access { top: 123px; --z: 38px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); }
-  .f-proc { top: 23px; --z: 58px; animation: bob 6s ease-in-out infinite; }
-  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+  .row small { font-size: 12.5px; padding: 3px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-soft-ink); font-weight: 500; }
+  .row.no { color: var(--ink-3); }
+  .row.no small { background: var(--muted); color: var(--ink-3); }
+  .proc { display: flex; align-items: center; gap: 9px; margin-top: 6px; padding: 11px 10px 4px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--ink-2); }
+  .proc .mk { display: grid; color: #D97757; }
+  .proc .mk :global(svg) { width: 15px; height: 15px; }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
-  @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .f-proc { animation: none; } }
+  /* The timeline: 14s, one clock. 0–12% the records. 13% Q4 finance is picked; 16–21% its access opens (a clip reveal)
+     and the other records soften; 26%, 32%, 38%, 44% the rows settle (the two with access lit). 58% the processing line.
+     90% it closes; 96% it clears. */
+  .acc, .rec.on, .recs .soft, .row, .proc { animation: 14s var(--ease-out) infinite; }
+  .acc { animation-name: prh-acc; }
+  .recs .rec.on { animation-name: prh-on; }
+  .recs .soft { animation-name: prh-soft; }
+  .acc .r0 { animation-name: prh-r0; } .acc .r1 { animation-name: prh-r1; } .acc .r2 { animation-name: prh-r2; } .acc .r3 { animation-name: prh-r3; }
+  .acc .proc { animation-name: prh-proc; }
+  @keyframes prh-acc {
+    0%, 15% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); }
+    21%, 89% { clip-path: inset(-80px); }
+    94%, 100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); }
+  }
+  @keyframes prh-on { 0%, 12% { background: color-mix(in srgb, var(--ink) 5%, transparent); } 13%, 92% { background: var(--accent-soft); } 96%, 100% { background: color-mix(in srgb, var(--ink) 5%, transparent); } }
+  @keyframes prh-soft { 0%, 16% { opacity: 1; filter: none; } 22%, 88% { opacity: .45; filter: blur(1px); } 94%, 100% { opacity: 1; filter: none; } }
+  @keyframes prh-r0 { 0%, 24% { opacity: .3; } 27%, 100% { opacity: 1; } }
+  @keyframes prh-r1 { 0%, 30% { opacity: .3; } 33%, 100% { opacity: 1; } }
+  @keyframes prh-r2 { 0%, 36% { opacity: .3; } 39%, 100% { opacity: 1; } }
+  @keyframes prh-r3 { 0%, 42% { opacity: .3; } 45%, 100% { opacity: 1; } }
+  @keyframes prh-proc { 0%, 56% { opacity: 0; translate: 0 4px; } 60%, 100% { opacity: 1; translate: 0 0; } }
+  .rec.on b { color: var(--ink); }
+
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .84; } }
+  @media (max-width: 560px) { .iso { --k: .54; } }
+  @media (prefers-reduced-motion: reduce) {
+    .acc, .rec.on, .recs .soft, .row, .proc { animation: none; }
+    .recs .rec.on { background: var(--accent-soft); }
+    .recs .soft { opacity: .45; }
+  }
 </style>
