@@ -1,72 +1,119 @@
 ---
-// Self-hosting hero: a different composition from the other heroes. On the ground, a boundary marked "Run by Pete"
-// holding his NStack (records, files, identity) with its storage and backups beside it. Outside the boundary,
-// floating directly above his NStack: Ambulando, where Pete works, and Rick with the model he uses, each on a
-// standing link down onto it. NStack's contents sit at its front edge so the cards above don't hide them. Pete's
-// infrastructure is his; what connects to it can live elsewhere.
+// Self-hosting hero: Pete's infrastructure is his; what connects to it can live elsewhere. Not an app window: on the
+// ground, Pete's server as a tonal zone (no dashed line) holding his NStack, its storage and backups, and the server's
+// log; outside it, Ambulando lying flat and Rick, the one raised part, each with a line into NStack. Product camera,
+// flat scene. One 14s timeline: the log fills in: Ambulando connects; Rick connects and reads the Kestrel records
+// (his card rises, a clip reveal, as he does); a backup is taken and sent off the host.
+// Claims review: self-hosting NStack is the page's claim (github.com/humansinstitute/nostr-stack, MIT); S3-compatible
+// storage and encrypted off-host backups follow the page and are unverified here. Rick using Claude is an example.
+// The log lines are illustrative, not NStack's log format.
 import { icons } from "../twin/icons";
 import claude from "../../assets/models/claude.svg?raw";
+import "../../styles/twin.css";
+import "../../styles/scene.css";
 const pete = "/people/pete-profile-128.webp";
 const rick = "/people/rick-agent-128.png";
+const log = [
+  { t: "09:02", s: "Ambulando connected" },
+  { t: "09:14", s: "Rick read 3 Kestrel records" },
+  { t: "09:30", s: "Backup taken, encrypted, sent off the host" },
+];
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <div class="yard">
-      <span class="yl"><img class="p" src={pete} alt="" />Run by Pete · his own server</span>
-      <div class="ns">
-        <span class="nh"><Fragment set:html={icons.folder} />NStack</span>
-        <span class="chips"><i>Conversations</i><i>Documents</i><i>Records</i><i>Files</i><i>Identity</i></span>
+    <span class="frame" data-frame></span>
+
+    <div class="ground sc-plane">
+      <!-- Pete's server: a tonal zone on the ground. -->
+      <div class="srv">
+        <div class="sh"><img src={pete} alt="" /><b>Pete's server</b><em>Run by Pete</em></div>
+        <div class="ns">
+          <div class="nh"><Fragment set:html={icons.folder} /><b>NStack</b></div>
+          <div class="chips"><i>Conversations</i><i>Documents</i><i>Records</i><i>Files</i><i>Identity</i></div>
+        </div>
+        <div class="aux"><span><b>Storage</b><small>S3-compatible</small></span><span><b>Backups</b><small>Encrypted, off the host</small></span></div>
+        <div class="log">{log.map((l, i) => <span class={`l l${i}`}><time>{l.t}</time>{l.s}</span>)}</div>
       </div>
-      <span class="aux a1"><b>Storage</b><small>S3-compatible</small></span>
-      <span class="aux a2"><b>Backups</b><small>Encrypted, off the host</small></span>
+
+      <!-- Outside the server: what connects to it. -->
+      <svg class="wires" viewBox="0 0 760 520" fill="none"><path class="w0" d="M560 112 H486" /><path class="w1" d="M560 262 H486" /></svg>
+      <div class="amb"><Fragment set:html={icons.chat} /><span><b>Ambulando</b><small>Pete's workspace</small></span></div>
     </div>
 
-    <span class="post p1"></span><span class="post p2"></span>
-
-    <div class="fl f-amb"><span class="h"><Fragment set:html={icons.chat} />Ambulando</span><small>Pete's workspace</small></div>
-    <div class="fl f-rick"><span class="h"><img class="a" src={rick} alt="" />Rick</span><span class="m"><span class="mk" set:html={claude} />Claude</span></div>
+    <!-- Rick, raised where he sits, outside the server. -->
+    <div class="rick sc-lift">
+      <div class="rh"><img src={rick} alt="" /><span><b>Rick</b><small>Runs elsewhere</small></span></div>
+      <div class="mdl"><span class="mk" set:html={claude} />Claude</div>
+    </div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
+  .scene :global(svg) { width: 15px; height: 15px; flex: none; }
   .iso {
-    position: relative;
-    width: 540px;
-    height: 380px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
-    transform-style: preserve-3d;
+    position: relative; width: 720px; height: 480px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .98));
+    /* Flat: parts paint in document order. Rick is raised where he sits, not moved. */
+    transform-style: flat;
   }
+  .frame { position: absolute; left: -70px; top: -30px; width: 800px; height: 450px; pointer-events: none; }
 
-  /* The boundary on the ground: what Pete runs. */
-  .yard { position: absolute; left: 0; top: 130px; width: 540px; height: 250px; box-sizing: border-box; border-radius: 16px; border: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent); background: color-mix(in srgb, var(--accent) 5%, var(--chrome)); }
-  .yl { position: absolute; left: 20px; bottom: 14px; display: flex; align-items: center; gap: 7px; font: 500 11.5px/1 var(--font-mono); color: var(--accent-soft-ink); }
-  .yl img { width: 18px; height: 18px; }
-  img.p { border-radius: 50%; object-fit: cover; }
-  img.a { border-radius: 5px; image-rendering: pixelated; }
-  .ns { position: absolute; left: 20px; top: 20px; width: 320px; height: 180px; box-sizing: border-box; padding: 16px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 34px -10px color-mix(in srgb, var(--accent) 55%, transparent); display: grid; align-content: end; gap: 12px; transform: translateZ(8px); }
-  .nh { display: flex; align-items: center; gap: 7px; font: 600 15px/1 var(--font-mono); color: var(--ink); }
-  .nh :global(svg) { width: 15px; height: 15px; color: var(--accent); }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chips i { padding: 5px 10px; border-radius: 7px; background: var(--muted); font-style: normal; font-size: 11.5px; color: var(--ink-2); }
-  .aux { position: absolute; left: 360px; width: 160px; height: 82px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); display: grid; align-content: center; gap: 4px; transform: translateZ(8px); font-size: 12px; color: var(--ink); }
-  .a1 { top: 20px; } .a2 { top: 118px; }
-  .aux b { font-weight: 600; } .aux small { font-size: 11px; color: var(--ink-3); }
+  .ground { position: absolute; left: -20px; top: -20px; width: 760px; height: 430px; border-radius: 20px; color: var(--ink); font-size: 13px; }
+  .srv { position: absolute; left: 22px; top: 22px; width: 464px; bottom: 22px; box-sizing: border-box; padding: 20px 22px; border-radius: 16px; background: color-mix(in srgb, var(--accent) 7%, transparent); display: grid; align-content: start; gap: 16px; }
+  .sh { display: flex; align-items: center; gap: 9px; font-size: 14px; }
+  .sh img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+  .sh em { font-style: normal; font-size: 12.5px; color: var(--accent-soft-ink); }
+  .ns { padding: 16px 18px; border-radius: 13px; background: var(--sc-panel-a); box-shadow: inset 0 0 0 1px var(--border); }
+  .nh { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .nh :global(svg) { color: var(--ink-3); }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+  .chips i { padding: 5px 10px; border-radius: 7px; background: var(--muted); font-style: normal; font-size: 12px; color: var(--ink-2); }
+  .aux { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .aux span { display: grid; gap: 2px; padding: 12px 14px; border-radius: 11px; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+  .aux small { font-size: 12px; color: var(--ink-3); }
+  .log { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--border); font: 400 12px/1.4 var(--font-mono); color: var(--ink-2); }
+  .log time { color: var(--ink-4); margin-right: 10px; }
 
-  /* What connects in, floating above NStack, each on a standing link down onto it. */
-  .post { position: absolute; width: 2px; height: 72px; background: var(--accent); transform-origin: top; transform: translateZ(80px) rotateX(-90deg); }
-  .p1 { left: 98px; top: 212px; } .p2 { left: 244px; top: 212px; }
-  .fl { position: absolute; top: 176px; width: 130px; box-sizing: border-box; padding: 14px; border-radius: 12px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong), 0 30px 40px -30px rgba(0, 0, 0, .5); display: grid; gap: 8px; transform: translateZ(80px); font-size: 12px; color: var(--ink); }
-  .f-amb { left: 34px; } .f-rick { left: 180px; }
-  .h { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; }
-  .h :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .h img { width: 20px; height: 20px; }
-  .fl small { font-size: 11px; color: var(--ink-3); }
-  .m { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); font-size: 11px; font-weight: 600; color: var(--accent-soft-ink); }
-  .mk { line-height: 0; color: var(--ink); } .mk :global(svg) { width: 12px; height: 12px; }
+  .ground svg.wires { position: absolute; left: 0; top: 0; width: 760px; height: 520px; overflow: visible; }
+  .wires path { stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-width: 1.5; stroke-dasharray: 3 4; }
+  .amb { position: absolute; left: 560px; top: 84px; width: 170px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 14px; border-radius: 13px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  .amb :global(svg) { color: var(--ink-3); }
+  .amb span { display: grid; gap: 1px; }
+  .amb small { font-size: 12px; color: var(--ink-3); }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
-  @media (max-width: 560px) { .iso { --k: .56; } }
+  /* Rick: raised where he sits, at the end of his line, outside the server. */
+  .rick { position: absolute; left: 540px; top: 202px; width: 170px; box-sizing: border-box; padding: 14px; border-radius: 14px; color: var(--ink); font-size: 13px; }
+  .rh { display: flex; align-items: center; gap: 10px; }
+  .rh img { width: 30px; height: 30px; border-radius: 7px; image-rendering: pixelated; }
+  .rh span { display: grid; gap: 1px; }
+  .rh small { font-size: 12px; color: var(--ink-3); }
+  .mdl { display: flex; align-items: center; gap: 7px; margin-top: 12px; padding: 7px 10px; border-radius: 8px; background: var(--muted); font-weight: 500; }
+  .mdl .mk { display: grid; color: #D97757; }
+
+  /* The timeline: 14s, one clock. 10% Ambulando connects (its line lights). 30% Rick's card rises and his line
+     lights; 36% he reads the records. 60% the backup. 94% it clears. */
+  .l, .rick, .wires path, .amb { animation: 14s var(--ease-out) infinite; }
+  .log .l0 { animation-name: shh-l0; } .log .l1 { animation-name: shh-l1; } .log .l2 { animation-name: shh-l2; }
+  .iso .rick { animation-name: shh-rick; }
+  .wires .w0 { animation-name: shh-w0; } .wires .w1 { animation-name: shh-w1; }
+  @keyframes shh-l0 { 0%, 9% { opacity: 0; translate: 0 4px; } 12%, 94% { opacity: 1; translate: 0 0; } 97%, 100% { opacity: 0; } }
+  @keyframes shh-l1 { 0%, 35% { opacity: 0; translate: 0 4px; } 38%, 94% { opacity: 1; translate: 0 0; } 97%, 100% { opacity: 0; } }
+  @keyframes shh-l2 { 0%, 59% { opacity: 0; translate: 0 4px; } 62%, 94% { opacity: 1; translate: 0 0; } 97%, 100% { opacity: 0; } }
+  @keyframes shh-rick {
+    0%, 27% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); }
+    32%, 92% { clip-path: inset(-60px); }
+    96%, 100% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); }
+  }
+  @keyframes shh-w0 { 0%, 9% { stroke: color-mix(in srgb, var(--ink) 22%, transparent); } 11%, 94% { stroke: var(--accent); } 97%, 100% { stroke: color-mix(in srgb, var(--ink) 22%, transparent); } }
+  @keyframes shh-w1 { 0%, 31% { stroke: color-mix(in srgb, var(--ink) 22%, transparent); } 33%, 94% { stroke: var(--accent); } 97%, 100% { stroke: color-mix(in srgb, var(--ink) 22%, transparent); } }
+
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .84; } }
+  @media (max-width: 560px) { .iso { --k: .5; } }
+  @media (prefers-reduced-motion: reduce) {
+    .l, .rick, .wires path, .amb { animation: none; }
+  }
 </style>
