@@ -81,7 +81,8 @@ our style, since the product has no Loops screen), Malleable software (an artifa
 the artefact skill at github.com/andymdavid/ambulando-artefacts), Artifacts (a deck beside the chat, in the same kit's deck form), Custom apps (an app's source, not its UI: an app's
 interface would read as something Ambulando ships), Skills (the artefacts skill's SKILL.md in the same source view,
 with its folder), Integrations (an agent's activity, expanded into the tools it reaches), Individuals (an extreme close-up of
-the Mac sidebar, its Activity row raised, unread arriving across three scopes).
+the Mac sidebar, its Activity row raised, unread arriving across three scopes), Teams (a scope's Tasks grouped by assignee, the bulk bar raised as Sam hands two
+tasks to Ivy).
 
 **What a scene is**
 - The real product, never invented components. Open the lab view first and copy its anatomy. Not a generic card or
@@ -92,8 +93,9 @@ the Mac sidebar, its Activity row raised, unread arriving across three scopes).
   with shallow focus: one thing sharp, the rest soft. No metaphors (floor plans, funnels, conveyors, stacks of cards).
 - Each hero is its own shot: a different surface, crop, height and kind of lift from the heroes before it. Check the
   new one side by side with the built ones. Don't carry the last hero's layout into the next.
-- Vary height and framing; mirror the camera on some (rotateZ(+30deg), as Identity and Skills). A close crop of narrow rows (a sidebar) needs a
-  small turn (Individuals: +10deg), or each row's trailing marks drift beside the next row. Tall crops are fine. Fill the frame; don't drift into thin strips.
+- Vary height and framing; mirror the camera on some (rotateZ(+30deg), as Identity and Skills). Keep the product camera's angles (Agent management is
+  the reference; Andy, Dec 2026). For rows with marks at their far end (tables, sidebars), narrow the rows rather than
+  flattening the camera, so the marks stay by their titles (Individuals' +10deg turn was the exception). Tall crops are fine. Fill the frame; don't drift into thin strips.
 
 **What lifts**
 - At most one raised element, and it must be a real product control or popover, anchored to where it comes from
