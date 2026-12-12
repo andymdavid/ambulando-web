@@ -1,30 +1,39 @@
 ---
-// Privacy hero: one sensitive record, and who can reach it. Not an app window: the studio's NStack on the ground, its
-// records as tiles with the channel each lives in, on a mirrored product camera (flat scene). The one raised part
-// opens from the Q4 finance record, where it sits: who can access it (Andy the owner, Lara can read, Pete and Rick no
-// access) and, at its foot, what went to a model and why. One 14s timeline: the records; Q4 finance is picked and its
-// access opens; the four rows settle in turn; Lara reads it for Andy and the one line on processing appears; it
-// closes. Storage, access, processing: the page's structure, in one place.
-// Claims review: records in the workspace's NStack and per-record access are the page's claims. Naming Claude makes
-// processing concrete; it claims nothing about Anthropic's data handling, and support is unverified (see the page's
-// claims review). Records, channels and the question are invented.
+// Privacy hero: one sensitive record, who can reach it, and what reached a model. Not an app window: the studio's
+// NStack on the ground as a records table (record, channel, who can access it as a face stack), on a mirrored
+// product camera (flat scene). The one raised part is Q4 finance's access panel, raised where it opens beside its
+// row: who can access it at which level (Andy Manage, Lara View, Pete and Rick none), then the record's access log:
+// shared, read by Lara for Andy's question, and exactly what went to a model. One 14s timeline: the table; Q4 finance
+// is picked; the panel opens; the access rows settle; the log lines arrive in turn; it closes.
+// Claims review: records in the workspace's NStack and per-record access are the page's claims; View / Manage follow
+// the app's channel access levels. A per-record access log, and a line saying what was sent to a model, are
+// illustrative (unverified). Naming Claude claims nothing about Anthropic's data handling. Records, channels, people's
+// access and times are invented.
 import { icons } from "../twin/icons";
 import claude from "../../assets/models/claude.svg?raw";
 import "../../styles/twin.css";
 import "../../styles/scene.css";
-const andy = "/people/andy-profile-128.webp";
-const lara = "/people/lara-agent-128.png";
-const pete = "/people/pete-profile-128.webp";
-const rick = "/people/rick-agent-128.png";
-const access = [
-  { img: andy, n: "Andy", s: "Owner", ok: true, ag: false },
-  { img: lara, n: "Lara", s: "Can read", ok: true, ag: true },
-  { img: pete, n: "Pete", s: "No access", ok: false, ag: false },
-  { img: rick, n: "Rick", s: "No access", ok: false, ag: true },
+const av = {
+  andy: "/people/andy-profile-128.webp", lara: "/people/lara-agent-128.png",
+  pete: "/people/pete-profile-128.webp", rick: "/people/rick-agent-128.png",
+};
+type Who = keyof typeof av;
+const agent = (w: Who) => w === "lara" || w === "rick";
+const records: { t: string; c: string; who: Who[]; u: string; on?: boolean }[] = [
+  { t: "Kestrel brief", c: "kestrel", who: ["andy", "lara", "pete", "rick"], u: "Today" },
+  { t: "Pilot report", c: "launch", who: ["andy", "lara", "pete"], u: "Today" },
+  { t: "Q4 finance", c: "finance", who: ["andy", "lara"], u: "09:12", on: true },
+  { t: "Payroll export", c: "finance", who: ["andy"], u: "Mon" },
+  { t: "Fernhill site", c: "fernhill", who: ["andy", "lara", "pete"], u: "Mon" },
+  { t: "Proposals", c: "sales", who: ["andy", "pete", "rick"], u: "Fri" },
+  { t: "Timesheets", c: "ops", who: ["andy", "pete"], u: "Fri" },
+  { t: "Hiring plan", c: "team", who: ["andy"], u: "Thu" },
 ];
-const records = [
-  { t: "Kestrel brief", c: "kestrel" }, { t: "Pilot report", c: "launch" }, { t: "Q4 finance", c: "finance", on: true },
-  { t: "Fernhill site", c: "fernhill" }, { t: "Proposals", c: "sales" }, { t: "Timesheets", c: "ops" },
+const access: { w: Who; n: string; s: string; ok: boolean }[] = [
+  { w: "andy", n: "Andy", s: "Manage", ok: true },
+  { w: "lara", n: "Lara", s: "View", ok: true },
+  { w: "pete", n: "Pete", s: "No access", ok: false },
+  { w: "rick", n: "Rick", s: "No access", ok: false },
 ];
 ---
 <div class="fade sc-fade" aria-hidden="true"><div class="scene">
@@ -32,21 +41,28 @@ const records = [
     <span class="frame" data-frame></span>
 
     <div class="base sc-plane">
-      <div class="bh"><Fragment set:html={icons.folder} /><b>Your NStack</b><em>Other Stuff · 6 records</em></div>
-      <div class="recs">
-        {records.map((r) => (
-          <div class={`rec${r.on ? " on" : " soft"}`}><Fragment set:html={icons.doc} /><span><b>{r.t}</b><small># {r.c}</small></span></div>
-        ))}
-      </div>
+      <div class="bh"><Fragment set:html={icons.folder} /><b>Your NStack</b><em>Other Stuff · 8 records</em></div>
+      <div class="cols"><span>Record</span><span>Channel</span><span>Access</span></div>
+      {records.map((r) => (
+        <div class={`rec${r.on ? " on" : " soft"}`}>
+          <span class="rt"><Fragment set:html={icons.doc} />{r.t}</span>
+          <span class="rc"># {r.c}</span>
+          <span class="stack">{r.who.map((w) => <img class={agent(w) ? "a" : "p"} src={av[w]} alt="" />)}</span>
+        </div>
+      ))}
     </div>
 
-    <!-- Who can access Q4 finance, opened from the record where it sits. -->
+    <!-- Q4 finance: who can access it, and what happened to it. Raised where it opens, beside its row. -->
     <div class="acc sc-lift">
-      <div class="ah"><Fragment set:html={icons.key} /><b>Who can access</b><em>Q4 finance</em></div>
+      <div class="ah"><Fragment set:html={icons.doc} /><span><b>Q4 finance</b><small># finance · stored in your NStack</small></span></div>
+      <div class="sec">Access</div>
       {access.map((a, i) => (
-        <div class={`row r${i}${a.ok ? "" : " no"}`}><img class={a.ag ? "a" : "p"} src={a.img} alt="" /><b>{a.n}</b><small>{a.s}</small></div>
+        <div class={`row r${i}${a.ok ? "" : " no"}`}><img class={agent(a.w) ? "a" : "p"} src={av[a.w]} alt="" /><b>{a.n}</b><small>{a.s}</small></div>
       ))}
-      <div class="proc"><span class="mk" set:html={claude} /><span>Lara sent the figures to Claude</span></div>
+      <div class="sec">Activity</div>
+      <div class="log l0"><time>09:12</time><span>Andy shared it in # finance</span></div>
+      <div class="log l1"><time>09:14</time><span>Lara read it for Andy's question</span></div>
+      <div class="log l2"><time>09:14</time><span class="mk" set:html={claude} /><span>3 figures sent to Claude, not the file</span></div>
     </div>
   </div>
 </div></div>
@@ -54,74 +70,87 @@ const records = [
 <style>
   .fade, .scene { position: absolute; inset: 0; }
   .scene { display: grid; place-items: center; }
-  .scene :global(svg) { width: 15px; height: 15px; flex: none; }
+  .scene :global(svg) { width: 14px; height: 14px; flex: none; }
   .iso {
-    position: relative; width: 620px; height: 420px;
-    /* Mirrored, as on Identity and Skills; Infrastructure is on the standard turn. */
-    transform: rotateX(48deg) rotateZ(30deg) scale(calc(var(--k, 1) * 1.2));
-    /* Flat: parts paint in document order. The access panel is raised where it opens, not moved. */
+    position: relative; width: 760px; height: 460px;
+    /* Mirrored, as on Identity and Skills. */
+    transform: rotateX(48deg) rotateZ(30deg) scale(calc(var(--k, 1) * .94));
+    /* Flat: parts paint in document order. The panel is raised where it opens, not moved. */
     transform-style: flat;
   }
-  .frame { position: absolute; left: -30px; top: -30px; width: 560px; height: 380px; pointer-events: none; }
+  .frame { position: absolute; left: -30px; top: -30px; width: 760px; height: 530px; pointer-events: none; }
 
-  .base { position: absolute; left: -30px; top: -30px; width: 560px; height: 380px; box-sizing: border-box; padding: 26px 28px; border-radius: 18px; color: var(--ink); font-size: 13px; }
+  .base { position: absolute; left: -30px; top: -30px; width: 760px; height: 530px; box-sizing: border-box; padding: 22px 26px; border-radius: 18px; color: var(--ink); font-size: 13px; }
   .bh { display: flex; align-items: center; gap: 8px; height: 30px; font-size: 14px; }
   .bh :global(svg) { color: var(--ink-3); }
-  .bh em { margin-left: 8px; font-style: normal; font-size: 12.5px; color: var(--ink-3); }
-  .recs { display: grid; grid-template-columns: repeat(2, 200px); gap: 12px; margin-top: 18px; }
-  .rec { display: flex; align-items: center; gap: 11px; height: 58px; padding: 0 14px; border-radius: 11px; background: color-mix(in srgb, var(--ink) 5%, transparent); }
-  .rec :global(svg) { color: var(--ink-3); }
-  .rec span { display: grid; gap: 2px; }
-  .rec b { font-weight: 500; }
-  .rec small { font-size: 12px; color: var(--ink-3); }
+  .bh em { margin-left: 6px; font-style: normal; font-size: 12.5px; color: var(--ink-3); }
+  /* A narrow table: columns kept close so each row's channel and faces read with its title on this camera. */
+  .cols, .rec { display: grid; grid-template-columns: 150px 86px 74px; column-gap: 12px; align-items: center; width: 358px; padding: 0 12px; }
+  .cols { height: 30px; margin-top: 12px; border-bottom: 1px solid var(--border); font-size: 11.5px; font-weight: 500; color: var(--ink-3); }
+  .rec { height: 40px; border-bottom: 1px solid var(--border); }
+  .rt { display: flex; align-items: center; gap: 8px; font-weight: 500; white-space: nowrap; }
+  .rt :global(svg) { color: var(--ink-3); }
+  .rc { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+  .ru { font-size: 12px; color: var(--ink-3); text-align: right; }
+  .stack { display: flex; }
+  .stack img { width: 20px; height: 20px; box-shadow: 0 0 0 2px var(--sc-plane-a); }
+  .stack img + img { margin-left: -5px; }
+  .stack img.p { border-radius: 50%; object-fit: cover; }
+  .stack img.a { border-radius: 5px; image-rendering: pixelated; }
+  .rec.on { border-radius: 8px; }
 
-  /* The panel: opened beside the record, overlapping the base's right half. */
-  .acc { position: absolute; left: 236px; top: 104px; width: 250px; box-sizing: border-box; padding: 14px 8px 8px; border-radius: 14px; color: var(--ink); font-size: 13.5px; }
-  .ah { display: flex; align-items: center; gap: 8px; padding: 0 10px 12px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
-  .ah :global(svg) { color: var(--ink-3); }
-  .ah em { display: none; margin-left: auto; font-style: normal; font-size: 12.5px; color: var(--ink-3); }
-  .row { display: grid; grid-template-columns: 24px auto auto; justify-content: start; align-items: center; gap: 10px; height: 40px; padding: 0 10px; border-radius: 8px; }
-  .row img { width: 24px; height: 24px; }
+  /* The panel: beside Q4 finance's row (the third), raised where it opens. */
+  .acc { position: absolute; left: 372px; top: 112px; width: 320px; box-sizing: border-box; padding: 14px 8px 10px; border-radius: 14px; color: var(--ink); font-size: 13px; }
+  .ah { display: flex; align-items: center; gap: 10px; padding: 0 10px 12px; border-bottom: 1px solid var(--border); }
+  .ah > :global(svg) { width: 16px; height: 16px; color: var(--accent); }
+  .ah span { display: grid; gap: 1px; }
+  .ah b { font-size: 14px; font-weight: 600; }
+  .ah small { font-size: 12px; color: var(--ink-3); }
+  .sec { padding: 12px 10px 4px; font-size: 11.5px; font-weight: 500; color: var(--ink-3); }
+  .row { display: grid; grid-template-columns: 22px auto auto; justify-content: start; align-items: center; gap: 9px; height: 34px; padding: 0 10px; }
+  .row img { width: 22px; height: 22px; }
   .row img.p { border-radius: 50%; object-fit: cover; }
   .row img.a { border-radius: 6px; image-rendering: pixelated; }
   .row b { font-weight: 500; }
-  .row small { font-size: 12.5px; padding: 3px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-soft-ink); font-weight: 500; }
+  .row small { font-size: 12px; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-soft-ink); font-weight: 500; }
   .row.no { color: var(--ink-3); }
   .row.no small { background: var(--muted); color: var(--ink-3); }
-  .proc { display: flex; align-items: center; gap: 9px; margin-top: 6px; padding: 11px 10px 4px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--ink-2); }
-  .proc .mk { display: grid; color: #D97757; }
-  .proc .mk :global(svg) { width: 15px; height: 15px; }
+  .log { display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 10px; font-size: 12.5px; color: var(--ink-2); }
+  .log time { font: 400 11.5px/1 var(--font-mono); color: var(--ink-4); }
+  .log .mk { display: grid; color: #D97757; }
+  .log .mk :global(svg) { width: 13px; height: 13px; }
+  .log.l2 span:last-child { color: var(--ink); font-weight: 500; }
 
-  /* The timeline: 14s, one clock. 0–12% the records. 13% Q4 finance is picked; 16–21% its access opens (a clip reveal)
-     and the other records soften; 26%, 32%, 38%, 44% the rows settle (the two with access lit). 58% the processing line.
-     90% it closes; 96% it clears. */
-  .acc, .rec.on, .recs .soft, .row, .proc { animation: 14s var(--ease-out) infinite; }
+  /* The timeline: 14s, one clock. 0–10% the table. 10% Q4 finance is picked; 14–20% its panel opens (a clip
+     reveal) and the other records soften; 24%, 28%, 32%, 36% the access rows settle. 46%, 58%, 70% the log lines
+     arrive. 92% it closes; 97% it clears. */
+  .acc, .rec.on, .base .soft, .row, .log { animation: 14s var(--ease-out) infinite; }
   .acc { animation-name: prh-acc; }
-  .recs .rec.on { animation-name: prh-on; }
-  .recs .soft { animation-name: prh-soft; }
+  .base .rec.on { animation-name: prh-on; }
+  .base .soft { animation-name: prh-soft; }
   .acc .r0 { animation-name: prh-r0; } .acc .r1 { animation-name: prh-r1; } .acc .r2 { animation-name: prh-r2; } .acc .r3 { animation-name: prh-r3; }
-  .acc .proc { animation-name: prh-proc; }
+  .acc .l0 { animation-name: prh-l0; } .acc .l1 { animation-name: prh-l1; } .acc .l2 { animation-name: prh-l2; }
   @keyframes prh-acc {
-    0%, 15% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); }
-    21%, 89% { clip-path: inset(-80px); }
+    0%, 13% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); }
+    20%, 90% { clip-path: inset(-80px); }
     94%, 100% { clip-path: inset(-80px -80px calc(100% + 1px) -80px); }
   }
-  @keyframes prh-on { 0%, 12% { background: color-mix(in srgb, var(--ink) 5%, transparent); } 13%, 92% { background: var(--accent-soft); } 96%, 100% { background: color-mix(in srgb, var(--ink) 5%, transparent); } }
-  @keyframes prh-soft { 0%, 16% { opacity: 1; filter: none; } 22%, 88% { opacity: .45; filter: blur(1px); } 94%, 100% { opacity: 1; filter: none; } }
-  @keyframes prh-r0 { 0%, 24% { opacity: .3; } 27%, 100% { opacity: 1; } }
-  @keyframes prh-r1 { 0%, 30% { opacity: .3; } 33%, 100% { opacity: 1; } }
-  @keyframes prh-r2 { 0%, 36% { opacity: .3; } 39%, 100% { opacity: 1; } }
-  @keyframes prh-r3 { 0%, 42% { opacity: .3; } 45%, 100% { opacity: 1; } }
-  @keyframes prh-proc { 0%, 56% { opacity: 0; translate: 0 4px; } 60%, 100% { opacity: 1; translate: 0 0; } }
-  .rec.on b { color: var(--ink); }
+  @keyframes prh-on { 0%, 9% { background: transparent; } 10%, 93% { background: var(--accent-soft); } 97%, 100% { background: transparent; } }
+  @keyframes prh-soft { 0%, 14% { opacity: 1; filter: none; } 20%, 88% { opacity: .45; filter: blur(.9px); } 94%, 100% { opacity: 1; filter: none; } }
+  @keyframes prh-r0 { 0%, 22% { opacity: .25; } 25%, 100% { opacity: 1; } }
+  @keyframes prh-r1 { 0%, 26% { opacity: .25; } 29%, 100% { opacity: 1; } }
+  @keyframes prh-r2 { 0%, 30% { opacity: .25; } 33%, 100% { opacity: 1; } }
+  @keyframes prh-r3 { 0%, 34% { opacity: .25; } 37%, 100% { opacity: 1; } }
+  @keyframes prh-l0 { 0%, 44% { opacity: 0; translate: 0 4px; } 47%, 100% { opacity: 1; translate: 0 0; } }
+  @keyframes prh-l1 { 0%, 56% { opacity: 0; translate: 0 4px; } 59%, 100% { opacity: 1; translate: 0 0; } }
+  @keyframes prh-l2 { 0%, 68% { opacity: 0; translate: 0 4px; } 71%, 100% { opacity: 1; translate: 0 0; } }
 
   @media (max-width: 1280px) { .iso { --k: .9; } }
   @media (max-width: 1100px) { .iso { --k: .8; } }
   @media (max-width: 960px) { .iso { --k: .84; } }
-  @media (max-width: 560px) { .iso { --k: .54; } }
+  @media (max-width: 560px) { .iso { --k: .5; } }
   @media (prefers-reduced-motion: reduce) {
-    .acc, .rec.on, .recs .soft, .row, .proc { animation: none; }
-    .recs .rec.on { background: var(--accent-soft); }
-    .recs .soft { opacity: .45; }
+    .acc, .rec.on, .base .soft, .row, .log { animation: none; }
+    .base .rec.on { background: var(--accent-soft); }
   }
 </style>
