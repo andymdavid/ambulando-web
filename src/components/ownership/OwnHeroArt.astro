@@ -1,43 +1,67 @@
 ---
-// Data ownership hero: what working with AI leaves behind, and whose it is. Not an app window: Pete's body of
-// knowledge in NStack on the ground, a close crop on the product camera (flat scene), each kind of information a tile
-// with its count set large. One 14s timeline: the counts tick as work happens (a Kestrel call, a proposal, Pipeline's
-// new records, a method Rick wrote down), each tile lit as it changes; then the one raised part, the ownership chip in
-// the base's header, raised where it sits: all of it belongs to Pete's studio, in its NStack.
-// Claims review: knowledge kept in the workspace's NStack and owned by the workspace are the page's claims; the kinds,
-// counts and changes are invented.
+// Data ownership hero: what working with AI builds up, and whose it is. Not an app window: Pete's body of knowledge in
+// NStack on the ground, on the product camera (flat scene): six kinds of information as tiles, each with its count set
+// large and a year of growth as a small bar chart, and beside them a feed of what's arriving and who added it. One 14s
+// timeline: four additions arrive in the feed (a Kestrel call, a proposal, Pipeline's records, a method Rick wrote
+// down); each lights its tile, ticks its count and grows this month's bar. Then the one raised part, the ownership card
+// in the header, raised where it sits: it belongs to Pete's studio, kept in its NStack in open forms.
+// Claims review: knowledge kept in the workspace's NStack and owned by the workspace are the page's claims. "Kept as
+// records, Markdown and files" describes the forms shown on the page, not an export feature (unverified). Kinds,
+// counts, growth and the feed are invented.
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
 import "../../styles/scene.css";
 const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+// Twelve months of growth per kind (relative heights); the last bar grows when something arrives.
 const kinds = [
-  { i: "chat", t: "Conversations", a: "1,240", b: "1,241", w: "Kestrel call notes" },
-  { i: "doc", t: "Documents", a: "312", b: "313", w: "Kestrel proposal" },
-  { i: "apps", t: "Records", a: "2,410", b: "2,413", w: "3 from Pipeline" },
-  { i: "skill", t: "Methods", a: "14", b: "15", w: "Rick's review steps" },
-  { i: "search", t: "Research", a: "86", b: "86" },
-  { i: "folder", t: "Files", a: "530", b: "530" },
+  { i: "chat", t: "Conversations", a: "1,240", b: "1,241", g: [28, 34, 37, 45, 50, 54, 61, 66, 72, 80, 86, 90] },
+  { i: "doc", t: "Documents", a: "312", b: "313", g: [20, 26, 30, 34, 41, 47, 50, 58, 63, 70, 77, 82] },
+  { i: "apps", t: "Records", a: "2,410", b: "2,413", g: [36, 40, 44, 50, 52, 58, 64, 70, 74, 82, 88, 92] },
+  { i: "skill", t: "Methods", a: "14", b: "15", g: [10, 10, 18, 18, 26, 34, 34, 42, 50, 58, 66, 74] },
+  { i: "search", t: "Research", a: "86", g: [14, 20, 24, 30, 34, 40, 46, 52, 58, 62, 68, 72] },
+  { i: "folder", t: "Files", a: "530", g: [30, 34, 38, 42, 48, 52, 58, 62, 66, 70, 76, 80] },
 ] as const;
+const feed = [
+  { img: rick, ag: true, w: "Rick", t: "Kestrel call notes", k: "Conversations", tm: "now" },
+  { img: pete, ag: false, w: "Pete", t: "Kestrel proposal, v3", k: "Documents", tm: "now" },
+  { img: null, ag: false, w: "Pipeline", t: "3 new opportunities", k: "Records", tm: "now" },
+  { img: rick, ag: true, w: "Rick", t: "Proposal review steps", k: "Methods", tm: "now" },
+];
 ---
 <div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
     <span class="frame" data-frame></span>
 
     <div class="base sc-plane">
-      <div class="bh"><Fragment set:html={icons.folder} /><b>Pete's knowledge</b><em>Since 2024</em></div>
-      <div class="kinds">
-        {kinds.map((k, i) => (
-          <div class={`k k${i}${k.w ? " ch" : ""}`}>
-            <span class="kt"><Fragment set:html={icons[k.i]} />{k.t}</span>
-            <span class="kn"><i class="a">{k.a}</i>{k.w && <i class="b">{k.b}</i>}</span>
-            {k.w && <small>+ {k.w}</small>}
-          </div>
-        ))}
+      <div class="bh"><Fragment set:html={icons.folder} /><b>Pete's knowledge</b><em>Since 2024 · in your NStack</em></div>
+      <div class="main">
+        <div class="kinds">
+          {kinds.map((k, i) => (
+            <div class={`k k${i}`}>
+              <span class="kt"><Fragment set:html={icons[k.i]} />{k.t}</span>
+              <span class="kn"><i class="a">{k.a}</i>{"b" in k && <i class="b">{k.b}</i>}</span>
+              <span class="bars">{k.g.map((h, j) => <i class={j === 11 ? "last" : ""} style={`--h:${h}%`} />)}</span>
+            </div>
+          ))}
+        </div>
+        <div class="feed">
+          <div class="fh">Arriving</div>
+          {feed.map((f, i) => (
+            <div class={`f f${i}`}>
+              {f.img ? <img class={f.ag ? "a" : "p"} src={f.img} alt="" /> : <span class="ic"><Fragment set:html={icons.apps} /></span>}
+              <span><b>{f.t}</b><small>{f.w} · {f.k}</small></span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
 
-    <!-- Whose it is: the header's ownership chip, raised where it sits. -->
-    <div class="own sc-lift"><img src={pete} alt="" /><span><b>Belongs to Pete's studio</b><small>In your NStack, not in any one tool</small></span></div>
+    <!-- Whose it is: the header's ownership card, raised where it sits. -->
+    <div class="own sc-lift">
+      <div class="oh"><img src={pete} alt="" /><span><b>Belongs to Pete's studio</b><small>In your NStack, not in any one tool</small></span></div>
+      <div class="kept"><span>Kept as</span><i>Records</i><i>Markdown</i><i>Files</i></div>
+    </div>
   </div>
 </div></div>
 
@@ -46,72 +70,100 @@ const kinds = [
   .scene { display: grid; place-items: center; }
   .scene :global(svg) { width: 15px; height: 15px; flex: none; }
   .iso {
-    position: relative; width: 600px; height: 400px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.12));
-    /* Flat: parts paint in document order. The chip is raised where it sits, not moved. */
+    position: relative; width: 800px; height: 460px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .8));
+    /* Flat: parts paint in document order. The card is raised where it sits, not moved. */
     transform-style: flat;
   }
-  .frame { position: absolute; left: -60px; top: -30px; width: 620px; height: 420px; pointer-events: none; }
+  .frame { position: absolute; left: -40px; top: -60px; width: 880px; height: 520px; pointer-events: none; }
 
-  .base { position: absolute; left: -40px; top: -40px; width: 680px; height: 480px; box-sizing: border-box; padding: 28px 32px; border-radius: 18px; color: var(--ink); }
-  .bh { display: flex; align-items: center; gap: 9px; height: 46px; font-size: 15px; }
+  .base { position: absolute; left: -40px; top: -40px; width: 880px; height: 520px; box-sizing: border-box; padding: 26px 28px; border-radius: 18px; color: var(--ink); }
+  .bh { display: flex; align-items: center; gap: 9px; height: 40px; font-size: 15px; }
   .bh :global(svg) { color: var(--ink-3); }
   .bh em { font-style: normal; font-size: 13px; color: var(--ink-3); margin-left: 4px; }
-  .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
-  .k { display: grid; align-content: start; gap: 8px; height: 132px; box-sizing: border-box; padding: 16px 18px; border-radius: 14px; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+  .main { display: grid; grid-template-columns: 1fr 230px; gap: 22px; margin-top: 18px; }
+  .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .k { display: grid; align-content: start; gap: 6px; height: 182px; box-sizing: border-box; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--ink) 5%, transparent); }
   .kt { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }
   .kt :global(svg) { color: var(--ink-3); }
-  .kn { display: grid; font-size: 34px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kn { display: grid; font-size: 32px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .kn i { grid-area: 1 / 1; font-style: normal; }
-  .k small { font-size: 12px; color: var(--accent-soft-ink); }
+  /* A year of growth: twelve bars, this month's last. */
+  .bars { display: flex; align-items: flex-end; gap: 4px; height: 52px; margin-top: 10px; }
+  .bars i { flex: 1; height: var(--h); border-radius: 2px; background: color-mix(in srgb, var(--ink) 16%, transparent); }
+  .bars i.last { background: color-mix(in srgb, var(--accent) 55%, transparent); }
 
-  /* The chip: in the header's right end, raised in place. */
-  .own { position: absolute; left: 318px; top: -18px; display: flex; align-items: center; gap: 10px; padding: 9px 16px 9px 10px; border-radius: 12px; font-size: 13px; color: var(--ink); }
-  .own img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
-  .own span { display: grid; gap: 1px; }
-  .own small { font-size: 12px; color: var(--ink-3); }
+  .feed { display: grid; align-content: start; gap: 8px; }
+  .fh { font-size: 12px; font-weight: 500; color: var(--ink-3); padding: 2px 4px 4px; }
+  .f { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 11px; background: var(--sc-panel-a); box-shadow: inset 0 0 0 1px var(--border); font-size: 13px; }
+  .f img { width: 26px; height: 26px; flex: none; }
+  .f img.p { border-radius: 50%; object-fit: cover; }
+  .f img.a { border-radius: 6px; image-rendering: pixelated; }
+  .f .ic { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 6px; background: var(--muted); }
+  .f .ic :global(svg) { width: 13px; height: 13px; color: var(--ink-2); }
+  .f span { display: grid; gap: 1px; min-width: 0; }
+  .f b { font-weight: 500; white-space: nowrap; }
+  .f small { font-size: 11.5px; color: var(--ink-3); }
 
-  /* The timeline: 14s, one clock. Counts tick at 12%, 26%, 40% and 54%, each tile lit for a moment with what
-     arrived. 68–74% the ownership chip rises (a clip reveal) and the tiles soften; 92% it settles; 97% it clears. */
-  .k, .kn i, .k small, .own { animation: 14s var(--ease-out) infinite; }
-  .kinds .k { animation-name: owh-soft; }
-  .kinds .k0 { animation-name: owh-lit0; } .kinds .k1 { animation-name: owh-lit1; } .kinds .k2 { animation-name: owh-lit2; } .kinds .k3 { animation-name: owh-lit3; }
-  .k0 .a { animation-name: owh-a0; } .k0 .b { animation-name: owh-b0; } .k0 small { animation-name: owh-s0; }
-  .k1 .a { animation-name: owh-a1; } .k1 .b { animation-name: owh-b1; } .k1 small { animation-name: owh-s1; }
-  .k2 .a { animation-name: owh-a2; } .k2 .b { animation-name: owh-b2; } .k2 small { animation-name: owh-s2; }
-  .k3 .a { animation-name: owh-a3; } .k3 .b { animation-name: owh-b3; } .k3 small { animation-name: owh-s3; }
-  .kn i:only-child { animation-name: none; }
+  /* The card: at the header's right end, raised in place. */
+  .own { position: absolute; left: 436px; top: -54px; width: 300px; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; color: var(--ink); font-size: 13px; }
+  .oh { display: flex; align-items: center; gap: 10px; }
+  .oh img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+  .oh span { display: grid; gap: 1px; }
+  .oh small { font-size: 12px; color: var(--ink-3); }
+  .kept { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; color: var(--ink-3); }
+  .kept i { padding: 3px 8px; border-radius: 6px; background: var(--muted); font-style: normal; color: var(--ink-2); }
+
+  /* The timeline: 14s, one clock. Feed items arrive at 8%, 22%, 36%, 50%; each lights its tile for a moment, ticks
+     its count and grows this month's bar. 64–70% the card rises (a clip reveal) and the rest softens; 92% it settles;
+     97% it clears. */
+  .k, .kn i, .bars .last, .f, .own, .feed { animation: 14s var(--ease-out) infinite; }
+  .feed .f0 { animation-name: owh-f0; } .feed .f1 { animation-name: owh-f1; } .feed .f2 { animation-name: owh-f2; } .feed .f3 { animation-name: owh-f3; }
+  .kinds .k0 { animation-name: owh-k0; } .kinds .k1 { animation-name: owh-k1; } .kinds .k2 { animation-name: owh-k2; } .kinds .k3 { animation-name: owh-k3; }
+  .kinds .k4, .kinds .k5 { animation-name: owh-soft; }
+  .k0 .a { animation-name: owh-a0; } .k0 .b { animation-name: owh-b0; } .k0 .last { animation-name: owh-g0; }
+  .k1 .a { animation-name: owh-a1; } .k1 .b { animation-name: owh-b1; } .k1 .last { animation-name: owh-g1; }
+  .k2 .a { animation-name: owh-a2; } .k2 .b { animation-name: owh-b2; } .k2 .last { animation-name: owh-g2; }
+  .k3 .a { animation-name: owh-a3; } .k3 .b { animation-name: owh-b3; } .k3 .last { animation-name: owh-g3; }
+  .kn i:only-child, .k4 .last, .k5 .last { animation-name: none; }
   .iso .own { animation-name: owh-own; }
   @keyframes owh-own {
-    0%, 68% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); }
-    74%, 92% { clip-path: inset(-60px); }
+    0%, 64% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); }
+    70%, 92% { clip-path: inset(-60px); }
     96%, 100% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); }
   }
-  @keyframes owh-soft { 0%, 70% { opacity: 1; filter: none; } 76%, 90% { opacity: .5; filter: blur(.8px); } 95%, 100% { opacity: 1; filter: none; } }
-  /* One changed tile: lit while its count turns, then back, softening with the rest when the chip rises. */
-  @keyframes owh-lit0 { 0%, 11% { background: color-mix(in srgb, var(--ink) 5%, transparent); } 13%, 22% { background: var(--accent-soft); } 26%, 70% { background: color-mix(in srgb, var(--ink) 5%, transparent); opacity: 1; filter: none; } 76%, 90% { opacity: .5; filter: blur(.8px); } 95%, 100% { opacity: 1; filter: none; } }
-  @keyframes owh-lit1 { 0%, 25% { background: color-mix(in srgb, var(--ink) 5%, transparent); } 27%, 36% { background: var(--accent-soft); } 40%, 70% { background: color-mix(in srgb, var(--ink) 5%, transparent); opacity: 1; filter: none; } 76%, 90% { opacity: .5; filter: blur(.8px); } 95%, 100% { opacity: 1; filter: none; } }
-  @keyframes owh-lit2 { 0%, 39% { background: color-mix(in srgb, var(--ink) 5%, transparent); } 41%, 50% { background: var(--accent-soft); } 54%, 70% { background: color-mix(in srgb, var(--ink) 5%, transparent); opacity: 1; filter: none; } 76%, 90% { opacity: .5; filter: blur(.8px); } 95%, 100% { opacity: 1; filter: none; } }
-  @keyframes owh-lit3 { 0%, 53% { background: color-mix(in srgb, var(--ink) 5%, transparent); } 55%, 64% { background: var(--accent-soft); } 68%, 70% { background: color-mix(in srgb, var(--ink) 5%, transparent); opacity: 1; filter: none; } 76%, 90% { opacity: .5; filter: blur(.8px); } 95%, 100% { opacity: 1; filter: none; } }
-  @keyframes owh-a0 { 0%, 12% { opacity: 1; } 13%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
-  @keyframes owh-b0 { 0%, 12% { opacity: 0; } 13%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
-  @keyframes owh-s0 { 0%, 12% { opacity: 0; } 14%, 24% { opacity: 1; } 28%, 100% { opacity: 0; } }
-  @keyframes owh-a1 { 0%, 26% { opacity: 1; } 27%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
-  @keyframes owh-b1 { 0%, 26% { opacity: 0; } 27%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
-  @keyframes owh-s1 { 0%, 26% { opacity: 0; } 28%, 38% { opacity: 1; } 42%, 100% { opacity: 0; } }
-  @keyframes owh-a2 { 0%, 40% { opacity: 1; } 41%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
-  @keyframes owh-b2 { 0%, 40% { opacity: 0; } 41%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
-  @keyframes owh-s2 { 0%, 40% { opacity: 0; } 42%, 52% { opacity: 1; } 56%, 100% { opacity: 0; } }
-  @keyframes owh-a3 { 0%, 54% { opacity: 1; } 55%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
-  @keyframes owh-b3 { 0%, 54% { opacity: 0; } 55%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
-  @keyframes owh-s3 { 0%, 54% { opacity: 0; } 56%, 66% { opacity: 1; } 70%, 100% { opacity: 0; } }
+  @keyframes owh-soft { 0%, 66% { opacity: 1; filter: none; } 72%, 90% { opacity: .5; filter: blur(.8px); } 95%, 100% { opacity: 1; filter: none; } }
+  /* Feed items: arrive, stay. */
+  @keyframes owh-f0 { 0%, 7% { opacity: 0; translate: 0 -8px; } 10%, 66% { opacity: 1; translate: 0 0; } 72%, 90% { opacity: .5; filter: blur(.8px); } 95% { opacity: 1; filter: none; } 98%, 100% { opacity: 0; } }
+  @keyframes owh-f1 { 0%, 21% { opacity: 0; translate: 0 -8px; } 24%, 66% { opacity: 1; translate: 0 0; } 72%, 90% { opacity: .5; filter: blur(.8px); } 95% { opacity: 1; filter: none; } 98%, 100% { opacity: 0; } }
+  @keyframes owh-f2 { 0%, 35% { opacity: 0; translate: 0 -8px; } 38%, 66% { opacity: 1; translate: 0 0; } 72%, 90% { opacity: .5; filter: blur(.8px); } 95% { opacity: 1; filter: none; } 98%, 100% { opacity: 0; } }
+  @keyframes owh-f3 { 0%, 49% { opacity: 0; translate: 0 -8px; } 52%, 66% { opacity: 1; translate: 0 0; } 72%, 90% { opacity: .5; filter: blur(.8px); } 95% { opacity: 1; filter: none; } 98%, 100% { opacity: 0; } }
+  /* Tiles: lit while their item arrives, then soften with the rest under the card. */
+  @keyframes owh-k0 { 0%, 8% { background: color-mix(in srgb, var(--ink) 5%, transparent); } 10%, 18% { background: var(--accent-soft); } 22%, 66% { background: color-mix(in srgb, var(--ink) 5%, transparent); opacity: 1; filter: none; } 72%, 90% { opacity: .5; filter: blur(.8px); } 95%, 100% { opacity: 1; filter: none; } }
+  @keyframes owh-k1 { 0%, 22% { background: color-mix(in srgb, var(--ink) 5%, transparent); } 24%, 32% { background: var(--accent-soft); } 36%, 66% { background: color-mix(in srgb, var(--ink) 5%, transparent); opacity: 1; filter: none; } 72%, 90% { opacity: .5; filter: blur(.8px); } 95%, 100% { opacity: 1; filter: none; } }
+  @keyframes owh-k2 { 0%, 36% { background: color-mix(in srgb, var(--ink) 5%, transparent); } 38%, 46% { background: var(--accent-soft); } 50%, 66% { background: color-mix(in srgb, var(--ink) 5%, transparent); opacity: 1; filter: none; } 72%, 90% { opacity: .5; filter: blur(.8px); } 95%, 100% { opacity: 1; filter: none; } }
+  @keyframes owh-k3 { 0%, 50% { background: color-mix(in srgb, var(--ink) 5%, transparent); } 52%, 60% { background: var(--accent-soft); } 64%, 66% { background: color-mix(in srgb, var(--ink) 5%, transparent); opacity: 1; filter: none; } 72%, 90% { opacity: .5; filter: blur(.8px); } 95%, 100% { opacity: 1; filter: none; } }
+  @keyframes owh-a0 { 0%, 10% { opacity: 1; } 11%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
+  @keyframes owh-b0 { 0%, 10% { opacity: 0; } 11%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes owh-a1 { 0%, 24% { opacity: 1; } 25%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
+  @keyframes owh-b1 { 0%, 24% { opacity: 0; } 25%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes owh-a2 { 0%, 38% { opacity: 1; } 39%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
+  @keyframes owh-b2 { 0%, 38% { opacity: 0; } 39%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes owh-a3 { 0%, 52% { opacity: 1; } 53%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
+  @keyframes owh-b3 { 0%, 52% { opacity: 0; } 53%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  /* This month's bar grows a step when something arrives. */
+  @keyframes owh-g0 { 0%, 10% { scale: 1 .9; } 13%, 97% { scale: 1 1.08; } 100% { scale: 1 .9; } }
+  @keyframes owh-g1 { 0%, 24% { scale: 1 .9; } 27%, 97% { scale: 1 1.08; } 100% { scale: 1 .9; } }
+  @keyframes owh-g2 { 0%, 38% { scale: 1 .9; } 41%, 97% { scale: 1 1.08; } 100% { scale: 1 .9; } }
+  @keyframes owh-g3 { 0%, 52% { scale: 1 .9; } 55%, 97% { scale: 1 1.08; } 100% { scale: 1 .9; } }
+  .bars .last { transform-origin: bottom; }
 
   @media (max-width: 1280px) { .iso { --k: .9; } }
   @media (max-width: 1100px) { .iso { --k: .8; } }
   @media (max-width: 960px) { .iso { --k: .84; } }
-  @media (max-width: 560px) { .iso { --k: .54; } }
+  @media (max-width: 560px) { .iso { --k: .5; } }
   @media (prefers-reduced-motion: reduce) {
-    .k, .kn i, .k small, .own { animation: none; }
-    .kn .a:not(:only-child), .k small { opacity: 0; }
+    .k, .kn i, .bars .last, .f, .own, .feed { animation: none; }
+    .kn .a:not(:only-child) { opacity: 0; }
   }
 </style>
