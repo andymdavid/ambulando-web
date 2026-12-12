@@ -79,7 +79,8 @@ Reference: the Linear shots (premium lighting, close crops, one real control lif
 rebuilt so far: Agents, Agent management, Chief of staff, Multiplayer, Work management, Shared context, Identity and permissions, Loops (the one invented surface, per Andy: a node editor in
 our style, since the product has no Loops screen), Malleable software (an artifact beside the chat, styled by
 the artefact skill at github.com/andymdavid/ambulando-artefacts), Artifacts (a deck beside the chat, in the same kit's deck form), Custom apps (an app's source, not its UI: an app's
-interface would read as something Ambulando ships).
+interface would read as something Ambulando ships), Skills (the artefacts skill's SKILL.md in the same source view,
+with its folder).
 
 **What a scene is**
 - The real product, never invented components. Open the lab view first and copy its anatomy. Not a generic card or
