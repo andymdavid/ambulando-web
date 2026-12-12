@@ -132,8 +132,8 @@ const composer = `<div class="tw-composer"><span class="tw-ph">Reply</span><span
 
   .room { display: grid; grid-template-columns: 920px 1fr; gap: 16px; padding: 12px 16px 12px; min-height: 0; }
   .share { position: relative; display: grid; grid-template-rows: 30px auto; gap: 6px; }
-  .sharing { display: inline-flex; align-items: center; gap: 7px; justify-self: start; height: 26px; padding: 0 10px; border-radius: 7px; background: color-mix(in srgb, #2FB585 14%, transparent); color: #2FB585; font-size: 13px; font-weight: 500; }
-  .screen { width: 920px; border-radius: 13px; box-shadow: 0 0 0 2px color-mix(in srgb, #2FB585 60%, transparent); }
+  .sharing { display: inline-flex; align-items: center; gap: 7px; justify-self: start; height: 26px; padding: 0 10px; border-radius: 7px; background: var(--accent-soft); color: var(--accent-soft-ink); font-size: 13px; font-weight: 500; }
+  .screen { width: 920px; border-radius: 13px; }
   /* The window lies on the call: no drop shadow of its own (scene rule). */
   .screen :global(.aw) { box-shadow: 0 0 0 1px var(--border); }
 
@@ -161,13 +161,13 @@ const composer = `<div class="tw-composer"><span class="tw-ph">Reply</span><span
   .ag img.px { image-rendering: pixelated; }
   figcaption { position: absolute; left: 6px; bottom: 6px; display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border-radius: 5px; background: rgba(0, 0, 0, .55); color: #fff; font-size: 12px; font-weight: 500; line-height: 1.3; }
   .eq { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 9px; }
-  .eq i { width: 2px; height: 100%; border-radius: 1px; background: #7DE2B5; animation: wsh-eq .9s ease-in-out infinite; transform-origin: bottom; }
+  .eq i { width: 2px; height: 100%; border-radius: 1px; background: #fff; animation: wsh-eq .9s ease-in-out infinite; transform-origin: bottom; }
   .eq i:nth-child(2) { animation-delay: -.3s; } .eq i:nth-child(3) { animation-delay: -.6s; }
 
   .ctrl { display: flex; align-items: center; gap: 6px; padding: 0 16px; border-top: 1px solid var(--border); color: var(--ink-2); }
   .mid { display: flex; margin: 0 auto; }
   .btn { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 11px; border-radius: 8px; font: 500 12.5px/1 var(--font-mono); }
-  .btn.on { background: color-mix(in srgb, #2FB585 14%, transparent); color: #2FB585; }
+  .btn.on { background: var(--accent-soft); color: var(--accent-soft-ink); }
   .btn.leave { background: color-mix(in srgb, #E5484D 14%, transparent); color: #E5484D; }
 
   /* The timeline: 14s, one clock. 0–14% Pete's ask. 16% Rick's activity. 34–40% his reply rises in its place (a clip
