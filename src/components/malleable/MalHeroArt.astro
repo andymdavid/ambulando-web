@@ -4,8 +4,9 @@
 // the chat; production, per Andy). The artifact follows the house artefact style (github.com/andymdavid/
 // ambulando-artefacts: title and meta line, a tool's segmented switch, stat tiles with one lilac tile, a line chart
 // in lilac and violet with a dashed baseline). One 14s timeline on the product camera: Pete asks what a hire from
-// February does; Rick replies; the artifact gains a Scenario switch (the one raised part, lifting out of the page);
-// it flips to "With a hire", the line redraws below the old one (now the dashed baseline) and the tiles change.
+// February does; Rick replies; the artifact gains a Scenario switch in place (nothing is raised: lifted, it read as
+// misplaced, per Andy); it flips to "With a hire", the line redraws below the old one (now the dashed baseline)
+// and the tiles change.
 // Claims review: artifacts beside the chat are production's (the lab lags); an artifact's scripts running (the
 // switch) assumes sandboxed artifacts allow scripts, as the page's claims review notes. Figures follow the page's
 // demo (twelve weeks of cash, $k); the hire's cost and all copy are invented.
@@ -66,9 +67,6 @@ const area = (vs: number[]) => `${path(vs)} L${W} ${H} L0 ${H} Z`;
         </div>
       </div>
     </div>
-
-    <!-- The new Scenario switch, raised out of the page where it sits. -->
-    <div class="lift sc-lift"><span class="ctl"><i class="knob"></i><span>Current</span><span>With a hire</span></span></div>
   </div>
 </div></div>
 
@@ -79,7 +77,7 @@ const area = (vs: number[]) => `${path(vs)} L${W} ${H} L0 ${H} Z`;
   .iso {
     position: relative; width: 900px; height: 600px;
     transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .8));
-    /* Flat: parts paint in document order (CLAUDE.md). A lift of h is translate(h·0.555, −h·0.962). */
+    /* Flat: parts paint in document order (CLAUDE.md). Nothing is raised in this scene. */
     transform-style: flat;
   }
   .frame { position: absolute; left: -150px; top: -70px; width: 1040px; height: 680px; pointer-events: none; }
@@ -126,7 +124,6 @@ const area = (vs: number[]) => `${path(vs)} L${W} ${H} L0 ${H} Z`;
   .ctl { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 8px; background: var(--muted); font-size: 13px; }
   .ctl span { position: relative; padding: 4px 14px; text-align: center; color: var(--ink-2); white-space: nowrap; }
   .knob { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 6px; background: var(--sc-face-a); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
-  .seg .ctl { visibility: hidden; }
 
   .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
   .tile { display: grid; gap: 3px; padding: 14px 16px; border-radius: 12px; background: var(--muted); }
@@ -146,18 +143,15 @@ const area = (vs: number[]) => `${path(vs)} L${W} ${H} L0 ${H} Z`;
   .was { fill: none; stroke: var(--ink-4); stroke-width: 1.5; stroke-dasharray: 4 4; opacity: 0; }
   .new circle, .end { fill: var(--accent); }
 
-  /* The raised switch sits over the page's own (which stays hidden), lifted toward the camera. */
-  .lift { position: absolute; left: 307px; top: 148px; padding: 4px; border-radius: 11px; font-size: 13px; color: var(--ink); }
-  .lift .ctl { background: var(--muted); }
 
   /* The timeline: 14s, one clock. 0–14% Pete's question, the artifact as it was. 16% Rick's reply; 20–25% the
-     Scenario switch appears, raised (a clip reveal), and Updated changes. 36% it flips to With a hire; 38–46% the
+     Scenario switch appears in place and Updated changes. 36% it flips to With a hire; 38–46% the
      new line draws under the old one, which turns into the dashed baseline, and the tiles change. 92% it clears. */
-  .rep, .lift, .knob, .sw i, .cur, .was, .new, .end, .area, .chat { animation: 14s var(--ease-out) infinite; }
+  .rep, .seg .ctl, .knob, .sw i, .cur, .was, .new, .end, .area, .chat { animation: 14s var(--ease-out) infinite; }
   .rep { animation-name: malh-rep; }
   .chat { animation-name: malh-soft; }
-  .lift { animation-name: malh-lift; }
-  .lift .knob { animation-name: malh-knob; }
+  .seg .ctl { animation-name: malh-seg; }
+  .seg .knob { animation-name: malh-knob; }
   .sw .a { animation-name: malh-a; }
   .sw .b { animation-name: malh-b; }
   .meta .sw .a { animation-name: malh-ua; }
@@ -168,12 +162,7 @@ const area = (vs: number[]) => `${path(vs)} L${W} ${H} L0 ${H} Z`;
   .new { animation-name: malh-new; }
   @keyframes malh-rep { 0%, 15% { opacity: 0; translate: 0 6px; } 18%, 96% { opacity: 1; translate: 0 0; } 99%, 100% { opacity: 0; } }
   @keyframes malh-soft { 0%, 22% { opacity: 1; filter: none; } 27%, 92% { opacity: .5; filter: blur(1.2px); } 97%, 100% { opacity: 1; filter: none; } }
-  @keyframes malh-lift {
-    0%, 20% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); transform: translate(0, 0); }
-    25%, 30% { clip-path: inset(-60px); transform: translate(0, 0); }
-    34%, 90% { clip-path: inset(-60px); transform: translate(12px, -21px); }
-    95%, 100% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); transform: translate(0, 0); }
-  }
+  @keyframes malh-seg { 0%, 20% { opacity: 0; } 24%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
   @keyframes malh-knob { 0%, 36% { translate: 0 0; } 39%, 100% { translate: 100% 0; } }
   @keyframes malh-ua { 0%, 18% { opacity: 1; } 19%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
   @keyframes malh-ub { 0%, 18% { opacity: 0; } 19%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
@@ -188,9 +177,8 @@ const area = (vs: number[]) => `${path(vs)} L${W} ${H} L0 ${H} Z`;
   @media (max-width: 960px) { .iso { --k: .82; } }
   @media (max-width: 560px) { .iso { --k: .5; } }
   @media (prefers-reduced-motion: reduce) {
-    .rep, .lift, .knob, .sw i, .cur, .was, .new, .end, .area, .chat { animation: none; }
-    .lift { transform: translate(12px, -21px); }
-    .lift .knob { translate: 100% 0; }
+    .rep, .seg .ctl, .knob, .sw i, .cur, .was, .new, .end, .area, .chat { animation: none; }
+    .seg .knob { translate: 100% 0; }
     .sw .a, .cur, .end, .area { opacity: 0; }
     .was { opacity: 1; }
   }
