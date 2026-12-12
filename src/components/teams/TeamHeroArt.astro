@@ -1,88 +1,232 @@
 ---
-// Teams hero: a small team launching Ledger, each person with their own agent. The app lies flat on the Ledger
-// scope, its panel holding what the team shares (the proposition, decisions, sign-up records, research); above it three cards
-// step up, one per person and their agent: Rick's research for Pete (lowest), the onboarding prototype Lara is
-// building for Andy, and Ivy's launch email for Sam, waiting on Sam's review (highest, lit). Each card pairs a
-// person with their own agent: no one directs anyone else's. Same camera and window as the other heroes.
-import MiniWindow from "../twin/MiniWindow.astro";
-import { icons } from "../twin/icons";
+// Teams hero: a small team taking on more by handing work to its own agents. A close crop, on the product camera (as
+// Agent management), of the Ledger scope's Tasks grouped by Assignee (the lab's
+// MacTaskList: group rows with the person's mark, name and count; Task, Status and Assignee, the columns a narrow
+// window keeps;
+// tick boxes; Andy's and Pete's groups folded). One 14s timeline: Rick's interview summary goes to Done; Sam ticks
+// two of his tasks; the bulk bar rises at the foot of the list (the one raised part) and its Assignee menu opens;
+// Sam picks Ivy, his own agent; the two tasks leave Sam's group and arrive in Ivy's, and she starts on one. Each
+// person directs only their own agent. Flat scene, clip reveal (CLAUDE.md).
+// Claims review: grouping by assignee, the columns, the bulk bar and its Assignee menu are the lab's. Agents listed
+// as assignees follows the lab's names list; Ivy starting a task she's assigned is assumed. The tasks, sizes and
+// times are invented for the Ledger scenario.
 import "../../styles/twin.css";
-const pete = "/people/pete-profile-128.webp";
-const rick = "/people/rick-agent-128.png";
-const andy = "/people/andy-profile-128.webp";
-const lara = "/people/lara-agent-128.png";
-const sam = "/people/sam-initials.svg";
-const ivy = "/people/ivy-agent.svg";
+import "../../styles/scene.css";
+const av = {
+  Andy: "/people/andy-profile-128.webp", Pete: "/people/pete-profile-128.webp", Sam: "/people/sam-initials.svg",
+  Ivy: "/people/ivy-agent.svg", Lara: "/people/lara-agent-128.png", Rick: "/people/rick-agent-128.png",
+};
+const agents = ["Ivy", "Lara", "Rick"];
+type Row = { t: string; s: string; s2?: string; a: keyof typeof av; z: string; u: string; cls?: string };
+const status: Record<string, string> = { ready: "Ready", progress: "In progress", review: "Review", done: "Done" };
+const ivyRows: Row[] = [{ t: "Write the launch FAQ", s: "progress", a: "Ivy", z: "Pebble", u: "10:20" }];
+const moved: Row[] = [
+  { t: "Draft the launch email", s: "ready", s2: "progress", a: "Ivy", z: "Pebble", u: "Now", cls: "mv1" },
+  { t: "Collect beta feedback", s: "ready", a: "Ivy", z: "Sand", u: "Now", cls: "mv2" },
+];
+const lara: Row[] = [
+  { t: "Prototype the onboarding flow", s: "review", a: "Lara", z: "Rock", u: "9:48" },
+  { t: "Map the invoice states", s: "done", a: "Lara", z: "Pebble", u: "Mon" },
+];
+const rick: Row[] = [
+  { t: "Summarise the freelancer interviews", s: "progress", s2: "done", a: "Rick", z: "Pebble", u: "11:02", cls: "rk" },
+  { t: "Compare competitor pricing", s: "done", a: "Rick", z: "Sand", u: "Mon" },
+];
+const samLeaving: Row[] = [
+  { t: "Draft the launch email", s: "ready", a: "Sam", z: "Pebble", u: "Tue", cls: "out1" },
+  { t: "Collect beta feedback", s: "ready", a: "Sam", z: "Sand", u: "Tue", cls: "out2" },
+];
+const samStays: Row = { t: "Plan the launch call", s: "progress", a: "Sam", z: "Pebble", u: "9:15" };
+const img = (n: keyof typeof av) => `<img class="${agents.includes(n) ? "ag" : "pp"}" src="${av[n]}" alt="" />`;
+const now = (r: Row) => (r.s2 ? '<b class="now">' + status[r.s2] + "</b>" : "");
+const row = (r: Row) => `<span class="ck"></span><span class="tt">${r.t}</span>
+  <span class="st"><i class="tw-si ${r.s}"></i><b class="was">${status[r.s]}</b>${now(r)}</span>
+  <span class="as">${img(r.a)}${r.a}</span>`;
+const menu = ["Andy", "Ivy", "Lara", "Pete", "Rick", "Sam"];
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <MiniWindow place="Ledger" scope="Ledger" agent={{ name: "Ivy", img: ivy }} channels={["research", "product", "launch"]} selected="launch">
-      <div class="shared">
-        <b>Ledger</b>
-        <span class="row"><Fragment set:html={icons.doc} />Proposition</span>
-        <span class="row"><Fragment set:html={icons.doc} />Decisions</span>
-        <span class="row"><Fragment set:html={icons.apps} />Sign-ups</span>
-        <span class="row"><Fragment set:html={icons.doc} />Research</span>
-      </div>
-    </MiniWindow>
+    <span class="frame" data-frame></span>
 
-    <div class="float card f-research">
-      <span class="col"><Fragment set:html={icons.doc} />Freelancer research<em>Done</em></span>
-      <span class="pair"><img class="p" src={pete} alt="" /><img class="a" src={rick} alt="" />Pete and Rick</span>
-    </div>
-    <div class="float card f-build">
-      <span class="col"><Fragment set:html={icons.apps} />Onboarding prototype</span>
-      <span class="pair"><img class="p" src={andy} alt="" /><img class="a" src={lara} alt="" />Andy and Lara<span class="tw-working">Agent working</span></span>
-    </div>
-    <div class="float card f-launch">
-      <span class="col"><Fragment set:html={icons.doc} />Launch email<em class="rv">Review</em></span>
-      <span class="lns"><i style="--w:94%"></i><i style="--w:80%"></i></span>
-      <span class="pair"><img class="p" src={sam} alt="" /><img class="a" src={ivy} alt="" />Sam and Ivy</span>
+    <div class="win sc-plane">
+      <div class="bar">
+        <span class="place"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 4.5h8a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1zM5.5 4.5v-1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1"/></svg><b>Ledger</b></span>
+        <span class="tabs"><i>Chat</i><i class="on">Tasks</i><i>Docs</i></span>
+        <span class="tools"><i class="chip">Group: Assignee</i><i class="new">New task</i></span>
+      </div>
+      <div class="list">
+        <div class="cols"><span></span><span>Task</span><span>Status</span><span>Assignee</span></div>
+
+        <div class="g fold soft"><i class="chev c"></i><Fragment set:html={img("Andy")} /><b>Andy</b><em>3</em></div>
+        <div class="g"><i class="chev"></i><Fragment set:html={img("Ivy")} /><b>Ivy</b><em class="n"><i class="n1">1</i><i class="n3">3</i></em></div>
+        {ivyRows.map((r) => <div class="t" set:html={row(r)} />)}
+        <div class="in"><div class="t mv1" set:html={row(moved[0])} /></div>
+        <div class="in"><div class="t mv2" set:html={row(moved[1])} /></div>
+        <div class="soft">
+          <div class="g"><i class="chev"></i><Fragment set:html={img("Lara")} /><b>Lara</b><em>2</em></div>
+          {lara.map((r) => <div class={`t${r.s === "done" ? " dn" : ""}`} set:html={row(r)} />)}
+          <div class="g fold"><i class="chev c"></i><Fragment set:html={img("Pete")} /><b>Pete</b><em>2</em></div>
+          <div class="g"><i class="chev"></i><Fragment set:html={img("Rick")} /><b>Rick</b><em>2</em></div>
+          {rick.map((r) => <div class={`t${r.s === "done" ? " dn" : ""}${r.cls ? " " + r.cls : ""}`} set:html={row(r)} />)}
+        </div>
+        <div class="g"><i class="chev"></i><Fragment set:html={img("Sam")} /><b>Sam</b><em class="n"><i class="n3">3</i><i class="n1">1</i></em></div>
+        {samLeaving.map((r) => <div class="out"><div class={`t ${r.cls}`} set:html={row(r)} /></div>)}
+        <div class="t" set:html={row(samStays)} />
+      </div>
+
+      <!-- The bulk bar, at the foot of the list, and its Assignee menu. -->
+      <div class="lift">
+        <div class="menu sc-lift">
+          <span>Unassigned</span><hr />
+          {menu.map((m) => <span class={m === "Ivy" ? "hi" : ""}>{m}</span>)}
+        </div>
+        <div class="bulk sc-lift">
+          <b>2 selected</b><i class="dv"></i>
+          <span><i class="tw-si progress"></i>Status</span>
+          <span class="asg"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="5.6" r="2.6"/><path d="M3 13.5c.5-2.6 2.5-4 5-4s4.5 1.4 5 4"/></svg>Assignee</span>
+          <span><i class="dot"></i>Size</span>
+          <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="3" rx=".8"/><path d="M3 6v6.5a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6M6.5 9h3"/></svg>Archive</span>
+          <i class="dv"></i><span class="x">✕</span>
+        </div>
+      </div>
     </div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
+  .scene svg { width: 15px; height: 15px; flex: none; }
   .iso {
-    position: relative;
-    width: 540px;
-    height: 380px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
-    transform-style: preserve-3d;
+    position: relative; width: 600px; height: 640px;
+    /* The product camera, as on Agent management. Columns kept close so each row's status and assignee stay by its title. */
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * .98));
+    /* Flat: parts paint in document order (CLAUDE.md). The bulk bar is raised where it sits. */
+    transform-style: flat;
   }
-  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+  .frame { position: absolute; left: -40px; top: -20px; width: 520px; height: 760px; pointer-events: none; }
 
-  /* What the team shares, in the panel: the foundation the cards stand on. */
-  .shared { display: grid; gap: 5px; padding: 14px 12px; width: 108px; }
-  .shared b { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-  .row { display: flex; align-items: center; gap: 7px; padding: 5px 8px; border-radius: 6px; background: var(--muted); font-size: 11px; }
-  .row :global(svg) { color: var(--accent); }
-  .row em { margin-left: auto; font-style: normal; font-size: 10px; color: var(--ink-3); }
+  .win {
+    position: absolute; left: -40px; top: -40px; width: 520px; height: 770px; box-sizing: border-box;
+    border-radius: 16px; overflow: hidden; color: var(--ink); font-size: 13.5px;
+    background: linear-gradient(160deg, var(--sc-panel-a), var(--sc-panel-b)); box-shadow: inset 0 0 0 1px var(--border);
+  }
+  .bar { display: flex; align-items: center; gap: 22px; height: 52px; padding: 0 22px 0 28px; border-bottom: 1px solid var(--border); }
+  .place { display: flex; align-items: center; gap: 8px; }
+  .place svg { color: var(--ink-3); }
+  .place b { font-weight: 600; }
+  .tabs { display: flex; gap: 16px; color: var(--ink-3); }
+  .tabs i, .tools i { font-style: normal; }
+  .tabs .on { color: var(--ink); font-weight: 500; }
+  .tools { display: flex; gap: 10px; margin-left: auto; font-size: 12.5px; }
+  .chip { padding: 5px 10px; border-radius: 7px; background: var(--muted); color: var(--ink-2); }
+  .new { padding: 5px 11px; border-radius: 7px; background: var(--accent); color: #fff; font-weight: 500; }
 
-  .float { position: absolute; left: 270px; transform: translateZ(var(--z)); }
-  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
-  .col { display: flex; align-items: center; gap: 7px; font-weight: 600; color: var(--ink); }
-  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
-  .col em.rv { font-weight: 600; color: #2FB585; }
-  .pair .tw-working { margin-left: auto; }
-  .pair { display: flex; align-items: center; font-size: 11.5px; color: var(--ink-3); }
-  .pair img { width: 18px; height: 18px; box-shadow: 0 0 0 2px var(--raised); }
-  .pair img + img { margin-left: -4px; margin-right: 8px; }
-  img.p { border-radius: 50%; object-fit: cover; }
-  img.a { border-radius: 5px; image-rendering: pixelated; }
-  .lns { display: grid; gap: 5px; }
-  .lns i { width: var(--w); height: 5px; border-radius: 3px; background: var(--border-strong); }
-  .f-research { top: 282px; --z: 18px; }
-  .f-build { top: 166px; --z: 38px; }
-  .f-launch { top: 28px; --z: 58px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
+  /* The table (lab ListLayout: 28 margin, 16 tick, 48 to the title; Status 116, Assignee 140, Size 88, Updated 72). */
+  .list { display: grid; }
+  .cols, .t { display: grid; grid-template-columns: 16px 1fr 104px 84px; column-gap: 10px; align-items: center; padding: 0 24px 0 28px; }
+  .cols { height: 32px; border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 500; color: var(--ink-3); }
+  .cols > span:nth-child(2) { padding-left: 38px; }
+  .r { text-align: right; }
+  .t { height: 38px; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--ink-2); }
+  .t :global(.ck) { width: 16px; height: 16px; box-sizing: border-box; border-radius: 4px; box-shadow: inset 0 0 0 1.25px var(--border-strong); }
+  .t :global(.tt) { padding-left: 38px; font-size: 13.5px; color: var(--ink); white-space: nowrap; overflow: hidden; }
+  .t.dn :global(.tt) { color: var(--ink-3); }
+  .t :global(.st), .t :global(.as), .t :global(.sz) { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .t :global(.st b) { font-weight: 400; }
+  .t :global(.as img) { width: 18px; height: 18px; }
+  .list :global(img.pp) { border-radius: 50%; object-fit: cover; }
+  .list :global(img.ag) { border-radius: 5px; image-rendering: pixelated; }
+  .t :global(.sz i) { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-4); }
+  .t :global(.sz i.rock) { background: var(--ink-2); }
+  .t :global(.sz i.sand) { background: color-mix(in srgb, var(--ink) 18%, transparent); }
+  .t :global(.up) { text-align: right; color: var(--ink-3); }
+  .g { display: flex; align-items: center; gap: 8px; padding: 18px 24px 8px 28px; border-bottom: 1px solid var(--border); }
+  .g :global(img) { width: 18px; height: 18px; }
+  .g b { font-weight: 600; }
+  .g em { font-style: normal; color: var(--ink-3); }
+  .chev { width: 16px; height: 16px; display: grid; place-items: center; }
+  .chev::before { content: ""; width: 5px; height: 5px; border: solid var(--ink-3); border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -1px; }
+  .chev.c::before { rotate: -45deg; translate: -1px 0; }
+  .n { display: grid; }
+  .n i { grid-area: 1 / 1; font-style: normal; }
 
-  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+  /* Rows leaving Sam and arriving with Ivy fold open and closed. */
+  .out, .in { height: 38px; overflow: hidden; }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
-  @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .f-launch { animation: none; } }
+  /* The bulk bar (lab AmbBulkBar), centred at the foot of the list, and its Assignee menu above it. */
+  .lift { position: absolute; left: 0; right: 0; top: 696px; display: grid; justify-items: center; }
+  .bulk { display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 12px; font-size: 12.5px; color: var(--ink-2); }
+  .bulk b { padding: 0 10px; font-weight: 600; color: var(--ink); }
+  .bulk span { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px; border-radius: 7px; font-weight: 500; }
+  .bulk span svg { width: 14px; height: 14px; color: var(--ink-3); }
+  .bulk .tw-si { width: 12px; height: 12px; }
+  .bulk .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); }
+  .bulk .x { color: var(--ink-3); font-size: 11px; }
+  .dv { width: 1px; height: 18px; margin: 0 4px; background: var(--border); }
+  .menu { position: absolute; bottom: calc(100% + 8px); left: 250px; width: 170px; padding: 5px; border-radius: 10px; font-size: 13px; }
+  .menu span { display: block; padding: 4px 10px; border-radius: 6px; color: var(--ink); }
+  .menu hr { margin: 4px 8px; border: 0; border-top: 1px solid var(--border); }
+
+  /* The timeline: 14s, one clock. 10% Rick's summary is done. 18% and 22% Sam ticks two tasks; 26–30% the bulk bar
+     rises and the rest softens; 36% Assignee opens; 40–46% the highlight steps down to Ivy; 50% picked: the menu and
+     bar go; 52–58% the tasks leave Sam and arrive with Ivy; 72% Ivy starts the launch email. 95% it clears. */
+  .lift, .menu, .menu span, .bulk .asg, .soft, .out, .in, .n i, .out1, .out2, .mv1 { animation: 14s var(--ease-out) infinite; }
+  .list .soft { animation-name: tmh-soft; }
+  .lift { animation-name: tmh-lift; }
+  .lift .menu { animation-name: tmh-menu; }
+  .menu span { animation-name: none; }
+  .menu span.hi { animation-name: tmh-hi; }
+  .bulk .asg { animation-name: tmh-asg; }
+  .list .out { animation-name: tmh-out; }
+  .list .in { animation-name: tmh-in; }
+  .list .n i:first-child { animation-name: tmh-a; }
+  .list .n i:last-child { animation-name: tmh-b; }
+  .list .t.out1, .list .t.out2 { animation-name: tmh-sel; }
+  .list .t.mv1 { animation-name: tmh-start; }
+  .t :global(.st) { display: grid; grid-template-columns: 13px 1fr; }
+  .t :global(.st b) { grid-area: 1 / 2; }
+  @keyframes tmh-soft { 0%, 26% { opacity: 1; filter: none; } 31%, 88% { opacity: .45; filter: blur(1px); } 94%, 100% { opacity: 1; filter: none; } }
+  @keyframes tmh-lift {
+    0%, 25% { clip-path: inset(100% 0 0 0); }
+    30%, 49% { clip-path: inset(-300px -60px -60px -60px); }
+    53%, 100% { clip-path: inset(100% 0 0 0); }
+  }
+  @keyframes tmh-menu { 0%, 35% { clip-path: inset(100% -40px -40px -40px); } 39%, 50% { clip-path: inset(-40px); } 51%, 100% { clip-path: inset(100% -40px -40px -40px); } }
+  @keyframes tmh-hi { 0%, 39% { background: transparent; color: var(--ink); } 41%, 50% { background: var(--accent); color: #fff; } 51%, 100% { background: transparent; color: var(--ink); } }
+  @keyframes tmh-asg { 0%, 34% { background: transparent; } 35%, 50% { background: var(--muted); } 51%, 100% { background: transparent; } }
+  @keyframes tmh-out { 0%, 52% { height: 38px; opacity: 1; } 56%, 97% { height: 0; opacity: 0; } 99%, 100% { height: 38px; opacity: 1; } }
+  @keyframes tmh-in { 0%, 54% { height: 0; opacity: 0; } 58%, 95% { height: 38px; opacity: 1; } 98%, 100% { height: 0; opacity: 0; } }
+  @keyframes tmh-a { 0%, 55% { opacity: 1; } 56%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
+  @keyframes tmh-b { 0%, 55% { opacity: 0; } 56%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+  @keyframes tmh-sel { 0%, 17% { background: transparent; } 18%, 52% { background: var(--selected); } 56%, 100% { background: transparent; } }
+  @keyframes tmh-start { 0%, 58% { background: color-mix(in srgb, var(--accent) 9%, transparent); } 72%, 100% { background: transparent; } }
+  /* Tick boxes, Rick's ring and status, and Ivy's start, as swaps on the same clock. */
+  .t.out1 :global(.ck), .t.out2 :global(.ck) { animation: 14s infinite tmh-ck1; }
+  .t.out2 :global(.ck) { animation-name: tmh-ck2; }
+  @keyframes tmh-ck1 { 0%, 17% { background: transparent; color: transparent; box-shadow: inset 0 0 0 1.25px var(--border-strong); } 18%, 100% { background: var(--accent); color: #fff; box-shadow: none; } }
+  @keyframes tmh-ck2 { 0%, 21% { background: transparent; color: transparent; box-shadow: inset 0 0 0 1.25px var(--border-strong); } 22%, 100% { background: var(--accent); color: #fff; box-shadow: none; } }
+  .t.out1 :global(.ck), .t.out2 :global(.ck) { display: grid; place-items: center; }
+  .t.out1 :global(.ck)::after, .t.out2 :global(.ck)::after { content: ""; width: 3px; height: 7px; margin-top: -2px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; rotate: 45deg; }
+  .t.rk :global(.tw-si) { animation: 14s infinite tmh-ring; }
+  .t.rk :global(.was) { animation: 14s infinite tmh-off10; } .t.rk :global(.now) { animation: 14s infinite tmh-on10; }
+  .t.mv1 :global(.was) { animation: 14s infinite tmh-off72; } .t.mv1 :global(.now) { animation: 14s infinite tmh-on72; }
+  @keyframes tmh-off10 { 0%, 9% { opacity: 1; } 10%, 96% { opacity: 0; } 98%, 100% { opacity: 1; } }
+  @keyframes tmh-on10 { 0%, 9% { opacity: 0; } 10%, 96% { opacity: 1; } 98%, 100% { opacity: 0; } }
+  @keyframes tmh-off72 { 0%, 71% { opacity: 1; } 72%, 100% { opacity: 0; } }
+  @keyframes tmh-on72 { 0%, 71% { opacity: 0; } 72%, 100% { opacity: 1; } }
+  @keyframes tmh-ring { 0%, 9% { --c: #FB923C; --f: 50%; } 10%, 96% { --c: #60A5FA; --f: 100%; } 98%, 100% { --c: #FB923C; --f: 50%; } }
+  .t.mv1 :global(.tw-si) { animation: 14s infinite tmh-ivy; }
+  @keyframes tmh-ivy { 0%, 71% { --c: #F87171; --f: 0%; } 72%, 100% { --c: #FB923C; --f: 50%; } }
+
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .84; } }
+  @media (max-width: 560px) { .iso { --k: .5; } }
+  @media (prefers-reduced-motion: reduce) {
+    .lift, .menu, .menu span, .bulk .asg, .soft, .out, .in, .n i, .out1, .out2, .mv1 { animation: none; }
+    .lift { clip-path: inset(100% 0 0 0); }
+    .out { height: 0; opacity: 0; } .in { height: 38px; }
+    .list .n i:first-child { opacity: 0; }
+  }
 </style>
