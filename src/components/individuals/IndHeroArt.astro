@@ -1,82 +1,170 @@
 ---
-// Individuals hero: one person's working environment. The app lies flat on Home, Pete's sidebar holding three
-// areas of his life (work on Ambulando, a side project, personal); above it three cards step up: Rick researching a
-// newsletter idea (lowest), the pricing page Rick is drafting for Pete's work (an artifact), and the renovation
-// budget, an app Pete built with Rick (highest, lit). Same camera and simplified window as the product heroes.
-import MiniWindow from "../twin/MiniWindow.astro";
+// Individuals hero: one agent working across every part of one person's life. An extreme close-up of Pete's Mac
+// sidebar (the lab's MacSidebarContent: workspace, Home / Activity / Toolbox, Solo (Rick, Note to self), Scopes with their channels, Pete
+// at the foot) on a mirrored camera turned only 10deg (rows run near level, so each row's dot reads as its own), the open channel's thread soft beside it. Rick finishes something for work
+// (#pricing), then the side project (#newsletter), then home (#renovation): each channel turns unread (semibold, the
+// violet dot) and Activity's count of what needs Pete steps 1, 2, 3. The one raised part is the Activity row, raised
+// where it sits. One 14s timeline. Flat scene, clip reveal (CLAUDE.md). Home is a row label only (being redesigned).
+// Claims review: the sidebar's anatomy, unread treatment and Activity count are the lab's. That each finished piece
+// of Rick's work counts as something needing Pete (a review, a decision) is assumed. Scopes and channels follow the
+// page's scenario.
 import { icons } from "../twin/icons";
 import "../../styles/twin.css";
+import "../../styles/scene.css";
+const pete = "/people/pete-profile-128.webp";
 const rick = "/people/rick-agent-128.png";
+const scopes = [
+  { name: "Ambulando", channels: [{ n: "pricing", u: 1 }, { n: "launch", sel: true }] },
+  { name: "Side projects", channels: [{ n: "newsletter", u: 2 }] },
+  { name: "Personal", channels: [{ n: "renovation", u: 3 }, { n: "running" }] },
+];
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <MiniWindow place="Home" agent={{ name: "Rick", img: rick }} channels={["pricing", "launch"]} selected="Home"
-      more={[{ name: "Side projects", channels: ["newsletter"] }, { name: "Personal", channels: ["renovation", "running"] }]}>
-      <div class="home">
-        <b>Good afternoon, Pete</b>
-        <span class="sub">2 things need you</span>
-      </div>
-    </MiniWindow>
+    <span class="frame" data-frame></span>
 
-    <div class="float card f-agent">
-      <span class="col"><img class="a" src={rick} alt="" />Rick<span class="tw-working">Agent working</span></span>
-      <span class="line">Researching the newsletter market</span>
-      <small>Side projects · #newsletter</small>
-    </div>
-    <div class="float card f-doc">
-      <span class="col"><Fragment set:html={icons.doc} />Pricing page<em>Draft · v2</em></span>
-      <span class="lns"><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:56%"></i></span>
-      <small>Ambulando · #pricing</small>
-    </div>
-    <div class="float card f-app">
-      <span class="col"><Fragment set:html={icons.apps} />Renovation budget<em>App</em></span>
-      <span class="rows"><span>Kitchen<b>$18,400</b></span><span>Bathroom<b class="over">$9,750 · Over</b></span></span>
-      <small>Personal · #renovation</small>
+    <div class="win sc-plane">
+      <nav class="side">
+        <div class="ws"><span class="mono">O</span><b>Other Stuff</b><Fragment set:html={icons.updown} /></div>
+        <div class="r"><span class="i"><Fragment set:html={icons.home} /></span><span class="l">Home</span></div>
+        <div class="r act">
+          <span class="lift sc-lift"></span>
+          <span class="i"><Fragment set:html={icons.activity} /></span><span class="l">Activity</span>
+          <span class="t cnt"><i class="c1">1</i><i class="c2">2</i><i class="c3">3</i></span>
+        </div>
+        <div class="r"><span class="i"><Fragment set:html={icons.apps} /></span><span class="l">Toolbox</span></div>
+
+        <div class="h">Solo<Fragment set:html={icons.plus} /></div>
+        <div class="r"><span class="i"><img src={rick} alt="" /></span><span class="l">Rick</span></div>
+        <div class="r"><span class="i"><Fragment set:html={icons.note} /></span><span class="l">Note to self</span></div>
+
+        <div class="h">Scopes<Fragment set:html={icons.sliders} /></div>
+        {scopes.map((s) => (
+          <>
+            <div class="r sc"><span class="i"><Fragment set:html={icons.scope} /></span><span class="l">{s.name}</span><span class="chev"><Fragment set:html={icons.down} /></span></div>
+            {s.channels.map((c) => (
+              <div class={`r ch${c.sel ? " sel" : ""}${c.u ? ` u u${c.u}` : ""}`}>
+                <span class="i hash">#</span><span class="l">{c.n}</span>
+                {c.u && <span class="t"><i class="dot"></i></span>}
+              </div>
+            ))}
+          </>
+        ))}
+        <div class="me"><img src={pete} alt="" />Pete</div>
+      </nav>
+
+      <section class="main">
+        <div class="th"><b># launch</b><span class="tabs"><i class="on">Chat</i><i>Tasks</i><i>Docs</i></span></div>
+        <div class="msgs">
+          <div class="m"><img class="p" src={pete} alt="" /><div><span class="n">Pete</span><span class="tm">10:14 am</span><p>Can we move the launch email to Thursday?</p></div></div>
+          <div class="m"><img src={rick} alt="" /><div><span class="n">Rick</span><span class="tm">10:15 am</span><p>Moved. The list and the copy are ready for Thursday at 9.</p></div></div>
+        </div>
+      </section>
     </div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-  .scene :global(svg) { width: 12px; height: 12px; flex: none; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
+  .scene :global(svg) { width: 15px; height: 15px; flex: none; }
   .iso {
-    position: relative;
-    width: 540px;
-    height: 380px;
-    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.2));
-    transform-style: preserve-3d;
+    position: relative; width: 300px; height: 640px;
+    /* Mirrored, as on Identity and Skills: an extreme close-up of the sidebar. */
+    transform: rotateX(48deg) rotateZ(10deg) scale(calc(var(--k, 1) * 1.4));
+    /* Flat: parts paint in document order (CLAUDE.md). Activity is raised where it sits, not moved. */
+    transform-style: flat;
   }
-  .iso::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: var(--muted); border: 1px solid var(--border-strong); transform: translateZ(-8px); }
+  .frame { position: absolute; left: -50px; top: -10px; width: 280px; height: 600px; pointer-events: none; }
 
-  /* Home, quietly: Deck's greeting. */
-  .home { display: grid; gap: 3px; padding: 14px 16px; }
-  .home b { font-size: 14px; font-weight: 700; }
-  .sub { font-size: 11px; color: var(--ink-3); }
+  .win {
+    position: absolute; left: -40px; top: -60px; width: 760px; height: 820px; box-sizing: border-box;
+    display: grid; grid-template-columns: 204px 1fr; border-radius: 16px; overflow: hidden; color: var(--ink);
+  }
 
-  /* Three cards stepping up: an agent at work, an artifact in progress, an app Pete built. */
-  .float { position: absolute; left: 226px; transform: translateZ(var(--z)); }
-  .card { width: 244px; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--border-strong); font-size: 13px; display: grid; gap: 8px; }
-  .col { display: flex; align-items: center; gap: 7px; font-weight: 600; color: var(--ink); }
-  .col :global(svg) { width: 14px; height: 14px; color: var(--accent); }
-  .col em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 11.5px; color: var(--ink-3); }
-  .col .tw-working { margin-left: auto; font-weight: 500; }
-  img.a { width: 18px; height: 18px; border-radius: 5px; image-rendering: pixelated; }
-  .line { font-size: 12px; color: var(--ink-2); }
-  small { font-size: 11px; color: var(--ink-3); }
-  .lns { display: grid; gap: 5px; }
-  .lns i { width: var(--w); height: 5px; border-radius: 3px; background: var(--border-strong); }
-  .rows { display: grid; gap: 4px; }
-  .rows span { display: flex; justify-content: space-between; padding: 4px 8px; border-radius: 6px; background: var(--muted); font-size: 11.5px; color: var(--ink); }
-  .rows b { font-weight: 500; color: var(--ink-2); }
-  .rows b.over { color: var(--urgent); }
-  .f-agent { top: 268px; --z: 18px; }
-  .f-doc { top: 148px; --z: 38px; }
-  .f-app { top: 24px; --z: 58px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 26px -4px color-mix(in srgb, var(--accent) 50%, transparent); animation: bob 6s ease-in-out infinite; }
+  /* The sidebar (lab SidebarRow: 28px rows, 1px apart, 8px gutter and inset, 16px mark, 20px trailing slot). */
+  .side { display: grid; align-content: start; gap: 1px; padding: 10px 8px; font-size: 13.5px; }
+  .ws { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px; margin-bottom: 8px; }
+  .ws b { font-weight: 600; }
+  .ws :global(svg) { width: 13px; height: 13px; color: var(--ink-4); }
+  .mono { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--ink); color: var(--page); font-size: 11px; font-weight: 700; }
+  .r { position: relative; display: grid; grid-template-columns: 16px auto 1fr 20px; align-items: center; column-gap: 8px; height: 28px; padding: 0 4px 0 8px; border-radius: 6px; color: var(--ink-2); }
+  .r > :not(.lift) { position: relative; }
+  .r .i { display: grid; place-items: center; width: 16px; height: 16px; color: var(--ink-3); }
+  .r .i img { width: 16px; height: 16px; border-radius: 4px; image-rendering: pixelated; }
+  .r .l { grid-column: 2; white-space: nowrap; }
+  .r .t { grid-column: 4; display: grid; place-items: center; }
+  .r.sc .l { font-weight: 500; }
+  .chev { grid-column: 3; justify-self: start; margin-left: -4px; color: var(--ink-4); }
+  .chev :global(svg) { width: 11px; height: 11px; }
+  .r.ch { padding-left: 32px; }
+  .hash { font-size: 14px; }
+  .r.sel { background: var(--selected); color: var(--ink); }
+  .r.sel .l { font-weight: 500; }
+  .h { display: flex; align-items: center; justify-content: space-between; height: 28px; margin-top: 18px; padding: 0 6px 0 8px; font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
+  .h :global(svg) { width: 13px; height: 13px; color: var(--ink-4); }
+  .dot { display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .me { display: flex; align-items: center; gap: 8px; height: 32px; margin-top: 18px; padding: 0 8px; color: var(--ink-2); }
+  .me img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
 
-  @keyframes bob { 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+  /* Activity, raised where it sits: a face under the row, lit and casting the layered shadow. Its count is the lab's:
+     what needs you, in the primary colour. */
+  .lift { position: absolute; inset: -5px -7px; border-radius: 10px; }
+  .act { color: var(--ink); }
+  .act .l { font-weight: 500; }
+  .cnt i { grid-area: 1 / 1; font-style: normal; font-size: 12px; font-weight: 600; color: var(--accent); }
 
-  @media (max-width: 1280px) { .iso { --k: .86; } }
-  @media (max-width: 960px) { .iso { --k: .8; } }
+  /* The open channel, beside it: quiet. */
+  .main { background: linear-gradient(160deg, var(--sc-panel-a), var(--sc-panel-b)); box-shadow: inset 1px 0 0 var(--border); font-size: 13.5px; }
+  .th { display: flex; align-items: center; gap: 18px; height: 50px; padding: 0 24px; border-bottom: 1px solid var(--border); }
+  .tabs { display: flex; gap: 14px; color: var(--ink-3); font-size: 13px; }
+  .tabs i { font-style: normal; }
+  .tabs .on { color: var(--ink); font-weight: 500; }
+  .msgs { display: grid; gap: 20px; padding: 24px; }
+  .m { display: flex; gap: 11px; }
+  .m img { width: 28px; height: 28px; border-radius: 7px; flex: none; image-rendering: pixelated; }
+  .m img.p { border-radius: 50%; object-fit: cover; image-rendering: auto; }
+  .n { font-weight: 600; margin-right: 8px; }
+  .tm { color: var(--ink-4); font-size: 12px; }
+  .m p { margin: 3px 0 0; line-height: 1.45; }
+
+  /* The timeline: 14s, one clock. 0–12% the sidebar as it stands. 12–18% Activity rises (a clip reveal) and the
+     thread softens. 24% #pricing turns unread and the count reads 1; 44% #newsletter, 2; 64% #renovation, 3.
+     90% Activity settles; 95% it clears. */
+  .lift, .main, .cnt i, .u .l, .u .dot { animation: 14s var(--ease-out) infinite; }
+  .lift { animation-name: indh-lift; }
+  .main { animation-name: indh-soft; }
+  .cnt .c1 { animation-name: indh-c1; } .cnt .c2 { animation-name: indh-c2; } .cnt .c3 { animation-name: indh-c3; }
+  .u1 .l { animation-name: indh-l1; } .u1 .dot { animation-name: indh-d1; }
+  .u2 .l { animation-name: indh-l2; } .u2 .dot { animation-name: indh-d2; }
+  .u3 .l { animation-name: indh-l3; } .u3 .dot { animation-name: indh-d3; }
+  .u .dot { scale: 0; }
+  @keyframes indh-lift {
+    0%, 12% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); }
+    18%, 88% { clip-path: inset(-60px); }
+    93%, 100% { clip-path: inset(-60px -60px calc(100% + 1px) -60px); }
+  }
+  @keyframes indh-soft { 0%, 14% { opacity: 1; filter: none; } 20%, 88% { opacity: .5; filter: blur(1.2px); } 94%, 100% { opacity: 1; filter: none; } }
+  /* A channel turning unread: semibold in ink, and the dot. */
+  @keyframes indh-l1 { 0%, 24% { font-weight: 400; color: var(--ink-2); } 25.5%, 95% { font-weight: 600; color: var(--ink); } 97%, 100% { font-weight: 400; color: var(--ink-2); } }
+  @keyframes indh-l2 { 0%, 44% { font-weight: 400; color: var(--ink-2); } 45.5%, 95% { font-weight: 600; color: var(--ink); } 97%, 100% { font-weight: 400; color: var(--ink-2); } }
+  @keyframes indh-l3 { 0%, 64% { font-weight: 400; color: var(--ink-2); } 65.5%, 95% { font-weight: 600; color: var(--ink); } 97%, 100% { font-weight: 400; color: var(--ink-2); } }
+  @keyframes indh-d1 { 0%, 24% { scale: 0; } 26% { scale: 1.4; } 28%, 95% { scale: 1; } 97%, 100% { scale: 0; } }
+  @keyframes indh-d2 { 0%, 44% { scale: 0; } 46% { scale: 1.4; } 48%, 95% { scale: 1; } 97%, 100% { scale: 0; } }
+  @keyframes indh-d3 { 0%, 64% { scale: 0; } 66% { scale: 1.4; } 68%, 95% { scale: 1; } 97%, 100% { scale: 0; } }
+  /* The count: each figure arrives with its channel. */
+  @keyframes indh-c1 { 0%, 24% { opacity: 0; scale: .6; } 26% { opacity: 1; scale: 1.25; } 28%, 44% { opacity: 1; scale: 1; } 44.5%, 100% { opacity: 0; } }
+  @keyframes indh-c2 { 0%, 44% { opacity: 0; scale: .6; } 46% { opacity: 1; scale: 1.25; } 48%, 64% { opacity: 1; scale: 1; } 64.5%, 100% { opacity: 0; } }
+  @keyframes indh-c3 { 0%, 64% { opacity: 0; scale: .6; } 66% { opacity: 1; scale: 1.25; } 68%, 95% { opacity: 1; scale: 1; } 97%, 100% { opacity: 0; } }
+
+  @media (max-width: 1280px) { .iso { --k: .9; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .84; } }
   @media (max-width: 560px) { .iso { --k: .56; } }
-  @media (prefers-reduced-motion: reduce) { .f-app { animation: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .lift, .main, .cnt i, .u .l, .u .dot { animation: none; }
+    .cnt .c1, .cnt .c2 { opacity: 0; }
+    .u .l { font-weight: 600; color: var(--ink); }
+    .u .dot { scale: 1; }
+  }
 </style>
