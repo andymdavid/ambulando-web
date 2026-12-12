@@ -1,80 +1,145 @@
 ---
-// Infrastructure hero: not an app window. The homepage's layered stack, developed: four plates in space at the
-// homepage's camera. NStack is the base, larger and lit, its four parts laid out on it (identity, records, files,
-// access); above it apps, then agents (a grid of identities: Rick, Lara and made-up faces), then Ambulando, each a smaller plate
-// with a hint of what lives on it. The stack breathes gently apart and back. One foundation under everything;
-// section 02 explains how the parts relate.
-const lara = "/people/lara-agent-128.png";
-const rick = "/people/rick-agent-128.png";
+// Infrastructure hero: one foundation under everything. Not an app window: the homepage's layered stack on the
+// product camera, as four plates, NStack lying on the ground and Apps, Agents and Ambulando raised above it (flat
+// scene; each plate lifted by the camera's lift offset, so it paints over the one below). Each plate shows what lives
+// on it along its open edge. One 14s timeline, with focus passing down the stack: Pete asks Rick for the Kestrel
+// proposal in Ambulando; Rick picks it up (Agents); he reads the Pipeline app (Apps); NStack checks who he is, finds
+// the records and checks his access; his reply arrives back at the top. Section 02 explains how the parts relate.
+// Claims review: the four layers and NStack's parts follow the page; the path of one request through them is
+// illustrative, not a trace of the runtime. The faces besides Rick and Lara are made up.
 import { pixelFace } from "./pixelFaces";
-// Nine agents across the plate, three by three, the back rows free to disappear under the plate above. Rick and
-// Lara sit at the front left, where they always show; the rest are made-up faces in the same pixel style. The
-// right and bottom stay clear for the plate's name.
-const crowd: ({ img: string } | { svg: string })[] = [0, 1, 2, 3, 4, 5, 6].map((n) => ({ svg: pixelFace(n) }));
-crowd.splice(6, 0, { img: rick }, { img: lara });
-const parts = ["Identity", "Records", "Files", "Access"];
+import { icons } from "../twin/icons";
+import "../../styles/twin.css";
+import "../../styles/scene.css";
+const pete = "/people/pete-profile-128.webp";
+const rick = "/people/rick-agent-128.png";
+const lara = "/people/lara-agent-128.png";
+const faces = [0, 1, 2, 3].map((n) => pixelFace(n));
+const parts = [
+  { n: "Identity", i: icons.key }, { n: "Records", i: icons.apps }, { n: "Files", i: icons.folder }, { n: "Access", i: icons.people },
+];
 ---
-<div class="scene" aria-hidden="true">
+<div class="fade sc-fade" aria-hidden="true"><div class="scene">
   <div class="iso">
-    <div class="plate base">
-      <span class="grid">{parts.map((p) => <i>{p}</i>)}</span>
-      <span class="name">NStack</span>
+    <span class="frame" data-frame></span>
+
+    <!-- NStack, on the ground. -->
+    <div class="plate p0 sc-plane">
+      <div class="edge">
+        <b class="name">NStack</b>
+        <span class="row">{parts.map((p, i) => <span class={`chip k${i}`}><Fragment set:html={p.i} />{p.n}</span>)}</span>
+      </div>
     </div>
-    <div class="plate up l1">
-      <span class="apps"><i>Pipeline</i><i>Cash flow</i><i class="w">Projects</i></span>
-      <span class="name">Apps</span>
+
+    <!-- Apps. -->
+    <div class="plate p1 sc-lift">
+      <div class="edge">
+        <b class="name">Apps</b>
+        <span class="row"><span class="chip pipe"><Fragment set:html={icons.apps} />Pipeline</span><span class="chip"><Fragment set:html={icons.apps} />Cash flow</span><span class="chip"><Fragment set:html={icons.apps} />Projects</span></span>
+      </div>
     </div>
-    <div class="plate up l2">
-      <span class="agents">{crowd.map((a) => "img" in a ? <span class="pf"><img src={a.img} alt="" /></span> : <span class="pf" set:html={a.svg} />)}</span>
-      <span class="name">Agents</span>
+
+    <!-- Agents: each its own identity. -->
+    <div class="plate p2 sc-lift">
+      <div class="edge">
+        <b class="name">Agents</b>
+        <span class="row faces">
+          <span class="face rk"><img src={rick} alt="" /><em>Rick</em></span>
+          <span class="face"><img src={lara} alt="" /></span>
+          {faces.map((f) => <span class="face" set:html={f} />)}
+        </span>
+      </div>
     </div>
-    <div class="plate up l3">
-      <span class="ws"><i></i><i></i></span>
-      <span class="name">Ambulando</span>
+
+    <!-- Ambulando, on top: where Pete works. -->
+    <div class="plate p3 sc-lift">
+      <div class="top">
+        <div class="th"><b># kestrel</b></div>
+        <div class="m ask"><img class="p" src={pete} alt="" /><div><span class="n">Pete</span><p><span class="at">@Rick</span> can you draft the Kestrel proposal from this week's notes?</p></div></div>
+        <div class="m rep"><img src={rick} alt="" /><div><span class="n">Rick</span><p>Done: the draft is in #kestrel, with the figures from Pipeline.</p></div></div>
+      </div>
+      <b class="name tn">Ambulando</b>
     </div>
   </div>
-</div>
+</div></div>
 
 <style>
-  .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+  .fade, .scene { position: absolute; inset: 0; }
+  .scene { display: grid; place-items: center; }
+  .scene svg { width: 14px; height: 14px; flex: none; }
   .iso {
-    --size: calc(250px * var(--k, 1));
-    --gap: calc(var(--size) * .42);
-    position: relative;
-    width: var(--size);
-    height: var(--size);
-    transform: rotateX(58deg) rotateZ(-45deg);
-    transform-style: preserve-3d;
+    position: relative; width: 520px; height: 300px;
+    transform: rotateX(48deg) rotateZ(-30deg) scale(calc(var(--k, 1) * 1.05));
+    /* Flat: plates paint in document order, each lifted by the camera's offset (h·0.555, −h·0.962). */
+    transform-style: flat;
   }
-  .plate { position: absolute; border-radius: 18px; background: var(--card); border: 1px solid var(--border-strong); box-shadow: -10px 10px 0 -1px color-mix(in srgb, var(--ink) 6%, transparent); font-size: calc(11px * var(--k, 1)); }
-  .name { position: absolute; right: 7%; bottom: 6%; font: 500 1.35em/1 var(--font-mono); letter-spacing: -.01em; color: var(--ink-3); }
+  .frame { position: absolute; left: -10px; top: -300px; width: 600px; height: 610px; pointer-events: none; }
 
-  /* The base: larger, lit, with its parts. */
-  .base { inset: -12%; transform: translateZ(0); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 60%, transparent); box-shadow: 0 0 60px -14px color-mix(in srgb, var(--accent) 60%, transparent); }
-  .base .name { color: var(--accent-soft-ink); }
-  .grid { position: absolute; inset: 10% 10% 22%; display: grid; grid-template-columns: 1fr 1fr; gap: 6%; }
-  .grid i { display: grid; place-items: center; border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); font: 500 1.1em/1 var(--font-mono); font-style: normal; color: var(--accent-soft-ink); }
+  /* Plates: one size, stepping up 120px each. The plate above covers this one's far half; its near edge holds what
+     lives on it. */
+  .plate { position: absolute; left: 0; top: 0; width: 380px; height: 270px; box-sizing: border-box; border-radius: 16px; color: var(--ink); font-size: 13px; }
+  .p1 { translate: 67px -115px; }
+  .p2 { translate: 134px -230px; }
+  .p3 { translate: 201px -345px; }
+  .edge { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 10px; padding: 0 22px 20px; }
+  .name { font: 500 12px/1 var(--font-mono); color: var(--ink-3); }
+  .row { display: flex; gap: 8px; }
+  .chip { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 8px; background: var(--muted); font-size: 12.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+  .chip svg { color: var(--ink-3); }
+  .p0 .chip { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 
-  /* The upper plates, a little smaller, stepping up. */
-  .up { inset: 8%; transform: translateZ(calc(var(--n) * var(--gap) + var(--lift, 0px))); animation: breathe 7s ease-in-out infinite; }
-  .l1 { --n: 1; } .l2 { --n: 2; } .l3 { --n: 3; }
-  @keyframes breathe { 50% { --lift: calc(var(--n) * var(--gap) * .1); } }
-  @property --lift { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  .faces { gap: 6px; }
+  .face { position: relative; display: block; width: 30px; height: 30px; border-radius: 7px; overflow: hidden; }
+  .face img, .face :global(svg) { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+  .face em { position: absolute; left: 38px; top: 7px; font-style: normal; font-size: 12.5px; font-weight: 600; white-space: nowrap; color: var(--ink); }
+  .face.rk { overflow: visible; margin-right: 44px; }
+  .face.rk img { border-radius: 7px; }
 
-  .apps { position: absolute; inset: 14% 14% 26%; display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: 8%; }
-  .apps i { display: grid; place-items: center; border-radius: 8px; background: color-mix(in srgb, var(--ink) 8%, transparent); font-style: normal; font-size: 1em; color: var(--ink-2); }
-  .apps .w { grid-column: 1 / -1; }
-  /* A grid of agents, each its own identity. */
-  .agents { position: absolute; inset: 8% 32% 24% 8%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 6%; }
-  /* Every face is the same wrapper filling its cell; the portrait or drawing fills the wrapper. */
-  .agents .pf { position: relative; align-self: center; width: 100%; aspect-ratio: 1; min-width: 0; border-radius: 22%; overflow: hidden; }
-  .agents .pf img, .agents .pf :global(svg) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; image-rendering: pixelated; }
-  .ws { position: absolute; inset: 14% 14% 26%; display: grid; grid-template-columns: 28% 1fr; gap: 5%; }
-  .ws i { border-radius: 8px; background: color-mix(in srgb, var(--ink) 10%, transparent); }
-  .ws i + i { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  /* Ambulando, fully in view: a channel, Pete's ask and Rick's reply. */
+  .top { padding: 0 20px; }
+  .th { height: 42px; display: flex; align-items: center; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .m { display: flex; gap: 10px; margin-top: 14px; }
+  .m img { width: 26px; height: 26px; border-radius: 6px; flex: none; image-rendering: pixelated; }
+  .m img.p { border-radius: 50%; object-fit: cover; image-rendering: auto; }
+  .n { font-weight: 600; font-size: 13px; }
+  .m p { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+  .at { color: var(--accent-soft-ink); background: var(--accent-soft); border-radius: 4px; padding: 0 3px; font-weight: 500; }
+  .tn { position: absolute; left: 20px; bottom: 18px; }
+
+  /* The timeline: 14s, one clock. Focus passes down the stack and back. 4% Pete asks (Ambulando). 20% Rick picks it
+     up (Agents). 38% he reads Pipeline (Apps). 54% NStack: Identity, 62% Records, 70% Access. 82% the reply arrives
+     (Ambulando). 96% it clears. Unfocused plates keep their surface; their contents soften. */
+  .ask, .rep, .top, .edge, .rk, .pipe, .k0, .k1, .k3 { animation: 14s var(--ease-out) infinite; }
+  .p3 .ask { animation-name: infh-ask; }
+  .p3 .rep { animation-name: infh-rep; }
+  .p3 .top { animation-name: infh-f3; }
+  .p2 .edge { animation-name: infh-f2; }
+  .p1 .edge { animation-name: infh-f1; }
+  .p0 .edge { animation-name: infh-f0; }
+  .faces .rk { animation-name: infh-rk; }
+  .row .pipe { animation-name: infh-pipe; }
+  .row .k0 { animation-name: infh-k0; }
+  .row .k1 { animation-name: infh-k1; }
+  .row .k3 { animation-name: infh-k3; }
+  @keyframes infh-ask { 0%, 3% { opacity: 0; translate: 0 6px; } 6%, 96% { opacity: 1; translate: 0 0; } 99%, 100% { opacity: 0; } }
+  @keyframes infh-rep { 0%, 80% { opacity: 0; translate: 0 6px; } 84%, 96% { opacity: 1; translate: 0 0; } 99%, 100% { opacity: 0; } }
+  @keyframes infh-f3 { 0%, 16% { opacity: 1; filter: none; } 20%, 78% { opacity: .55; filter: blur(.6px); } 82%, 100% { opacity: 1; filter: none; } }
+  @keyframes infh-f2 { 0%, 16% { opacity: .55; filter: blur(.6px); } 20%, 34% { opacity: 1; filter: none; } 38%, 100% { opacity: .55; filter: blur(.6px); } }
+  @keyframes infh-f1 { 0%, 34% { opacity: .55; filter: blur(.6px); } 38%, 50% { opacity: 1; filter: none; } 54%, 100% { opacity: .55; filter: blur(.6px); } }
+  @keyframes infh-f0 { 0%, 50% { opacity: .55; filter: blur(.6px); } 54%, 78% { opacity: 1; filter: none; } 82%, 100% { opacity: .55; filter: blur(.6px); } }
+  /* What's in use on each plate, lit in turn. */
+  @keyframes infh-rk { 0%, 19% { box-shadow: none; } 21%, 35% { box-shadow: 0 0 0 2px var(--accent); } 37%, 100% { box-shadow: none; } }
+  @keyframes infh-pipe { 0%, 37% { background: var(--muted); color: var(--ink-2); } 39%, 51% { background: var(--accent-soft); color: var(--accent-soft-ink); } 53%, 100% { background: var(--muted); color: var(--ink-2); } }
+  @keyframes infh-k0 { 0%, 53% { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink-2); } 55%, 77% { background: var(--accent-soft); color: var(--accent-soft-ink); } 80%, 100% { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink-2); } }
+  @keyframes infh-k1 { 0%, 61% { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink-2); } 63%, 77% { background: var(--accent-soft); color: var(--accent-soft-ink); } 80%, 100% { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink-2); } }
+  @keyframes infh-k3 { 0%, 69% { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink-2); } 71%, 77% { background: var(--accent-soft); color: var(--accent-soft-ink); } 80%, 100% { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink-2); } }
+  .faces .rk { border-radius: 7px; }
 
   @media (max-width: 1280px) { .iso { --k: .9; } }
-  @media (max-width: 960px) { .iso { --k: .85; } }
-  @media (max-width: 560px) { .iso { --k: .7; } }
-  @media (prefers-reduced-motion: reduce) { .up { animation: none; } }
+  @media (max-width: 1100px) { .iso { --k: .8; } }
+  @media (max-width: 960px) { .iso { --k: .84; } }
+  @media (max-width: 560px) { .iso { --k: .56; } }
+  @media (prefers-reduced-motion: reduce) {
+    .ask, .rep, .top, .edge, .rk, .pipe, .k0, .k1, .k3 { animation: none; }
+  }
 </style>
