@@ -127,7 +127,8 @@ Hero art directions (lighting, one raised part, a timeline); `/infrastructure` i
 lifted by the camera's offset, focus passing down it with one request; `/infrastructure/privacy` is rebuilt: NStack's
 records on a mirrored camera, Q4 finance's access raised where it opens (pills beside names, not at the row's end); `/infrastructure/data-ownership` is rebuilt: Pete's knowledge as
 large counts that tick, the ownership chip raised in the header; `/infrastructure/independence` is rebuilt: Andy's
-work on a mirrored camera, Lara's model card raised as the provider changes.
+work on a mirrored camera, Lara's model card raised as the provider changes; `/infrastructure/self-hosting` is rebuilt: Pete's server as a
+violet zone raised off the ground (per Andy), its log filling in, Rick raised outside it.
 
 ## Solutions pages (`/solutions/*`)
 
