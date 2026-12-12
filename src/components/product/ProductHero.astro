@@ -62,7 +62,7 @@ const { heading, text, cta = { label: "Get started", href: "/learn/getting-start
     display: grid;
     grid-template-columns: minmax(320px, 5fr) 7fr;
     align-items: center;
-    min-height: clamp(560px, 72svh, 760px);
+    min-height: clamp(560px, calc(100svh - 120px), 980px);
   }
   .copy { display: grid; justify-items: start; gap: 20px; padding-block: 64px; }
   .kicker { font: 500 12px/1 var(--font-mono); color: var(--ink-4); letter-spacing: .04em; text-transform: uppercase; }
