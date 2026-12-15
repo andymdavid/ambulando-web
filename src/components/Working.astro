@@ -13,7 +13,11 @@
   <div class="tiles">
     <!-- 1. Think it through, hand it off -->
     <article class="tile panel t1" data-reveal style="--i:0">
-      <div class="media handoff">
+      <div class="media film-media">
+        <!-- Rough loop (studio shots/tile-handoff): dark only so far; light mode keeps the stand-in below. -->
+        <video class="film" src="/films/handoff/tile-dark.av1.mp4" poster="/films/handoff/tile-dark.webp" muted loop playsinline autoplay></video>
+      </div>
+      <div class="media handoff stand-in">
         <div class="win thread">
           <div class="win-bar"><span class="dot" style="--d:#3E7BD6"></span>Harbour &amp; Co<span class="meta">Thread</span></div>
           <div class="body">
@@ -111,6 +115,11 @@
   .t4 { grid-column: span 3; }
 
   .tile { display: flex; flex-direction: column; }
+  /* A tile's film cover-fits its media box; until the light render exists, light mode shows the stand-in instead. */
+  .media.film-media { padding: 0; }
+  .media.film-media > .film { zoom: 1; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .media.film-media + .media.stand-in { display: none; }
+  @media (prefers-color-scheme: light) { .media.film-media { display: none; } .media.film-media + .media.stand-in { display: flex; } }
   .media {
     position: relative;
     height: clamp(340px, 36vw, 540px);
