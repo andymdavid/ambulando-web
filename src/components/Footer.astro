@@ -1,32 +1,194 @@
 ---
-// The footer sits on the chrome, like the letter: the panels end, the frame remains.
+// The footer sits on the chrome, like the letter: the panels end, the frame remains. Its sitemap is the app's
+// command menu (lab: AmbulandoMac/MacCommandMenu.swift), left open: before you type it lists where to go and what
+// to do; typing narrows it, ↑↓ move, ↵ opens, and ⌘K from anywhere on the page brings you to it. Every row is a
+// real link, so it works without script. Pages come from the header's menus (src/data/nav.ts, which also gives the
+// one-line hints and icons) and only published routes are listed.
+//
+// Claims review: the "Go to" and "Do" hints are ours (Dec 2026); the rest are the header menu's lines.
+import "../styles/scene.css";
+import { menus, pricingLink } from "../data/nav";
+import { routes } from "../data/routes";
+import { icons } from "./twin/icons";
+
+type Icon = keyof typeof icons;
+interface Row { label: string; hint: string; href: string; icon: Icon; external?: boolean }
+
+const published = (href: string) => routes.find((r) => r.path === href)?.published ?? href.startsWith("http");
+const pages = (id: string) => menus.find((m) => m.id === id)!.groups.flatMap((g) => g.items)
+  .map(({ title, text, href, icon }) => ({ label: title, hint: text, href, icon }));
+
+const groups: { title: string; rows: Row[] }[] = [
+  { title: "Go to", rows: [
+    { label: "Home", hint: "The homepage", href: "/", icon: "home" },
+    { label: pricingLink.label, hint: "Plans and usage", href: pricingLink.href, icon: "scope" },
+    { label: "Contact", hint: "Questions and support", href: "/contact", icon: "chat" },
+  ] },
+  { title: "Product", rows: pages("product") },
+  { title: "Solutions", rows: pages("solutions") },
+  { title: "Infrastructure", rows: pages("infrastructure") },
+  { title: "Learn", rows: pages("learn") },
+  { title: "Do", rows: [
+    { label: "Download Ambulando", hint: "For Mac and Linux", href: "/download", icon: "send" },
+    { label: "Get started", hint: "Set up your first agent", href: "/learn/getting-started", icon: "plus" },
+    { label: "Read the source", hint: "NStack on GitHub", href: "https://github.com/humansinstitute/nostr-stack", icon: "code", external: true },
+  ] },
+].map((g) => ({ ...g, rows: g.rows.filter((r) => published(r.href)) })).filter((g) => g.rows.length);
 ---
 <footer class="foot">
-  <p class="motto">Solvitur ambulando.</p>
+  <div class="top">
+    <div class="lead">
+      <p class="motto">Solvitur ambulando.</p>
+      <p class="hint">Jump to any page, or press <kbd>⌘</kbd><kbd>K</kbd> from anywhere on the site.</p>
+    </div>
+
+    <div class="menu" data-cmd>
+      <label class="field">
+        <span class="ic" set:html={icons.search} />
+        <span class="sr">Search the site</span>
+        <input type="text" placeholder="Type a command or search…" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" data-cmd-field />
+      </label>
+      <div class="list" id="cmd-list" role="listbox" aria-label="Pages and commands" data-cmd-list>
+        {groups.map((g) => (
+          <div class="grp" role="group" aria-label={g.title}>
+            <p class="grp-title" aria-hidden="true">{g.title}</p>
+            {g.rows.map((r) => (
+              <a class="row" role="option" href={r.href} data-terms={`${r.label} ${r.hint} ${g.title}`.toLowerCase()}
+                 {...(r.external ? { target: "_blank", rel: "noopener" } : {})}>
+                <span class="ic" set:html={icons[r.icon]} />
+                <span class="lb">{r.label}</span>
+                <span class="ht">{r.hint}</span>
+              </a>
+            ))}
+          </div>
+        ))}
+        <p class="empty" hidden data-cmd-empty>No matching pages.</p>
+      </div>
+      <div class="keys" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
+        <span><kbd>↵</kbd> open</span>
+        <span><kbd>esc</kbd> clear</span>
+      </div>
+    </div>
+  </div>
+
   <div class="bottom">
     <a class="brand" href="/" aria-label="Ambulando home">
       <span class="mark"><img src="/brand/passage-mark.png" alt="" width="18" height="18" /></span>
       Ambulando
     </a>
-    <nav aria-label="Footer">
-      <a href="/#working">Product</a>
-      <a href="/infrastructure">Infrastructure</a>
-      <a href="/learn/workshops">Workshops</a>
-      <a href="#">GitHub</a>
-      <a href="/privacy-policy">Privacy</a>
-    </nav>
     <span class="co">© 2026 Other Stuff</span>
   </div>
 </footer>
 
+<script>
+  const menu = document.querySelector<HTMLElement>("[data-cmd]");
+  if (menu) {
+    const field = menu.querySelector<HTMLInputElement>("[data-cmd-field]")!;
+    const list = menu.querySelector<HTMLElement>("[data-cmd-list]")!;
+    const empty = menu.querySelector<HTMLElement>("[data-cmd-empty]")!;
+    const rows = [...list.querySelectorAll<HTMLAnchorElement>(".row")];
+    let shown = rows;
+    rows.forEach((r, i) => { r.id = `cmd-row-${i}`; });
+    let sel = -1; // nothing picked until you type or use the arrows, so the footer reads as a sitemap at rest
+
+    const mark = (i: number, scroll = true) => {
+      sel = i;
+      rows.forEach((r) => r.removeAttribute("aria-selected"));
+      const r = shown[i];
+      if (!r) { field.removeAttribute("aria-activedescendant"); return; }
+      r.setAttribute("aria-selected", "true");
+      field.setAttribute("aria-activedescendant", r.id);
+      if (scroll) {
+        // Keep the row in view inside the list without scrolling the page.
+        const top = r.offsetTop - list.offsetTop, bottom = top + r.offsetHeight;
+        if (top < list.scrollTop + 28) list.scrollTop = Math.max(0, top - 28);
+        else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight + 6;
+      }
+    };
+
+    const filter = () => {
+      const q = field.value.trim().toLowerCase();
+      shown = rows.filter((r) => {
+        const hit = !q || q.split(/\s+/).every((w) => r.dataset.terms!.includes(w));
+        r.hidden = !hit;
+        return hit;
+      });
+      list.querySelectorAll<HTMLElement>(".grp").forEach((g) => { g.hidden = !g.querySelector(".row:not([hidden])"); });
+      empty.hidden = shown.length > 0;
+      list.scrollTop = 0;
+      mark(q && shown.length ? 0 : -1);
+    };
+
+    field.addEventListener("input", filter);
+    field.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); mark(Math.min(sel + 1, shown.length - 1)); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); mark(Math.max(sel - 1, 0)); }
+      else if (e.key === "Enter" && shown[sel]) { e.preventDefault(); shown[sel].click(); }
+      else if (e.key === "Escape") { field.value = ""; filter(); }
+    });
+    list.addEventListener("mousemove", (e) => {
+      const r = (e.target as HTMLElement).closest<HTMLAnchorElement>(".row");
+      const i = r ? shown.indexOf(r) : -1;
+      if (i >= 0 && i !== sel) mark(i, false);
+    });
+    list.addEventListener("mouseleave", () => { if (!field.value) mark(-1, false); });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        menu.scrollIntoView({ block: "center", behavior: "smooth" });
+        field.focus({ preventScroll: true });
+        field.select();
+      }
+    });
+  }
+</script>
+
 <style>
   .foot { padding: clamp(64px, 9vw, 120px) calc(var(--gutter) + clamp(12px, 4.4vw, 56px)) 28px; }
-  .motto { margin: 0 0 clamp(48px, 7vw, 96px); font-size: clamp(28px, 3.2vw, 44px); letter-spacing: -0.025em; color: var(--ink-4); font-weight: 400; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: 40px; align-items: start; margin-bottom: clamp(48px, 7vw, 96px); }
+  .lead { display: grid; gap: 20px; align-content: start; }
+  .motto { margin: 0; font-size: clamp(28px, 3.2vw, 44px); letter-spacing: -0.025em; color: var(--ink-4); font-weight: 400; }
+  .hint { margin: 0; max-width: 34ch; font-size: 14px; color: var(--ink-3); }
+  kbd { display: inline-block; min-width: 20px; padding: 3px 5px; margin: 0 1px; border-radius: 5px; background: var(--muted); color: var(--ink-3); font: 500 11px/1.1 var(--font-mono); text-align: center; }
+
+  /* The menu: the app's raised panel (12pt corners, 48pt field, 36pt rows, caption-weight group titles). */
+  .menu { background: var(--sc-panel-a); border-radius: 12px; box-shadow: var(--sc-lift-shadow); overflow: hidden; }
+  .field { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border-bottom: 1px solid var(--border); cursor: text; }
+  .field .ic { display: grid; width: 16px; height: 16px; flex: none; color: var(--ink-3); }
+  .ic :global(svg) { width: 100%; height: auto; }
+  .field input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: 15px var(--font-sans); }
+  .field input::placeholder { color: var(--ink-4); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .menu:focus-within { box-shadow: var(--sc-lift-shadow), 0 0 0 1px var(--accent); }
+
+  .list { height: 392px; overflow-y: auto; padding: 6px; scrollbar-width: thin; overscroll-behavior: contain; }
+  .grp-title { margin: 0; padding: 8px 8px 4px; font-size: 12px; font-weight: 500; color: var(--ink-4); }
+  .row { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14px; }
+  .row[aria-selected="true"] { background: var(--selected); }
+  .row:focus-visible { outline: 0; background: var(--selected); }
+  .row .ic { display: grid; place-items: center; width: 16px; flex: none; color: var(--ink-3); }
+  .row .lb { white-space: nowrap; }
+  .row .ht { flex: 1; min-width: 0; color: var(--ink-4); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row[hidden], .grp[hidden], .empty[hidden] { display: none; }
+  .empty { margin: 0; padding: 28px 0; text-align: center; color: var(--ink-3); font-size: 13px; }
+
+  .keys { display: flex; gap: 16px; padding: 8px 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--ink-4); }
+  .keys span { display: inline-flex; align-items: center; gap: 4px; }
+
   .bottom { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 13px; color: var(--ink-3); }
   .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font-weight: 600; }
   .mark { width: 24px; height: 24px; display: grid; place-items: center; background: #fff; border-radius: 6px; box-shadow: 0 0 0 .5px var(--border-strong); }
-  nav { display: flex; gap: 18px; flex-wrap: wrap; }
-  nav a { text-decoration: none; color: var(--ink-3); }
-  nav a:hover { color: var(--ink); }
   .co { margin-left: auto; color: var(--ink-4); }
+
+  @media (max-width: 900px) {
+    .top { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .row .ht { display: none; }
+    .list { height: 340px; }
+    .keys { display: none; }
+  }
 </style>
