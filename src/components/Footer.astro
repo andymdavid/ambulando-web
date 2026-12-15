@@ -78,7 +78,11 @@ const groups: { title: string; rows: Row[] }[] = [
       <span class="mark"><img src="/brand/passage-mark.png" alt="" width="18" height="18" /></span>
       Ambulando
     </a>
-    <span class="co">© 2026 Other Stuff</span>
+    <nav class="legal" aria-label="Legal">
+      <a href="/privacy-policy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <span class="co">© 2026 Other Stuff Pty Ltd</span>
+    </nav>
   </div>
 </footer>
 
@@ -181,7 +185,10 @@ const groups: { title: string; rows: Row[] }[] = [
   .bottom { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 13px; color: var(--ink-3); }
   .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font-weight: 600; }
   .mark { width: 24px; height: 24px; display: grid; place-items: center; background: #fff; border-radius: 6px; box-shadow: 0 0 0 .5px var(--border-strong); }
-  .co { margin-left: auto; color: var(--ink-4); }
+  .legal { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-left: auto; }
+  .legal a { color: var(--ink-3); text-decoration: none; }
+  .legal a:hover { color: var(--ink); }
+  .co { color: var(--ink-4); }
 
   @media (max-width: 900px) {
     .top { grid-template-columns: minmax(0, 1fr); }
