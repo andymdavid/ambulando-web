@@ -8,8 +8,8 @@ import Stage from "./Stage.astro";
   <Fragment slot="copy">
     <h1 class="sr-only">Ambulando</h1>
     <p class="lede">
-      <span id="hero-lead" class="lead rise" style="--i:0">Ambulando is a workspace for you, the people you work with, and your agents.</span>
-      <span class="rest rise" style="--i:1">Talk the work through, hand it off, and keep sight of what needs you as one agent becomes several. What you make together stays in one place, ready for the next conversation.</span>
+      <span id="hero-lead" class="lead rise" style="--i:0">Ambulando is a workspace for working with AI agents, on your own or with your team.</span>
+      <span class="rest rise" style="--i:1">Take on more work without losing track of what your agents are doing or what needs your attention.</span>
     </p>
     <p class="aside rise" style="--i:2">For Mac and Linux.</p>
   </Fragment>
@@ -45,6 +45,11 @@ import Stage from "./Stage.astro";
     letter-spacing: -0.012em;
     color: var(--ink-3);
   }
+
+  /* One screen below the nav, and below the announcement strip (28px) while it shows, so the panel's foot keeps the
+     same gutter as its sides without a scroll. The strip collapses on dismiss (.out), and the panel grows with it. */
+  :global(.stage-panel.hero) { transition: min-height .3s var(--ease-out); }
+  :global(html:has([data-announce]:not(.out)) .stage-panel.hero) { min-height: calc(100svh - 56px - 28px - var(--gutter)); }
 
   /* The stage fills the panel behind the copy; the film will sit here, angled and shallow-focus. */
   .stage {
