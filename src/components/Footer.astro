@@ -5,7 +5,8 @@
 // real link, so it works without script. Pages come from the header's menus (src/data/nav.ts, which also gives the
 // one-line hints and icons) and only published routes are listed.
 //
-// Claims review: the "Go to" and "Do" hints are ours (Dec 2026); the rest are the header menu's lines.
+// Claims review: the "Go to" and "Do" hints are ours (Dec 2026); the rest are the header menu's lines. The theme row
+// is the app's own command ("Switch to light theme"); a choice is kept in localStorage and applied by Base.
 import "../styles/scene.css";
 import { menus, pricingLink } from "../data/nav";
 import { routes } from "../data/routes";
@@ -63,6 +64,13 @@ const groups: { title: string; rows: Row[] }[] = [
             ))}
           </div>
         ))}
+        <div class="grp theme" role="group" aria-label="Theme">
+          <button type="button" class="row" role="option" data-terms="theme light dark mode appearance" data-theme-toggle>
+            <span class="ic" data-theme-icon></span>
+            <span class="lb" data-theme-label>Switch theme</span>
+            <span class="ht" data-theme-hint></span>
+          </button>
+        </div>
         <p class="empty" hidden data-cmd-empty>No matching pages.</p>
       </div>
       <div class="keys" aria-hidden="true">
@@ -92,7 +100,33 @@ const groups: { title: string; rows: Row[] }[] = [
     const field = menu.querySelector<HTMLInputElement>("[data-cmd-field]")!;
     const list = menu.querySelector<HTMLElement>("[data-cmd-list]")!;
     const empty = menu.querySelector<HTMLElement>("[data-cmd-empty]")!;
-    const rows = [...list.querySelectorAll<HTMLAnchorElement>(".row")];
+    const rows = [...list.querySelectorAll<HTMLElement>(".row")];
+
+    // The theme command, as in the app's menu: it names the other theme. Choosing the system's own theme drops the
+    // override, so the site follows the system again.
+    const root = document.documentElement;
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    const sys = () => (system.matches ? "dark" : "light");
+    const current = () => root.dataset.theme || sys();
+    const toggle = menu.querySelector<HTMLButtonElement>("[data-theme-toggle]")!;
+    const sun = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.8v1.4M8 12.8v1.4M1.8 8h1.4M12.8 8h1.4M3.6 3.6l1 1M11.4 11.4l1 1M3.6 12.4l1-1M11.4 4.6l1-1"/></svg>';
+    const moon = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M13 9.6A5.4 5.4 0 0 1 6.4 3a5.4 5.4 0 1 0 6.6 6.6z"/></svg>';
+    const label = () => {
+      const dark = current() === "dark";
+      toggle.querySelector("[data-theme-label]")!.textContent = dark ? "Switch to light theme" : "Switch to dark theme";
+      toggle.querySelector("[data-theme-icon]")!.innerHTML = dark ? sun : moon;
+      toggle.querySelector("[data-theme-hint]")!.textContent = root.dataset.theme ? "Back to your system's theme" : "Following your system";
+    };
+    toggle.addEventListener("click", () => {
+      const next = current() === "dark" ? "light" : "dark";
+      try {
+        if (next === sys()) { delete root.dataset.theme; localStorage.removeItem("theme"); }
+        else { root.dataset.theme = next; localStorage.setItem("theme", next); }
+      } catch { root.dataset.theme = next; }
+      label();
+    });
+    system.addEventListener("change", label);
+    label();
     let shown = rows;
     rows.forEach((r, i) => { r.id = `cmd-row-${i}`; });
     let sel = -1; // nothing picked until you type or use the arrows, so the footer reads as a sitemap at rest
@@ -133,7 +167,7 @@ const groups: { title: string; rows: Row[] }[] = [
       else if (e.key === "Escape") { field.value = ""; filter(); }
     });
     list.addEventListener("mousemove", (e) => {
-      const r = (e.target as HTMLElement).closest<HTMLAnchorElement>(".row");
+      const r = (e.target as HTMLElement).closest<HTMLElement>(".row");
       const i = r ? shown.indexOf(r) : -1;
       if (i >= 0 && i !== sel) mark(i, false);
     });
@@ -170,6 +204,8 @@ const groups: { title: string; rows: Row[] }[] = [
 
   .list { height: 392px; overflow-y: auto; padding: 6px; scrollbar-width: thin; overscroll-behavior: contain; }
   .grp-title { margin: 0; padding: 8px 8px 4px; font-size: 12px; font-weight: 500; color: var(--ink-4); }
+  button.row { width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+  :global(html:not(.js)) .theme { display: none; }
   .row { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14px; }
   .row[aria-selected="true"] { background: var(--selected); }
   .row:focus-visible { outline: 0; background: var(--selected); }

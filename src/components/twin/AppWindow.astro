@@ -139,5 +139,6 @@ const { title, workspace, user, scopes, solo = [], activity = 0, bell = 0, width
 
   /* A sheet dims the whole window behind it, as in the app. */
   .aw-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, .18); pointer-events: none; }
-  @media (prefers-color-scheme: dark) { .aw-scrim { background: rgba(0, 0, 0, .45); } }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .aw-scrim { background: rgba(0, 0, 0, .45); } }
+  :global(:root[data-theme="dark"]) .aw-scrim { background: rgba(0, 0, 0, .45); }
 </style>

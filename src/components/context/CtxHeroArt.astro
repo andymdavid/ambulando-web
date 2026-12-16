@@ -104,6 +104,7 @@ const word = [..."margins"];
   .scrim { position: absolute; left: -60px; top: -40px; width: 1000px; height: 640px; border-radius: 16px; background: rgba(20, 20, 40, .16); }
   @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .scrim { background: rgba(0, 0, 0, .4); } }
   :global(:root[data-theme="dark"]) .scrim { background: rgba(0, 0, 0, .4); }
+  :global(:root[data-theme="dark"]) .scrim { background: rgba(0, 0, 0, .4); }
 
   /* The command menu: 620 wide, centred under the title bar, as in the app. */
   .menu {
@@ -113,6 +114,7 @@ const word = [..."margins"];
   }
   /* Over the dimmed window in dark, the menu's face sits a step lighter than other raised parts. */
   @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .menu { background: linear-gradient(180deg, #27272B, #1F1F23); } }
+  :global(:root[data-theme="dark"]) .menu { background: linear-gradient(180deg, #27272B, #1F1F23); }
   :global(:root[data-theme="dark"]) .menu { background: linear-gradient(180deg, #27272B, #1F1F23); }
   .field { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px; border-bottom: 1px solid var(--border); font-size: 15px; }
   .field :global(svg) { width: 16px; height: 16px; color: var(--ink-3); }

@@ -105,7 +105,8 @@ const tabs: [keyof typeof icons, string][] = [["board", "Deck"], ["chat", "Chat"
   .lid { margin: 0 30px; padding: 9px 9px 12px; border-radius: 22px 22px 6px 6px; background: #050506; box-shadow: 0 0 0 1.5px var(--shell-lo), 0 0 0 2.5px var(--shell-hi), 0 26px 50px -30px rgba(0, 0, 0, .5); }
   /* The display: 1280 × 800 points, scaled into the lid. */
   .display { position: relative; width: 622px; height: 389px; border-radius: 12px 12px 2px 2px; overflow: hidden; background: linear-gradient(160deg, #CFD3DE, #E8E3EC 55%, #D9DCE6); }
-  @media (prefers-color-scheme: dark) { .display { background: linear-gradient(160deg, #1B1D24, #26222E 55%, #191B21); } }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .display { background: linear-gradient(160deg, #1B1D24, #26222E 55%, #191B21); } }
+  :global(:root[data-theme="dark"]) .display { background: linear-gradient(160deg, #1B1D24, #26222E 55%, #191B21); }
   .menubar { position: absolute; inset: 0 0 auto; height: 13px; display: flex; justify-content: space-between; align-items: center; padding: 0 9px; font-size: 6.5px; color: var(--ink); background: color-mix(in srgb, var(--page) 55%, transparent); backdrop-filter: blur(10px); }
   .menubar .l, .menubar .r { display: flex; align-items: center; gap: 8px; }
   .menubar b { font-weight: 700; }
@@ -122,14 +123,15 @@ const tabs: [keyof typeof icons, string][] = [["board", "Deck"], ["chat", "Chat"
   /* The base: a thin aluminium slab, a little wider than the lid, with the thumb notch. */
   .base { position: relative; height: 15px; border-radius: 2px 2px 14px 14px / 2px 2px 10px 10px; background: linear-gradient(var(--shell-hi), var(--shell) 35%, var(--shell-lo)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 14px 24px -12px rgba(0, 0, 0, .45); }
   .thumb { position: absolute; top: 0; left: 50%; width: 118px; height: 6px; margin-left: -59px; border-radius: 0 0 8px 8px; background: linear-gradient(var(--shell-lo), var(--shell)); box-shadow: inset 0 1px 1px rgba(0, 0, 0, .12); }
-  @media (prefers-color-scheme: dark) {
-    .mac { --shell: #3A3B40; --shell-hi: #55565C; --shell-lo: #232428; }
-    .base { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 14px 24px -12px rgba(0, 0, 0, .7); }
-  }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .mac { --shell: #3A3B40; --shell-hi: #55565C; --shell-lo: #232428; } }
+  :global(:root[data-theme="dark"]) .mac { --shell: #3A3B40; --shell-hi: #55565C; --shell-lo: #232428; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .base { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 14px 24px -12px rgba(0, 0, 0, .7); } }
+  :global(:root[data-theme="dark"]) .base { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 14px 24px -12px rgba(0, 0, 0, .7); }
 
   /* ── iPhone 16 Pro ───────────────────────────────────────────── */
   .iphone { position: relative; width: max-content; --ti: #C9C8C4; --ti-hi: #EDECE8; --ti-lo: #9A9995; }
-  @media (prefers-color-scheme: dark) { .iphone { --ti: #4A4A4C; --ti-hi: #6E6E71; --ti-lo: #2C2C2E; } }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .iphone { --ti: #4A4A4C; --ti-hi: #6E6E71; --ti-lo: #2C2C2E; } }
+  :global(:root[data-theme="dark"]) .iphone { --ti: #4A4A4C; --ti-hi: #6E6E71; --ti-lo: #2C2C2E; }
   .band { position: relative; padding: 2.5px; border-radius: 34px; background: linear-gradient(135deg, var(--ti-hi), var(--ti) 30%, var(--ti-lo) 70%, var(--ti)); box-shadow: 0 30px 50px -26px rgba(0, 0, 0, .55); }
   .btn { position: absolute; width: 2.5px; border-radius: 1px; background: linear-gradient(90deg, var(--ti-lo), var(--ti)); }
   .action { left: -4px; top: 70px; height: 14px; }
