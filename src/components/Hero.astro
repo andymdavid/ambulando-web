@@ -19,6 +19,8 @@ import Stage from "./Stage.astro";
       <!-- Rough cut (studio shots/hero), one render per theme (src/scripts/films.ts); the full playback contract
            (poster first, idle loading, in-view play, pause button, reduced motion) come with page/hero-film. -->
       <video class="film" data-film-src="/films/hero/wide" muted loop playsinline autoplay></video>
+      <!-- The hero's film starts with the page: set its theme's poster and source as soon as the tag is parsed. -->
+      <script is:inline>(function (v) { var t = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); v.poster = v.dataset.filmSrc + "-" + t + ".webp"; v.src = v.dataset.filmSrc + "-" + t + ".av1.mp4"; })(document.currentScript.parentNode.querySelector("video[data-film-src]"));</script>
       <span class="slot-label">Product film</span>
     </div>
     <div class="grain"></div>
