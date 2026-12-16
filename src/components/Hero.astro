@@ -16,14 +16,16 @@ import Stage from "./Stage.astro";
 
   <div class="stage" aria-hidden="true">
     <div class="film-slot">
-      <!-- Rough cut (studio out/review/hero-rough-dark): dark only so far; the light render and the full playback contract
+      <!-- Rough cut (studio shots/hero), one render per theme (src/scripts/films.ts); the full playback contract
            (poster first, idle loading, in-view play, pause button, reduced motion) come with page/hero-film. -->
-      <video class="film" src="/films/hero/wide-dark.av1.mp4" poster="/films/hero/wide-dark.webp" muted loop playsinline autoplay></video>
+      <video class="film" data-film-src="/films/hero/wide" muted loop playsinline autoplay></video>
       <span class="slot-label">Product film</span>
     </div>
     <div class="grain"></div>
   </div>
 </Stage>
+
+<script>import "../scripts/films";</script>
 
 <style>
   .lede {
@@ -67,8 +69,6 @@ import Stage from "./Stage.astro";
   }
   .film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
   .film ~ .slot-label { display: none; }
-  @media (prefers-color-scheme: light) { :global(:root:not([data-theme="dark"])) .film { display: none; } :global(:root:not([data-theme="dark"])) .film ~ .slot-label { display: block; } }
-  :global(:root[data-theme="light"]) .film { display: none; } :global(:root[data-theme="light"]) .film ~ .slot-label { display: block; }
   .slot-label {
     position: absolute;
     right: clamp(20px, 4.4vw, 64px);
