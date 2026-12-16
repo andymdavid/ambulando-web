@@ -13,9 +13,10 @@
   <div class="tiles">
     <!-- 1. Think it through, hand it off -->
     <article class="tile panel t1" data-reveal style="--i:0">
-      <div class="media film-media">
-        <!-- Rough loop (studio shots/tile-handoff): dark only so far; light mode keeps the stand-in below. -->
-        <video class="film" src="/films/handoff/tile-dark.av1.mp4" poster="/films/handoff/tile-dark.webp" muted loop playsinline autoplay></video>
+      <div class="media film-media has-light">
+        <!-- Loop (studio shots/tile-handoff), one render per theme. -->
+        <video class="film dark" src="/films/handoff/tile-dark.av1.mp4" poster="/films/handoff/tile-dark.webp" muted loop playsinline autoplay></video>
+        <video class="film light" src="/films/handoff/tile-light.av1.mp4" poster="/films/handoff/tile-light.webp" muted loop playsinline autoplay></video>
       </div>
       <div class="media handoff stand-in">
         <div class="win thread">
@@ -127,7 +128,7 @@
   .t4 { grid-column: span 3; }
 
   .tile { display: flex; flex-direction: column; }
-  /* A tile's film cover-fits its media box; until the light render exists, light mode shows the stand-in instead. */
+  /* A tile's film cover-fits its media box; a tile without a light render (no .has-light) shows its stand-in in light. */
   .media.film-media { padding: 0; }
   .media.film-media > .film { zoom: 1; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   /* The film recedes into the tile at its edges (an overlay in the tile's colour, not a mask): a little at the top and
@@ -143,8 +144,12 @@
       linear-gradient(to left, var(--page) 0%, transparent 10%);
   }
   .media.film-media + .media.stand-in { display: none; }
-  @media (prefers-color-scheme: light) { :global(:root:not([data-theme="dark"])) .media.film-media { display: none; } :global(:root:not([data-theme="dark"])) .media.film-media + .media.stand-in { display: flex; } }
-  :global(:root[data-theme="light"]) .media.film-media { display: none; } :global(:root[data-theme="light"]) .media.film-media + .media.stand-in { display: flex; }
+  @media (prefers-color-scheme: light) { :global(:root:not([data-theme="dark"])) .media.film-media:not(.has-light) { display: none; } :global(:root:not([data-theme="dark"])) .media.film-media:not(.has-light) + .media.stand-in { display: flex; } }
+  :global(:root[data-theme="light"]) .media.film-media:not(.has-light) { display: none; } :global(:root[data-theme="light"]) .media.film-media:not(.has-light) + .media.stand-in { display: flex; }
+  /* Tiles with a light render play the one that matches the theme. */
+  .media.film-media > .film.light { display: none; }
+  @media (prefers-color-scheme: light) { :global(:root:not([data-theme="dark"])) .media.film-media > .film.dark { display: none; } :global(:root:not([data-theme="dark"])) .media.film-media > .film.light { display: block; } }
+  :global(:root[data-theme="light"]) .media.film-media > .film.dark { display: none; } :global(:root[data-theme="light"]) .media.film-media > .film.light { display: block; }
   .media {
     position: relative;
     height: clamp(340px, 36vw, 540px);
