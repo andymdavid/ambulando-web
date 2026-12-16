@@ -1,7 +1,10 @@
 # Ambulando website
 
 Astro 5, static. Dev server: `npx astro dev --port 4380` (port 4321 is a different project; never stop it).
-Light and dark follow the system; tokens in `src/styles/tokens.css` come from the lab app. Geist, neutral greys,
+Light and dark follow the system unless the reader picks one in the footer's command menu (`data-theme` on `<html>`,
+kept in localStorage); tokens in `src/styles/tokens.css` come from the lab app. Write a theme rule for both: inside
+`@media (prefers-color-scheme: dark)` guard it with `:root:not([data-theme="light"])`, and repeat it under
+`:root[data-theme="dark"]` (in components, through `:global(...)`); the same for light. Geist, neutral greys,
 one violet accent. Buttons and nav links are Geist Mono.
 
 ## Working agreement
