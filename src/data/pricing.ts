@@ -6,7 +6,7 @@ export interface Plan {
   id: string;
   name: string;
   description: string;
-  from?: boolean; // "From" before the price: the Team price is a starting point, scaled to storage and inference.
+  from?: boolean; // "From" before the price: both prices are starting points, scaled to storage and inference.
   price: string;
   unit: string;
   cta: { label: string; href: string };
@@ -21,6 +21,7 @@ export const plans: Plan[] = [
     id: "individual",
     name: "Individual",
     description: "For people working with their own AI agents.",
+    from: true,
     price: "$49.95",
     unit: "USD / month",
     cta: { label: "Get started", href: "/learn/getting-started" },
