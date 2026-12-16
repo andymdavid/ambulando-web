@@ -150,5 +150,6 @@ import Stage from "./Stage.astro";
     .feed .arrive.on { animation: none; }
   }
   /* After .film's own rules, so it wins: in dark the loop shows and the stand-in doesn't. */
-  @media (prefers-color-scheme: dark) { .film-slot { display: block; } .film { display: none; } }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .film-slot { display: block; } :global(:root:not([data-theme="light"])) .film { display: none; } }
+  :global(:root[data-theme="dark"]) .film-slot { display: block; } :global(:root[data-theme="dark"]) .film { display: none; }
 </style>
