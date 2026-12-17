@@ -204,7 +204,7 @@ const groups: { title: string; rows: Row[] }[] = [
 
   .list { height: 392px; overflow-y: auto; padding: 6px; scrollbar-width: thin; overscroll-behavior: contain; }
   .grp-title { margin: 0; padding: 8px 8px 4px; font-size: 12px; font-weight: 500; color: var(--ink-4); }
-  button.row { width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+  button.row { width: 100%; border: 0; background: none; font-family: inherit; line-height: inherit; text-align: left; cursor: pointer; }
   :global(html:not(.js)) .theme { display: none; }
   .row { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14px; }
   .row[aria-selected="true"] { background: var(--selected); }
