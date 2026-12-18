@@ -154,4 +154,8 @@ import Stage from "./Stage.astro";
   /* After .film's own rules, so it wins: the loop shows (one render per theme) and the stand-in doesn't. */
   .film-slot { display: block; }
   .film { display: none; }
+  /* On phones, as in the hero: the film starts below the copy rather than running into it. */
+  @media (max-width: 760px) {
+    .film-slot { position: relative; inset: auto; flex: 1; min-height: 340px; margin-top: -32px; }
+  }
 </style>
