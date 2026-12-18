@@ -8,19 +8,26 @@ import Stage from "./Stage.astro";
   <Fragment slot="copy">
     <h1 class="sr-only">Ambulando</h1>
     <p class="lede">
-      <span id="hero-lead" class="lead rise" style="--i:0">Ambulando is a workspace for you, the people you work with, and your agents.</span>
-      <span class="rest rise" style="--i:1">Talk the work through, hand it off, and keep sight of what needs you as one agent becomes several. What you make together stays in one place, ready for the next conversation.</span>
+      <span id="hero-lead" class="lead rise" style="--i:0">Ambulando is a workspace for working with AI agents, on your own or with your team.</span>
+      <span class="rest rise" style="--i:1">Take on more work without losing track of what your agents are doing or what needs your attention.</span>
     </p>
     <p class="aside rise" style="--i:2">For Mac and Linux.</p>
   </Fragment>
 
   <div class="stage" aria-hidden="true">
     <div class="film-slot">
+      <!-- Rough cut (studio shots/hero), one render per theme (src/scripts/films.ts); the full playback contract
+           (poster first, idle loading, in-view play, pause button, reduced motion) come with page/hero-film. -->
+      <video class="film" data-film-src="/films/hero/wide" muted loop playsinline autoplay></video>
+      <!-- The hero's film starts with the page: set its theme's poster and source as soon as the tag is parsed. -->
+      <script is:inline>(function (v) { var t = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); v.poster = v.dataset.filmSrc + "-" + t + ".webp"; v.src = v.dataset.filmSrc + "-" + t + (v.canPlayType('video/mp4; codecs="av01.0.08M.10"') ? ".av1.mp4" : ".h264.mp4"); })(document.currentScript.parentNode.querySelector("video[data-film-src]"));</script>
       <span class="slot-label">Product film</span>
     </div>
     <div class="grain"></div>
   </div>
 </Stage>
+
+<script>import "../scripts/films";</script>
 
 <style>
   .lede {
@@ -43,6 +50,11 @@ import Stage from "./Stage.astro";
     color: var(--ink-3);
   }
 
+  /* One screen below the nav, and below the announcement strip (28px) while it shows, so the panel's foot keeps the
+     same gutter as its sides without a scroll. The strip collapses on dismiss (.out), and the panel grows with it. */
+  :global(.stage-panel.hero) { transition: min-height .3s var(--ease-out); }
+  :global(html:has([data-announce]:not(.out)) .stage-panel.hero) { min-height: calc(100lvh - 56px - 28px - var(--gutter)); }
+
   /* The stage fills the panel behind the copy; the film will sit here, angled and shallow-focus. */
   .stage {
     position: absolute;
@@ -57,6 +69,14 @@ import Stage from "./Stage.astro";
       radial-gradient(60% 70% at 62% 70%, color-mix(in srgb, var(--ink) 5%, transparent), transparent 70%);
     mask-image: linear-gradient(to bottom, transparent, #000 30%);
   }
+  .film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  /* On phones the copy runs long, so the film starts below it (its faded top just under the last line) instead of a
+     third of the way down, where it ran into the text. */
+  @media (max-width: 760px) {
+    .stage { position: relative; inset: auto; flex: 1; min-height: 340px; margin-top: -32px; }
+    .film-slot { inset: 0; }
+  }
+  .film ~ .slot-label { display: none; }
   .slot-label {
     position: absolute;
     right: clamp(20px, 4.4vw, 64px);

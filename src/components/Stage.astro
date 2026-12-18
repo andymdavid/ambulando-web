@@ -12,9 +12,10 @@ const { labelledby, class: cls, reveal = false } = Astro.props;
 </section>
 
 <style>
-  /* One screen, copy at the top, the stage filling the panel behind. */
+  /* One screen, copy at the top, the stage filling the panel behind. The large viewport height, so on phones the panel
+     fills the screen with the browser's bars tucked away and the next section only shows on scroll. */
   .stage-panel {
-    min-height: calc(100svh - 56px - var(--gutter));
+    min-height: calc(100lvh - 56px - var(--gutter));
     display: flex;
     flex-direction: column;
     isolation: isolate;

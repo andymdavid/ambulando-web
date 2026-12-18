@@ -13,7 +13,11 @@
   <div class="tiles">
     <!-- 1. Think it through, hand it off -->
     <article class="tile panel t1" data-reveal style="--i:0">
-      <div class="media handoff">
+      <div class="media film-media">
+        <!-- Loop (studio shots/tile-handoff), one render per theme (src/scripts/films.ts). -->
+        <video class="film" data-film-src="/films/handoff/tile" muted loop playsinline autoplay></video>
+      </div>
+      <div class="media handoff stand-in">
         <div class="win thread">
           <div class="win-bar"><span class="dot" style="--d:#3E7BD6"></span>Harbour &amp; Co<span class="meta">Thread</span></div>
           <div class="body">
@@ -38,7 +42,11 @@
 
     <!-- 2. Work beside it -->
     <article class="tile panel t2" data-reveal style="--i:1">
-      <div class="media beside">
+      <div class="media film-media">
+        <!-- Loop (studio shots/tile-beside), one render per theme (src/scripts/films.ts). -->
+        <video class="film" data-film-src="/films/beside/tile" muted loop playsinline autoplay></video>
+      </div>
+      <div class="media beside stand-in">
         <div class="win split">
           <div class="side">
             <span class="ln" style="--w:70%"></span><span class="ln" style="--w:90%"></span><span class="ln" style="--w:55%"></span>
@@ -57,7 +65,11 @@
 
     <!-- 3. Keep it organised -->
     <article class="tile panel t3" data-reveal style="--i:0">
-      <div class="media places">
+      <div class="media film-media">
+        <!-- Loop (studio shots/tile-places), one render per theme (src/scripts/films.ts). -->
+        <video class="film" data-film-src="/films/places/tile" muted loop playsinline autoplay></video>
+      </div>
+      <div class="media places stand-in">
         <div class="win list">
           <div class="row sel"><span class="dot" style="--d:#3E7BD6"></span>Harbour &amp; Co<span class="n">4</span></div>
           <div class="row"><span class="dot" style="--d:#C2410C"></span>Studio ops</div>
@@ -71,7 +83,11 @@
 
     <!-- 4. See what needs you -->
     <article class="tile panel t4" data-reveal style="--i:1">
-      <div class="media activity">
+      <div class="media film-media">
+        <!-- Loop (studio shots/tile-needs), one render per theme (src/scripts/films.ts). -->
+        <video class="film" data-film-src="/films/needs/tile" muted loop playsinline autoplay></video>
+      </div>
+      <div class="media activity stand-in">
         <div class="board">
           <div class="col">
             <span class="h">Needs you <span class="chip urgent">2</span></span>
@@ -94,6 +110,8 @@
   </div>
 </section>
 
+<script>import "../scripts/films";</script>
+
 <style>
   .working { display: grid; gap: var(--gutter); }
   .intro { padding-block: clamp(40px, 6vw, 72px); }
@@ -111,6 +129,22 @@
   .t4 { grid-column: span 3; }
 
   .tile { display: flex; flex-direction: column; }
+  /* A tile's film cover-fits its media box; the stand-in stays in the markup, hidden, for now. */
+  .media.film-media { padding: 0; }
+  .media.film-media > .film { zoom: 1; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* The film recedes into the tile at its edges (an overlay in the tile's colour, not a mask): a little at the top and
+     sides, most at the foot (its last 12% solid tile colour), so the caption keeps clear space above it, as the hero's copy does over its film. */
+  .media.film-media::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to top, var(--page) 0%, var(--page) 12%, color-mix(in srgb, var(--page) 86%, transparent) 20%,
+        color-mix(in srgb, var(--page) 62%, transparent) 30%, color-mix(in srgb, var(--page) 38%, transparent) 40%,
+        color-mix(in srgb, var(--page) 18%, transparent) 50%, color-mix(in srgb, var(--page) 6%, transparent) 58%, transparent 64%),
+      linear-gradient(to bottom, var(--page) 0%, transparent 18%),
+      linear-gradient(to right, var(--page) 0%, transparent 10%),
+      linear-gradient(to left, var(--page) 0%, transparent 10%);
+  }
+  .media.film-media + .media.stand-in { display: none; }
   .media {
     position: relative;
     height: clamp(340px, 36vw, 540px);
