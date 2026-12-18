@@ -33,7 +33,7 @@ const first = steps.map((_, i) => rail.indexOf(i));
     <ol class="rail">
       {steps.map((s, i) => (
         <li data-n={i} data-on={i === 0 ? "" : undefined}>
-          <button type="button" data-go={first[i]} aria-label={`Show step ${i + 1}: ${s.title}`}>
+          <button type="button" data-go={first[i]}>
             <span class="k">{String(i + 1).padStart(2, "0")}</span>
             <span class="t">{s.title}<span class="d">{s.text}</span></span>
           </button>
