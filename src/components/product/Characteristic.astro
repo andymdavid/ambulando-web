@@ -22,4 +22,6 @@ const { title, text, i = 0, link } = Astro.props;
   .more span { transition: translate .3s var(--ease-spring); }
   .more:hover { color: var(--ink); }
   .more:hover span { translate: 4px 0; }
+  /* Phones: taller, so the art (which keeps its desktop size) has room around it rather than touching the card. */
+  @media (max-width: 640px) { .art { height: 330px; } }
 </style>
