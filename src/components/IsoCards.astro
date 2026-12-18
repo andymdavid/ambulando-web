@@ -72,10 +72,10 @@ const arts = await Promise.all(items.map((_, i) => Astro.slots.render(`art-${i}`
   @media (max-width: 1100px) {
     .iso-cards { height: auto; min-height: 0; }
     .grid { grid-template-columns: repeat(2, 1fr); }
-    .art { flex: none; height: 200px; }
+    .art { flex: none; height: 260px; }
   }
   @media (max-width: 640px) {
     .grid { grid-template-columns: 1fr; }
-    .art { height: 220px; }
+    .art { height: 280px; }
   }
 </style>

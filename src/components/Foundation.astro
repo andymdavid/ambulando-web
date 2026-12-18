@@ -207,10 +207,12 @@ const layers = [
 
   @media (max-width: 900px) {
     .foundation { height: 460vh; }
-    .layout { grid-template-columns: 1fr; grid-template-rows: 40% 1fr; align-content: stretch; gap: 0; padding-block: 0 24px; }
+    /* The copy keeps a fixed reserve at the foot (room for the longest open layer, so nothing jumps as layers open)
+       and the stack takes the rest, sized to it. */
+    .layout { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; gap: 0; padding-block: 0 24px; }
     .stack { order: -1; }
-    .iso { --size: 140px; }
-    .copy { gap: 16px; align-self: start; padding-top: 8px; }
+    .iso { --size: clamp(110px, calc((100lvh - 440px) / 2.6), 172px); }
+    .copy { gap: 16px; align-self: start; align-content: start; padding-top: 8px; min-height: 352px; }
     .copy .two-tone { font-size: 17px; }
     .layer { padding: 6px 0; }
   }
