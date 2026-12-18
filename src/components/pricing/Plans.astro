@@ -53,8 +53,6 @@ import { plans } from "../../data/pricing";
   .amount { font-size: clamp(40px, 3.6vw, 52px); line-height: 1; font-weight: 600; letter-spacing: -0.035em; color: var(--ink); font-variant-numeric: tabular-nums; }
   .from, .unit { font: 500 13px/1.4 var(--font-mono); color: var(--ink-3); }
   .from { flex-basis: 100%; margin-bottom: 8px; }
-  /* Individual has no "From": its price sits as low as Team's, so the two prices and buttons line up. */
-  .plan:not(:has(.from)) .price { padding-top: calc(13px * 1.4 + 8px); }
   .act { margin-top: 24px; }
   .btn {
     display: inline-block;
@@ -78,6 +76,5 @@ import { plans } from "../../data/pricing";
 
   @media (max-width: 760px) {
     .plans { grid-template-columns: minmax(0, 1fr); }
-    .plan:not(:has(.from)) .price { padding-top: 0; }
   }
 </style>
