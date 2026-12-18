@@ -24,7 +24,7 @@
   --sc-shadow: var(--sc-lift-shadow);
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --sc-plane-a: #17181B;
     --sc-plane-b: #0C0D0E;
     --sc-panel-a: #1C1D20;
@@ -41,6 +41,23 @@
       0 70px 100px -30px rgba(0, 0, 0, .6);
     --sc-shadow: var(--sc-lift-shadow);
   }
+}
+:root[data-theme="dark"] {
+  --sc-plane-a: #17181B;
+  --sc-plane-b: #0C0D0E;
+  --sc-panel-a: #1C1D20;
+  --sc-panel-b: #111214;
+  --sc-face-a: #202023;
+  --sc-face-b: #1A1A1D;
+  --sc-rim: rgba(255, 255, 255, .055);
+  --sc-edge: rgba(255, 255, 255, .04);
+  --sc-lift-shadow:
+    inset 0 1px 0 var(--sc-rim),
+    0 1px 1px rgba(0, 0, 0, .5),
+    0 6px 12px -4px rgba(0, 0, 0, .45),
+    0 24px 48px -12px rgba(0, 0, 0, .55),
+    0 70px 100px -30px rgba(0, 0, 0, .6);
+  --sc-shadow: var(--sc-lift-shadow);
 }
 
 /* The fade is a vignette in the panel's colour drawn over the scene, not a mask: Chrome dropped whole masked scenes

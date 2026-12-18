@@ -56,8 +56,10 @@
   --ease-spring: cubic-bezier(.32, .72, 0, 1);
 }
 
+/* Dark: the system's choice unless the reader has picked a theme (the footer's command menu sets data-theme on
+   <html>; Base applies a stored choice before paint). Keep the two dark blocks the same. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --chrome: #08090A;
     --page: #0F1011;
     --card: #141516;
@@ -80,3 +82,27 @@
     --urgent: #E0763A;
   }
 }
+:root[data-theme="dark"] {
+  --chrome: #08090A;
+  --page: #0F1011;
+  --card: #141516;
+  --raised: #1C1C1F;
+  --muted: #191A1B;
+  --hover: rgba(255, 255, 255, .05);
+  --selected: #232326;
+
+  --ink: #F7F8F8;
+  --ink-2: #D0D6E0;
+  --ink-3: #8A8F98;
+  --ink-4: #62666D;
+
+  --border: #23252A;
+  --border-strong: #34343A;
+
+  --accent: #7C6AE6;
+  --accent-soft: #24203A;
+  --accent-soft-ink: #C6BBFF;
+  --urgent: #E0763A;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
