@@ -1,4 +1,40 @@
 ---
+// Terms of Service: the second page on the legal document template (legal/LegalDoc, as the Privacy Policy). The terms
+// are Markdown in src/content/legal/terms.md; the founder, technical and legal review checklist is kept apart in
+// terms.review.md and shown only in the development preview. A working draft from the page brief (Dec 2026): not to be
+// merged, deployed or published without explicit approval, and not connected to account registration or subscription
+// acceptance. Until `published` is set in src/data/routes.ts, a production build serves the unpublished shell.
+//
+// Claims review: the checklist file is the full list, including where the draft describes things that don't exist yet
+// (subscription management, spending controls, identity recovery, mobile distribution). Legal entity and contact are
+// confirmed (Andy, Dec 2026). No commercial arrangements or legal commitments were added beyond the brief.
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
 import Shell from "../components/Shell.astro";
+import LegalDoc from "../components/legal/LegalDoc.astro";
+import * as terms from "../content/legal/terms.md";
+import * as review from "../content/legal/terms.review.md";
+import { route } from "../data/routes";
+
+const r = route("/terms");
+const draft = !r.published && import.meta.env.PROD;
 ---
-<Shell path="/terms" />
+{draft ? <Shell path="/terms" /> : (
+<Base
+  title="Terms of Service | Ambulando"
+  description="Terms governing the use of Ambulando, its applications, subscriptions, AI agents and hosted services."
+  noindex={!r.published}
+>
+  <Nav />
+  <main class="frame">
+    <LegalDoc title={terms.frontmatter.title} updated={terms.frontmatter.updated} headings={terms.getHeadings()}>
+      <terms.Content />
+      <review.Content slot="review" />
+    </LegalDoc>
+  </main>
+  <Footer />
+</Base>
+)}
+
+<script src="../scripts/site.js"></script>
