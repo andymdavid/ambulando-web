@@ -20,13 +20,17 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content="#F7F7F8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#08090A" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#08090A" />
     <link rel="icon" type="image/png" href="/brand/passage-app.png" />
     <script is:inline>
       document.documentElement.classList.add("js");
-      // A theme picked in the footer's command menu wins over the system's until it's switched back.
-      try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+      // Dark by default (Andy, Dec 2026); light when the reader picks it in the footer's command menu.
+      {
+        let theme = "dark";
+        try { if (localStorage.getItem("theme") === "light") theme = "light"; } catch {}
+        document.documentElement.dataset.theme = theme;
+        if (theme === "light") document.querySelector('meta[name="theme-color"]').content = "#F7F7F8";
+      }
     </script>
     <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   </head>
