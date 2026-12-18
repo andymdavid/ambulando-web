@@ -1,0 +1,102 @@
+---
+// The legal document template (Privacy Policy, Terms of Service): one panel, a compact sticky contents list on the
+// left on wide screens, and the document in a single column at a reading measure (~760px). The document is
+// Markdown (src/content/legal/), so it stays easy to edit: its "## N. Title" headings make the numbered sections and
+// their anchors; "###" headings are subheadings within a section. <mark> holds placeholders still to be confirmed.
+// The optional "review" slot (the founder, technical and legal checklist) is rendered only in the development
+// preview, in its own panel after the document. Prints as a plain document.
+import type { MarkdownHeading } from "astro";
+interface Props { title: string; updated?: string; headings: MarkdownHeading[]; }
+const { title, updated, headings } = Astro.props;
+const sections = headings.filter((h) => h.depth === 2);
+const dev = import.meta.env.DEV;
+---
+<article class="legal panel" aria-labelledby="legal-title">
+  <nav class="toc" aria-label="Contents">
+    <span class="k">Contents</span>
+    <ol>{sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+  </nav>
+  <div class="doc">
+    <header>
+      <h1 id="legal-title">{title}</h1>
+      <p class="updated">Last updated: {updated ? updated : <mark>[Publication date]</mark>}</p>
+    </header>
+    <div class="body"><slot /></div>
+  </div>
+</article>
+
+{dev && Astro.slots.has("review") && (
+  <aside class="review panel" aria-label="Review checklist (development preview only)">
+    <span class="flag">Development preview only · not for publication</span>
+    <div class="body"><slot name="review" /></div>
+  </aside>
+)}
+
+<script>
+  // The contents list marks the section being read.
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>(".toc a")].map((a) => [a.hash.slice(1), a]));
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => a.removeAttribute("aria-current"));
+      const a = links.get(e.target.id);
+      if (!a) return;
+      a.setAttribute("aria-current", "true");
+      // A long contents list scrolls on its own: keep the current section in view within it.
+      const toc = a.closest<HTMLElement>(".toc")!;
+      const top = a.offsetTop - toc.offsetTop, bottom = top + a.offsetHeight;
+      if (top < toc.scrollTop + 32) toc.scrollTop = top - 32;
+      else if (bottom > toc.scrollTop + toc.clientHeight - 16) toc.scrollTop = bottom - toc.clientHeight + 16;
+    });
+  }, { rootMargin: "-80px 0px -70% 0px" });
+  document.querySelectorAll<HTMLElement>(".legal .body h2[id]").forEach((h) => io.observe(h));
+</script>
+
+<style>
+  .legal { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 760px); justify-content: center; gap: clamp(40px, 6vw, 112px); padding: clamp(44px, 7vh, 80px) clamp(20px, 4.4vw, 64px) clamp(56px, 8vw, 112px); }
+
+  /* Contents: compact, sticky under the nav. */
+  .toc { position: sticky; top: 88px; align-self: start; max-height: calc(100svh - 120px); overflow: auto; scrollbar-width: thin; }
+  .k { display: block; margin-bottom: 14px; font: 500 12px/1 var(--font-mono); color: var(--ink-4); letter-spacing: .04em; text-transform: uppercase; }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .toc a { display: block; padding: 4px 0 4px 12px; border-left: 1px solid var(--border); font-size: 13.5px; line-height: 1.35; color: var(--ink-3); text-decoration: none; transition: color .2s, border-color .2s; }
+  .toc a:hover { color: var(--ink); }
+  .toc a[aria-current] { color: var(--ink); border-left-color: var(--accent); }
+
+  /* The document. */
+  h1 { margin: 0; font-size: clamp(36px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; }
+  .updated { margin: 16px 0 0; font: 500 13px/1.4 var(--font-mono); color: var(--ink-3); }
+  .body { margin-top: 48px; font-size: 16px; line-height: 1.7; color: var(--ink-2); }
+  .body :global(h2) { margin: 56px 0 0; padding-top: 28px; border-top: 1px solid var(--border); font-size: 22px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; color: var(--ink); scroll-margin-top: 80px; }
+  .body :global(h2:first-child) { margin-top: 0; padding-top: 0; border-top: 0; }
+  .body :global(h3) { margin: 28px 0 0; font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+  .body :global(p) { margin: 16px 0 0; }
+  .body :global(h3 + p) { margin-top: 4px; }
+  .body :global(ul) { margin: 16px 0 0; padding-left: 22px; display: grid; gap: 6px; }
+  .body :global(li::marker) { color: var(--ink-4); }
+  .body :global(strong) { font-weight: 600; color: var(--ink); }
+  .body :global(a) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .body :global(a:hover) { text-decoration-color: var(--ink); }
+  mark, .body :global(mark) { padding: 1px 4px; border-radius: 4px; background: color-mix(in srgb, var(--urgent) 16%, transparent); color: var(--ink); }
+
+  /* The review checklist: its own panel, flagged, development preview only. */
+  .review { max-width: 760px; width: 100%; box-sizing: border-box; align-self: center; padding: clamp(28px, 3.4vw, 48px) clamp(20px, 4.4vw, 64px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--urgent) 45%, transparent); }
+  .flag { font: 500 12px/1 var(--font-mono); color: var(--urgent); letter-spacing: .04em; text-transform: uppercase; }
+  .review .body { margin-top: 20px; font-size: 15px; }
+  .review .body :global(h1) { display: none; }
+
+  @media (max-width: 960px) {
+    .legal { grid-template-columns: minmax(0, 1fr); }
+    .toc { display: none; }
+  }
+  @media print {
+    :global(header.nav), :global(footer.foot) { display: none !important; }
+    :global(body), :global(.frame) { background: #fff !important; padding: 0 !important; }
+    .legal { display: block; padding: 0; background: none; }
+    .toc, .review { display: none; }
+    .body { color: #000; }
+    .body :global(h2) { break-after: avoid; }
+    .body :global(a)::after { content: " (" attr(href) ")"; font-size: 12px; }
+    mark, .body :global(mark) { background: none; outline: 1px dashed #999; }
+  }
+</style>
